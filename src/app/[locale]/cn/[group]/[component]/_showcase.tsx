@@ -68,6 +68,7 @@ import { DataGrid } from "@/components/ui/cn/data-grid/DataGrid";
 import { DataList } from "@/components/ui/cn/data-list/DataList";
 import { DatePicker } from "@/components/ui/cn/date-picker/DatePicker";
 import { DateRangePicker } from "@/components/ui/cn/date-range-picker/DateRangePicker";
+import { DirectionProvider, useDirection } from "@/components/ui/cn/direction";
 import { Dock } from "@/components/ui/cn/dock/Dock";
 import { DonutChart } from "@/components/ui/cn/donut-chart/DonutChart";
 import { DotStepper } from "@/components/ui/cn/dot-stepper/DotStepper";
@@ -681,6 +682,51 @@ function DataListDemo() {
       <Frame label="Grid + bordered + striped">
         <DataList items={items} layout="grid" bordered striped className="w-full max-w-sm" />
       </Frame>
+    </div>
+  );
+}
+
+function DirectionDemoInner() {
+  const dir = useDirection();
+  return (
+    <div className="border border-rule rounded-(--radius-md) p-(--spacing-lg) bg-raised w-full max-w-sm">
+      <p className="text-body-caption text-faint mb-(--spacing-md)">
+        useDirection() → <strong className="text-foreground">&quot;{dir}&quot;</strong>
+      </p>
+      <div className="flex items-center gap-(--spacing-sm) ps-(--spacing-md) border-s-(length:--border-width-base) border-patina">
+        <span className="w-8 h-8 rounded-(--radius-sm) bg-patina-soft flex items-center justify-center text-patina shrink-0">
+          ★
+        </span>
+        <span className="text-body-callout text-foreground text-start flex-1">
+          Ícone e texto seguem a ordem/alinhamento via flex + propriedades lógicas (ps-*/border-s/text-start).
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function DirectionDemo() {
+  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="LTR / RTL ao vivo">
+        <Frame label="alterna a direção — repare na ordem/alinhamento do ícone e texto">
+          <div className="flex flex-col gap-(--spacing-lg) items-start">
+            <ToggleGroup
+              items={[
+                { value: "ltr", label: "LTR" },
+                { value: "rtl", label: "RTL" },
+              ]}
+              type="single"
+              value={dir}
+              onChange={(v) => setDir(v as "ltr" | "rtl")}
+            />
+            <DirectionProvider dir={dir}>
+              <DirectionDemoInner />
+            </DirectionProvider>
+          </div>
+        </Frame>
+      </ShowcaseSection>
     </div>
   );
 }
@@ -8353,6 +8399,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "data/code-diff": CodeDiffDemo,
   "layout/bento-grid": BentoGridDemo,
   "layout/scroll-progress": ScrollProgressDemo,
+  "layout/direction": DirectionDemo,
   "layout/dock": DockDemo,
   "layout/draggable": DraggableDemo,
   "layout/image-cropper": ImageCropperDemo,

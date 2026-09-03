@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T22:37:39.396Z",
+  "generatedAt": "2026-09-03T22:51:45.455Z",
   "items": [
     {
       "name": "utils",
@@ -747,6 +747,19 @@
       "registryDependencies": [
         "date-picker"
       ]
+    },
+    {
+      "name": "direction",
+      "version": "1.1.0",
+      "title": "Direction",
+      "type": "registry:component",
+      "description": "LTR/RTL text direction context provider.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-direction"
+      ],
+      "registryDependencies": []
     },
     {
       "name": "dock",

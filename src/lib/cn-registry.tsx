@@ -4490,6 +4490,28 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "direction",
+    title: "Direction",
+    group: "layout",
+    description:
+      "LTR/RTL text direction context — thin layer over @radix-ui/react-direction with a real dir attribute.",
+    filePath: "src/components/ui/cn/direction/Direction.tsx",
+    peerDeps: ["@radix-ui/react-direction"],
+    keywords: ["rtl", "ltr", "direction provider", "bidi", "arabic", "hebrew", "useDirection"],
+    props: [
+      {
+        name: "DirectionProvider",
+        type: "{ dir: 'ltr' | 'rtl'; children: React.ReactNode }",
+        description: "Envolve a árvore que deve herdar a direção — soma dir= no DOM e no contexto do Radix",
+      },
+      {
+        name: "useDirection",
+        type: "() => 'ltr' | 'rtl'",
+        description: "Lê a direção do DirectionProvider mais próximo (default 'ltr' sem nenhum acima)",
+      },
+    ],
+  },
+  {
     name: "dock",
     title: "Dock",
     group: "layout",

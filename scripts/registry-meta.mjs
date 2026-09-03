@@ -192,6 +192,7 @@ export const COMPONENT_META = {
   // ── Layout ──────────────────────────────────────────────────────────
   "aspect-ratio":        { title: "Aspect Ratio",       group: "layout",     description: "Maintains aspect ratio of child content.",              status: "live" },
   "collapsible":         { title: "Collapsible",        group: "display",     description: "Animated expand/collapse section.",                     status: "live" },
+  "direction":           { title: "Direction",          group: "layout",     description: "LTR/RTL text direction context provider.",                 status: "live" },
   "dock":                { title: "Dock",               group: "layout",     description: "macOS-style app dock with cosine proximity magnification.", status: "live" },
   "draggable":           { title: "Draggable",          group: "layout",     description: "Drag-and-drop wrapper.",                                status: "live" },
   "form":                { title: "Form",               group: "inputs",     description: "React Hook Form context wiring.",                       status: "live" },
@@ -285,6 +286,7 @@ export const NPM_DEP_MAP = {
   "react-hook-form": "react-hook-form",
   "@radix-ui/react-slot": "@radix-ui/react-slot",
   "@tanstack/react-table": "@tanstack/react-table",
+  "@radix-ui/react-direction": "@radix-ui/react-direction",
   "@tiptap/react": "@tiptap/react",
   "@tiptap/starter-kit": "@tiptap/starter-kit",
   "@tiptap/core": "@tiptap/core",

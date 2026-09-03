@@ -1,0 +1,39 @@
+{
+  "name": "direction",
+  "version": "1.1.0",
+  "title": "Direction",
+  "type": "registry:component",
+  "description": "LTR/RTL text direction context provider.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [
+    "@radix-ui/react-direction"
+  ],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/direction",
+  "files": [
+    {
+      "path": "components/ui/cn/direction/Direction.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/direction/Direction.tsx",
+      "content": "\"use client\";\n/**\n * DirectionProvider / useDirection — contexto de direção de texto (LTR/RTL),\n * equivalente ao `Direction` do shadcn/ui (gap real achado na varredura de\n * 2026-09-03).\n *\n * Fina camada sobre `@radix-ui/react-direction` (já dependência do projeto —\n * qualquer primitivo Radix usado no dashboard, ex. Select/Dialog, já lê esse\n * mesmo contexto pra inverter navegação por teclado em RTL automaticamente).\n * Não reimplementa nada: só re-exporta com nomes/convenções da Kikito CN e\n * soma o atributo `dir` nativo no DOM (o pacote Radix só fornece o contexto\n * React — sem o atributo `dir`, CSS logical properties (`ms-*`/`me-*`/\n * `text-start`/`text-end`, já usados em vários componentes de `cn/`, ex.\n * `Form`) e a bidi nativa do browser continuariam se comportando como LTR).\n *\n * Escopo deliberadamente igual ao da origem shadcn: isto é o PROVEDOR de\n * direção, não uma auditoria de RTL de toda a `cn/`. Vários componentes da\n * lib ainda usam `left`/`right` físico em vez de lógico (`start`/`end`) e\n * não vão inverter sozinhos só por isto existir — mesma limitação documentada\n * pelo próprio shadcn/ui (o componente de origem também não reescreve o\n * resto da lib).\n */\nimport { DirectionProvider as RadixDirectionProvider, useDirection as useRadixDirection } from \"@radix-ui/react-direction\";\n\nimport type { Direction, DirectionProviderProps } from \"./direction.types\";\n\nexport function DirectionProvider({ dir, children }: DirectionProviderProps) {\n  return (\n    <RadixDirectionProvider dir={dir}>\n      <div dir={dir}>{children}</div>\n    </RadixDirectionProvider>\n  );\n}\n\n/** Lê a direção do `DirectionProvider` mais próximo (default \"ltr\" se nenhum existir acima). */\nexport function useDirection(): Direction {\n  return useRadixDirection() ?? \"ltr\";\n}\n"
+    },
+    {
+      "path": "components/ui/cn/direction/direction.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/direction/direction.types.ts",
+      "content": "import type React from \"react\";\n\nexport type Direction = \"ltr\" | \"rtl\";\n\nexport interface DirectionProviderProps {\n  /** \"ltr\" (padrão) ou \"rtl\" — aplicado como contexto E como atributo `dir` no wrapper. */\n  dir: Direction;\n  children: React.ReactNode;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/direction/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/direction/index.ts",
+      "content": "export { DirectionProvider, useDirection } from \"./Direction\";\nexport type { Direction, DirectionProviderProps } from \"./direction.types\";\n"
+    }
+  ]
+}
