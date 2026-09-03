@@ -1,0 +1,39 @@
+{
+  "name": "form",
+  "version": "1.1.0",
+  "title": "Form",
+  "type": "registry:component",
+  "description": "React Hook Form context wiring.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/form",
+  "files": [
+    {
+      "path": "components/ui/cn/form/Form.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/form/Form.tsx",
+      "content": "\"use client\";\n/**\n * Form — wrapper de contexto pra react-hook-form (`<Form>`/`<FormField>`/\n * `<FormItem>`/`<FormLabel>`/`<FormControl>`/`<FormDescription>`/\n * `<FormMessage>`), equivalente ao `Form` do shadcn/ui (gap real achado na\n * varredura de 2026-09-03).\n *\n * Adaptado de `src/components/ui/form.tsx` (dashboard, mesmo componente que\n * shadcn distribui — react-hook-form + @radix-ui/react-slot). Mesma lógica\n * exata (Controller/FormProvider/context de erro do react-hook-form não tem\n * cor/token nenhum pra adaptar) — só o CASCA visual mudou:\n *\n * - `text-destructive dark:text-red-500` (FormLabel/FormMessage) -> `text-danger`\n *   (1 token já cobre os 2 temas, não precisa de `dark:` condicional).\n * - `text-muted-foreground` (FormDescription) -> `text-faint` (label de apoio\n *   secundário — exatamente o caso de uso documentado pro token no CLAUDE.md).\n * - `gap-2` (FormItem) -> `gap-(--spacing-sm)` (spacing estrutural genérico,\n *   bate exato no step 2 da escala).\n * - `body-callout-medium`/`text-body-callout`: já são tokens de tipografia\n *   compartilhados entre os 2 sistemas (ver CLAUDE.md), mantidos como estão.\n *\n * `FormLabel` NÃO reaproveita o `<Label>` CN composto (`cn/label/Label.tsx`)\n * de propósito: aquele componente já embute seu próprio wrapper `<div>` +\n * `hint` + `gap-3xs` pensado pra uso standalone — encaixar ele aqui duplicaria\n * o espaçamento vertical que o `FormItem` já controla. Renderiza um\n * `<label>` fino com o MESMO tratamento de cor/peso de fonte do `<Label>`\n * (`font-medium text-foreground`, `text-danger` quando há erro).\n *\n * `FormControl` usa `@radix-ui/react-slot` (`asChild`-style) pra injetar\n * `id`/`aria-describedby`/`aria-invalid` no filho real (Input/Select/etc CN)\n * sem precisar de um wrapper DOM extra — 1º consumidor de Slot dentro de\n * `cn/`, já era dependência do projeto (usado pelo Form do dashboard).\n *\n * Decisão novo-vs-variant vs. `cn/form-field` (já existente): `FormField`\n * (aquele) é wrapper puramente visual — label/hint/erro via PROPS manuais,\n * pra formulário sem biblioteca de estado nenhuma. Este `Form` é a camada de\n * integração com react-hook-form: erro vem de `formState` via `Controller`,\n * `aria-describedby`/`aria-invalid` são calculados automaticamente, e existe\n * contexto (`useFormField`) pra qualquer filho consultar. Ferramentas\n * diferentes pro mesmo objetivo visual — não dá pra virar prop de um no\n * outro sem forçar um dos dois a importar uma dependência que não devia ter.\n */\nimport { Slot } from \"@radix-ui/react-slot\";\nimport * as React from \"react\";\nimport type { ControllerProps, FieldPath, FieldValues } from \"react-hook-form\";\nimport { Controller, FormProvider, useFormContext } from \"react-hook-form\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { FormDescriptionProps, FormItemProps, FormLabelProps, FormMessageProps } from \"./form.types\";\n\nconst Form = FormProvider;\n\ntype FormFieldContextValue<\n  TFieldValues extends FieldValues = FieldValues,\n  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,\n> = {\n  name: TName;\n};\n\nconst FormFieldContext = React.createContext<FormFieldContextValue>({} as FormFieldContextValue);\n\nfunction FormField<\n  TFieldValues extends FieldValues = FieldValues,\n  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,\n>({ ...props }: ControllerProps<TFieldValues, TName>) {\n  return (\n    <FormFieldContext.Provider value={{ name: props.name }}>\n      <Controller {...props} />\n    </FormFieldContext.Provider>\n  );\n}\n\ntype FormItemContextValue = { id: string };\nconst FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue);\n\nfunction useFormField() {\n  const fieldContext = React.useContext(FormFieldContext);\n  const itemContext = React.useContext(FormItemContext);\n  const { getFieldState, formState } = useFormContext();\n  const fieldState = getFieldState(fieldContext.name, formState);\n\n  if (!fieldContext) {\n    throw new Error(\"useFormField deve ser usado dentro de <FormField>\");\n  }\n\n  const { id } = itemContext;\n  return {\n    id,\n    name: fieldContext.name,\n    formItemId: `${id}-form-item`,\n    formDescriptionId: `${id}-form-item-description`,\n    formMessageId: `${id}-form-item-message`,\n    ...fieldState,\n  };\n}\n\nfunction FormItem({ className, ...props }: FormItemProps) {\n  const id = React.useId();\n  return (\n    <FormItemContext.Provider value={{ id }}>\n      <div className={cn(\"flex flex-col gap-(--spacing-sm) text-start items-start\", className)} {...props} />\n    </FormItemContext.Provider>\n  );\n}\n\nfunction FormLabel({ className, ...props }: FormLabelProps) {\n  const { error, formItemId } = useFormField();\n  return (\n    <label\n      htmlFor={formItemId}\n      className={cn(\"text-start text-body-callout font-medium text-foreground\", error && \"text-danger\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction FormControl({ ...props }: React.ComponentPropsWithoutRef<typeof Slot>) {\n  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();\n  return (\n    <Slot\n      id={formItemId}\n      aria-describedby={!error ? formDescriptionId : `${formDescriptionId} ${formMessageId}`}\n      aria-invalid={!!error}\n      {...props}\n    />\n  );\n}\n\nfunction FormDescription({ className, ...props }: FormDescriptionProps) {\n  const { formDescriptionId, error } = useFormField();\n  if (error) return null;\n  return (\n    <p id={formDescriptionId} className={cn(\"body-callout-medium text-faint\", className)} {...props} />\n  );\n}\n\nfunction FormMessage({ className, children, ...props }: FormMessageProps) {\n  const { error, formMessageId } = useFormField();\n  const body = error ? String(error?.message) : children;\n  if (!body) return null;\n  return (\n    <p id={formMessageId} className={cn(\"text-body-callout text-danger\", className)} {...props}>\n      {body}\n    </p>\n  );\n}\n\nexport { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, useFormField };\n"
+    },
+    {
+      "path": "components/ui/cn/form/form.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/form/form.types.ts",
+      "content": "import type * as React from \"react\";\n\nexport type FormItemProps = React.HTMLAttributes<HTMLDivElement>;\nexport type FormLabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;\nexport type FormDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;\nexport type FormMessageProps = React.HTMLAttributes<HTMLParagraphElement>;\n"
+    },
+    {
+      "path": "components/ui/cn/form/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/form/index.ts",
+      "content": "export { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, useFormField } from \"./Form\";\nexport type { FormDescriptionProps, FormItemProps, FormLabelProps, FormMessageProps } from \"./form.types\";\n"
+    }
+  ]
+}

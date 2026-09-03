@@ -8385,6 +8385,60 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
+  // ── form
+  {
+    name: "form",
+    title: "Form",
+    group: "inputs",
+    description: "React Hook Form context wiring — Form/FormField/FormItem/FormLabel/FormControl/FormMessage.",
+    filePath: "src/components/ui/cn/form/Form.tsx",
+    peerDeps: ["@/lib/utils", "react-hook-form", "@radix-ui/react-slot"],
+    keywords: ["react-hook-form", "rhf", "validacao", "validation", "zod", "form context", "formfield", "formitem"],
+    props: [
+      {
+        name: "Form",
+        type: "FormProvider (react-hook-form)",
+        description: "Alias direto de FormProvider — envolve o form inteiro com o objeto retornado por useForm()",
+      },
+      {
+        name: "FormField",
+        type: "<TFieldValues>(props: ControllerProps) => JSX.Element",
+        description:
+          "Wrapper de Controller — conecta 1 campo pelo `name` e disponibiliza contexto pro resto da família",
+      },
+      {
+        name: "FormItem",
+        type: "React.HTMLAttributes<HTMLDivElement>",
+        description: "Container vertical de 1 campo (label + control + description + message)",
+      },
+      {
+        name: "FormLabel",
+        type: "React.LabelHTMLAttributes<HTMLLabelElement>",
+        description: "Label com htmlFor automático; fica text-danger quando o campo tem erro",
+      },
+      {
+        name: "FormControl",
+        type: "React.ComponentPropsWithoutRef<typeof Slot>",
+        description:
+          "Injeta id/aria-describedby/aria-invalid no filho real via Slot (asChild) — envolver o Input/Select/etc",
+      },
+      {
+        name: "FormDescription",
+        type: "React.HTMLAttributes<HTMLParagraphElement>",
+        description: "Texto de apoio — some automaticamente quando há erro (dá lugar ao FormMessage)",
+      },
+      {
+        name: "FormMessage",
+        type: "React.HTMLAttributes<HTMLParagraphElement>",
+        description: "Mensagem de erro (de formState) ou children — não renderiza nada se ambos vazios",
+      },
+      {
+        name: "useFormField",
+        type: "() => { id, name, formItemId, formDescriptionId, formMessageId, ...fieldState }",
+        description: "Hook pra qualquer filho customizado consultar o estado/ids do campo atual",
+      },
+    ],
+  },
   // ── form-field
   {
     name: "form-field",

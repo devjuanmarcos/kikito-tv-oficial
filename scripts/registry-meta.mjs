@@ -192,6 +192,7 @@ export const COMPONENT_META = {
   "collapsible":         { title: "Collapsible",        group: "display",     description: "Animated expand/collapse section.",                     status: "live" },
   "dock":                { title: "Dock",               group: "layout",     description: "macOS-style app dock with cosine proximity magnification.", status: "live" },
   "draggable":           { title: "Draggable",          group: "layout",     description: "Drag-and-drop wrapper.",                                status: "live" },
+  "form":                { title: "Form",               group: "inputs",     description: "React Hook Form context wiring.",                       status: "live" },
   "form-field":          { title: "Form Field",         group: "inputs",     description: "Label + input + helper text wrapper.",                  status: "live" },
   "label":               { title: "Label",              group: "inputs",     description: "Form label with required indicator.",                   status: "live" },
   "menubar":             { title: "Menubar",            group: "layout",     description: "Desktop-style horizontal app menu bar (File/Edit/View) with click-and-hover-to-switch menus.", status: "live" },

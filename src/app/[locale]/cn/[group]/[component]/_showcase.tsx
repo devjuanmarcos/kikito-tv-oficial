@@ -1,7 +1,10 @@
 ﻿"use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
 import React, { useState, useRef } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 import { Accordion } from "@/components/ui/cn/accordion/Accordion";
 import { AccordionGroup } from "@/components/ui/cn/accordion-group/AccordionGroup";
@@ -73,6 +76,15 @@ import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
+import {
+  Form as RhfForm,
+  FormControl as RhfFormControl,
+  FormDescription as RhfFormDescription,
+  FormField as RhfFormField,
+  FormItem as RhfFormItem,
+  FormLabel as RhfFormLabel,
+  FormMessage as RhfFormMessage,
+} from "@/components/ui/cn/form/Form";
 import { FormField } from "@/components/ui/cn/form-field/FormField";
 import { FunnelChart } from "@/components/ui/cn/funnel-chart/FunnelChart";
 import { Gauge } from "@/components/ui/cn/gauge/Gauge";
@@ -4931,6 +4943,86 @@ function FabDemo() {
   );
 }
 
+const formDemoSchema = z.object({
+  username: z.string().min(2, "Mínimo de 2 caracteres"),
+  email: z.string().email("E-mail inválido"),
+  bio: z.string().max(160, "Máximo de 160 caracteres").optional(),
+});
+type FormDemoValues = z.infer<typeof formDemoSchema>;
+
+function FormDemo() {
+  const [submitted, setSubmitted] = useState<FormDemoValues | null>(null);
+  const form = useForm<FormDemoValues>({
+    resolver: zodResolver(formDemoSchema),
+    defaultValues: { username: "", email: "", bio: "" },
+  });
+
+  function onSubmit(values: FormDemoValues) {
+    setSubmitted(values);
+  }
+
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="React Hook Form + Zod">
+        <Frame label="validação real — tente enviar vazio">
+          <RhfForm {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-(--spacing-lg) w-full max-w-sm">
+              <RhfFormField
+                control={form.control}
+                name="username"
+                render={({ field }) => (
+                  <RhfFormItem>
+                    <RhfFormLabel>Usuário</RhfFormLabel>
+                    <RhfFormControl>
+                      <Input placeholder="seu_usuario" {...field} />
+                    </RhfFormControl>
+                    <RhfFormDescription>Nome público exibido no perfil.</RhfFormDescription>
+                    <RhfFormMessage />
+                  </RhfFormItem>
+                )}
+              />
+              <RhfFormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <RhfFormItem>
+                    <RhfFormLabel>E-mail</RhfFormLabel>
+                    <RhfFormControl>
+                      <Input type="email" placeholder="voce@exemplo.com" {...field} />
+                    </RhfFormControl>
+                    <RhfFormMessage />
+                  </RhfFormItem>
+                )}
+              />
+              <RhfFormField
+                control={form.control}
+                name="bio"
+                render={({ field }) => (
+                  <RhfFormItem>
+                    <RhfFormLabel>Bio</RhfFormLabel>
+                    <RhfFormControl>
+                      <Input placeholder="Conte um pouco sobre você" {...field} />
+                    </RhfFormControl>
+                    <RhfFormMessage />
+                  </RhfFormItem>
+                )}
+              />
+              <Button type="submit" intent="primary">
+                Enviar
+              </Button>
+              {submitted && (
+                <pre className="text-body-caption text-faint bg-graphite-2 rounded-(--radius-sm) p-(--spacing-md) overflow-x-auto">
+                  {JSON.stringify(submitted, null, 2)}
+                </pre>
+              )}
+            </form>
+          </RhfForm>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
 function FormFieldDemo() {
   // htmlFor/id/aria-describedby conectados manualmente aqui — FormField gera o id do
   // hint/erro a partir de htmlFor, mas não injeta props no filho (ver JSDoc do componente)
@@ -8127,6 +8219,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/fab": FabDemo,
   "display/feature-list": FeatureListDemo,
   "layout/floating-bar": FloatingBarDemo,
+  "inputs/form": FormDemo,
   "inputs/form-field": FormFieldDemo,
   "display/keyboard-shortcuts": KeyboardShortcutsDemo,
   "display/media-player": MediaPlayerDemo,
