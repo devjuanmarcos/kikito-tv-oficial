@@ -37,6 +37,7 @@ export const COMPONENT_META = {
   "rich-select":         { title: "Rich Select",        group: "inputs",     description: "Select with icons, descriptions and groups.",               status: "live" },
   "search-input":        { title: "Search Input",       group: "inputs",     description: "Search field with icon and clear button.",                  status: "live" },
   "segmented-control":   { title: "Segmented Control",  group: "inputs",     description: "Pill-style option picker.",                                 status: "live" },
+  "native-select":       { title: "Native Select",      group: "inputs",     description: "Styled wrapper around the native <select>.",                status: "live" },
   "select":              { title: "Select",             group: "inputs",     description: "Custom select with spring animation, search and groups.",    status: "live" },
   "signature-pad":       { title: "Signature Pad",      group: "inputs",     description: "Canvas-based signature drawing pad.",                       status: "live" },
   "slider":              { title: "Slider",             group: "inputs",     description: "Single-thumb slider with tooltip.",                         status: "live" },

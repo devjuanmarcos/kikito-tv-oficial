@@ -1579,6 +1579,88 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "native-select",
+    title: "Native Select",
+    group: "inputs",
+    description: "Styled wrapper around the native <select> — better mobile picker and zero JS listbox overhead.",
+    filePath: "src/components/ui/cn/native-select/NativeSelect.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["select nativo", "native select", "html select", "mobile picker", "optgroup"],
+    props: [
+      {
+        name: "options",
+        type: "(NativeSelectOptionData | NativeSelectGroupData)[]",
+        default: "undefined",
+        description: "Lista declarativa de opções/grupos — alternativa a compor via children",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        default: "undefined",
+        description:
+          "Composição crua via <NativeSelectOption>/<NativeSelectOptGroup> (usar quando não passar `options`)",
+      },
+      {
+        name: "value",
+        type: "string",
+        default: "undefined",
+        description: "Valor selecionado (controlled)",
+      },
+      {
+        name: "defaultValue",
+        type: "string",
+        default: "undefined",
+        description: "Valor inicial (uncontrolled)",
+      },
+      {
+        name: "onChange",
+        type: "(value: string) => void",
+        default: "undefined",
+        description: "Callback quando a seleção muda",
+      },
+      {
+        name: "placeholder",
+        type: "string",
+        default: "undefined",
+        description: "Opção desabilitada/oculta exibida quando nada foi escolhido",
+      },
+      {
+        name: "size",
+        type: "'sm' | 'md' | 'lg'",
+        default: "'md'",
+        description: "Tamanho do controle",
+      },
+      {
+        name: "variant",
+        type: "'outline' | 'filled' | 'ghost'",
+        default: "'outline'",
+        description: "Estilo visual — mesmo vocabulário do Select",
+      },
+      {
+        name: "state",
+        type: "'default' | 'error' | 'success' | 'warning'",
+        default: "'default'",
+        description: "Feedback visual de validação (cor da borda)",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        default: "false",
+        description: "Desabilita interação",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
+      },
+      {
+        name: "style",
+        type: "React.CSSProperties",
+        description: "Estilos inline extras",
+      },
+    ],
+  },
+  {
     name: "select",
     title: "Select",
     group: "inputs",

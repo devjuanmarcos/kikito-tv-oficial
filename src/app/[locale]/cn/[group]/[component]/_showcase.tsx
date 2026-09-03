@@ -118,6 +118,7 @@ import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
 import { MultiSelect } from "@/components/ui/cn/multi-select/MultiSelect";
+import { NativeSelect } from "@/components/ui/cn/native-select/NativeSelect";
 import { NavigationMenu as CnNavigationMenu } from "@/components/ui/cn/navigation-menu/NavigationMenu";
 import { NewsletterForm } from "@/components/ui/cn/newsletter-form/NewsletterForm";
 import { NoteCard } from "@/components/ui/cn/note-card/NoteCard";
@@ -6222,6 +6223,73 @@ function OnboardingTourDemo() {
   );
 }
 
+function NativeSelectDemo() {
+  const [fruit, setFruit] = useState("");
+  const fruitOptions = [
+    { value: "apple", label: "Maçã" },
+    { value: "banana", label: "Banana" },
+    { value: "grape", label: "Uva" },
+  ];
+  const groupedOptions = [
+    { label: "Frutas", options: fruitOptions },
+    {
+      label: "Legumes",
+      options: [
+        { value: "carrot", label: "Cenoura" },
+        { value: "potato", label: "Batata" },
+      ],
+    },
+  ];
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Básico">
+        <Frame label="com placeholder — controlled">
+          <NativeSelect
+            options={fruitOptions}
+            value={fruit}
+            onChange={setFruit}
+            placeholder="Escolha uma fruta"
+            className="w-56"
+          />
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Optgroup">
+        <Frame label="grupos de opções">
+          <NativeSelect options={groupedOptions} defaultValue="banana" className="w-56" />
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Variants">
+        <Frame label="outline · filled · ghost">
+          <div className="flex gap-(--spacing-md)">
+            {(["outline", "filled", "ghost"] as const).map((v) => (
+              <NativeSelect key={v} variant={v} options={fruitOptions} defaultValue="apple" className="w-40" />
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Sizes">
+        <Frame label="sm · md · lg">
+          <div className="flex items-center gap-(--spacing-md)">
+            {(["sm", "md", "lg"] as const).map((size) => (
+              <NativeSelect key={size} size={size} options={fruitOptions} defaultValue="apple" className="w-36" />
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="States">
+        <Frame label="default · error · success · warning · disabled">
+          <div className="flex flex-wrap gap-(--spacing-md)">
+            {(["default", "error", "success", "warning"] as const).map((state) => (
+              <NativeSelect key={state} state={state} options={fruitOptions} defaultValue="apple" className="w-40" />
+            ))}
+            <NativeSelect disabled options={fruitOptions} defaultValue="apple" className="w-40" />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
 function SelectDemo() {
   const [value, setValue] = useState("");
   const options = [
@@ -7886,6 +7954,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/badge": BadgeDemo,
   "inputs/input": InputDemo,
   "inputs/label": LabelDemo,
+  "inputs/native-select": NativeSelectDemo,
   "inputs/select": SelectDemo,
   "inputs/textarea": TextareaDemo,
   "inputs/checkbox": CheckboxDemo,

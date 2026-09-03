@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T21:13:44.118Z",
+  "generatedAt": "2026-09-03T21:24:51.547Z",
   "items": [
     {
       "name": "utils",
@@ -1471,6 +1471,19 @@
       "dependencies": [],
       "registryDependencies": [
         "select"
+      ]
+    },
+    {
+      "name": "native-select",
+      "version": "1.1.0",
+      "title": "Native Select",
+      "type": "registry:component",
+      "description": "Styled wrapper around the native <select>.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
