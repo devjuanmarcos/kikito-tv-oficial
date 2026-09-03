@@ -4738,6 +4738,84 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "sidebar",
+    title: "Sidebar",
+    group: "layout",
+    description: "Composable app-shell sidebar — provider, collapsible rail, mobile sheet, groups/menu/submenu.",
+    filePath: "src/components/ui/cn/sidebar/Sidebar.tsx",
+    peerDeps: [
+      "@/lib/utils",
+      "@/components/ui/cn/button",
+      "@/components/ui/cn/input",
+      "@/components/ui/cn/skeleton",
+      "@/components/ui/cn/tooltip",
+      "@radix-ui/react-slot",
+    ],
+    keywords: ["app shell", "nav lateral", "sidebar app", "collapsible sidebar", "rail", "sheet mobile"],
+    props: [
+      {
+        name: "SidebarProvider",
+        type: "{ defaultOpen?, open?, onOpenChange? } & React.ComponentProps<'div'>",
+        description: "Contexto raiz — cookie de persistência, atalho ⌘/Ctrl+B, breakpoint mobile (1240px)",
+      },
+      {
+        name: "Sidebar",
+        type: "{ side?: 'left'|'right', variant?: 'sidebar'|'floating'|'inset', collapsible?: 'offcanvas'|'icon'|'none' }",
+        description: "Painel em si — no mobile vira sheet off-canvas automaticamente",
+      },
+      {
+        name: "SidebarTrigger",
+        type: "React.ComponentProps<typeof Button>",
+        description: "Botão que chama toggleSidebar() — ícone PanelLeft",
+      },
+      {
+        name: "SidebarInset",
+        type: "React.ComponentProps<'main'>",
+        description: "Área de conteúdo principal (irmã da Sidebar dentro do Provider)",
+      },
+      {
+        name: "SidebarHeader / SidebarContent / SidebarFooter",
+        type: "React.ComponentProps<'div'>",
+        description: "Regiões verticais da sidebar",
+      },
+      {
+        name: "SidebarGroup / SidebarGroupLabel / SidebarGroupAction / SidebarGroupContent",
+        type: "React.ComponentProps<'div'> (+ asChild em Label/Action)",
+        description: "Agrupamento de itens de menu com label opcional",
+      },
+      {
+        name: "SidebarMenu / SidebarMenuItem / SidebarMenuButton",
+        type: "SidebarMenuButtonProps: { asChild?, isActive?, variant?, size?, tooltip? }",
+        description: "Lista de navegação — tooltip aparece automaticamente quando colapsada em rail de ícone",
+      },
+      {
+        name: "SidebarMenuAction / SidebarMenuBadge / SidebarMenuSkeleton",
+        type: "—",
+        description: "Ação secundária por item, badge numérico, placeholder de loading",
+      },
+      {
+        name: "SidebarMenuSub / SidebarMenuSubItem / SidebarMenuSubButton",
+        type: "—",
+        description: "Submenu indentado (1 nível)",
+      },
+      {
+        name: "SidebarRail",
+        type: "React.ComponentProps<'button'>",
+        description: "Faixa fina na borda pra arrastar/clicar e alternar a sidebar",
+      },
+      {
+        name: "SidebarInput / SidebarSeparator",
+        type: "—",
+        description: "Input de busca (reaproveita <Input> CN) e separador",
+      },
+      {
+        name: "useSidebar",
+        type: "() => SidebarContextValue",
+        description: "Hook pra ler/controlar o estado (state, open, isMobile, toggleSidebar, ...)",
+      },
+    ],
+  },
+  {
     name: "scroll-reveal",
     title: "Scroll Reveal",
     group: "layout",

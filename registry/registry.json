@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T21:34:01.978Z",
+  "generatedAt": "2026-09-03T21:52:38.872Z",
   "items": [
     {
       "name": "utils",
@@ -997,7 +997,10 @@
       "description": "React Hook Form context wiring.",
       "group": "inputs",
       "status": "live",
-      "dependencies": [],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "react-hook-form"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2161,6 +2164,25 @@
       "dependencies": [],
       "registryDependencies": [
         "modal"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "version": "1.1.0",
+      "title": "Sidebar",
+      "type": "registry:component",
+      "description": "Composable app-shell sidebar.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "skeleton",
+        "tooltip",
+        "utils"
       ]
     },
     {

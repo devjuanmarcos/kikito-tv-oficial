@@ -181,6 +181,26 @@ import { Select } from "@/components/ui/cn/select/Select";
 import { Separator } from "@/components/ui/cn/separator/Separator";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
 import { SidePanel } from "@/components/ui/cn/side-panel/SidePanel";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
+} from "@/components/ui/cn/sidebar";
 import { SignaturePad } from "@/components/ui/cn/signature-pad/SignaturePad";
 import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
@@ -2533,6 +2553,115 @@ function ScrollSpyDemo() {
             </p>
           ))}
         </div>
+      </div>
+    </Frame>
+  );
+}
+
+function SidebarDemoIcon({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+function SidebarDemo() {
+  const [active, setActive] = useState("dashboard");
+  return (
+    <Frame label="app shell completo — provider + rail colapsável + mobile sheet (encolha a janela)">
+      {/* [transform:translateZ(0)]: cria um containing block novo pro painel `position:fixed`
+          da Sidebar ficar preso a ESTE container em vez da viewport real do browser — só assim
+          dá pra mostrar o componente dentro de um card de demo (ver comentário no Sidebar.tsx
+          sobre --sidebar-height, que resolve a ALTURA; isto resolve a POSIÇÃO). */}
+      <div className="relative h-[480px] w-full overflow-hidden rounded-(--radius-lg) border border-rule [transform:translateZ(0)]">
+        <SidebarProvider height="480px" defaultOpen>
+          <Sidebar collapsible="icon">
+            <SidebarHeader>
+              <div className="flex items-center gap-(--spacing-sm) px-(--spacing-sm) py-(--spacing-2xs)">
+                <div className="size-6 rounded-(--radius-sm) bg-patina shrink-0" />
+                <span className="text-body-callout font-semibold text-foreground group-data-[collapsible=icon]:hidden">
+                  Kikito TV
+                </span>
+              </div>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupLabel>Plataforma</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        isActive={active === "dashboard"}
+                        tooltip="Dashboard"
+                        onClick={() => setActive("dashboard")}
+                      >
+                        <SidebarDemoIcon path="M3 12l9-9 9 9M5 10v10h14V10" />
+                        <span>Dashboard</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        isActive={active === "projetos"}
+                        tooltip="Projetos"
+                        onClick={() => setActive("projetos")}
+                      >
+                        <SidebarDemoIcon path="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+                        <span>Projetos</span>
+                      </SidebarMenuButton>
+                      <SidebarMenuBadge>12</SidebarMenuBadge>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        isActive={active === "config"}
+                        tooltip="Configurações"
+                        onClick={() => setActive("config")}
+                      >
+                        <SidebarDemoIcon path="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                        <span>Configurações</span>
+                      </SidebarMenuButton>
+                      <SidebarMenuSub>
+                        <SidebarMenuSubItem>
+                          <SidebarMenuSubButton href="#">Perfil</SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        <SidebarMenuSubItem>
+                          <SidebarMenuSubButton href="#">Equipe</SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      </SidebarMenuSub>
+                    </SidebarMenuItem>
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+            <SidebarFooter>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="Juan Marcos">
+                    <SidebarDemoIcon path="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+                    <span>Juan Marcos</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarFooter>
+            <SidebarRail />
+          </Sidebar>
+          <SidebarInset>
+            <header className="flex items-center gap-(--spacing-sm) p-(--spacing-md) border-b border-rule shrink-0">
+              <SidebarTrigger />
+              <span className="text-body-callout font-medium text-foreground capitalize">{active}</span>
+            </header>
+            <div className="p-(--spacing-lg) text-body-callout text-faint">
+              Conteúdo principal — troque de item no menu.
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
       </div>
     </Frame>
   );
@@ -8137,6 +8266,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "feedback/toast": ToastDemo,
   "layout/scroll-spy": ScrollSpyDemo,
   "layout/side-panel": SidePanelDemo,
+  "layout/sidebar": SidebarDemo,
   "layout/scroll-reveal": ScrollRevealDemo,
   "layout/mini-map": MiniMapDemo,
   "display/text-gradient": TextGradientDemo,
