@@ -45,6 +45,7 @@ export const COMPONENT_META = {
   "tag-input":           { title: "Tag Input",          group: "inputs",     description: "Input that converts text into removable tags.",             status: "live" },
   "textarea":            { title: "Textarea",           group: "inputs",     description: "Auto-resize textarea with character count.",                status: "live" },
   "time-picker":         { title: "Time Picker",        group: "inputs",     description: "Hour/minute/second time selection.",                        status: "live" },
+  "toggle":              { title: "Toggle",             group: "inputs",     description: "Standalone pressed/unpressed button (aria-pressed).",       status: "live" },
   "toggle-group":        { title: "Toggle Group",       group: "inputs",     description: "Toolbar-style group of toggle buttons.",                    status: "live" },
   "word-counter":        { title: "Word Counter",       group: "display",     description: "Textarea with real-time word and character count.",         status: "live" },
 

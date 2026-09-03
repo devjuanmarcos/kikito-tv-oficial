@@ -1,0 +1,39 @@
+{
+  "name": "toggle",
+  "version": "1.1.0",
+  "title": "Toggle",
+  "type": "registry:component",
+  "description": "Standalone pressed/unpressed button (aria-pressed).",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/toggle",
+  "files": [
+    {
+      "path": "components/ui/cn/toggle/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/toggle/index.ts",
+      "content": "export { Toggle } from \"./Toggle\";\nexport type { ToggleIntent, ToggleProps, ToggleSize, ToggleVariant } from \"./toggle.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/toggle/Toggle.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/toggle/Toggle.tsx",
+      "content": "\"use client\";\n/**\n * Toggle — botão isolado de pressed/unpressed (aria-pressed), equivalente ao\n * `Toggle` do shadcn/ui (gap real achado na varredura de 2026-09-03: tínhamos\n * `ToggleGroup` para *grupos* de opções, mas nenhum primitivo pra 1 botão\n * sozinho — ex.: favoritar, bold/italic isolado numa toolbar, mute de áudio).\n *\n * Decisão novo-vs-variant: `ToggleGroup` exige `items[]`/`role=\"group\"` — API\n * de coleção, não serve pra 1 botão solto sem vizinhos. Reaproveita o MESMO\n * vocabulário visual (outline/solid/ghost, mesmos tokens) pra ficar\n * consistente com o grupo, mas é componente novo porque a ergonomia de uso\n * (1 elemento, sem coleção) é genuinamente diferente.\n *\n * Sem `motion`: mudança de pressed é instantânea, cobrida por\n * `transition-[background,color]` CSS puro — mesmo padrão do ToggleGroup\n * (nenhum toggle da família usa `motion/react`, é feedback de clique, não\n * entrada/saída de conteúdo).\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { ToggleIntent, ToggleProps, ToggleSize, ToggleVariant } from \"./toggle.types\";\n\nconst SIZE_CLS: Record<ToggleSize, string> = {\n  sm: \"h-7 px-2 text-body-caption gap-(--spacing-2xs)\",\n  md: \"h-8 px-(--spacing-sm) text-body-callout gap-(--spacing-xs)\",\n  lg: \"h-9 px-(--spacing-md) text-body-paragraph gap-(--spacing-xs)\",\n};\n\nconst VARIANT_BASE: Record<ToggleVariant, string> = {\n  outline: \"rounded-(--radius-sm) border-(length:--border-width-hairline) border-rule\",\n  solid: \"rounded-(--radius-sm)\",\n  ghost: \"rounded-(--radius-sm)\",\n};\n\nconst INTENT_SOLID_ON: Record<ToggleIntent, string> = {\n  primary: \"bg-patina text-patina-fg border-patina\",\n  secondary: \"bg-kinpaku text-kinpaku-fg border-kinpaku\",\n  success: \"bg-success text-success-fg border-success\",\n  warning: \"bg-warning text-warning-fg border-warning\",\n  danger: \"bg-danger text-danger-fg border-danger\",\n  info: \"bg-info text-info-fg border-info\",\n  neutral: \"bg-neutral text-neutral-fg border-neutral\",\n};\n\nconst VARIANT_OFF: Record<ToggleVariant, string> = {\n  outline: \"bg-transparent text-faint hover:text-foreground hover:bg-graphite-2\",\n  solid: \"bg-raised text-faint hover:text-foreground hover:bg-graphite\",\n  ghost: \"bg-transparent text-faint hover:text-foreground hover:bg-graphite-2\",\n};\n\nconst VARIANT_ON_NEUTRAL: Record<ToggleVariant, string> = {\n  // outline/ghost pressionado sem intent forte (uso mais comum: toolbar bold/italic) —\n  // fundo neutro, só marca \"ligado\" via contraste, não via cor de intent\n  outline: \"bg-raised text-foreground shadow-[0_1px_3px_-1px_oklch(0%_0_0/0.25),0_0_0_1px_var(--ks-rule)]\",\n  solid: \"bg-graphite text-foreground\",\n  ghost: \"bg-graphite text-foreground\",\n};\n\nexport function Toggle({\n  pressed,\n  defaultPressed = false,\n  onPressedChange,\n  variant = \"outline\",\n  size = \"md\",\n  intent,\n  disabled = false,\n  children,\n  className,\n  style,\n  ...rest\n}: ToggleProps) {\n  const isControlled = pressed !== undefined;\n  const [internal, setInternal] = useState(defaultPressed);\n  const isOn = isControlled ? pressed : internal;\n\n  function toggle() {\n    if (disabled) return;\n    const next = !isOn;\n    if (!isControlled) setInternal(next);\n    onPressedChange?.(next);\n  }\n\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      aria-pressed={isOn}\n      onClick={toggle}\n      style={style}\n      className={cn(\n        \"inline-flex items-center justify-center font-medium select-none\",\n        \"transition-[background,color,box-shadow,border-color] duration-[120ms]\",\n        SIZE_CLS[size],\n        VARIANT_BASE[variant],\n        isOn ? (intent ? INTENT_SOLID_ON[intent] : VARIANT_ON_NEUTRAL[variant]) : VARIANT_OFF[variant],\n        disabled && \"opacity-40 cursor-not-allowed pointer-events-none\",\n        className\n      )}\n      {...rest}\n    >\n      {children}\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/toggle/toggle.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/toggle/toggle.types.ts",
+      "content": "import type React from \"react\";\n\nexport type ToggleVariant = \"outline\" | \"solid\" | \"ghost\";\nexport type ToggleSize = \"sm\" | \"md\" | \"lg\";\nexport type ToggleIntent = \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\";\n\nexport interface ToggleProps {\n  /** Controlled pressed state. Omitir pra uncontrolled (usa defaultPressed). */\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  variant?: ToggleVariant;\n  size?: ToggleSize;\n  /** Cor quando pressionado. Só se aplica ao variant \"solid\" (outline/ghost usam bg-graphite neutro). */\n  intent?: ToggleIntent;\n  disabled?: boolean;\n  /** Obrigatório quando o toggle só tem ícone (sem texto visível) — a11y. */\n  \"aria-label\"?: string;\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    }
+  ]
+}

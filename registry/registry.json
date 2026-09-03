@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-08-31T01:09:36.551Z",
+  "generatedAt": "2026-09-03T21:13:44.118Z",
   "items": [
     {
       "name": "utils",
@@ -2680,6 +2680,19 @@
       "type": "registry:component",
       "description": "Toast notification system with context API.",
       "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "toggle",
+      "version": "1.1.0",
+      "title": "Toggle",
+      "type": "registry:component",
+      "description": "Standalone pressed/unpressed button (aria-pressed).",
+      "group": "inputs",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [

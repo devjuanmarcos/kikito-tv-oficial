@@ -209,6 +209,7 @@ import { TimePicker } from "@/components/ui/cn/time-picker/TimePicker";
 import { Timeline } from "@/components/ui/cn/timeline/Timeline";
 import { TimelineProgress } from "@/components/ui/cn/timeline-progress/TimelineProgress";
 import { ToastProvider, useToast } from "@/components/ui/cn/toast/Toast";
+import { Toggle } from "@/components/ui/cn/toggle/Toggle";
 import { ToggleGroup } from "@/components/ui/cn/toggle-group/ToggleGroup";
 import { ColorsTokens } from "@/components/ui/cn/tokens/ColorsTokens";
 import { TypographyTokens } from "@/components/ui/cn/tokens/TypographyTokens";
@@ -7552,6 +7553,74 @@ function RangeSliderDemo() {
   );
 }
 
+function ToggleDemo() {
+  const [bold, setBold] = useState(false);
+  const [fav, setFav] = useState(false);
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Standalone (aria-label)">
+        <Frame label="favoritar — icon-only">
+          <Toggle pressed={fav} onPressedChange={setFav} variant="outline" intent="warning" aria-label="Favoritar">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill={fav ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </Toggle>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Variants">
+        <Frame label="outline · solid · ghost">
+          <div className="flex gap-(--spacing-sm)">
+            {(["outline", "solid", "ghost"] as const).map((v) => (
+              <Toggle key={v} variant={v} pressed={bold} onPressedChange={setBold}>
+                <strong>B</strong>
+              </Toggle>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Intents (pressed)">
+        <Frame label="cor quando pressionado">
+          <div className="flex flex-wrap gap-(--spacing-sm)">
+            {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map((intent) => (
+              <Toggle key={intent} variant="solid" intent={intent} defaultPressed>
+                {intent}
+              </Toggle>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Sizes">
+        <Frame label="sm · md · lg">
+          <div className="flex items-center gap-(--spacing-sm)">
+            {(["sm", "md", "lg"] as const).map((size) => (
+              <Toggle key={size} size={size} defaultPressed>
+                {size}
+              </Toggle>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Disabled">
+        <Frame label="pressed · unpressed">
+          <div className="flex gap-(--spacing-sm)">
+            <Toggle disabled>off</Toggle>
+            <Toggle disabled defaultPressed>
+              on
+            </Toggle>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
 function ToggleGroupDemo() {
   const [single, setSingle] = useState<string | string[]>("bold");
   const [multi, setMulti] = useState<string | string[]>(["bold", "italic"]);
@@ -7967,6 +8036,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/separator": SeparatorDemo,
   "inputs/slider": SliderDemo,
   "inputs/range-slider": RangeSliderDemo,
+  "inputs/toggle": ToggleDemo,
   "inputs/toggle-group": ToggleGroupDemo,
   "inputs/segmented-control": SegmentedControlDemo,
   "display/checklist": ChecklistDemo,

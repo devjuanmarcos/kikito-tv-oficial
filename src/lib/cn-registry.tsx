@@ -171,7 +171,12 @@ export const CN_GROUPS: CnGroupMeta[] = [
   { id: "layout", label: "Layout", description: "Structure and arrangement", icon: "🧩" },
   { id: "overlays", label: "Overlays", description: "Modals, popovers and menus", icon: "🪟" },
   { id: "charts", label: "Charts", description: "Data visualization", icon: "📈" },
-  { id: "backgrounds", label: "Backgrounds", description: "Full-bleed decorative backdrops for hero/marketing sections", icon: "🌌" },
+  {
+    id: "backgrounds",
+    label: "Backgrounds",
+    description: "Full-bleed decorative backdrops for hero/marketing sections",
+    icon: "🌌",
+  },
 ];
 
 export const CN_REGISTRY: CnComponentMeta[] = [
@@ -7561,6 +7566,82 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "toggle",
+    title: "Toggle",
+    group: "inputs",
+    description:
+      "Standalone pressed/unpressed button (aria-pressed) — favorite, mute, bold/italic isolado numa toolbar.",
+    filePath: "src/components/ui/cn/toggle/Toggle.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["pressed", "aria-pressed", "toolbar button", "favoritar", "mute", "toggle button"],
+    props: [
+      {
+        name: "pressed",
+        type: "boolean",
+        default: "undefined",
+        description: "Estado pressionado (controlled)",
+      },
+      {
+        name: "defaultPressed",
+        type: "boolean",
+        default: "false",
+        description: "Estado inicial (uncontrolled)",
+      },
+      {
+        name: "onPressedChange",
+        type: "(pressed: boolean) => void",
+        default: "undefined",
+        description: "Callback quando o estado muda",
+      },
+      {
+        name: "variant",
+        type: "'outline' | 'solid' | 'ghost'",
+        default: "'outline'",
+        description: "Estilo visual — mesmo vocabulário do ToggleGroup",
+      },
+      {
+        name: "size",
+        type: "'sm' | 'md' | 'lg'",
+        default: "'md'",
+        description: "Tamanho do botão",
+      },
+      {
+        name: "intent",
+        type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+        default: "undefined",
+        description: "Cor quando pressionado — omitir usa destaque neutro (uso comum: toolbar bold/italic)",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        default: "false",
+        description: "Desabilita interação",
+      },
+      {
+        name: "aria-label",
+        type: "string",
+        default: "undefined",
+        description: "Obrigatório quando o toggle só tem ícone (sem texto visível)",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        required: true,
+        description: "Conteúdo do botão (texto, ícone ou ambos)",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
+      },
+      {
+        name: "style",
+        type: "React.CSSProperties",
+        description: "Estilos inline extras",
+      },
+    ],
+  },
+  {
     name: "toggle-group",
     title: "Toggle Group",
     group: "inputs",
@@ -9459,7 +9540,11 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     props: [
       { name: "children", type: "React.ReactNode", description: "Conteúdo sobreposto ao fundo" },
       { name: "balloonCount", type: "number", default: "30", description: "Quantos balões flutuam ao mesmo tempo" },
-      { name: "colors", type: "BalloonColorSet[]", description: "Paleta de cores { base, light, dark } sorteada por balão" },
+      {
+        name: "colors",
+        type: "BalloonColorSet[]",
+        description: "Paleta de cores { base, light, dark } sorteada por balão",
+      },
       { name: "width", type: "string | number", default: "'100%'", description: "Largura do container" },
       { name: "height", type: "string | number", default: "480", description: "Altura do container" },
       { name: "className", type: "string", description: "Classes CSS extras" },
