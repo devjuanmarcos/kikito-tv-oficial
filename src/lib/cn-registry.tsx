@@ -7,7 +7,8 @@
   | "layout"
   | "overlays"
   | "charts"
-  | "backgrounds";
+  | "backgrounds"
+  | "chat";
 
 export interface PropDoc {
   name: string;
@@ -176,6 +177,12 @@ export const CN_GROUPS: CnGroupMeta[] = [
     label: "Backgrounds",
     description: "Full-bleed decorative backdrops for hero/marketing sections",
     icon: "🌌",
+  },
+  {
+    id: "chat",
+    label: "Chat",
+    description: "Composable primitives for building conversation/chat UIs",
+    icon: "💭",
   },
 ];
 
@@ -8234,6 +8241,158 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "isTyping", type: "boolean", default: "false", description: "Exibir indicador de digitação" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  // ── chat kit (2026-09-03): Marker, Bubble, Message, Attachment, Message Scroller
+  {
+    name: "marker",
+    title: "Marker",
+    group: "chat",
+    description: "Inline conversation marker — status line, bordered note or centered separator.",
+    filePath: "src/components/ui/cn/marker/Marker.tsx",
+    peerDeps: ["@/lib/utils", "@radix-ui/react-slot"],
+    keywords: ["separador de conversa", "status de sistema", "divider", "nota de sistema"],
+    props: [
+      {
+        name: "variant",
+        type: "'default' | 'border' | 'separator'",
+        default: "'default'",
+        description: "Estilo visual",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description: "Renderiza como o filho (via Slot) em vez de <div>",
+      },
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo (texto/ícone)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "bubble",
+    title: "Bubble",
+    group: "chat",
+    description: "Chat message surface — 7 intents, start/end alignment, reactions and grouping.",
+    filePath: "src/components/ui/cn/bubble/Bubble.tsx",
+    peerDeps: ["@/lib/utils", "@radix-ui/react-slot"],
+    keywords: ["balão de chat", "mensagem", "chat message", "reactions"],
+    props: [
+      {
+        name: "variant",
+        type: "'default' | 'secondary' | 'muted' | 'tinted' | 'outline' | 'ghost' | 'destructive'",
+        default: "'default'",
+        description: "Cor/intent da bolha",
+      },
+      {
+        name: "align",
+        type: "'start' | 'end'",
+        default: "'start'",
+        description: "Lado da conversa (esquerda/direita)",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        required: true,
+        description: "Conteúdo da mensagem (usar <BubbleContent>)",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "message",
+    title: "Message",
+    group: "chat",
+    description: "Conversation row layout — avatar, header, bubble slot and footer, start/end aligned.",
+    filePath: "src/components/ui/cn/message/Message.tsx",
+    peerDeps: ["@/lib/utils", "@/components/ui/cn/avatar"],
+    keywords: ["linha de mensagem", "conversation row", "chat row"],
+    props: [
+      {
+        name: "align",
+        type: "'start' | 'end'",
+        default: "'start'",
+        description: "Propaga via Context pra Content/Header/Footer",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        required: true,
+        description: "MessageAvatar + MessageContent (Header/bolha/Footer)",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "attachment",
+    title: "Attachment",
+    group: "chat",
+    description: "Attached file/image card with upload states, actions and horizontal-scroll group.",
+    filePath: "src/components/ui/cn/attachment/Attachment.tsx",
+    peerDeps: ["@/lib/utils", "@/components/ui/cn/spinner", "@radix-ui/react-slot"],
+    keywords: ["anexo", "arquivo anexado", "file card", "upload state"],
+    props: [
+      {
+        name: "state",
+        type: "'idle' | 'uploading' | 'processing' | 'error' | 'done'",
+        default: "'done'",
+        description: "Estado do upload — 'uploading'/'processing' aplicam shimmer no título",
+      },
+      { name: "size", type: "'default' | 'sm' | 'xs'", default: "'default'", description: "Densidade do card" },
+      {
+        name: "orientation",
+        type: "'horizontal' | 'vertical'",
+        default: "'horizontal'",
+        description: "Direção do layout interno",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        required: true,
+        description: "AttachmentMedia + AttachmentContent + AttachmentActions",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "message-scroller",
+    title: "Message Scroller",
+    group: "chat",
+    description:
+      "Chat transcript scroller — auto-follows streaming content while at the live edge, plus jump-to-end button.",
+    filePath: "src/components/ui/cn/message-scroller/MessageScroller.tsx",
+    peerDeps: ["@/lib/utils", "@/components/ui/cn/button"],
+    keywords: ["scroll de conversa", "auto-scroll", "seguir streaming", "jump to bottom", "transcript"],
+    props: [
+      {
+        name: "MessageScrollerProvider",
+        type: "{ autoScroll?: boolean; defaultScrollPosition?: 'start' | 'end' | 'last-anchor' }",
+        description: "Contexto raiz — dono do estado de scroll (não renderiza DOM)",
+      },
+      {
+        name: "MessageScroller / MessageScrollerViewport / MessageScrollerContent",
+        type: "React.ReactNode",
+        description: "Moldura, elemento com scroll de verdade (overflow-y-auto) e container da transcrição (role=log)",
+      },
+      {
+        name: "MessageScrollerItem",
+        type: "{ scrollAnchor?: boolean }",
+        description: "Wrapper de 1 linha da transcrição — scrollAnchor é aceito na API como ponto de extensão futuro",
+      },
+      {
+        name: "MessageScrollerButton",
+        type: "{ side?: 'start' | 'end' }",
+        description: "Botão flutuante de pular pro início/fim — some sozinho quando já está naquela borda",
+      },
+      {
+        name: "useMessageScroller / useMessageScrollerScrollable",
+        type: "() => {...}",
+        description: "Hooks: {scrollToStart, scrollToEnd} e {start, end} (true = ainda dá pra rolar naquela direção)",
+      },
     ],
   },
   // ── chip-group

@@ -1,0 +1,41 @@
+{
+  "name": "marker",
+  "version": "1.1.0",
+  "title": "Marker",
+  "type": "registry:component",
+  "description": "Inline conversation marker/status/separator.",
+  "group": "chat",
+  "status": "live",
+  "dependencies": [
+    "@radix-ui/react-slot"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/marker",
+  "files": [
+    {
+      "path": "components/ui/cn/marker/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/marker/index.ts",
+      "content": "export { Marker, MarkerContent, MarkerIcon } from \"./Marker\";\nexport type { MarkerContentProps, MarkerIconProps, MarkerProps, MarkerVariant } from \"./marker.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/marker/Marker.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/marker/Marker.tsx",
+      "content": "\"use client\";\n/**\n * Marker — indicador inline de status/nota dentro de uma conversa (ex.:\n * \"Explorou 4 arquivos\", \"— Hoje —\", um card de sistema bordado). Equivalente\n * ao `Marker` do shadcn/ui — parte do kit de chat (gap real achado na\n * varredura de 2026-09-03, junto com Bubble/Message/MessageScroller/\n * Attachment). Componentes novos porque nenhum conceito de \"linha dentro de\n * uma transcrição de conversa\" existia em `cn/` — `chat-bubble/ChatBubble`\n * (já existente) é só a bolha isolada, sem vocabulário pra status/separador/\n * anexo/scroller de conversa inteira.\n *\n * 3 variants:\n * - \"default\": linha discreta (ícone + texto), ex. status de streaming.\n * - \"border\": card bordado, ex. nota de sistema.\n * - \"separator\": linha central com o conteúdo no meio (ex. \"— Hoje —\").\n *\n * `asChild` (via `@radix-ui/react-slot`, mesmo padrão já usado em\n * `cn/form`/`cn/sidebar`) permite renderizar como `<a>`/`<button>` real\n * quando o marker é clicável (ex.: pular pro anchor de uma virada de\n * conversa).\n *\n * Sem `motion`: é conteúdo estático de status, não há entrada/saída\n * controlada por este componente — quem monta a lista decide se anima\n * (ex.: via `MessageScroller`/`AnimatePresence` externo).\n */\nimport { Slot } from \"@radix-ui/react-slot\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { MarkerContentProps, MarkerIconProps, MarkerProps } from \"./marker.types\";\n\nexport function Marker({ variant = \"default\", asChild = false, children, className, style }: MarkerProps) {\n  const Comp = asChild ? Slot : \"div\";\n\n  if (variant === \"separator\") {\n    return (\n      <Comp\n        role={asChild ? undefined : \"separator\"}\n        style={style}\n        className={cn(\"flex items-center gap-(--spacing-sm) w-full text-body-caption text-faint\", className)}\n      >\n        <span className=\"flex-1 h-px bg-rule\" aria-hidden=\"true\" />\n        {children}\n        <span className=\"flex-1 h-px bg-rule\" aria-hidden=\"true\" />\n      </Comp>\n    );\n  }\n\n  return (\n    <Comp\n      style={style}\n      className={cn(\n        \"inline-flex items-center gap-(--spacing-xs) text-body-caption text-faint\",\n        variant === \"border\" &&\n          \"border border-rule rounded-(--radius-md) bg-raised px-(--spacing-md) py-(--spacing-sm) text-foreground\",\n        className\n      )}\n    >\n      {children}\n    </Comp>\n  );\n}\n\n/** Slot de ícone decorativo — escondido de leitor de tela (o texto em MarkerContent já carrega o significado). */\nexport function MarkerIcon({ children, className }: MarkerIconProps) {\n  return (\n    <span aria-hidden=\"true\" className={cn(\"inline-flex items-center shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5\", className)}>\n      {children}\n    </span>\n  );\n}\n\nexport function MarkerContent({ children, className }: MarkerContentProps) {\n  return <span className={cn(\"whitespace-nowrap\", className)}>{children}</span>;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/marker/marker.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/marker/marker.types.ts",
+      "content": "import type React from \"react\";\n\nexport type MarkerVariant = \"default\" | \"border\" | \"separator\";\n\nexport interface MarkerProps {\n  variant?: MarkerVariant;\n  /** Renderiza como o elemento filho (via Slot) em vez de <div> — ex.: um <a> clicável. */\n  asChild?: boolean;\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\nexport interface MarkerIconProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport interface MarkerContentProps {\n  children: React.ReactNode;\n  className?: string;\n}\n"
+    }
+  ]
+}

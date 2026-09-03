@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T22:51:45.455Z",
+  "generatedAt": "2026-09-03T23:04:46.739Z",
   "items": [
     {
       "name": "utils",
@@ -162,6 +162,22 @@
       ]
     },
     {
+      "name": "attachment",
+      "version": "1.1.0",
+      "title": "Attachment",
+      "type": "registry:component",
+      "description": "Attached file/image card with upload states.",
+      "group": "chat",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
+        "spinner",
+        "utils"
+      ]
+    },
+    {
       "name": "audio-waveform",
       "version": "1.1.0",
       "title": "Audio Waveform",
@@ -301,6 +317,21 @@
       "dependencies": [],
       "registryDependencies": [
         "dropdown-menu",
+        "utils"
+      ]
+    },
+    {
+      "name": "bubble",
+      "version": "1.1.0",
+      "title": "Bubble",
+      "type": "registry:component",
+      "description": "Chat message surface with variants and reactions.",
+      "group": "chat",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -1383,6 +1414,21 @@
       ]
     },
     {
+      "name": "marker",
+      "version": "1.1.0",
+      "title": "Marker",
+      "type": "registry:component",
+      "description": "Inline conversation marker/status/separator.",
+      "group": "chat",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "marquee-text",
       "version": "1.1.0",
       "title": "Marquee Text",
@@ -1435,6 +1481,34 @@
       "registryDependencies": [
         "dropdown-menu",
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "message",
+      "version": "1.1.0",
+      "title": "Message",
+      "type": "registry:component",
+      "description": "Conversation row layout (avatar/header/bubble/footer).",
+      "group": "chat",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "utils"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "version": "1.1.0",
+      "title": "Message Scroller",
+      "type": "registry:component",
+      "description": "Chat transcript scroller with auto-follow.",
+      "group": "chat",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
         "utils"
       ]
     },

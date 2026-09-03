@@ -17,6 +17,7 @@ const GROUP_ICONS: Record<string, string> = {
   overlays: "◆",
   charts: "◑",
   backgrounds: "▦",
+  chat: "◔",
 };
 
 /* ── SidebarGroup ─────────────────────────────────────────────────────── */

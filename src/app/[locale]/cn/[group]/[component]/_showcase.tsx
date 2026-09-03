@@ -24,6 +24,16 @@ import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
 import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumber";
 import { AreaChart } from "@/components/ui/cn/area-chart/AreaChart";
 import { AspectRatio } from "@/components/ui/cn/aspect-ratio/AspectRatio";
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/components/ui/cn/attachment";
 import { AudioWaveform } from "@/components/ui/cn/audio-waveform/AudioWaveform";
 import { Autocomplete } from "@/components/ui/cn/autocomplete/Autocomplete";
 import { Avatar } from "@/components/ui/cn/avatar/Avatar";
@@ -34,6 +44,7 @@ import { Banner } from "@/components/ui/cn/banner/Banner";
 import { BarChart } from "@/components/ui/cn/bar-chart/BarChart";
 import { BentoGrid } from "@/components/ui/cn/bento-grid/BentoGrid";
 import { Breadcrumb } from "@/components/ui/cn/breadcrumb/Breadcrumb";
+import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/cn/bubble";
 import { Button } from "@/components/ui/cn/button/Button";
 import { ButtonGroup } from "@/components/ui/cn/button-group/ButtonGroup";
 import { Calendar } from "@/components/ui/cn/calendar/Calendar";
@@ -131,10 +142,27 @@ import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
 import { MagneticButton } from "@/components/ui/cn/magnetic-button/MagneticButton";
 import { MarkdownRenderer } from "@/components/ui/cn/markdown-renderer/MarkdownRenderer";
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/cn/marker";
 import { MarqueeText } from "@/components/ui/cn/marquee-text/MarqueeText";
 import { Masonry } from "@/components/ui/cn/masonry/Masonry";
 import { MediaPlayer } from "@/components/ui/cn/media-player/MediaPlayer";
 import { Menubar } from "@/components/ui/cn/menubar";
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "@/components/ui/cn/message";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/cn/message-scroller";
 import { MetricCard } from "@/components/ui/cn/metric-card/MetricCard";
 import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
@@ -6030,6 +6058,267 @@ function VerticalNavDemo() {
   );
 }
 
+function ChatKitIcon({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+const CHAT_KIT_ICON_PATH = {
+  check: "M20 6L9 17l-5-5",
+  file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6",
+  image: "M3 3h18v18H3zM8.5 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21",
+  x: "M18 6L6 18M6 6l12 12",
+  retry: "M21 12a9 9 0 1 1-3-6.7M21 3v6h-6",
+};
+
+function MarkerDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Variants">
+        <Frame label="default · border · separator">
+          <div className="flex flex-col gap-(--spacing-lg) w-full max-w-md">
+            <Marker>
+              <MarkerIcon>
+                <ChatKitIcon path={CHAT_KIT_ICON_PATH.check} />
+              </MarkerIcon>
+              <MarkerContent>Explorou 4 arquivos</MarkerContent>
+            </Marker>
+            <Marker variant="border">
+              <MarkerContent>Sessão retomada de um checkpoint salvo.</MarkerContent>
+            </Marker>
+            <Marker variant="separator">
+              <MarkerContent>Hoje</MarkerContent>
+            </Marker>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function BubbleDemo() {
+  const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Variants">
+        <Frame label="7 intents">
+          <div className="flex flex-col gap-(--spacing-sm) w-full max-w-md">
+            {variants.map((v) => (
+              <Bubble key={v} variant={v}>
+                <BubbleContent>{v}</BubbleContent>
+              </Bubble>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Alinhamento + reactions">
+        <Frame label="start · end — reactions sobrepondo a borda da bolha">
+          <div className="flex flex-col gap-(--spacing-2xl) w-full max-w-md">
+            <Bubble align="start" variant="muted">
+              <BubbleContent>Oi! Como posso ajudar?</BubbleContent>
+            </Bubble>
+            <Bubble align="end" variant="default">
+              <BubbleContent>Preciso de ajuda com o deploy.</BubbleContent>
+              <BubbleReactions side="bottom" align="end">
+                <span>👍</span>
+                <span>🔥</span>
+              </BubbleReactions>
+            </Bubble>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function MessageDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Conversa">
+        <Frame label='align="start" (outro) · align="end" (você)'>
+          <div className="flex flex-col gap-(--spacing-lg) w-full max-w-lg">
+            <Message align="start">
+              <MessageAvatar name="Kiki" />
+              <MessageContent>
+                <MessageHeader>Kiki · 09:41</MessageHeader>
+                <Bubble variant="muted">
+                  <BubbleContent>Bom dia! Já vi seu PR.</BubbleContent>
+                </Bubble>
+              </MessageContent>
+            </Message>
+            <Message align="end">
+              <MessageAvatar name="Você" />
+              <MessageContent>
+                <Bubble variant="default">
+                  <BubbleContent>Show, valeu por revisar 🙏</BubbleContent>
+                </Bubble>
+                <MessageFooter>Enviado · 09:42</MessageFooter>
+              </MessageContent>
+            </Message>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="MessageGroup — mesmo remetente">
+        <Frame label="2 mensagens seguidas, espaçamento mais apertado, avatar só na última">
+          <div className="w-full max-w-lg">
+            <MessageGroup>
+              <Message align="start">
+                <MessageAvatar name="Kiki" />
+                <MessageContent>
+                  <Bubble variant="muted">
+                    <BubbleContent>Rodei os testes.</BubbleContent>
+                  </Bubble>
+                </MessageContent>
+              </Message>
+              <Message align="start">
+                <div className="w-8 shrink-0" aria-hidden="true" />
+                <MessageContent>
+                  <Bubble variant="muted">
+                    <BubbleContent>Tudo verde ✅</BubbleContent>
+                  </Bubble>
+                </MessageContent>
+              </Message>
+            </MessageGroup>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function AttachmentDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Estados">
+        <Frame label="done · uploading (shimmer) · error">
+          <div className="flex flex-col gap-(--spacing-sm) w-full max-w-sm">
+            <Attachment>
+              <AttachmentMedia>
+                <ChatKitIcon path={CHAT_KIT_ICON_PATH.file} />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+                <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction aria-label="Remover sales-dashboard.pdf">
+                  <ChatKitIcon path={CHAT_KIT_ICON_PATH.x} />
+                </AttachmentAction>
+              </AttachmentActions>
+            </Attachment>
+            <Attachment state="uploading">
+              <AttachmentMedia>
+                <ChatKitIcon path={CHAT_KIT_ICON_PATH.file} />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>relatorio-q3.xlsx</AttachmentTitle>
+                <AttachmentDescription>Enviando…</AttachmentDescription>
+              </AttachmentContent>
+            </Attachment>
+            <Attachment state="error">
+              <AttachmentMedia>
+                <ChatKitIcon path={CHAT_KIT_ICON_PATH.file} />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>video-demo.mp4</AttachmentTitle>
+                <AttachmentDescription>Falha no envio</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction aria-label="Tentar de novo">
+                  <ChatKitIcon path={CHAT_KIT_ICON_PATH.retry} />
+                </AttachmentAction>
+              </AttachmentActions>
+            </Attachment>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Group — scroll horizontal com fade nas bordas">
+        <Frame label="AttachmentGroup">
+          <AttachmentGroup className="w-full max-w-sm">
+            {[1, 2, 3, 4].map((i) => (
+              <Attachment key={i} size="sm" orientation="vertical" className="w-28 shrink-0">
+                <AttachmentMedia variant="image">
+                  <ChatKitIcon path={CHAT_KIT_ICON_PATH.image} />
+                </AttachmentMedia>
+                <AttachmentContent>
+                  <AttachmentTitle>foto-{i}.jpg</AttachmentTitle>
+                </AttachmentContent>
+              </Attachment>
+            ))}
+          </AttachmentGroup>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function MessageScrollerDemo() {
+  const [messages, setMessages] = useState([
+    { id: 1, text: "Bem-vindo ao chat!", align: "start" as const },
+    { id: 2, text: "Oi! Vamos testar o auto-scroll.", align: "end" as const },
+  ]);
+
+  function addMessage() {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: prev.length + 1,
+        text: `Mensagem nova #${prev.length + 1} — role pra cima antes de clicar de novo`,
+        align: prev.length % 2 === 0 ? "end" : "start",
+      },
+    ]);
+  }
+
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Auto-follow no streaming + botão de pular pro fim">
+        <Frame label="clique em 'Nova mensagem' — se você não rolou pra cima, segue sozinho pro fim">
+          <div className="flex flex-col gap-(--spacing-md) w-full max-w-lg">
+            <Button size="sm" variant="outline" intent="neutral" onClick={addMessage}>
+              + Nova mensagem
+            </Button>
+            <div
+              data-testid="message-scroller-demo"
+              className="h-72 border border-rule rounded-(--radius-lg) overflow-hidden bg-canvas"
+            >
+              <MessageScrollerProvider autoScroll>
+                <MessageScroller className="h-full">
+                  <MessageScrollerViewport>
+                    <MessageScrollerContent>
+                      {messages.map((m) => (
+                        <MessageScrollerItem key={m.id}>
+                          <Message align={m.align}>
+                            <MessageAvatar name={m.align === "end" ? "Você" : "Kiki"} size="xs" />
+                            <MessageContent>
+                              <Bubble variant={m.align === "end" ? "default" : "muted"} align={m.align}>
+                                <BubbleContent>{m.text}</BubbleContent>
+                              </Bubble>
+                            </MessageContent>
+                          </Message>
+                        </MessageScrollerItem>
+                      ))}
+                    </MessageScrollerContent>
+                  </MessageScrollerViewport>
+                  <MessageScrollerButton side="end" />
+                </MessageScroller>
+              </MessageScrollerProvider>
+            </div>
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
 function ChatBubbleDemo() {
   return (
     <div className="flex flex-col">
@@ -8519,6 +8808,11 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/aspect-ratio": AspectRatioDemo,
   "inputs/calendar": CalendarDemo,
   "display/chat-bubble": ChatBubbleDemo,
+  "chat/marker": MarkerDemo,
+  "chat/bubble": BubbleDemo,
+  "chat/message": MessageDemo,
+  "chat/attachment": AttachmentDemo,
+  "chat/message-scroller": MessageScrollerDemo,
   "inputs/chip-group": ChipGroupDemo,
   "display/dot-stepper": DotStepperDemo,
   "inputs/fab": FabDemo,
