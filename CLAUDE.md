@@ -208,3 +208,30 @@ Sem isso, o fix fica só no source e não chega no cliente que instala via CLI. 
 ## Auditoria de componentes
 
 Use `/validate-component <grupo>/<nome>` pra rodar os 9 gates completos (estrutura, cor, tipografia, componentes internos, a11y, dark/light, build, showcase, Playwright) em um componente CN por vez. As tabelas de tokens deste arquivo e as do skill devem ficar em sincronia — se um token mudar aqui, atualizar lá também (e vice-versa).
+
+## Changelog público (`/novidades`) — obrigatório para toda novidade
+
+O site tem uma tela pública de novidades (`/[locale]/novidades`, componente `src/components/landing/ChangelogFeed.tsx`), com timeline animada (scroll-reveal + stagger), filtro por categoria e agrupamento automático por mês. Link no header (`SiteHeader.tsx`) e no footer (`SiteFooter.tsx`, seção Comunidade) e no header do `/cn` (`cn-header.tsx`) — os 3 apontam pra essa mesma rota.
+
+**Regra não-negociável:** toda entrega visível pro usuário — componente novo, categoria nova no `cn/`, página nova, melhoria real, correção notável — ganha **1 entrada em `src/components/landing/changelog-data.ts` no mesmo commit** que entrega a mudança. Não é changelog técnico: não listar refactor interno, fix de teste, ajuste de lint, mudança de infra que o usuário final não percebe.
+
+### Como adicionar uma entrada
+
+Editar o array `CHANGELOG` em `changelog-data.ts`, inserindo a entrada nova **no topo** (mais recente primeiro):
+
+```ts
+{
+  id: "slug-unico-kebab-case",
+  date: "AAAA-MM-DD", // data real, formato ISO
+  category: "novo" | "melhoria" | "correcao",
+  title: "Título curto, uma frase",
+  body: "1-2 frases explicando o que mudou e por que importa pro usuário — não a implementação.",
+  href: "/pt/cn/<group>/<nome>", // opcional: link pra página do recurso, se existir
+}
+```
+
+A página agrupa por mês sozinha a partir de `date` — não precisa (nem deve) criar seção manualmente. `category` decide a cor do badge e do ponto na timeline (`novo` = patina/primary, `melhoria` = info, `correcao` = warning).
+
+### Quando NÃO criar entrada
+
+Refactor sem mudança visível, correção de teste, mudança de config/build, bump de dependência, documentação interna (como este próprio arquivo). Critério: "um usuário do Kikito CN, lendo essa entrada, aprende algo que muda o que ele pode fazer no site?" Se não, não entra.

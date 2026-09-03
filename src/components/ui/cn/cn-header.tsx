@@ -18,7 +18,7 @@ const NAV = [
   { label: "Componentes", href: "/cn" },
   { label: "Blocos", href: "/cn#blocos" },
   { label: "Templates", href: "/cn#templates" },
-  { label: "Changelog", href: "/cn#changelog" },
+  { label: "Changelog", href: "/novidades" },
 ];
 
 const SearchIcon = (

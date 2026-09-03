@@ -21,7 +21,7 @@ const COLS = [
     title: "Comunidade",
     links: [
       { label: "GitHub", href: "https://github.com" },
-      { label: "Changelog", href: "/cn#changelog" },
+      { label: "Changelog", href: "/novidades" },
       { label: "Contato", href: "mailto:ola@kikito.com.br" },
     ],
   },
