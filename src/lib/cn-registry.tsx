@@ -2833,9 +2833,21 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     name: "survey-form",
     title: "Survey Form",
     group: "inputs",
-    description: "Dynamic survey with text, textarea, radio, checkbox, scale and rating question types.",
+    description:
+      "Dynamic survey with text, textarea, radio, checkbox, scale and rating question types — all-at-once or one-at-a-time.",
     filePath: "src/components/ui/cn/survey-form/SurveyForm.tsx",
-    peerDeps: ["@/lib/utils", "@/components/ui/cn/button"],
+    peerDeps: ["@/lib/utils", "@/components/ui/cn/button", "@/components/ui/cn/progress"],
+    keywords: ["questionnaire", "wizard de perguntas", "1 pergunta por vez", "one at a time", "survey"],
+    variants: [
+      {
+        prop: "layout",
+        value: "single",
+        label: "Single question (Questionnaire)",
+        status: "stable",
+        note: "1 pergunta por vez com progresso e navegação — absorve o padrão do Questionnaire do shadcn/ui.",
+        aliases: ["questionnaire", "wizard", "one at a time", "1 por vez"],
+      },
+    ],
     props: [
       {
         name: "questions",
@@ -2854,6 +2866,19 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         type: "string",
         default: "undefined",
         description: "Descrição/instrução da pesquisa",
+      },
+      {
+        name: "layout",
+        type: "'all' | 'single'",
+        default: "'all'",
+        description:
+          "'all': todas as perguntas na mesma página (original). 'single': 1 pergunta por vez, com barra de progresso e Anterior/Próxima — padrão Questionnaire",
+      },
+      {
+        name: "allowSkip",
+        type: "boolean",
+        default: "false",
+        description: "Só em layout='single': mostra botão 'Pular' na pergunta atual quando ela não é obrigatória",
       },
       {
         name: "onSubmit",

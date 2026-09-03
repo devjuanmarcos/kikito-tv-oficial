@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T22:26:02.783Z",
+  "generatedAt": "2026-09-03T22:37:39.396Z",
   "items": [
     {
       "name": "utils",
@@ -2457,6 +2457,7 @@
         "button",
         "checkbox",
         "input",
+        "progress",
         "radio",
         "rating",
         "textarea",

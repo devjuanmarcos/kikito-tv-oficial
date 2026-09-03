@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 const URL = "/pt/cn/inputs/survey-form";
 
@@ -56,5 +56,57 @@ test.describe("SurveyForm", () => {
     const star = frame.getByRole("button", { name: "Rate 3 of 5" });
     await expect(star).toBeVisible();
     await star.click();
+  });
+
+  test.describe("layout=single (Questionnaire)", () => {
+    function singleFrame(page: Page) {
+      return page.locator("text=1 pergunta por vez").locator("..");
+    }
+
+    test("mostra so 1 pergunta por vez com barra de progresso", async ({ page, isMobile }) => {
+      test.skip(isMobile, "pendência 0b: sidebar do showcase intercepta clique em mobile-chrome");
+      const frame = singleFrame(page);
+      await expect(frame.getByText("Pergunta 1 de 6")).toBeVisible();
+      await expect(frame.getByPlaceholder("Enter your name")).toBeVisible();
+      // pergunta seguinte nao deveria estar na tela ainda
+      await expect(frame.getByPlaceholder("Tell us about yourself…")).not.toBeVisible();
+    });
+
+    test("Proxima bloqueia se a pergunta obrigatoria atual estiver vazia", async ({ page, isMobile }) => {
+      test.skip(isMobile, "pendência 0b: sidebar do showcase intercepta clique em mobile-chrome");
+      const frame = singleFrame(page);
+      await frame.getByRole("button", { name: "Próxima" }).click();
+      await expect(frame.getByText("This question is required.")).toBeVisible();
+      await expect(frame.getByText("Pergunta 1 de 6")).toBeVisible();
+    });
+
+    test("preencher e avancar troca de pergunta e atualiza o progresso", async ({ page, isMobile }) => {
+      test.skip(isMobile, "pendência 0b: sidebar do showcase intercepta clique em mobile-chrome");
+      const frame = singleFrame(page);
+      await frame.getByPlaceholder("Enter your name").fill("Kikito");
+      await frame.getByRole("button", { name: "Próxima" }).click();
+      await expect(frame.getByText("Pergunta 2 de 6")).toBeVisible();
+      await expect(frame.getByPlaceholder("Tell us about yourself…")).toBeVisible();
+    });
+
+    test("Pular avanca sem responder quando a pergunta nao e obrigatoria", async ({ page, isMobile }) => {
+      test.skip(isMobile, "pendência 0b: sidebar do showcase intercepta clique em mobile-chrome");
+      const frame = singleFrame(page);
+      await frame.getByPlaceholder("Enter your name").fill("Kikito");
+      await frame.getByRole("button", { name: "Próxima" }).click();
+      // pergunta 2 (bio) nao e obrigatoria -- Pular deve estar visivel
+      await frame.getByRole("button", { name: "Pular" }).click();
+      await expect(frame.getByText("Pergunta 3 de 6")).toBeVisible();
+    });
+
+    test("Anterior volta pra pergunta anterior sem perder a resposta", async ({ page, isMobile }) => {
+      test.skip(isMobile, "pendência 0b: sidebar do showcase intercepta clique em mobile-chrome");
+      const frame = singleFrame(page);
+      await frame.getByPlaceholder("Enter your name").fill("Kikito");
+      await frame.getByRole("button", { name: "Próxima" }).click();
+      await frame.getByRole("button", { name: "Anterior" }).click();
+      await expect(frame.getByText("Pergunta 1 de 6")).toBeVisible();
+      await expect(frame.getByPlaceholder("Enter your name")).toHaveValue("Kikito");
+    });
   });
 });

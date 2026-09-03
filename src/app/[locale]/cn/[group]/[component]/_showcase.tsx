@@ -988,15 +988,32 @@ function SurveyFormDemo() {
     { id: "rating", label: "Rate this survey", type: "rating" as const, max: 5 },
   ];
   return (
-    <Frame label="Survey Form — multiple question types">
-      <div className="w-full max-w-lg mx-auto">
-        <SurveyForm
-          questions={questions}
-          onSubmit={(answers) => console.log("Survey answers:", answers)}
-          submitLabel="Submit Survey"
-        />
-      </div>
-    </Frame>
+    <div className="flex flex-col">
+      <ShowcaseSection title='layout="all" (padrão)'>
+        <Frame label="Survey Form — multiple question types">
+          <div className="w-full max-w-lg mx-auto">
+            <SurveyForm
+              questions={questions}
+              onSubmit={(answers) => console.log("Survey answers:", answers)}
+              submitLabel="Submit Survey"
+            />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title='layout="single" (Questionnaire)'>
+        <Frame label="1 pergunta por vez — progresso + Anterior/Próxima, Pular quando não obrigatória">
+          <div className="w-full max-w-lg mx-auto">
+            <SurveyForm
+              questions={questions}
+              layout="single"
+              allowSkip
+              onSubmit={(answers) => console.log("Survey answers:", answers)}
+              submitLabel="Finalizar"
+            />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
   );
 }
 
