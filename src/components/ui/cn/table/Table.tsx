@@ -509,9 +509,12 @@ function SelectFilter({
   );
 }
 
-/* ── ViewOptions ── */
-
-function ViewOptions({
+/* ── TableViewOptions ──
+ * Exportado (não é só interno da TableVariant): dropdown genérico de visibilidade de coluna
+ * baseado em {key, header}[] + Set<string> — reaproveitado verbatim pela HeadlessTable
+ * (cn/headless-table), que adapta as Column<TData> do @tanstack/react-table pro mesmo shape.
+ */
+export function TableViewOptions({
   columns,
   hidden,
   onToggle,
@@ -830,7 +833,11 @@ function TableVariant<TRow extends object>({
           )}
         </div>
         <div className="flex items-center gap-(--spacing-sm) flex-shrink-0">
-          <ViewOptions columns={columns.filter((c) => c.hideable !== false)} hidden={hidden} onToggle={toggleCol} />
+          <TableViewOptions
+            columns={columns.filter((c) => c.hideable !== false)}
+            hidden={hidden}
+            onToggle={toggleCol}
+          />
         </div>
       </div>
 

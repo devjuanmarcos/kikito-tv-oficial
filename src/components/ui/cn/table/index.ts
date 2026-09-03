@@ -7,6 +7,7 @@ export {
   TableCell,
   TableHeadCell,
   TableCaption,
+  TableViewOptions,
   DataTable,
 } from "./Table";
 export type {

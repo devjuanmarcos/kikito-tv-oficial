@@ -8536,6 +8536,65 @@ export const CN_REGISTRY: CnComponentMeta[] = [
   },
   // ── hover-card
   {
+    name: "headless-table",
+    title: "Headless Table",
+    group: "data",
+    description:
+      "Presentational shell over a @tanstack/react-table instance — sort/filter/paginate/select stay in your table state.",
+    filePath: "src/components/ui/cn/headless-table/HeadlessTable.tsx",
+    peerDeps: [
+      "@/lib/utils",
+      "@/components/ui/cn/table",
+      "@/components/ui/cn/pagination",
+      "@/components/ui/cn/select",
+      "@tanstack/react-table",
+    ],
+    keywords: ["tanstack table", "react-table", "data table", "headless", "column visibility", "row selection"],
+    props: [
+      {
+        name: "table",
+        type: "Table<TRow> (@tanstack/react-table)",
+        required: true,
+        description: "Instância pronta de useReactTable() — todo estado mora nela, controlado pelo consumidor",
+      },
+      {
+        name: "emptyMessage",
+        type: "string",
+        default: "'No results found.'",
+        description: "Texto quando não há linhas",
+      },
+      {
+        name: "actionBar",
+        type: "(selectedRowIds: string[]) => React.ReactNode",
+        default: "undefined",
+        description: "Barra de ação acima da tabela, exibida quando há linhas selecionadas",
+      },
+      {
+        name: "onRowClick",
+        type: "(row: TRow) => void",
+        default: "undefined",
+        description: "Callback ao clicar numa linha",
+      },
+      { name: "stickyHeader", type: "boolean", default: "false", description: "Fixa o cabeçalho ao rolar" },
+      { name: "striped", type: "boolean", default: "false", description: "Linhas zebradas" },
+      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Densidade de padding das células" },
+      {
+        name: "hideViewOptions",
+        type: "boolean",
+        default: "false",
+        description: "Esconde o dropdown de visibilidade de coluna",
+      },
+      {
+        name: "pageSizeOptions",
+        type: "number[]",
+        default: "[10, 20, 30, 50]",
+        description: "Opções do seletor de linhas por página",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
     name: "hover-card",
     title: "Hover Card",
     group: "display",

@@ -59,7 +59,11 @@ function sharedLibDep(mod) {
  * Returns { npmDeps: string[], registryDeps: string[] }
  */
 function parseImports(content, componentName) {
-  const importLines = content.match(/^import\s+.*?from\s+['"]([^'"]+)['"]/gm) || [];
+  // achado real (2026-09-03, ver HeadlessTable): sem a flag `s`, `.` não cruza `\n` --
+  // um import multi-linha (lista longa de named imports quebrada pelo Prettier) nunca
+  // batia nesse regex, e a dependência inteira (registryDep ou npmDep) sumia em silêncio
+  // do manifesto -- mesma categoria do bug já documentado em `sharedLibDep` acima.
+  const importLines = content.match(/^import\s+.*?from\s+['"]([^'"]+)['"]/gms) || [];
   const npmDeps = new Set();
   const registryDeps = new Set();
 

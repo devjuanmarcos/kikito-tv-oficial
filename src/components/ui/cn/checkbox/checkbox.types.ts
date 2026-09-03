@@ -15,6 +15,8 @@ export interface CheckboxProps {
   variant?: CheckboxVariant;
   intent?: CheckboxIntent;
   disabled?: boolean;
+  /** Nome acessível quando usado sem `label` visível (ex.: checkbox de seleção de linha numa tabela). */
+  "aria-label"?: string;
   className?: string;
   style?: React.CSSProperties;
 }

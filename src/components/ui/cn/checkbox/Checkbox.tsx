@@ -73,6 +73,7 @@ export function Checkbox({
   variant = "rounded",
   intent = "primary",
   disabled = false,
+  "aria-label": ariaLabel,
   className,
   style,
 }: CheckboxProps) {
@@ -121,6 +122,7 @@ export function Checkbox({
           checked={isChecked}
           defaultChecked={!isControlled ? defaultChecked : undefined}
           disabled={disabled}
+          aria-label={!label ? ariaLabel : undefined}
           onChange={(e) => onChange?.(e.target.checked)}
         />
         {(visualChecked || indeterminate) && (

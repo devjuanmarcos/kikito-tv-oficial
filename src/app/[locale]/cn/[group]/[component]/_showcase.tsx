@@ -1,6 +1,15 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  type ColumnDef,
+  type SortingState,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
 import { useSearchParams } from "next/navigation";
 import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -92,6 +101,7 @@ import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
+import { HeadlessTable } from "@/components/ui/cn/headless-table";
 import { HoverCard } from "@/components/ui/cn/hover-card/HoverCard";
 import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
 import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
@@ -7198,6 +7208,106 @@ function PopoverDemo() {
   );
 }
 
+interface HeadlessTableInvoice {
+  id: string;
+  cliente: string;
+  status: "pago" | "pendente" | "atrasado";
+  valor: number;
+}
+
+const HEADLESS_TABLE_DATA: HeadlessTableInvoice[] = [
+  { id: "INV-001", cliente: "Ana Souza", status: "pago", valor: 420 },
+  { id: "INV-002", cliente: "Bruno Lima", status: "pendente", valor: 180 },
+  { id: "INV-003", cliente: "Carla Mendes", status: "atrasado", valor: 960 },
+  { id: "INV-004", cliente: "Diego Alves", status: "pago", valor: 75 },
+  { id: "INV-005", cliente: "Elis Farias", status: "pendente", valor: 310 },
+  { id: "INV-006", cliente: "Felipe Rocha", status: "pago", valor: 540 },
+];
+
+const HEADLESS_TABLE_STATUS_INTENT: Record<HeadlessTableInvoice["status"], "success" | "warning" | "danger"> = {
+  pago: "success",
+  pendente: "warning",
+  atrasado: "danger",
+};
+
+function HeadlessTableDemo() {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [rowSelection, setRowSelection] = useState({});
+
+  const columns: ColumnDef<HeadlessTableInvoice>[] = React.useMemo(
+    () => [
+      {
+        id: "select",
+        header: ({ table }) => (
+          <Checkbox
+            checked={table.getIsAllPageRowsSelected()}
+            indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
+            onChange={() => table.toggleAllPageRowsSelected()}
+            aria-label="Selecionar tudo"
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            checked={row.getIsSelected()}
+            onChange={() => row.toggleSelected()}
+            aria-label={`Selecionar ${row.original.id}`}
+          />
+        ),
+        enableSorting: false,
+        enableHiding: false,
+      },
+      { accessorKey: "id", header: "Fatura" },
+      { accessorKey: "cliente", header: "Cliente", enableSorting: true },
+      {
+        accessorKey: "status",
+        header: "Status",
+        cell: ({ getValue }) => {
+          const status = getValue<HeadlessTableInvoice["status"]>();
+          return <Badge intent={HEADLESS_TABLE_STATUS_INTENT[status]}>{status}</Badge>;
+        },
+      },
+      {
+        accessorKey: "valor",
+        header: "Valor",
+        enableSorting: true,
+        meta: { label: "Valor" },
+        cell: ({ getValue }) => `R$ ${getValue<number>().toFixed(2)}`,
+      },
+    ],
+    []
+  );
+
+  const table = useReactTable({
+    data: HEADLESS_TABLE_DATA,
+    columns,
+    state: { sorting, rowSelection },
+    onSortingChange: setSorting,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageSize: 5 } },
+  });
+
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="TanStack Table real — sort, seleção, visibilidade de coluna">
+        <Frame label="instância useReactTable() controlada por fora">
+          <HeadlessTable
+            table={table}
+            actionBar={(ids) => (
+              <Button size="sm" variant="outline" intent="neutral">
+                Exportar {ids.length}
+              </Button>
+            )}
+          />
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
 function HoverCardDemo() {
   return (
     <div className="flex flex-col">
@@ -8314,6 +8424,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/avatar": AvatarDemo,
   "overlays/tooltip": TooltipDemo,
   "overlays/popover": PopoverDemo,
+  "data/headless-table": HeadlessTableDemo,
   "display/hover-card": HoverCardDemo,
   "display/icon-box": IconBoxDemo,
   "display/item": ItemDemo,
