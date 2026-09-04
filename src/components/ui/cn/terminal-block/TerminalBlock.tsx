@@ -5,12 +5,19 @@ import { cn } from "@/lib/utils";
 
 import type { TerminalLineType, TerminalBlockProps } from "./terminal-block.types";
 
-// text-faint/80 diluía ainda mais um tom já fraco no texto de "output" — mas
-// output é o conteúdo primário de um transcript de terminal, não decoração.
-// Regra de ouro do text-faint (CLAUDE.md) pede text-muted pra esse caso.
+// Achado real (2026-09-03, ao adaptar o terminal-typewriter da Aceternity):
+// `text-foreground`/`text-muted` INVERTEM com o tema (claro→quase preto,
+// escuro→quase branco) — mas o corpo do terminal é `bg-[#0d1117]` SEMPRE
+// escuro (ver comentário mais abaixo). Em light mode isso rendia texto
+// quase-preto sobre fundo quase-preto — command/output ficavam ilegíveis.
+// command/output viram literais claros fixos (mesma categoria de exceção do
+// próprio `bg-[#0d1117]`: corpo do terminal não reage a tema, texto dele
+// também não pode reagir). error/info/success continuam nos tokens de
+// intent — essas cores (--ks-danger/info/success) já são vívidas o
+// suficiente nos dois temas, confirmado via computed style.
 const LINE_CLS: Record<TerminalLineType, string> = {
-  command: "text-foreground",
-  output: "text-muted",
+  command: "text-neutral-200",
+  output: "text-neutral-400",
   error: "text-danger",
   info: "text-info",
   success: "text-success",
@@ -94,9 +101,9 @@ export function TerminalBlock({ lines, title = "Terminal", animate = false, clas
           </div>
         ))}
         {shouldAnimate && visibleCount < lines.length && (
-          // Cursor decorativo — opacidade aqui é um detalhe de UI (pisca-pisca),
-          // não conteúdo, diferente do achado do text-faint/80 acima
-          <span aria-hidden="true" className="inline-block w-[6px] h-4 bg-foreground/60 animate-pulse" />
+          // bg-neutral-200 (não bg-foreground/60): mesmo achado do LINE_CLS acima —
+          // bg-foreground inverte com o tema e sumia contra o corpo sempre escuro.
+          <span aria-hidden="true" className="inline-block w-[6px] h-4 bg-neutral-200/60 animate-pulse" />
         )}
       </div>
     </div>
