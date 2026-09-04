@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-03T23:04:46.739Z",
+  "generatedAt": "2026-09-04T00:00:39.086Z",
   "items": [
     {
       "name": "utils",
@@ -1383,6 +1383,21 @@
       "group": "feedback",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "macbook-scroll",
+      "version": "1.1.0",
+      "title": "Macbook Scroll",
+      "type": "registry:component",
+      "description": "Laptop mockup that opens on scroll.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]

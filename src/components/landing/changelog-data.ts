@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "macbook-scroll",
+    date: "2026-09-03",
+    category: "novo",
+    title: "Macbook Scroll — mockup de notebook animado",
+    body: "Notebook que abre a tela conforme você rola a página, com teclado e trackpad desenhados em CSS. Ótimo pra hero de página de produto.",
+    href: "/pt/cn/display/macbook-scroll",
+  },
+  {
     id: "chat-kit",
     date: "2026-09-03",
     category: "novo",

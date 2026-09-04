@@ -216,6 +216,7 @@ export const COMPONENT_META = {
   "button-group":        { title: "Button Group",       group: "inputs",     description: "Grouped button set sharing borders.",                   status: "live" },
   "confetti-button":     { title: "Confetti Button",    group: "feedback",     description: "Button that triggers confetti on click.",               status: "live" },
   "copy-button":         { title: "Copy Button",        group: "display",     description: "Copy-to-clipboard button with feedback.",               status: "live" },
+  "macbook-scroll":      { title: "Macbook Scroll",     group: "display",      description: "Laptop mockup that opens on scroll.",                    status: "live" },
   "magnetic-button":     { title: "Magnetic Button",    group: "feedback",     description: "Button with magnetic cursor attraction effect.",        status: "live" },
   "split-button":        { title: "Split Button",       group: "inputs",     description: "Button with dropdown for secondary actions.",           status: "live" },
   "countdown-timer":     { title: "Countdown Timer",    group: "feedback",    description: "Countdown to a target date/time.",                      status: "live" },

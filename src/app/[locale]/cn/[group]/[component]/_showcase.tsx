@@ -140,6 +140,7 @@ import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/Keyboar
 import { Label } from "@/components/ui/cn/label/Label";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
+import { MacbookScroll } from "@/components/ui/cn/macbook-scroll";
 import { MagneticButton } from "@/components/ui/cn/magnetic-button/MagneticButton";
 import { MarkdownRenderer } from "@/components/ui/cn/markdown-renderer/MarkdownRenderer";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/cn/marker";
@@ -1965,6 +1966,40 @@ function GlassCardDemo() {
         </GlassCard>
       </div>
     </Frame>
+  );
+}
+
+/** Screenshot fake (SVG inline) só pra preencher a "tela" do mockup na demo — nenhuma imagem externa. */
+const MACBOOK_DEMO_SCREEN_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#0a0a0a"/>
+  <rect width="220" height="750" fill="#141414"/>
+  <rect x="24" y="28" width="120" height="18" rx="4" fill="#f5c518"/>
+  <rect x="24" y="80" width="172" height="14" rx="3" fill="#2a2a2a"/>
+  <rect x="24" y="106" width="140" height="14" rx="3" fill="#2a2a2a"/>
+  <rect x="24" y="132" width="160" height="14" rx="3" fill="#2a2a2a"/>
+  <rect x="260" y="36" width="300" height="24" rx="6" fill="#f2f2f2"/>
+  <rect x="260" y="96" width="280" height="160" rx="12" fill="#181818" stroke="#2a2a2a"/>
+  <rect x="560" y="96" width="280" height="160" rx="12" fill="#181818" stroke="#2a2a2a"/>
+  <rect x="860" y="96" width="280" height="160" rx="12" fill="#181818" stroke="#2a2a2a"/>
+  <rect x="260" y="280" width="880" height="380" rx="12" fill="#181818" stroke="#2a2a2a"/>
+  <rect x="292" y="312" width="200" height="16" rx="4" fill="#f5c518"/>
+  <rect x="292" y="344" width="700" height="12" rx="3" fill="#2a2a2a"/>
+  <rect x="292" y="368" width="620" height="12" rx="3" fill="#2a2a2a"/>
+</svg>`.trim();
+const MACBOOK_DEMO_SCREEN = `data:image/svg+xml,${encodeURIComponent(MACBOOK_DEMO_SCREEN_SVG)}`;
+
+function MacbookScrollDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Notebook que abre com o scroll">
+        <Frame label="role a página pra ver a tampa abrir e a tela escalar">
+          <div className="w-full overflow-hidden">
+            <MacbookScroll src={MACBOOK_DEMO_SCREEN} title="Construído com Kikito CN." badge="kikito.tv" />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
   );
 }
 
@@ -8669,6 +8704,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/price-table": PriceTableDemo,
   "display/gradient-border": GradientBorderDemo,
   "display/glass-card": GlassCardDemo,
+  "display/macbook-scroll": MacbookScrollDemo,
   "display/shortcut-key": ShortcutKeyDemo,
   "display/kbd": KbdDemo,
   "charts/sparkline": SparklineDemo,

@@ -5699,6 +5699,43 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "macbook-scroll",
+    title: "Macbook Scroll",
+    group: "display",
+    description: "Laptop mockup whose lid opens and screen scales as the page scrolls — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/macbook-scroll/MacbookScroll.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["mockup de notebook", "laptop mockup", "aceternity", "hero de produto", "scroll 3d"],
+    props: [
+      { name: "src", type: "string", required: true, description: "Imagem/screenshot exibida na tela do notebook" },
+      {
+        name: "showGradient",
+        type: "boolean",
+        default: "true",
+        description: "Fade do rodapé da tela sobre o fundo da página (usa bg-canvas)",
+      },
+      {
+        name: "title",
+        type: "string | React.ReactNode",
+        default: "undefined",
+        description: "Texto acima do notebook, desaparece conforme rola",
+      },
+      {
+        name: "badge",
+        type: "React.ReactNode",
+        default: "undefined",
+        description: "Selo no canto da base do notebook",
+      },
+      {
+        name: "closedLidBadge",
+        type: "React.ReactNode",
+        default: "undefined",
+        description: "Conteúdo na tela fechada antes do scroll começar (default: um ponto discreto)",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
     name: "magnetic-button",
     title: "Magnetic Button",
     group: "feedback",
