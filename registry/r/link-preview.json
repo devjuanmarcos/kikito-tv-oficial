@@ -1,0 +1,40 @@
+{
+  "name": "link-preview",
+  "version": "1.1.0",
+  "title": "Link Preview",
+  "type": "registry:component",
+  "description": "Inline link with hover screenshot preview.",
+  "group": "overlays",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "tooltip",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/link-preview",
+  "files": [
+    {
+      "path": "components/ui/cn/link-preview/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/link-preview/index.ts",
+      "content": "export { LinkPreview } from \"./LinkPreview\";\nexport type { LinkPreviewProps } from \"./link-preview.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/link-preview/link-preview.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/link-preview/link-preview.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface LinkPreviewProps {\n  /** Texto/elemento do link (o que fica sublinhado no fluxo de texto). */\n  children: React.ReactNode;\n  /** URL de destino do link e (quando não-estático) alvo do screenshot. */\n  url: string;\n  /** className aplicado no `<a>` (trigger). */\n  className?: string;\n  /** Largura do preview em px. @default 200 */\n  width?: number;\n  /** Altura do preview em px. @default 125 */\n  height?: number;\n  /**\n   * Pula a chamada à API de screenshot (microlink.io) e usa `imageSrc` como\n   * preview fixo. Recomendado sempre que a imagem já é conhecida — evita\n   * depender de um serviço de terceiros em runtime.\n   */\n  isStatic?: boolean;\n  /** Obrigatório quando `isStatic`; ignorado caso contrário. */\n  imageSrc?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/link-preview/LinkPreview.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/link-preview/LinkPreview.tsx",
+      "content": "\"use client\";\n/**\n * LinkPreview — link inline que, ao passar o mouse, mostra um card com\n * screenshot da página de destino. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). NÃO é um componente novo de\n * posicionamento: é uma composição fina sobre o `Tooltip` Super component\n * (`variant=\"card\"`), que já resolve portal/side/align/delays/spring de\n * entrada — reinventar isso aqui duplicaria o `HoverCardImpl` existente.\n * O valor agregado deste componente é só o *conteúdo* (imagem de preview) e\n * o estilo de trigger (link sublinhado).\n *\n * Dependências do original substituídas:\n * - `@radix-ui/react-hover-card` -> `Tooltip` CN (`variant=\"card\"`), que já\n *   cobre o mesmo comportamento sem adicionar uma dependência nova ao pacote.\n * - `qss` (encoder de query string) -> `URLSearchParams` nativo, evita\n *   dependência externa pra algo que a plataforma já resolve.\n *\n * Aviso de rede: no modo padrão (`isStatic=false`), este componente chama\n * `api.microlink.io` enviando a `url` alvo para gerar o screenshot — é\n * infraestrutura pública usada por produtos como Slack/LinkedIn pra\n * \"unfurl\" de links, e é o próprio propósito do componente (gerar preview\n * automático sem precisar de um headless browser local). Quem preferir não\n * depender de um serviço de terceiros deve usar `isStatic + imageSrc` com\n * uma imagem própria — o mesmo botão de escape que o componente original já\n * oferece.\n *\n * Cores: `bg-white` (fundo do card) -> `bg-raised` (já herdado do\n * `Tooltip variant=\"card\"`, nada custom aqui). Link -> `text-patina` com\n * `underline decoration-patina/40`, mesmo tratamento de link inline já usado\n * noutros lugares do design system em vez do `text-black dark:text-white\n * font-bold` do original (que não tinha nenhum tratamento de \"isso é um\n * link\", só negrito).\n */\nimport { useState } from \"react\";\n\nimport { Tooltip } from \"@/components/ui/cn/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { LinkPreviewProps } from \"./link-preview.types\";\n\nfunction buildScreenshotSrc(url: string, width: number, height: number) {\n  const params = new URLSearchParams({\n    url,\n    screenshot: \"true\",\n    meta: \"false\",\n    embed: \"screenshot.url\",\n    colorScheme: \"dark\",\n    \"viewport.isMobile\": \"true\",\n    \"viewport.deviceScaleFactor\": \"1\",\n    \"viewport.width\": String(width * 3),\n    \"viewport.height\": String(height * 3),\n  });\n  return `https://api.microlink.io/?${params.toString()}`;\n}\n\nexport function LinkPreview({ children, url, className, width = 200, height = 125, isStatic = false, imageSrc }: LinkPreviewProps) {\n  const [broken, setBroken] = useState(false);\n  const src = isStatic ? imageSrc : buildScreenshotSrc(url, width, height);\n\n  return (\n    <Tooltip\n      variant=\"card\"\n      side=\"top\"\n      align=\"center\"\n      openDelay={150}\n      closeDelay={100}\n      content={\n        !src || broken ? (\n          <div className=\"flex items-center justify-center text-body-caption text-faint\" style={{ width, height }}>\n            preview indisponível\n          </div>\n        ) : (\n          // eslint-disable-next-line @next/next/no-img-element -- componente portável (npx kikitocn add), sem next/image\n          <img\n            src={src}\n            width={width}\n            height={height}\n            onError={() => setBroken(true)}\n            className=\"rounded-(--radius-sm) object-cover\"\n            alt={`Preview de ${url}`}\n          />\n        )\n      }\n    >\n      <a href={url} target=\"_blank\" rel=\"noopener noreferrer\" className={cn(\"text-patina underline decoration-patina/40 underline-offset-2 hover:decoration-patina\", className)}>\n        {children}\n      </a>\n    </Tooltip>\n  );\n}\n"
+    }
+  ]
+}

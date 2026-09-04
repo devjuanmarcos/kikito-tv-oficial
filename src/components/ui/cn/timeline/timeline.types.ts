@@ -94,9 +94,26 @@ export interface TimelineActivityProps extends ActivityFeedProps {
   variant: "activity";
 }
 
+/* ── scroll-progress family (Aceternity `Timeline`) ──────────────────────── */
+export interface TimelineScrollProgressEntry {
+  title: string;
+  content: React.ReactNode;
+}
+
+export interface TimelineScrollProgressProps {
+  variant: "scroll-progress";
+  items: TimelineScrollProgressEntry[];
+  /** Título opcional exibido acima da lista (a Aceternity original tinha isso fixo no código). */
+  heading?: React.ReactNode;
+  description?: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
 /* ── Super union ─────────────────────────────────────────────────────────── */
 export type TimelineProps =
   | TimelineDefaultProps
   | TimelineScrollProps
   | TimelineProgressVariantProps
-  | TimelineActivityProps;
+  | TimelineActivityProps
+  | TimelineScrollProgressProps;

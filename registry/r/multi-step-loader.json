@@ -1,0 +1,41 @@
+{
+  "name": "multi-step-loader",
+  "version": "1.1.0",
+  "title": "Multi Step Loader",
+  "type": "registry:component",
+  "description": "Full-screen loading overlay with sequential steps.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/multi-step-loader",
+  "files": [
+    {
+      "path": "components/ui/cn/multi-step-loader/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/multi-step-loader/index.ts",
+      "content": "export { MultiStepLoader } from \"./MultiStepLoader\";\nexport type { LoadingState, MultiStepLoaderProps } from \"./multi-step-loader.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/multi-step-loader/multi-step-loader.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/multi-step-loader/multi-step-loader.types.ts",
+      "content": "export interface LoadingState {\n  text: string;\n}\n\nexport interface MultiStepLoaderProps {\n  loadingStates: LoadingState[];\n  loading?: boolean;\n  /** Tempo em cada etapa (ms) antes de avançar pra próxima. */\n  duration?: number;\n  /** Ao chegar na última etapa, volta pra primeira em vez de parar. */\n  loop?: boolean;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/multi-step-loader/MultiStepLoader.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/multi-step-loader/MultiStepLoader.tsx",
+      "content": "\"use client\";\n/**\n * MultiStepLoader — overlay de tela cheia mostrando uma sequência de\n * etapas de carregamento, avançando sozinho (ou controlado via `loading`),\n * com fade radial no rodapé. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo — diferente\n * de `progress-steps`/`stepper` (navegação de wizard, nunca em overlay\n * bloqueante de tela cheia), grupo \"feedback\".\n *\n * `fixed inset-0` é intencional (não é a mesma categoria de problema do\n * popup de erro do `webcam-pixel-grid`): aqui é EXATAMENTE o propósito do\n * componente — um overlay bloqueante disparado pelo consumidor via\n * `loading=true` (ex.: durante o submit de um formulário longo), não algo\n * que se auto-injeta na página sem intenção.\n *\n * Cores: `text-black dark:text-white` -> `text-foreground` (fundo é\n * `bg-canvas`, reage ao tema normalmente, diferente do chassi de hardware\n * dos outros componentes desta leva). `text-lime-500` (etapa ativa) ->\n * `text-success`, mesmo papel semântico (\"em andamento/concluindo\").\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { LoadingState, MultiStepLoaderProps } from \"./multi-step-loader.types\";\n\nconst CheckIcon = ({ className }: { className?: string }) => (\n  <svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" strokeWidth={1.5} stroke=\"currentColor\" className={cn(\"h-6 w-6\", className)}>\n    <path d=\"M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z\" />\n  </svg>\n);\nconst CheckFilled = ({ className }: { className?: string }) => (\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" className={cn(\"h-6 w-6\", className)}>\n    <path\n      fillRule=\"evenodd\"\n      d=\"M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z\"\n      clipRule=\"evenodd\"\n    />\n  </svg>\n);\n\nfunction LoaderCore({ loadingStates, value = 0 }: { loadingStates: LoadingState[]; value?: number }) {\n  return (\n    <div className=\"relative mx-auto mt-40 flex max-w-xl flex-col justify-start\">\n      {loadingStates.map((loadingState, index) => {\n        const distance = Math.abs(index - value);\n        const opacity = Math.max(1 - distance * 0.2, 0);\n        const isActive = value === index;\n\n        return (\n          <motion.div\n            key={index}\n            className=\"mb-(--spacing-md) flex gap-(--spacing-sm) text-left\"\n            initial={{ opacity: 0, y: -(value * 40) }}\n            animate={{ opacity, y: -(value * 40) }}\n            transition={{ duration: 0.5 }}\n          >\n            <div>\n              {index > value && <CheckIcon className=\"text-foreground\" />}\n              {index <= value && <CheckFilled className={cn(\"text-foreground\", isActive && \"text-success opacity-100\")} />}\n            </div>\n            <span className={cn(\"text-foreground\", isActive && \"text-success opacity-100\")}>{loadingState.text}</span>\n          </motion.div>\n        );\n      })}\n    </div>\n  );\n}\n\nexport function MultiStepLoader({ loadingStates, loading, duration = 2000, loop = true }: MultiStepLoaderProps) {\n  const [currentState, setCurrentState] = useState(0);\n\n  useEffect(() => {\n    if (!loading) {\n      setCurrentState(0);\n      return;\n    }\n    const timeout = setTimeout(() => {\n      setCurrentState((prev) => (loop ? (prev === loadingStates.length - 1 ? 0 : prev + 1) : Math.min(prev + 1, loadingStates.length - 1)));\n    }, duration);\n    return () => clearTimeout(timeout);\n  }, [currentState, loading, loop, loadingStates.length, duration]);\n\n  return (\n    <AnimatePresence mode=\"wait\">\n      {loading && (\n        <motion.div\n          initial={{ opacity: 0 }}\n          animate={{ opacity: 1 }}\n          exit={{ opacity: 0 }}\n          className=\"fixed inset-0 z-[100] flex h-full w-full items-center justify-center backdrop-blur-2xl\"\n        >\n          <div className=\"relative h-96\">\n            <LoaderCore value={currentState} loadingStates={loadingStates} />\n          </div>\n          <div className=\"absolute inset-x-0 bottom-0 z-20 h-full bg-canvas [mask-image:radial-gradient(900px_at_center,transparent_30%,white)]\" />\n        </motion.div>\n      )}\n    </AnimatePresence>\n  );\n}\n"
+    }
+  ]
+}

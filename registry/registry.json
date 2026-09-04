@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-04T00:00:39.086Z",
+  "generatedAt": "2026-09-04T01:30:02.539Z",
   "items": [
     {
       "name": "utils",
@@ -130,6 +130,19 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "animated-tooltip",
+      "version": "1.1.0",
+      "title": "Animated Tooltip",
+      "type": "registry:component",
+      "description": "Avatar cluster with spring-physics tooltip.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": []
     },
     {
@@ -397,6 +410,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "card-hover-effect",
+      "version": "1.1.0",
+      "title": "Card Hover Effect",
+      "type": "registry:component",
+      "description": "Link card grid with morphing hover highlight.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -907,6 +935,21 @@
       ]
     },
     {
+      "name": "expandable-card",
+      "version": "1.1.0",
+      "title": "Expandable Card List",
+      "type": "registry:component",
+      "description": "Card list that morphs into a full-screen detail card.",
+      "group": "overlays",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "fab",
       "version": "1.1.0",
       "title": "FAB",
@@ -1031,6 +1074,34 @@
       "dependencies": [],
       "registryDependencies": [
         "dropdown-menu"
+      ]
+    },
+    {
+      "name": "focus-cards",
+      "version": "1.1.0",
+      "title": "Focus Cards",
+      "type": "registry:component",
+      "description": "Image card grid that dims siblings on hover.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "following-pointer",
+      "version": "1.1.0",
+      "title": "Following Pointer",
+      "type": "registry:component",
+      "description": "Custom cursor with name bubble following the mouse.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -1227,6 +1298,21 @@
       ]
     },
     {
+      "name": "images-badge",
+      "version": "1.1.0",
+      "title": "Images Badge",
+      "type": "registry:component",
+      "description": "Rounded badge with overlapping avatar stack.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "infinite-scroll",
       "version": "1.1.0",
       "title": "Infinite Scroll",
@@ -1332,6 +1418,21 @@
       ]
     },
     {
+      "name": "keyboard",
+      "version": "1.1.0",
+      "title": "Keyboard",
+      "type": "registry:component",
+      "description": "Interactive on-screen QWERTY keyboard.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "keyboard-shortcuts",
       "version": "1.1.0",
       "title": "Keyboard Shortcuts",
@@ -1371,6 +1472,20 @@
       ],
       "registryDependencies": [
         "echarts",
+        "utils"
+      ]
+    },
+    {
+      "name": "link-preview",
+      "version": "1.1.0",
+      "title": "Link Preview",
+      "type": "registry:component",
+      "description": "Inline link with hover screenshot preview.",
+      "group": "overlays",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "tooltip",
         "utils"
       ]
     },
@@ -1607,6 +1722,21 @@
       "dependencies": [],
       "registryDependencies": [
         "select"
+      ]
+    },
+    {
+      "name": "multi-step-loader",
+      "version": "1.1.0",
+      "title": "Multi Step Loader",
+      "type": "registry:component",
+      "description": "Full-screen loading overlay with sequential steps.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -1851,6 +1981,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "pointer-highlight",
+      "version": "1.1.0",
+      "title": "Pointer Highlight",
+      "type": "registry:component",
+      "description": "Animated rectangle outline for text emphasis.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2261,6 +2406,19 @@
       ]
     },
     {
+      "name": "shooting-stars",
+      "version": "1.1.0",
+      "title": "Shooting Stars",
+      "type": "registry:component",
+      "description": "Streaking meteor animation, container-relative.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "shortcut-key",
       "version": "1.1.0",
       "title": "Shortcut Key",
@@ -2390,7 +2548,9 @@
       "description": "Loading spinner with sizes.",
       "group": "feedback",
       "status": "live",
-      "dependencies": [],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2450,6 +2610,19 @@
       ],
       "registryDependencies": [
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "stars-background",
+      "version": "1.1.0",
+      "title": "Stars Background",
+      "type": "registry:component",
+      "description": "Twinkling star field background on canvas.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -2691,6 +2864,19 @@
       ]
     },
     {
+      "name": "terminal-typewriter",
+      "version": "1.1.0",
+      "title": "Terminal Typewriter",
+      "type": "registry:component",
+      "description": "Terminal window that types out real commands.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "text-editor",
       "version": "1.1.0",
       "title": "Text Editor",
@@ -2824,7 +3010,9 @@
       "description": "Vertical timeline of events.",
       "group": "display",
       "status": "live",
-      "dependencies": [],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -3000,6 +3188,19 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "webcam-pixel-grid",
+      "version": "1.1.0",
+      "title": "Webcam Pixel Grid",
+      "type": "registry:component",
+      "description": "Live webcam feed rendered as a reactive pixel grid.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
       "registryDependencies": [
         "utils"
       ]

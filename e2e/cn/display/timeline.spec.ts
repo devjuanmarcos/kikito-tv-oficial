@@ -58,3 +58,23 @@ test.describe("Timeline (CN) — progress family a11y", () => {
     await expect(page.locator('[aria-current="step"]').first()).toBeVisible();
   });
 });
+
+test.describe('Timeline (CN) — variant="scroll-progress" (adaptado da Aceternity UI)', () => {
+  test("achado real: a linha de progresso desenha conforme o scroll (height muda)", async ({ page }) => {
+    await page.goto(ROUTES.default);
+    await page.waitForLoadState("networkidle");
+    const heading = page.getByText("Nossa jornada", { exact: true });
+    await expect(heading).toBeVisible();
+    // trilho: div absolute com left-8/overflow-hidden; a linha animada é seu único filho
+    const track = heading.locator("..").locator("..").locator(".overflow-hidden.left-8");
+    const progressLine = track.locator("> div");
+
+    await heading.scrollIntoViewIfNeeded();
+    const heightBefore = await progressLine.evaluate((el) => getComputedStyle(el).height);
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(300);
+    const heightAfter = await progressLine.evaluate((el) => getComputedStyle(el).height);
+
+    expect(heightAfter).not.toBe(heightBefore);
+  });
+});

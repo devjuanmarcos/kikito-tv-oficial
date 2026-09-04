@@ -50,4 +50,25 @@ test.describe("Spinner", () => {
     const neutralColor = await neutralWrap.evaluate((el) => getComputedStyle(el).color);
     expect(primaryColor).not.toBe(neutralColor);
   });
+
+  test('variant="bounce-dots"/"slide-dots" renderizam 3 dots cada, adaptado da Aceternity UI', async ({ page }) => {
+    const frame = page.getByText('variant="bounce-dots" / "slide-dots"', { exact: false }).locator("..");
+    const statuses = frame.getByRole("status");
+    await expect(statuses).toHaveCount(2);
+    // status > span[aria-hidden] (wrapper do variant) > span (cada dot)
+    await expect(statuses.nth(0).locator("> span > span")).toHaveCount(3);
+    await expect(statuses.nth(1).locator("> span > span")).toHaveCount(3);
+  });
+
+  test('variant="morph-arrow" renderiza um SVG que anima pathLength/fill', async ({ page }) => {
+    const frame = page.getByText('variant="morph-arrow"', { exact: false }).locator("..");
+    const statuses = frame.getByRole("status");
+    await expect(statuses).toHaveCount(2);
+    await expect(statuses.nth(0).locator("svg")).toHaveCount(1);
+  });
+
+  test('variant="shimmer-text"/"pulse-text" animam o próprio texto de `text`', async ({ page }) => {
+    const frame = page.getByText('variant="shimmer-text" / "pulse-text"', { exact: false }).locator("..");
+    await expect(frame.getByText("Carregando...").first()).toBeVisible();
+  });
 });

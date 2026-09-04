@@ -41,6 +41,14 @@ export const CHANGELOG: ChangelogEntry[] = [
     href: "/pt/cn/display/macbook-scroll",
   },
   {
+    id: "aceternity-batch-01",
+    date: "2026-09-03",
+    category: "novo",
+    title: "14 componentes novos inspirados na Aceternity UI",
+    body: "Teclado virtual interativo, terminal que digita comandos de verdade, preview de link com screenshot ao vivo, cluster de avatares com tooltip de mola, cards que expandem em tela cheia, campo de estrelas cadentes e mais — além de 5 novas variantes de loading no Spinner e uma linha do tempo que se desenha conforme você rola a página.",
+    href: "/pt/cn/display/keyboard",
+  },
+  {
     id: "chat-kit",
     date: "2026-09-03",
     category: "novo",

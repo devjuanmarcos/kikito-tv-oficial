@@ -22,6 +22,7 @@ import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
 import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumber";
+import { AnimatedTooltip } from "@/components/ui/cn/animated-tooltip";
 import { AreaChart } from "@/components/ui/cn/area-chart/AreaChart";
 import { AspectRatio } from "@/components/ui/cn/aspect-ratio/AspectRatio";
 import {
@@ -50,6 +51,7 @@ import { ButtonGroup } from "@/components/ui/cn/button-group/ButtonGroup";
 import { Calendar } from "@/components/ui/cn/calendar/Calendar";
 import { Callout } from "@/components/ui/cn/callout/Callout";
 import { Card, CardHeader, CardBody, CardFooter } from "@/components/ui/cn/card/Card";
+import { CardHoverEffect } from "@/components/ui/cn/card-hover-effect";
 import { CardStack } from "@/components/ui/cn/card-stack/CardStack";
 import { Carousel } from "@/components/ui/cn/carousel/Carousel";
 import { Chart } from "@/components/ui/cn/chart/Chart";
@@ -88,6 +90,7 @@ import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
 import { EventCalendar } from "@/components/ui/cn/event-calendar/EventCalendar";
+import { ExpandableCardList } from "@/components/ui/cn/expandable-card";
 import { Fab } from "@/components/ui/cn/fab/Fab";
 import { FeatureList } from "@/components/ui/cn/feature-list/FeatureList";
 import { FeedbackWidget } from "@/components/ui/cn/feedback-widget/FeedbackWidget";
@@ -97,6 +100,8 @@ import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
+import { FocusCards } from "@/components/ui/cn/focus-cards";
+import { FollowingPointer } from "@/components/ui/cn/following-pointer";
 import {
   Form as RhfForm,
   FormControl as RhfFormControl,
@@ -119,6 +124,7 @@ import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
 import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
 import { ImageCropper } from "@/components/ui/cn/image-cropper/ImageCropper";
 import { ImageViewer } from "@/components/ui/cn/image-viewer/ImageViewer";
+import { ImagesBadge } from "@/components/ui/cn/images-badge";
 import { InfiniteScroll } from "@/components/ui/cn/infinite-scroll/InfiniteScroll";
 import { InlineEdit } from "@/components/ui/cn/inline-edit/InlineEdit";
 import { Input } from "@/components/ui/cn/input/Input";
@@ -136,9 +142,11 @@ import {
 import { JsonViewer } from "@/components/ui/cn/json-viewer/JsonViewer";
 import { Kanban } from "@/components/ui/cn/kanban/Kanban";
 import { Kbd, KbdSequence } from "@/components/ui/cn/kbd";
+import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
+import { LinkPreview } from "@/components/ui/cn/link-preview";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
 import { MacbookScroll } from "@/components/ui/cn/macbook-scroll";
 import { MagneticButton } from "@/components/ui/cn/magnetic-button/MagneticButton";
@@ -170,6 +178,7 @@ import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
 import { MultiSelect } from "@/components/ui/cn/multi-select/MultiSelect";
+import { MultiStepLoader } from "@/components/ui/cn/multi-step-loader";
 import { NativeSelect } from "@/components/ui/cn/native-select/NativeSelect";
 import { NavigationMenu as CnNavigationMenu } from "@/components/ui/cn/navigation-menu/NavigationMenu";
 import { NewsletterForm } from "@/components/ui/cn/newsletter-form/NewsletterForm";
@@ -189,6 +198,7 @@ import { PieChart } from "@/components/ui/cn/pie-chart/PieChart";
 import type { PinNote } from "@/components/ui/cn/pin-board/pin-board.types";
 import { PinBoard } from "@/components/ui/cn/pin-board/PinBoard";
 import { Ping } from "@/components/ui/cn/ping/Ping";
+import { PointerHighlight } from "@/components/ui/cn/pointer-highlight";
 import { Popover } from "@/components/ui/cn/popover/Popover";
 import { PriceTable } from "@/components/ui/cn/price-table/PriceTable";
 import { PricingCard } from "@/components/ui/cn/pricing-card/PricingCard";
@@ -219,6 +229,7 @@ import { SearchInput } from "@/components/ui/cn/search-input/SearchInput";
 import { SegmentedControl } from "@/components/ui/cn/segmented-control/SegmentedControl";
 import { Select } from "@/components/ui/cn/select/Select";
 import { Separator } from "@/components/ui/cn/separator/Separator";
+import { ShootingStars } from "@/components/ui/cn/shooting-stars";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
 import { SidePanel } from "@/components/ui/cn/side-panel/SidePanel";
 import {
@@ -252,6 +263,7 @@ import { SplitButton } from "@/components/ui/cn/split-button/SplitButton";
 import { Spotlight } from "@/components/ui/cn/spotlight/Spotlight";
 import { SpotlightSearch } from "@/components/ui/cn/spotlight-search/SpotlightSearch";
 import { SquishPricingCard } from "@/components/ui/cn/squish-pricing-card/SquishPricingCard";
+import { StarsBackground } from "@/components/ui/cn/stars-background";
 import { Stat } from "@/components/ui/cn/stat/Stat";
 import { StatsCard } from "@/components/ui/cn/stats-card/StatsCard";
 import { StatusBadge } from "@/components/ui/cn/status-badge/StatusBadge";
@@ -269,6 +281,7 @@ import { Tag } from "@/components/ui/cn/tag/Tag";
 import { TagCloud } from "@/components/ui/cn/tag-cloud/TagCloud";
 import { TagInput } from "@/components/ui/cn/tag-input/TagInput";
 import { TerminalBlock } from "@/components/ui/cn/terminal-block/TerminalBlock";
+import { TerminalTypewriter } from "@/components/ui/cn/terminal-typewriter";
 import { TextEditor } from "@/components/ui/cn/text-editor/TextEditor";
 import type { TextEffectType } from "@/components/ui/cn/text-effect/text-effect.types";
 import { TextEffect } from "@/components/ui/cn/text-effect/TextEffect";
@@ -295,6 +308,7 @@ import { VerticalNav } from "@/components/ui/cn/vertical-nav/VerticalNav";
 import { VideoCard } from "@/components/ui/cn/video-card/VideoCard";
 import { VirtualList } from "@/components/ui/cn/virtual-list/VirtualList";
 import { WarpBackground } from "@/components/ui/cn/warp-background/WarpBackground";
+import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
 
@@ -2003,6 +2017,205 @@ function MacbookScrollDemo() {
   );
 }
 
+function WebcamPixelGridDemo() {
+  return (
+    <Frame label="Webcam em grid de pixels 3D — pede permissão de câmera ao montar" noPad>
+      <div className="h-80 w-full overflow-hidden rounded-(--radius-lg) bg-graphite">
+        <WebcamPixelGrid gridCols={48} gridRows={36} />
+      </div>
+    </Frame>
+  );
+}
+
+function ImagesBadgeDemo() {
+  const images = ["https://i.pravatar.cc/80?img=1", "https://i.pravatar.cc/80?img=2", "https://i.pravatar.cc/80?img=3"];
+  return (
+    <Frame label="Selo com pasta de avatares — passe o mouse pra abrir">
+      <ImagesBadge images={images} text="+230 pessoas usando agora" />
+    </Frame>
+  );
+}
+
+function StarsBackgroundDemo() {
+  return (
+    <Frame label="Campo de estrelas cintilantes em canvas" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+        <StarsBackground />
+      </div>
+    </Frame>
+  );
+}
+
+function ShootingStarsDemo() {
+  return (
+    <Frame label="Meteoro cruzando a tela em intervalos aleatórios (container-relative)" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+        <StarsBackground />
+        <ShootingStars />
+      </div>
+    </Frame>
+  );
+}
+
+function KeyboardDemo() {
+  return (
+    <Frame label="Teclado virtual — clique ou digite no teclado físico" align="start" noPad>
+      <div className="w-full overflow-x-auto p-(--spacing-lg)">
+        <Keyboard />
+      </div>
+    </Frame>
+  );
+}
+
+function TerminalTypewriterDemo() {
+  return (
+    <Frame label="Terminal digitando comandos reais — entra em cena ao aparecer na viewport">
+      <div className="w-full max-w-2xl">
+        <TerminalTypewriter
+          commands={["npx kikitocn add button", "npm run build"]}
+          outputs={{
+            0: ["✓ button.tsx instalado em src/components/ui/cn/button"],
+            1: ["✓ Build concluído em 4.2s"],
+          }}
+        />
+      </div>
+    </Frame>
+  );
+}
+
+function CardHoverEffectDemo() {
+  const items = [
+    { title: "Componentes", description: "Mais de 250 blocos prontos pro Kikito CN.", link: "#componentes" },
+    { title: "Tokens", description: "Cor, tipografia, radius, spacing, motion e bordas.", link: "#tokens" },
+    { title: "Showcase", description: "Cada componente com demo ao vivo e props documentadas.", link: "#showcase" },
+  ];
+  return (
+    <Frame label="Grid de links com destaque que morfa entre os cards no hover">
+      <CardHoverEffect items={items} />
+    </Frame>
+  );
+}
+
+function FocusCardsDemo() {
+  const cards = [
+    { title: "Praia", src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" },
+    { title: "Montanha", src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" },
+    { title: "Floresta", src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" },
+    { title: "Deserto", src: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600" },
+  ];
+  return (
+    <Frame label="Grid de imagens que escurece as demais no hover">
+      <FocusCards cards={cards} />
+    </Frame>
+  );
+}
+
+function MultiStepLoaderDemo() {
+  const [loading, setLoading] = useState(false);
+  const loadingStates = [
+    { text: "Validando dados" },
+    { text: "Enviando pro servidor" },
+    { text: "Processando pagamento" },
+    { text: "Confirmado!" },
+  ];
+  return (
+    <Frame label="Overlay de tela cheia com etapas sequenciais">
+      <div className="flex flex-col items-center gap-(--spacing-lg)">
+        <Button onClick={() => setLoading(true)} intent="primary">
+          Simular carregamento
+        </Button>
+        <MultiStepLoader loadingStates={loadingStates} loading={loading} duration={1200} loop={false} />
+        {loading && (
+          <Button onClick={() => setLoading(false)} variant="ghost" intent="neutral" size="sm">
+            Fechar
+          </Button>
+        )}
+      </div>
+    </Frame>
+  );
+}
+
+function AnimatedTooltipDemo() {
+  const items = [
+    { id: 1, name: "Kiko", designation: "Design", image: "https://i.pravatar.cc/150?img=11" },
+    { id: 2, name: "Marcos", designation: "Engenharia", image: "https://i.pravatar.cc/150?img=12" },
+    { id: 3, name: "Ana", designation: "Produto", image: "https://i.pravatar.cc/150?img=13" },
+    { id: 4, name: "Léo", designation: "QA", image: "https://i.pravatar.cc/150?img=14" },
+  ];
+  return (
+    <Frame label="Cluster de avatares — passe o mouse pra ver o tooltip com spring physics">
+      <div className="flex items-center justify-center">
+        <AnimatedTooltip items={items} />
+      </div>
+    </Frame>
+  );
+}
+
+function LinkPreviewDemo() {
+  return (
+    <Frame label="Link inline com preview de screenshot ao passar o mouse (api.microlink.io)">
+      <p className="text-body-paragraph text-foreground">
+        Confira o <LinkPreview url="https://ui.aceternity.com">Aceternity UI</LinkPreview>, biblioteca de origem desta
+        leva de componentes.
+      </p>
+    </Frame>
+  );
+}
+
+function FollowingPointerDemo() {
+  return (
+    <Frame label="Esconde o cursor real e desenha um ponteiro customizado com bolha de nome" noPad>
+      <FollowingPointer title="Kikito">
+        <div className="flex h-56 w-full items-center justify-center rounded-(--radius-lg) bg-graphite">
+          <p className="text-body-callout text-muted">Mova o mouse por aqui</p>
+        </div>
+      </FollowingPointer>
+    </Frame>
+  );
+}
+
+function PointerHighlightDemo() {
+  return (
+    <Frame label="Retângulo animado + ícone de ponteiro contornando o texto">
+      {/* div, não <p> -- PointerHighlight renderiza um <div> internamente (posicionamento
+          relative/absolute do retângulo animado), que não pode ficar dentro de <p> (erro de hidratação) */}
+      <div className="text-body-title text-foreground">
+        Construa interfaces com{" "}
+        <PointerHighlight>
+          <span className="px-1">componentes prontos</span>
+        </PointerHighlight>
+        .
+      </div>
+    </Frame>
+  );
+}
+
+function ExpandableCardListDemo() {
+  const items = [
+    {
+      title: "Design System",
+      description: "Kikito CN",
+      src: "https://images.unsplash.com/photo-1558655146-d09347e92766?w=600",
+      ctaText: "Ver",
+      ctaLink: "#",
+      content: "Mais de 250 componentes, todos com tokens semânticos próprios (patina/kinpaku) e 9 gates de auditoria.",
+    },
+    {
+      title: "Aceternity UI",
+      description: "Biblioteca de origem",
+      src: "https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=600",
+      ctaText: "Ver",
+      ctaLink: "#",
+      content: "Componentes visuais avançados adaptados pro vocabulário do design system nesta leva.",
+    },
+  ];
+  return (
+    <Frame label="Clique num item pra ver o morph pra card em tela cheia">
+      <ExpandableCardList items={items} />
+    </Frame>
+  );
+}
+
 function MagneticButtonDemo() {
   return (
     <Frame label="Magnetic Button — button follows cursor within radius">
@@ -3468,12 +3681,54 @@ function TimelineDemo() {
     { title: "Out for delivery", timestamp: "Expected 3 PM", status: "pending" as const },
     { title: "Delivered", timestamp: "Expected 3–5 PM", status: "pending" as const },
   ];
+  const scrollProgressItems = [
+    {
+      title: "2024",
+      content: (
+        <p className="text-body-callout text-muted">
+          Lançamento do Kikito CN — primeiros 20 componentes publicados via `npx kikitocn add`.
+        </p>
+      ),
+    },
+    {
+      title: "2025",
+      content: (
+        <p className="text-body-callout text-muted">
+          Migração pra tokens semânticos próprios (patina/kinpaku) e auditoria dos 9 gates.
+        </p>
+      ),
+    },
+    {
+      title: "2026",
+      content: (
+        <p className="text-body-callout text-muted">
+          Adaptação da biblioteca Aceternity UI pro vocabulário do design system.
+        </p>
+      ),
+    },
+  ];
   return (
-    <Frame label="Timeline — vertical event list with status icons and connectors">
-      <div className="w-full max-w-sm">
-        <Timeline items={items} />
-      </div>
-    </Frame>
+    <div className="flex flex-col">
+      <ShowcaseSection title="Default — vertical event list">
+        <Frame label="Timeline — status icons and connectors">
+          <div className="w-full max-w-sm">
+            <Timeline items={items} />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title='variant="scroll-progress" — linha desenhada em tempo real (adaptado da Aceternity UI)'>
+        <Frame label="role a página pra ver a linha se desenhar" align="start">
+          <div className="w-full">
+            <Timeline
+              variant="scroll-progress"
+              items={scrollProgressItems}
+              heading="Nossa jornada"
+              description="Uma linha do tempo que se desenha conforme você rola."
+            />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
   );
 }
 
@@ -8024,6 +8279,24 @@ function SpinnerDemo() {
             <Spinner variant="orbital" size="xl" intent="neutral" />
           </div>
         </Frame>
+        <Frame label='variant="bounce-dots" / "slide-dots" — adaptado da Aceternity UI'>
+          <div className="flex items-end gap-10">
+            <Spinner variant="bounce-dots" size="lg" intent="primary" />
+            <Spinner variant="slide-dots" size="lg" intent="secondary" />
+          </div>
+        </Frame>
+        <Frame label='variant="morph-arrow" — seta se preenchendo em loop'>
+          <div className="flex items-end gap-6">
+            <Spinner variant="morph-arrow" size="lg" intent="primary" />
+            <Spinner variant="morph-arrow" size="xl" intent="neutral" />
+          </div>
+        </Frame>
+        <Frame label='variant="shimmer-text" / "pulse-text" — o texto É o indicador'>
+          <div className="flex flex-col items-center gap-6">
+            <Spinner variant="shimmer-text" size="lg" text="Carregando..." />
+            <Spinner variant="pulse-text" size="lg" text="Carregando..." />
+          </div>
+        </Frame>
       </ShowcaseSection>
     </div>
   );
@@ -8663,6 +8936,9 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/dark-gradient-background": DarkGradientBackgroundDemo,
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,
+  "backgrounds/stars-background": StarsBackgroundDemo,
+  "backgrounds/shooting-stars": ShootingStarsDemo,
+  "backgrounds/webcam-pixel-grid": WebcamPixelGridDemo,
   "charts/chart": ChartDemo,
   "display/text-effect": TextEffectDemo,
   "tokens/colors": ColorsTokens,
@@ -8705,6 +8981,14 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/gradient-border": GradientBorderDemo,
   "display/glass-card": GlassCardDemo,
   "display/macbook-scroll": MacbookScrollDemo,
+  "display/images-badge": ImagesBadgeDemo,
+  "display/keyboard": KeyboardDemo,
+  "display/terminal-typewriter": TerminalTypewriterDemo,
+  "display/card-hover-effect": CardHoverEffectDemo,
+  "display/focus-cards": FocusCardsDemo,
+  "display/animated-tooltip": AnimatedTooltipDemo,
+  "display/following-pointer": FollowingPointerDemo,
+  "display/pointer-highlight": PointerHighlightDemo,
   "display/shortcut-key": ShortcutKeyDemo,
   "display/kbd": KbdDemo,
   "charts/sparkline": SparklineDemo,
@@ -8734,6 +9018,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "feedback/progress-ring": ProgressRingDemo,
   "feedback/log-viewer": LogViewerDemo,
   "feedback/magnetic-button": MagneticButtonDemo,
+  "feedback/multi-step-loader": MultiStepLoaderDemo,
   "feedback/confetti-button": ConfettiButtonDemo,
   "overlays/command": CommandDemo,
   "overlays/context-menu": ContextMenuDemo,
@@ -8824,6 +9109,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "feedback/spinner": SpinnerDemo,
   "feedback/skeleton": SkeletonDemo,
   "overlays/modal": ModalDemo,
+  "overlays/link-preview": LinkPreviewDemo,
+  "overlays/expandable-card": ExpandableCardListDemo,
   "layout/separator": SeparatorDemo,
   "inputs/slider": SliderDemo,
   "inputs/range-slider": RangeSliderDemo,

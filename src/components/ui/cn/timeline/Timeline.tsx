@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ import type {
   ScrollTimelineProps,
   TimelineProgressProps,
   ActivityFeedProps,
+  TimelineScrollProgressProps,
 } from "./timeline.types";
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -427,10 +429,99 @@ function ActivityFeedImpl({ items, compact = false, className, style }: Activity
 }
 
 /* ════════════════════════════════════════════════════════════════════════
+   SCROLL-PROGRESS family — adaptado da Aceternity UI (`Timeline`, ver
+   docs/component-import/aceternity/PLAN.md). Decision-0: NÃO é componente
+   novo — `variant="scroll"` já existia mas era mal nomeada (cards estáticos
+   alternados, sem `useScroll` de verdade); esta variante é o que o nome
+   "scroll" deveria significar: uma linha vertical que se desenha conforme o
+   usuário rola a página, via `useScroll`/`useTransform` de verdade.
+
+   Cores: `bg-white dark:bg-neutral-950` (fundo de página fixo) removido —
+   diferente do original (pensado como seção de página inteira), aqui é um
+   componente embutível, então não força bg própria (mesmo padrão de
+   `ScrollTimelineImpl`/`ActivityFeedImpl`, que também não tem bg própria).
+   `text-black dark:text-white` (heading) -> `text-foreground`.
+   `text-neutral-700 dark:text-neutral-300` (description) -> `text-muted`.
+   `text-neutral-500` (título de cada item) -> `text-muted`. Nó:
+   `bg-white dark:bg-black` (anel externo) -> `bg-canvas`; `bg-neutral-200
+   dark:bg-neutral-800 border-neutral-300 dark:border-neutral-700` (núcleo)
+   -> `bg-graphite border-rule`, mesmo par usado no node "pending" do
+   `DefaultTimeline`. Trilho: `via-neutral-200 dark:via-neutral-700` ->
+   `via-rule`. Linha animada (progresso de scroll): `from-purple-500
+   via-blue-500` -> `from-violet via-patina`, dupla de acentos de marca
+   (mesmo espírito do glitch cromático usado em `Spinner
+   variant="shimmer-text"`) em vez de cores livres.
+   ════════════════════════════════════════════════════════════════════════ */
+
+function ScrollProgressTimelineImpl({ items, heading, description, className, style }: TimelineScrollProgressProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    setHeight(el.getBoundingClientRect().height);
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) setHeight(entry.contentRect.height);
+    });
+    resizeObserver.observe(el);
+    return () => resizeObserver.unobserve(el);
+  }, [items.length]);
+
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start 10%", "end 50%"] });
+  const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
+  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+
+  return (
+    <div className={cn("w-full", className)} style={style} ref={containerRef}>
+      {(heading || description) && (
+        <div className="mx-auto max-w-7xl px-(--spacing-lg) pb-(--spacing-2xl)">
+          {heading && <h2 className="heading-04-bold mb-(--spacing-md) max-w-4xl text-foreground">{heading}</h2>}
+          {description && <p className="max-w-sm text-body-callout text-muted">{description}</p>}
+        </div>
+      )}
+
+      <div ref={listRef} className="relative mx-auto max-w-7xl pb-(--spacing-2xl)">
+        {items.map((item, index) => (
+          <div key={index} className="flex justify-start gap-(--spacing-xl) pt-(--spacing-xl) md:pt-40">
+            <div className="sticky top-40 z-40 flex max-w-xs shrink-0 flex-col items-center self-start md:w-full md:max-w-sm md:flex-row">
+              <div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-canvas">
+                <div className="h-4 w-4 rounded-full border-(length:--border-width-hairline) border-rule bg-graphite p-(--spacing-sm)" />
+              </div>
+              <h3 className="hidden text-heading-04 font-bold text-muted md:block md:pl-20">{item.title}</h3>
+            </div>
+
+            <div className="relative w-full pr-(--spacing-lg) pl-20 md:pl-(--spacing-lg)">
+              <h3 className="mb-(--spacing-lg) block text-left text-heading-05 font-bold text-muted md:hidden">
+                {item.title}
+              </h3>
+              {item.content}
+            </div>
+          </div>
+        ))}
+
+        <div
+          style={{ height: `${height}px` }}
+          className="absolute top-0 left-8 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-rule to-transparent to-[99%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
+        >
+          <motion.div
+            style={{ height: heightTransform, opacity: opacityTransform }}
+            className="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t from-violet from-[0%] via-patina via-[10%] to-transparent"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════════════════════════════
    Timeline — Super component.
    `variant` dispatches the family:
      'default' | 'compact' | 'reverse'  → classic vertical timeline
-     'scroll'                            → absorbed ScrollTimeline
+     'scroll'                            → absorbed ScrollTimeline (cards estáticos alternados)
+     'scroll-progress'                   → linha desenhada em tempo real via useScroll (Aceternity)
      'progress'                          → absorbed TimelineProgress
      'activity'                          → absorbed ActivityFeed
    ════════════════════════════════════════════════════════════════════════ */
@@ -438,6 +529,8 @@ export function Timeline(props: TimelineProps) {
   switch (props.variant) {
     case "scroll":
       return <ScrollTimelineImpl {...props} />;
+    case "scroll-progress":
+      return <ScrollProgressTimelineImpl {...props} />;
     case "progress":
       return <TimelineProgressImpl {...props} />;
     case "activity":

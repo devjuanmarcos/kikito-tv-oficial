@@ -1,0 +1,41 @@
+{
+  "name": "following-pointer",
+  "version": "1.1.0",
+  "title": "Following Pointer",
+  "type": "registry:component",
+  "description": "Custom cursor with name bubble following the mouse.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/following-pointer",
+  "files": [
+    {
+      "path": "components/ui/cn/following-pointer/following-pointer.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/following-pointer/following-pointer.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface FollowingPointerProps {\n  children: React.ReactNode;\n  className?: string;\n  /** Texto/elemento exibido na bolha ao lado do cursor. @default \"Kikito\" */\n  title?: React.ReactNode;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/following-pointer/FollowingPointer.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/following-pointer/FollowingPointer.tsx",
+      "content": "\"use client\";\n/**\n * FollowingPointer — envolve `children` numa área que esconde o cursor real\n * e desenha um cursor customizado (seta + bolha de nome) seguindo o mouse.\n * Adaptado da Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo — mecanismo próprio (`cursor:none` + ponteiro\n * substituto via `motion.div` posicionado por `MotionValue`), nenhum\n * componente CN existente faz isso.\n *\n * Cores: array de hex livres (`#0ea5e9`, `#737373`, ...) -> pares\n * `{ bg, fg }` usando `var(--ks-*)` (accent tokens da marca: patina,\n * kinpaku, violet, rose, danger, success, info). `style=` é necessário\n * aqui porque a cor é sorteada em runtime por instância de ponteiro —\n * Tailwind não gera classe pra valor dinâmico, então usa a variável CSS\n * diretamente (mesmo padrão de exceção documentada em outros componentes\n * desta leva). `bg-neutral-200 text-white` da bolha -> par `bg`/`fg`\n * sorteado, garante contraste correto pra qualquer cor escolhida (os `-fg`\n * de cada accent já são calibrados pra AA sobre o respectivo `bg`).\n */\nimport { AnimatePresence, motion, type MotionValue, useMotionValue } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { FollowingPointerProps } from \"./following-pointer.types\";\n\nconst POINTER_COLORS: { bg: string; fg: string }[] = [\n  { bg: \"var(--ks-patina)\", fg: \"var(--ks-patina-fg)\" },\n  { bg: \"var(--ks-kinpaku)\", fg: \"var(--ks-kinpaku-fg)\" },\n  { bg: \"var(--ks-violet)\", fg: \"var(--ks-violet-fg)\" },\n  { bg: \"var(--ks-rose)\", fg: \"var(--ks-rose-fg)\" },\n  { bg: \"var(--ks-danger)\", fg: \"var(--ks-danger-fg)\" },\n  { bg: \"var(--ks-success)\", fg: \"var(--ks-success-fg)\" },\n  { bg: \"var(--ks-info)\", fg: \"var(--ks-info-fg)\" },\n];\n\nexport function FollowingPointer({ children, className, title = \"Kikito\" }: FollowingPointerProps) {\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const ref = useRef<HTMLDivElement>(null);\n  const rectRef = useRef<DOMRect | null>(null);\n  const [isInside, setIsInside] = useState(false);\n\n  useEffect(() => {\n    if (ref.current) rectRef.current = ref.current.getBoundingClientRect();\n  }, []);\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    const rect = rectRef.current;\n    if (!rect) return;\n    x.set(e.clientX - rect.left + window.scrollX);\n    y.set(e.clientY - rect.top + window.scrollY);\n  }\n\n  return (\n    <div\n      onMouseEnter={() => setIsInside(true)}\n      onMouseLeave={() => setIsInside(false)}\n      onMouseMove={handleMouseMove}\n      style={{ cursor: \"none\" }}\n      ref={ref}\n      className={cn(\"relative\", className)}\n    >\n      <AnimatePresence>{isInside && <FollowPointer x={x} y={y} title={title} />}</AnimatePresence>\n      {children}\n    </div>\n  );\n}\n\nfunction FollowPointer({ x, y, title }: { x: MotionValue<number>; y: MotionValue<number>; title: React.ReactNode }) {\n  const [color] = useState(() => POINTER_COLORS[Math.floor(Math.random() * POINTER_COLORS.length)]);\n\n  return (\n    <motion.div\n      className=\"pointer-events-none absolute z-50 h-4 w-4 rounded-full\"\n      style={{ top: y, left: x }}\n      initial={{ scale: 1, opacity: 1 }}\n      animate={{ scale: 1, opacity: 1 }}\n      exit={{ scale: 0, opacity: 0 }}\n    >\n      <svg\n        style={{ stroke: color.bg, fill: color.bg }}\n        strokeWidth=\"1\"\n        viewBox=\"0 0 16 16\"\n        className=\"h-6 w-6 -translate-x-[12px] -translate-y-[10px] -rotate-[70deg]\"\n        height=\"1em\"\n        width=\"1em\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n      >\n        <path d=\"M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z\" />\n      </svg>\n      <motion.div\n        style={{ backgroundColor: color.bg, color: color.fg }}\n        initial={{ scale: 0.5, opacity: 0 }}\n        animate={{ scale: 1, opacity: 1 }}\n        exit={{ scale: 0.5, opacity: 0 }}\n        className=\"min-w-max rounded-(--radius-pill) px-(--spacing-sm) py-(--spacing-2xs) text-body-caption whitespace-nowrap\"\n      >\n        {title}\n      </motion.div>\n    </motion.div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/following-pointer/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/following-pointer/index.ts",
+      "content": "export { FollowingPointer } from \"./FollowingPointer\";\nexport type { FollowingPointerProps } from \"./following-pointer.types\";\n"
+    }
+  ]
+}

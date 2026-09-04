@@ -1,0 +1,39 @@
+{
+  "name": "stars-background",
+  "version": "1.1.0",
+  "title": "Stars Background",
+  "type": "registry:component",
+  "description": "Twinkling star field background on canvas.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/stars-background",
+  "files": [
+    {
+      "path": "components/ui/cn/stars-background/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/stars-background/index.ts",
+      "content": "export { StarsBackground } from \"./StarsBackground\";\nexport type { StarsBackgroundProps } from \"./stars-background.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/stars-background/stars-background.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/stars-background/stars-background.types.ts",
+      "content": "export interface StarsBackgroundProps {\n  starDensity?: number;\n  allStarsTwinkle?: boolean;\n  twinkleProbability?: number;\n  minTwinkleSpeed?: number;\n  maxTwinkleSpeed?: number;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/stars-background/StarsBackground.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/stars-background/StarsBackground.tsx",
+      "content": "\"use client\";\n/**\n * StarsBackground — campo de estrelas piscando em canvas 2D, `absolute\n * inset-0` sobre o container do pai. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"backgrounds\" (junto de `dark-gradient-background`/`warp-background`/\n * `balloon-background`/`shooting-stars` — costuma compor com este último\n * pra um céu noturno completo).\n *\n * Cor das estrelas (`rgba(255,255,255,...)`) mantida literal — canvas 2D\n * `fillStyle` não aceita CSS var, mesma exceção já documentada em\n * `ParticleField`/`BalloonBackground`. Já usava `getBoundingClientRect()`\n * do próprio canvas (container-relative) na origem — sem o bug de\n * \"só funciona em tela cheia\" que outros efeitos desta leva tinham.\n */\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { StarsBackgroundProps } from \"./stars-background.types\";\n\ninterface Star {\n  x: number;\n  y: number;\n  radius: number;\n  opacity: number;\n  twinkleSpeed: number | null;\n}\n\nexport function StarsBackground({\n  starDensity = 0.00015,\n  allStarsTwinkle = true,\n  twinkleProbability = 0.7,\n  minTwinkleSpeed = 0.5,\n  maxTwinkleSpeed = 1,\n  className,\n}: StarsBackgroundProps) {\n  const [stars, setStars] = useState<Star[]>([]);\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  const generateStars = useCallback(\n    (width: number, height: number): Star[] => {\n      const numStars = Math.floor(width * height * starDensity);\n      return Array.from({ length: numStars }, () => {\n        const shouldTwinkle = allStarsTwinkle || Math.random() < twinkleProbability;\n        return {\n          x: Math.random() * width,\n          y: Math.random() * height,\n          radius: Math.random() * 0.05 + 0.5,\n          opacity: Math.random() * 0.5 + 0.5,\n          twinkleSpeed: shouldTwinkle ? minTwinkleSpeed + Math.random() * (maxTwinkleSpeed - minTwinkleSpeed) : null,\n        };\n      });\n    },\n    [starDensity, allStarsTwinkle, twinkleProbability, minTwinkleSpeed, maxTwinkleSpeed]\n  );\n\n  useEffect(() => {\n    const updateStars = () => {\n      const canvas = canvasRef.current;\n      if (!canvas) return;\n      const { width, height } = canvas.getBoundingClientRect();\n      canvas.width = width;\n      canvas.height = height;\n      setStars(generateStars(width, height));\n    };\n\n    updateStars();\n    const ro = new ResizeObserver(updateStars);\n    if (canvasRef.current) ro.observe(canvasRef.current);\n    return () => ro.disconnect();\n  }, [generateStars]);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const ctx = canvas?.getContext(\"2d\");\n    if (!canvas || !ctx) return;\n\n    let raf: number;\n    const render = () => {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n      for (const star of stars) {\n        ctx.beginPath();\n        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);\n        ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;\n        ctx.fill();\n        if (star.twinkleSpeed !== null) {\n          star.opacity = 0.5 + Math.abs(Math.sin(Date.now() * 0.001 / star.twinkleSpeed) * 0.5);\n        }\n      }\n      raf = requestAnimationFrame(render);\n    };\n    render();\n    return () => cancelAnimationFrame(raf);\n  }, [stars]);\n\n  return <canvas ref={canvasRef} className={cn(\"absolute inset-0 h-full w-full\", className)} />;\n}\n"
+    }
+  ]
+}

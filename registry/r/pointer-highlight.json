@@ -1,0 +1,41 @@
+{
+  "name": "pointer-highlight",
+  "version": "1.1.0",
+  "title": "Pointer Highlight",
+  "type": "registry:component",
+  "description": "Animated rectangle outline for text emphasis.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/pointer-highlight",
+  "files": [
+    {
+      "path": "components/ui/cn/pointer-highlight/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/pointer-highlight/index.ts",
+      "content": "export { PointerHighlight } from \"./PointerHighlight\";\nexport type { PointerHighlightProps } from \"./pointer-highlight.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/pointer-highlight/pointer-highlight.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/pointer-highlight/pointer-highlight.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface PointerHighlightProps {\n  children: React.ReactNode;\n  /** className do retângulo animado que envolve `children`. */\n  rectangleClassName?: string;\n  /** className do ícone de ponteiro no canto do retângulo. */\n  pointerClassName?: string;\n  /** className do container relativo externo. */\n  containerClassName?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/pointer-highlight/PointerHighlight.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/pointer-highlight/PointerHighlight.tsx",
+      "content": "\"use client\";\n/**\n * PointerHighlight — envolve `children` (tipicamente uma palavra/trecho de\n * texto) e desenha um retângulo animado (`whileInView`) contornando-o, com\n * um ícone de ponteiro deslizando até o canto inferior direito. Adaptado da\n * Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`). Componente\n * novo — nenhum componente CN existente faz callout/ênfase de texto por\n * traço animado; grupo \"display\".\n *\n * Cores: `border-neutral-800 dark:border-neutral-200` -> `border-rule`\n * (regra do projeto é sempre `border-rule` pra cor de borda, sem exceção).\n * `text-blue-500` (ponteiro) -> `text-patina`, mesmo papel de acento de\n * marca usado como default noutros componentes desta leva.\n */\nimport { motion } from \"motion/react\";\nimport type React from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { PointerHighlightProps } from \"./pointer-highlight.types\";\n\nexport function PointerHighlight({ children, rectangleClassName, pointerClassName, containerClassName }: PointerHighlightProps) {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });\n\n  useEffect(() => {\n    const el = containerRef.current;\n    if (!el) return;\n    const { width, height } = el.getBoundingClientRect();\n    setDimensions({ width, height });\n\n    const resizeObserver = new ResizeObserver((entries) => {\n      for (const entry of entries) {\n        const { width: w, height: h } = entry.contentRect;\n        setDimensions({ width: w, height: h });\n      }\n    });\n    resizeObserver.observe(el);\n    return () => resizeObserver.unobserve(el);\n  }, []);\n\n  return (\n    <div className={cn(\"relative w-fit\", containerClassName)} ref={containerRef}>\n      {children}\n      {dimensions.width > 0 && dimensions.height > 0 && (\n        <motion.div\n          className=\"pointer-events-none absolute inset-0 z-0\"\n          initial={{ opacity: 0, scale: 0.95, originX: 0, originY: 0 }}\n          animate={{ opacity: 1, scale: 1 }}\n          transition={{ duration: 0.5, ease: \"easeOut\" }}\n        >\n          <motion.div\n            className={cn(\"absolute inset-0 border-(length:--border-width-hairline) border-rule\", rectangleClassName)}\n            initial={{ width: 0, height: 0 }}\n            whileInView={{ width: dimensions.width, height: dimensions.height }}\n            transition={{ duration: 1, ease: \"easeInOut\" }}\n          />\n          <motion.div\n            className=\"pointer-events-none absolute\"\n            initial={{ opacity: 0 }}\n            whileInView={{ opacity: 1, x: dimensions.width + 4, y: dimensions.height + 4 }}\n            style={{ rotate: -90 }}\n            transition={{ opacity: { duration: 0.1, ease: \"easeInOut\" }, duration: 1, ease: \"easeInOut\" }}\n          >\n            <PointerIcon className={cn(\"h-5 w-5 text-patina\", pointerClassName)} />\n          </motion.div>\n        </motion.div>\n      )}\n    </div>\n  );\n}\n\nfunction PointerIcon(props: React.SVGProps<SVGSVGElement>) {\n  return (\n    <svg stroke=\"currentColor\" fill=\"currentColor\" strokeWidth=\"1\" strokeLinecap=\"round\" strokeLinejoin=\"round\" viewBox=\"0 0 16 16\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <path d=\"M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z\" />\n    </svg>\n  );\n}\n"
+    }
+  ]
+}
