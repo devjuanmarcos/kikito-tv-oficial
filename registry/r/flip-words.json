@@ -1,0 +1,41 @@
+{
+  "name": "flip-words",
+  "version": "1.1.0",
+  "title": "Flip Words",
+  "type": "registry:component",
+  "description": "Cycles a word list with spring entry and per-letter blur-in.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/flip-words",
+  "files": [
+    {
+      "path": "components/ui/cn/flip-words/flip-words.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/flip-words/flip-words.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface FlipWordsProps {\n  /** Palavras que se alternam. */\n  words: string[];\n  /** ms que cada palavra permanece antes de trocar. @default 3000 */\n  duration?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/flip-words/FlipWords.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/flip-words/FlipWords.tsx",
+      "content": "\"use client\";\n/**\n * FlipWords — cicla por uma lista de palavras com entrada em mola +\n * blur-in por letra e saída em blur/scale/deslocamento. Adaptado da\n * Aceternity UI, origem `flip-words` (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\"; também exposto como `effect=\"flip\"` no Super `TextEffect`.\n *\n * Decisão 0: `morphing-text` já cicla palavras, mas com cross-fade simples\n * — `flip-words` tem coreografia por letra e física de mola distintas.\n * Vira renderer próprio (mesmo padrão de `wave`/`shine` no Super), sem\n * mexer no `morphing-text` existente.\n *\n * Adaptações:\n * - `text-neutral-900 dark:text-neutral-100` → `text-foreground`.\n * - `px-2` cravado → removido (espaçamento fica com o consumidor).\n * - `style` passthrough adicionado.\n *\n * Nota: a raiz é um `motion.div` (igual à origem — o `exit` usa\n * `position:absolute`). Ao compor inline com texto, envolva num `<div>`/\n * `<span>`, nunca num `<p>` (gera hydration error de `<div>` em `<p>`).\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useCallback, useEffect, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { FlipWordsProps } from \"./flip-words.types\";\n\nexport function FlipWords({ words, duration = 3000, className, style }: FlipWordsProps) {\n  const [currentWord, setCurrentWord] = useState(words[0]);\n  const [isAnimating, setIsAnimating] = useState(false);\n\n  const startAnimation = useCallback(() => {\n    const next = words[words.indexOf(currentWord) + 1] ?? words[0];\n    setCurrentWord(next);\n    setIsAnimating(true);\n  }, [currentWord, words]);\n\n  useEffect(() => {\n    if (isAnimating) return;\n    const id = setTimeout(startAnimation, duration);\n    return () => clearTimeout(id);\n  }, [isAnimating, duration, startAnimation]);\n\n  return (\n    <AnimatePresence onExitComplete={() => setIsAnimating(false)}>\n      <motion.div\n        key={currentWord}\n        initial={{ opacity: 0, y: 10 }}\n        animate={{ opacity: 1, y: 0 }}\n        transition={{ type: \"spring\", stiffness: 100, damping: 10 }}\n        exit={{ opacity: 0, y: -40, x: 40, filter: \"blur(8px)\", scale: 2, position: \"absolute\" }}\n        className={cn(\"relative z-10 inline-block text-left text-foreground\", className)}\n        style={style}\n      >\n        {currentWord.split(\" \").map((word, wordIndex) => (\n          <motion.span\n            key={word + wordIndex}\n            initial={{ opacity: 0, y: 10, filter: \"blur(8px)\" }}\n            animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n            transition={{ delay: wordIndex * 0.3, duration: 0.3 }}\n            className=\"inline-block whitespace-nowrap\"\n          >\n            {word.split(\"\").map((letter, letterIndex) => (\n              <motion.span\n                key={word + letterIndex}\n                initial={{ opacity: 0, y: 10, filter: \"blur(8px)\" }}\n                animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n                transition={{ delay: wordIndex * 0.3 + letterIndex * 0.05, duration: 0.2 }}\n                className=\"inline-block\"\n              >\n                {letter}\n              </motion.span>\n            ))}\n            <span className=\"inline-block\">&nbsp;</span>\n          </motion.span>\n        ))}\n      </motion.div>\n    </AnimatePresence>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/flip-words/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/flip-words/index.ts",
+      "content": "export { FlipWords } from \"./FlipWords\";\nexport type { FlipWordsProps } from \"./flip-words.types\";\n"
+    }
+  ]
+}

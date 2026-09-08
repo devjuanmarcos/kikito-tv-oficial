@@ -71,6 +71,7 @@ import { CodeBlock } from "@/components/ui/cn/code-block";
 import { CodeDiff } from "@/components/ui/cn/code-diff/CodeDiff";
 import { Collapsible } from "@/components/ui/cn/collapsible/Collapsible";
 import { ColorPicker } from "@/components/ui/cn/color-picker/ColorPicker";
+import { ColourfulText } from "@/components/ui/cn/colourful-text";
 import { Combobox } from "@/components/ui/cn/combobox/Combobox";
 import { Command } from "@/components/ui/cn/command/Command";
 import { CommandBar } from "@/components/ui/cn/command-bar/CommandBar";
@@ -97,6 +98,7 @@ import { Draggable } from "@/components/ui/cn/draggable/Draggable";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
+import { EncryptedText } from "@/components/ui/cn/encrypted-text";
 import { EventCalendar } from "@/components/ui/cn/event-calendar/EventCalendar";
 import { ExpandableCardList } from "@/components/ui/cn/expandable-card";
 import { Fab } from "@/components/ui/cn/fab/Fab";
@@ -105,6 +107,7 @@ import { FeedbackWidget } from "@/components/ui/cn/feedback-widget/FeedbackWidge
 import { FileUpload } from "@/components/ui/cn/file-upload/FileUpload";
 import { FilterBar } from "@/components/ui/cn/filter-bar/FilterBar";
 import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
+import { FlipWords } from "@/components/ui/cn/flip-words";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
@@ -154,6 +157,7 @@ import { Kbd, KbdSequence } from "@/components/ui/cn/kbd";
 import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
+import { LayoutTextFlip } from "@/components/ui/cn/layout-text-flip";
 import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LinkPreview } from "@/components/ui/cn/link-preview";
@@ -273,6 +277,7 @@ import { Spinner } from "@/components/ui/cn/spinner/Spinner";
 import { SplitButton } from "@/components/ui/cn/split-button/SplitButton";
 import { Spotlight } from "@/components/ui/cn/spotlight/Spotlight";
 import { SpotlightSearch } from "@/components/ui/cn/spotlight-search/SpotlightSearch";
+import { SquigglyText } from "@/components/ui/cn/squiggly-text";
 import { SquishPricingCard } from "@/components/ui/cn/squish-pricing-card/SquishPricingCard";
 import { StarsBackground } from "@/components/ui/cn/stars-background";
 import { Stat } from "@/components/ui/cn/stat/Stat";
@@ -296,7 +301,10 @@ import { TerminalTypewriter } from "@/components/ui/cn/terminal-typewriter";
 import { TextEditor } from "@/components/ui/cn/text-editor/TextEditor";
 import type { TextEffectType } from "@/components/ui/cn/text-effect/text-effect.types";
 import { TextEffect } from "@/components/ui/cn/text-effect/TextEffect";
+import { TextGenerate } from "@/components/ui/cn/text-generate";
 import { TextGradient } from "@/components/ui/cn/text-gradient/TextGradient";
+import { TextHoverEffect } from "@/components/ui/cn/text-hover-effect";
+import { TextRevealCard, TextRevealCardDescription, TextRevealCardTitle } from "@/components/ui/cn/text-reveal-card";
 import { TextShine } from "@/components/ui/cn/text-shine/TextShine";
 import { TextWave } from "@/components/ui/cn/text-wave/TextWave";
 import { Textarea } from "@/components/ui/cn/textarea/Textarea";
@@ -3405,6 +3413,88 @@ function TextWaveDemo() {
           Faster wave
         </TextWave>
       </div>
+    </Frame>
+  );
+}
+
+function TextGenerateDemo() {
+  return (
+    <Frame label="Text Generate — word-by-word fade + deblur on mount">
+      <TextGenerate
+        words="Componentes prontos, adaptados aos tokens da Kikito CN."
+        className="max-w-md text-center text-heading-05 text-foreground"
+      />
+    </Frame>
+  );
+}
+
+function FlipWordsDemo() {
+  return (
+    <Frame label="Flip Words — spring entry, per-letter blur-in">
+      <div className="flex items-center gap-2 text-heading-04 font-bold text-foreground">
+        <span>Construa interfaces</span>
+        <FlipWords words={["rápidas", "acessíveis", "consistentes", "bonitas"]} className="text-patina" />
+      </div>
+    </Frame>
+  );
+}
+
+function ColourfulTextDemo() {
+  return (
+    <Frame label="Colourful Text — per-character colour cycling with jitter">
+      <span className="text-heading-03 font-extrabold">
+        <ColourfulText text="Kikito CN" />
+      </span>
+    </Frame>
+  );
+}
+
+function TextHoverEffectDemo() {
+  return (
+    <Frame label="Text Hover Effect — passe o mouse pra revelar o gradiente sob a máscara">
+      <div className="h-40 w-full max-w-md">
+        <TextHoverEffect text="KIKITO" />
+      </div>
+    </Frame>
+  );
+}
+
+function EncryptedTextDemo() {
+  return (
+    <Frame label="Encrypted Text — decodifica ao entrar na viewport">
+      <span className="font-mono text-heading-05 text-foreground">
+        <EncryptedText text="acesso concedido" />
+      </span>
+    </Frame>
+  );
+}
+
+function SquigglyTextDemo() {
+  return (
+    <Frame label="Squiggly Text — wobble por filtro SVG feTurbulence">
+      <SquigglyText className="text-heading-02 font-extrabold text-foreground">Kikito</SquigglyText>
+    </Frame>
+  );
+}
+
+function LayoutTextFlipDemo() {
+  return (
+    <Frame label="Layout Text Flip — modo label e modo container">
+      <div className="flex flex-col items-center gap-6">
+        <LayoutTextFlip text="Kikito CN é" words={["rápido", "acessível", "consistente", "bonito"]} />
+        <LayoutTextFlip variant="container" words={["better", "modern", "beautiful", "awesome"]} />
+      </div>
+    </Frame>
+  );
+}
+
+function TextRevealCardDemo() {
+  return (
+    <Frame label="Text Reveal Card — passe o mouse pra varrer o texto escondido">
+      <TextRevealCard text="Você conhece o efeito" revealText="Agora você viu ✦">
+        <TextRevealCardTitle>Passe o mouse sobre o card</TextRevealCardTitle>
+        <TextRevealCardDescription>O texto de baixo aparece conforme o cursor varre.</TextRevealCardDescription>
+      </TextRevealCard>
     </Frame>
   );
 }
@@ -9222,6 +9312,14 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/text-gradient": TextGradientDemo,
   "display/text-shine": TextShineDemo,
   "display/text-wave": TextWaveDemo,
+  "display/text-generate": TextGenerateDemo,
+  "display/flip-words": FlipWordsDemo,
+  "display/colourful-text": ColourfulTextDemo,
+  "display/text-hover-effect": TextHoverEffectDemo,
+  "display/encrypted-text": EncryptedTextDemo,
+  "display/squiggly-text": SquigglyTextDemo,
+  "display/layout-text-flip": LayoutTextFlipDemo,
+  "display/text-reveal-card": TextRevealCardDemo,
   "display/video-card": VideoCardDemo,
   "display/grid-pattern": GridPatternDemo,
   "display/spotlight": SpotlightDemo,

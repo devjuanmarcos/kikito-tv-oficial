@@ -1,0 +1,41 @@
+{
+  "name": "layout-text-flip",
+  "version": "1.1.0",
+  "title": "Layout Text Flip",
+  "type": "registry:component",
+  "description": "A word swapping inside a layout-animated box (label or container mode).",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/layout-text-flip",
+  "files": [
+    {
+      "path": "components/ui/cn/layout-text-flip/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/layout-text-flip/index.ts",
+      "content": "export { LayoutTextFlip } from \"./LayoutTextFlip\";\nexport type { LayoutTextFlipProps } from \"./layout-text-flip.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/layout-text-flip/layout-text-flip.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/layout-text-flip/layout-text-flip.types.ts",
+      "content": "export interface LayoutTextFlipProps {\n  /**\n   * Modo do efeito:\n   * - `\"label\"` (default): um prefixo estático + uma palavra em caixa que\n   *   troca com animação de layout (origem `layout-text-flip`).\n   * - `\"container\"`: só a caixa, que cresce/encolhe a largura pra caber na\n   *   palavra atual enquanto elas trocam (origem `container-text-flip`).\n   * @default \"label\"\n   */\n  variant?: \"label\" | \"container\";\n  /** Prefixo estático antes da caixa. Só usado em `variant=\"label\"`. */\n  text?: string;\n  /** Palavras que se alternam dentro da caixa. */\n  words: string[];\n  /** ms entre trocas de palavra. @default 3000 */\n  duration?: number;\n  /** Classe no wrapper. */\n  className?: string;\n  /** Classe na palavra/caixa. */\n  textClassName?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/layout-text-flip/LayoutTextFlip.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/layout-text-flip/LayoutTextFlip.tsx",
+      "content": "\"use client\";\n/**\n * LayoutTextFlip — palavra que troca dentro de uma caixa, com animação de\n * layout (a caixa acompanha o tamanho da palavra). Adaptado da Aceternity\n * UI (ver `docs/component-import/aceternity/PLAN.md`). Componente novo,\n * grupo \"display\".\n *\n * Decisão 0: absorve DUAS origens próximas numa `variant`:\n * - `variant=\"label\"` (default) = origem `layout-text-flip`: prefixo\n *   estático (`text`) + caixa com `AnimatePresence mode=\"popLayout\"`.\n * - `variant=\"container\"` = origem `container-text-flip`: sem prefixo, a\n *   caixa anima `width` medindo a palavra atual (`scrollWidth`).\n * As duas compartilham \"palavra em caixa animada por layout\" — viram a\n * mesma entrada de catálogo em vez de dois componentes quase iguais.\n *\n * Adaptações:\n * - `layoutId=\"subtext\"` fixo (colidia entre instâncias) → `useId()`, e o\n *   componente se embrulha em `<LayoutGroup>` próprio (a origem dependia\n *   do consumidor prover um) — agora é self-contained.\n * - Cores skeuo (`bg-white dark:bg-neutral-900`, `ring-black/10`,\n *   `shadow-black/10`, `text-black dark:text-white`) → `bg-raised`,\n *   `border border-rule`, `text-foreground` (tokens reativos; o bloco\n *   `dark:` inteiro some).\n * - `text-2xl md:text-4xl` → `text-heading-05 md:text-heading-03`.\n *   `rounded-md` → `rounded-(--radius-md)`. `px-4 py-2` →\n *   `px-(--spacing-lg) py-(--spacing-sm)`.\n * - `useEffect(…, [])` com `words.length` no corpo → deps corretas.\n */\nimport { AnimatePresence, LayoutGroup, motion } from \"motion/react\";\nimport { useEffect, useId, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { LayoutTextFlipProps } from \"./layout-text-flip.types\";\n\nconst BOX_CLASS =\n  \"relative inline-block w-fit overflow-hidden rounded-(--radius-md) border border-rule bg-raised px-(--spacing-lg) py-(--spacing-sm) text-heading-05 font-bold tracking-tight text-foreground shadow-sm md:text-heading-03\";\n\nexport function LayoutTextFlip({\n  variant = \"label\",\n  text = \"\",\n  words,\n  duration = 3000,\n  className,\n  textClassName,\n}: LayoutTextFlipProps) {\n  const uid = useId().replace(/[:]/g, \"\");\n  const [index, setIndex] = useState(0);\n\n  useEffect(() => {\n    if (words.length < 2) return;\n    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), duration);\n    return () => clearInterval(id);\n  }, [words.length, duration]);\n\n  if (variant === \"container\") {\n    // `layout` faz o motion animar a mudança de largura da caixa sozinho\n    // conforme a palavra troca — sem medir `scrollWidth` na mão (a medição\n    // manual lagava atrás da transição e cortava a palavra com o\n    // `overflow-hidden`).\n    return (\n      <motion.p\n        layout\n        layoutId={`ks-ltf-${uid}`}\n        transition={{ duration: 0.35, ease: \"easeInOut\" }}\n        className={cn(BOX_CLASS, \"text-center\", className)}\n      >\n        <AnimatePresence mode=\"popLayout\">\n          <motion.span\n            key={words[index]}\n            initial={{ y: -32, filter: \"blur(10px)\", opacity: 0 }}\n            animate={{ y: 0, filter: \"blur(0px)\", opacity: 1 }}\n            exit={{ y: 32, filter: \"blur(10px)\", opacity: 0 }}\n            transition={{ duration: 0.4 }}\n            className={cn(\"inline-block whitespace-nowrap\", textClassName)}\n          >\n            {words[index]}\n          </motion.span>\n        </AnimatePresence>\n      </motion.p>\n    );\n  }\n\n  return (\n    <LayoutGroup id={`ks-ltf-${uid}`}>\n      <motion.span layout className={cn(\"inline-flex flex-wrap items-center gap-x-2 gap-y-1\", className)}>\n        {text && (\n          <motion.span\n            layoutId=\"ks-ltf-prefix\"\n            className=\"text-heading-05 font-bold tracking-tight text-foreground md:text-heading-03\"\n          >\n            {text}\n          </motion.span>\n        )}\n        <motion.span layout className={cn(BOX_CLASS, textClassName)}>\n          <AnimatePresence mode=\"popLayout\">\n            <motion.span\n              key={words[index]}\n              initial={{ y: -40, filter: \"blur(10px)\" }}\n              animate={{ y: 0, filter: \"blur(0px)\" }}\n              exit={{ y: 50, filter: \"blur(10px)\", opacity: 0 }}\n              transition={{ duration: 0.5 }}\n              className=\"inline-block whitespace-nowrap\"\n            >\n              {words[index]}\n            </motion.span>\n          </AnimatePresence>\n        </motion.span>\n      </motion.span>\n    </LayoutGroup>\n  );\n}\n"
+    }
+  ]
+}

@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-03",
+    date: "2026-09-08",
+    category: "novo",
+    title: "8 efeitos de texto novos inspirados na Aceternity UI",
+    body: "Texto que se digita palavra a palavra, decodifica de letrinhas embaralhadas, ondula como desenho à mão, revela um segundo texto ao passar o mouse, troca palavras numa caixa animada, pisca em cores e mais. Três deles também entram como efeitos do componente Text Effect (generate, flip, rainbow).",
+    href: "/pt/cn/display/text-reveal-card",
+  },
+  {
     id: "aceternity-batch-02",
     date: "2026-09-08",
     category: "novo",

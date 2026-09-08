@@ -1,0 +1,41 @@
+{
+  "name": "squiggly-text",
+  "version": "1.1.0",
+  "title": "Squiggly Text",
+  "type": "registry:component",
+  "description": "Looping SVG turbulence filter for a hand-drawn wobble.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/squiggly-text",
+  "files": [
+    {
+      "path": "components/ui/cn/squiggly-text/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/squiggly-text/index.ts",
+      "content": "export { SquigglyText } from \"./SquigglyText\";\nexport type { SquigglyTextProps } from \"./squiggly-text.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/squiggly-text/squiggly-text.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/squiggly-text/squiggly-text.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface SquigglyTextProps {\n  /** Texto (ou nó) embrulhado pelo efeito. */\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n  /** Quadros de deslocamento distintos no ciclo. Maior = mais suave. @default 5 */\n  steps?: number;\n  /** ms entre trocas de filtro. Menor = mais frenético. @default 80 */\n  stepDuration?: number;\n  /** Deslocamento máximo em px. Número único ou par alternado por passo. @default [6, 8] */\n  scale?: number | [number, number];\n  /** `baseFrequency` da turbulência. Menor = ondas mais longas. @default 0.02 */\n  baseFrequency?: number;\n  /** Octaves da turbulência. Maior = ruído mais detalhado. @default 3 */\n  numOctaves?: number;\n  /** Elemento do wrapper. @default \"span\" */\n  as?: \"span\" | \"div\";\n}\n"
+    },
+    {
+      "path": "components/ui/cn/squiggly-text/SquigglyText.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/squiggly-text/SquigglyText.tsx",
+      "content": "\"use client\";\n/**\n * SquigglyText — embrulha `children` num filtro SVG `feTurbulence` +\n * `feDisplacementMap` que troca de quadro em loop, dando um wobble\n * \"desenhado à mão\". Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\" — distorção geométrica por filtro SVG, nenhum efeito de texto\n * CN faz isso (`text-wave` é opacidade por caractere, não deslocamento).\n *\n * A origem já era bem escrita (`useId` sanitizado pra `url(#…)`,\n * `useTime`/`useTransform` sem número mágico em `transition`, SVG de\n * filtros `aria-hidden` fora de fluxo). Adaptações mínimas:\n * - Prefixo dos ids de filtro → `ks-` (namespacing consistente com os\n *   outros componentes CN que injetam `<defs>`).\n * - `style` passthrough mesclado ao `filter` animado.\n * - Sem cor: o efeito é puramente geométrico, herda `currentColor`.\n */\nimport { motion, useTime, useTransform } from \"motion/react\";\nimport React, { useId } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SquigglyTextProps } from \"./squiggly-text.types\";\n\nexport function SquigglyText({\n  children,\n  steps = 5,\n  stepDuration = 80,\n  scale = [6, 8],\n  baseFrequency = 0.02,\n  numOctaves = 3,\n  as = \"span\",\n  className,\n  style,\n}: SquigglyTextProps) {\n  const rawId = useId();\n  const safeId = rawId.replace(/[:_]/g, \"\");\n  const filterId = (i: number) => `ks-squiggly-${safeId}-${i}`;\n\n  const filters = React.useMemo(\n    () => Array.from({ length: steps }, (_, i) => `url(#ks-squiggly-${safeId}-${i})`),\n    [steps, safeId]\n  );\n\n  const time = useTime();\n  const filter = useTransform(time, (t) => filters[Math.floor(t / stepDuration) % filters.length]);\n\n  const scaleAt = (i: number) => (Array.isArray(scale) ? scale[i % scale.length] : scale);\n\n  const Wrapper = as === \"div\" ? motion.div : motion.span;\n\n  return (\n    <Wrapper style={{ filter, ...style }} className={cn(\"inline-block\", className)}>\n      <svg\n        aria-hidden\n        className=\"pointer-events-none absolute h-0 w-0 overflow-hidden\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n      >\n        <defs>\n          {Array.from({ length: steps }).map((_, i) => (\n            <filter id={filterId(i)} key={i}>\n              <feTurbulence baseFrequency={baseFrequency} numOctaves={numOctaves} result=\"noise\" seed={i} />\n              <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale={scaleAt(i)} />\n            </filter>\n          ))}\n        </defs>\n      </svg>\n      {children}\n    </Wrapper>\n  );\n}\n"
+    }
+  ]
+}
