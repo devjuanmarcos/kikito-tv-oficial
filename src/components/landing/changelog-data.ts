@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-04",
+    date: "2026-09-08",
+    category: "novo",
+    title: "9 cards animados novos inspirados na Aceternity UI",
+    body: "Card holográfico com brilho de foil, card 3D com elementos flutuando em profundidade, card de cometa com reflexo que segue o mouse, card que você arremessa pela tela, pin 3D estilo marcador de mapa, grade de imagens que expande ao clicar, carrossel que abre os cards em tela cheia e mais.",
+    href: "/pt/cn/display/glare-card",
+  },
+  {
     id: "aceternity-batch-03",
     date: "2026-09-08",
     category: "novo",

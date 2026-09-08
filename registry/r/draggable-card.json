@@ -1,0 +1,41 @@
+{
+  "name": "draggable-card",
+  "version": "1.1.0",
+  "title": "Draggable Card",
+  "type": "registry:component",
+  "description": "Card you can fling around with velocity-based rotation and spring settle.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/draggable-card",
+  "files": [
+    {
+      "path": "components/ui/cn/draggable-card/draggable-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/draggable-card/draggable-card.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface DraggableCardContainerProps {\n  children?: React.ReactNode;\n  className?: string;\n}\n\nexport interface DraggableCardBodyProps {\n  children?: React.ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/draggable-card/DraggableCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/draggable-card/DraggableCard.tsx",
+      "content": "\"use client\";\n/**\n * DraggableCard — card que se arrasta livremente pela área, com rotação\n * 3D proporcional ao movimento do mouse, mola no soltar e um \"arremesso\"\n * proporcional à velocidade (`useVelocity` + `animate`). Adaptado da\n * Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo, grupo \"display\" — `draggable` (layout) do CN é\n * reordenar lista via dnd; `swipe-card` é pilha estilo Tinder; este é um\n * brinquedo de física livre.\n *\n * Adaptações:\n * - `bg-neutral-100 dark:bg-neutral-900` → `bg-raised` (token reativo; o\n *   bloco `dark:` some).\n * - Overlay de brilho `bg-white` mantido literal (reflexo de luz,\n *   independe do tema — exceção \"glare/reflexo\" do CLAUDE.md); é opacado\n *   por `glareOpacity` derivado do drag.\n * - `rounded-md` → `rounded-(--radius-md)`; `p-6` → `p-(--spacing-xl)`.\n * - `window.innerWidth/Height` para as constraints MANTIDO — é o ponto do\n *   componente (arremessar o card pela tela); já guardado com\n *   `typeof window`.\n * - Springs/velocity/animate preservados 1:1 — é a física do efeito.\n */\nimport {\n  animate,\n  motion,\n  useAnimationControls,\n  useMotionValue,\n  useSpring,\n  useTransform,\n  useVelocity,\n} from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { DraggableCardBodyProps, DraggableCardContainerProps } from \"./draggable-card.types\";\n\nconst springConfig = { stiffness: 100, damping: 20, mass: 0.5 };\n\nexport function DraggableCardContainer({ children, className }: DraggableCardContainerProps) {\n  return <div className={cn(\"[perspective:3000px]\", className)}>{children}</div>;\n}\n\nexport function DraggableCardBody({ className, children }: DraggableCardBodyProps) {\n  const mouseX = useMotionValue(0);\n  const mouseY = useMotionValue(0);\n  const cardRef = useRef<HTMLDivElement>(null);\n  const controls = useAnimationControls();\n  const [constraints, setConstraints] = useState({ top: 0, left: 0, right: 0, bottom: 0 });\n\n  const velocityX = useVelocity(mouseX);\n  const velocityY = useVelocity(mouseY);\n\n  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [25, -25]), springConfig);\n  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-25, 25]), springConfig);\n  const opacity = useSpring(useTransform(mouseX, [-300, 0, 300], [0.8, 1, 0.8]), springConfig);\n  const glareOpacity = useSpring(useTransform(mouseX, [-300, 0, 300], [0.2, 0, 0.2]), springConfig);\n\n  useEffect(() => {\n    const update = () => {\n      if (typeof window === \"undefined\") return;\n      setConstraints({\n        top: -window.innerHeight / 2,\n        left: -window.innerWidth / 2,\n        right: window.innerWidth / 2,\n        bottom: window.innerHeight / 2,\n      });\n    };\n    update();\n    window.addEventListener(\"resize\", update);\n    return () => window.removeEventListener(\"resize\", update);\n  }, []);\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    const rect = cardRef.current?.getBoundingClientRect() ?? { width: 0, height: 0, left: 0, top: 0 };\n    const centerX = rect.left + rect.width / 2;\n    const centerY = rect.top + rect.height / 2;\n    mouseX.set(e.clientX - centerX);\n    mouseY.set(e.clientY - centerY);\n  }\n\n  return (\n    <motion.div\n      ref={cardRef}\n      drag\n      dragConstraints={constraints}\n      onDragStart={() => {\n        document.body.style.cursor = \"grabbing\";\n      }}\n      onDragEnd={(_event, info) => {\n        document.body.style.cursor = \"default\";\n        controls.start({ rotateX: 0, rotateY: 0, transition: { type: \"spring\", ...springConfig } });\n\n        const vX = velocityX.get();\n        const vY = velocityY.get();\n        const magnitude = Math.sqrt(vX * vX + vY * vY);\n        const bounce = Math.min(0.8, magnitude / 1000);\n        const throwConfig = {\n          duration: 0.8,\n          ease: [0.2, 0, 0, 1] as const,\n          bounce,\n          type: \"spring\" as const,\n          stiffness: 50,\n          damping: 15,\n          mass: 0.8,\n        };\n\n        animate(info.point.x, info.point.x + vX * 0.3, throwConfig);\n        animate(info.point.y, info.point.y + vY * 0.3, throwConfig);\n      }}\n      style={{ rotateX, rotateY, opacity, willChange: \"transform\" }}\n      animate={controls}\n      whileHover={{ scale: 1.02 }}\n      onMouseMove={handleMouseMove}\n      onMouseLeave={() => {\n        mouseX.set(0);\n        mouseY.set(0);\n      }}\n      className={cn(\n        \"transform-3d relative min-h-96 w-80 overflow-hidden rounded-(--radius-md) bg-raised p-(--spacing-xl) shadow-2xl\",\n        className\n      )}\n    >\n      {children}\n      {/* reflexo de luz branco literal — exceção \"glare\" do CLAUDE.md */}\n      <motion.div\n        style={{ opacity: glareOpacity }}\n        className=\"pointer-events-none absolute inset-0 bg-white select-none\"\n      />\n    </motion.div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/draggable-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/draggable-card/index.ts",
+      "content": "export { DraggableCardContainer, DraggableCardBody } from \"./DraggableCard\";\nexport type { DraggableCardContainerProps, DraggableCardBodyProps } from \"./draggable-card.types\";\n"
+    }
+  ]
+}

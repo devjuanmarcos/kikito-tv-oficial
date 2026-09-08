@@ -23,6 +23,7 @@ import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
 import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumber";
 import { AnimatedTooltip } from "@/components/ui/cn/animated-tooltip";
+import { Card as AppleCard, Carousel as AppleCarousel } from "@/components/ui/cn/apple-cards-carousel";
 import { AreaChart } from "@/components/ui/cn/area-chart/AreaChart";
 import { AspectRatio } from "@/components/ui/cn/aspect-ratio/AspectRatio";
 import {
@@ -58,6 +59,11 @@ import { ButtonGroup } from "@/components/ui/cn/button-group/ButtonGroup";
 import { Calendar } from "@/components/ui/cn/calendar/Calendar";
 import { Callout } from "@/components/ui/cn/callout/Callout";
 import { Card, CardHeader, CardBody, CardFooter } from "@/components/ui/cn/card/Card";
+import {
+  CardBody as Card3DBody,
+  CardContainer as Card3DContainer,
+  CardItem as Card3DItem,
+} from "@/components/ui/cn/card-3d";
 import { CardHoverEffect } from "@/components/ui/cn/card-hover-effect";
 import { CardStack } from "@/components/ui/cn/card-stack/CardStack";
 import { Carousel } from "@/components/ui/cn/carousel/Carousel";
@@ -73,6 +79,7 @@ import { Collapsible } from "@/components/ui/cn/collapsible/Collapsible";
 import { ColorPicker } from "@/components/ui/cn/color-picker/ColorPicker";
 import { ColourfulText } from "@/components/ui/cn/colourful-text";
 import { Combobox } from "@/components/ui/cn/combobox/Combobox";
+import { CometCard } from "@/components/ui/cn/comet-card";
 import { Command } from "@/components/ui/cn/command/Command";
 import { CommandBar } from "@/components/ui/cn/command-bar/CommandBar";
 import { ComparisonTable } from "@/components/ui/cn/comparison-table/ComparisonTable";
@@ -95,11 +102,13 @@ import { DonutChart } from "@/components/ui/cn/donut-chart/DonutChart";
 import { DotStepper } from "@/components/ui/cn/dot-stepper/DotStepper";
 import { DottedGlowBackground } from "@/components/ui/cn/dotted-glow-background";
 import { Draggable } from "@/components/ui/cn/draggable/Draggable";
+import { DraggableCardBody, DraggableCardContainer } from "@/components/ui/cn/draggable-card";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
 import { EncryptedText } from "@/components/ui/cn/encrypted-text";
 import { EventCalendar } from "@/components/ui/cn/event-calendar/EventCalendar";
+import { EvervaultCard } from "@/components/ui/cn/evervault-card";
 import { ExpandableCardList } from "@/components/ui/cn/expandable-card";
 import { Fab } from "@/components/ui/cn/fab/Fab";
 import { FeatureList } from "@/components/ui/cn/feature-list/FeatureList";
@@ -125,6 +134,7 @@ import {
 import { FormField } from "@/components/ui/cn/form-field/FormField";
 import { FunnelChart } from "@/components/ui/cn/funnel-chart/FunnelChart";
 import { Gauge } from "@/components/ui/cn/gauge/Gauge";
+import { GlareCard } from "@/components/ui/cn/glare-card";
 import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
 import { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from "@/components/ui/cn/glowing-stars-card";
@@ -157,6 +167,7 @@ import { Kbd, KbdSequence } from "@/components/ui/cn/kbd";
 import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
+import { LayoutGrid } from "@/components/ui/cn/layout-grid";
 import { LayoutTextFlip } from "@/components/ui/cn/layout-text-flip";
 import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
@@ -212,6 +223,7 @@ import { PhoneInput } from "@/components/ui/cn/phone-input/PhoneInput";
 import { PieChart } from "@/components/ui/cn/pie-chart/PieChart";
 import type { PinNote } from "@/components/ui/cn/pin-board/pin-board.types";
 import { PinBoard } from "@/components/ui/cn/pin-board/PinBoard";
+import { PinContainer } from "@/components/ui/cn/pin-container";
 import { Ping } from "@/components/ui/cn/ping/Ping";
 import { PointerHighlight } from "@/components/ui/cn/pointer-highlight";
 import { Popover } from "@/components/ui/cn/popover/Popover";
@@ -330,6 +342,7 @@ import { Vortex } from "@/components/ui/cn/vortex";
 import { WarpBackground } from "@/components/ui/cn/warp-background/WarpBackground";
 import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
+import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
 
 interface ShowcaseProps {
@@ -3495,6 +3508,180 @@ function TextRevealCardDemo() {
         <TextRevealCardTitle>Passe o mouse sobre o card</TextRevealCardTitle>
         <TextRevealCardDescription>O texto de baixo aparece conforme o cursor varre.</TextRevealCardDescription>
       </TextRevealCard>
+    </Frame>
+  );
+}
+
+function GlareCardDemo() {
+  return (
+    <Frame label="Glare Card — passe o mouse pra ver o foil holográfico">
+      <GlareCard className="flex flex-col items-center justify-center gap-2 p-6">
+        <span className="text-body-caption font-semibold uppercase tracking-[0.1em] text-faint">Kikito CN</span>
+        <span className="text-heading-04 font-extrabold text-foreground">Holographic</span>
+      </GlareCard>
+    </Frame>
+  );
+}
+
+function CometCardDemo() {
+  return (
+    <Frame label="Comet Card — tilt por spring + glare que segue o cursor">
+      <CometCard className="w-64">
+        <div className="rounded-(--radius-xl) border border-rule bg-raised p-8 text-center">
+          <p className="text-body-caption text-faint">Kikito CN</p>
+          <p className="mt-2 text-heading-05 font-bold text-foreground">Comet Card</p>
+        </div>
+      </CometCard>
+    </Frame>
+  );
+}
+
+function Card3DDemo() {
+  return (
+    <Frame label="3D Card — elementos flutuam em profundidade no hover" noPad>
+      <Card3DContainer>
+        <Card3DBody className="h-auto w-80 rounded-(--radius-xl) border border-rule bg-raised p-6">
+          <Card3DItem translateZ={50} className="text-heading-05 font-bold text-foreground">
+            Kikito CN
+          </Card3DItem>
+          <Card3DItem as="p" translateZ={60} className="mt-2 text-body-callout text-muted">
+            Passe o mouse — o título e o texto flutuam em profundidades diferentes.
+          </Card3DItem>
+          <Card3DItem
+            translateZ={80}
+            className="mt-4 rounded-(--radius-sm) bg-patina px-4 py-2 text-body-caption font-bold text-patina-fg"
+          >
+            Botão flutuante
+          </Card3DItem>
+        </Card3DBody>
+      </Card3DContainer>
+    </Frame>
+  );
+}
+
+function WobbleCardDemo() {
+  return (
+    <Frame label="Wobble Card — cambaleia seguindo o mouse (sem rotação)">
+      <WobbleCard containerClassName="max-w-sm">
+        <p className="text-body-title font-bold text-patina-fg">Kikito CN</p>
+        <p className="mt-2 text-body-callout text-patina-fg/80">Cards com elasticidade pra hero e marketing.</p>
+      </WobbleCard>
+    </Frame>
+  );
+}
+
+function EvervaultCardDemo() {
+  return (
+    <Frame label="Evervault Card — matriz de caracteres revelada sob o cursor">
+      <div className="h-64 w-64">
+        <EvervaultCard text="K" />
+      </div>
+    </Frame>
+  );
+}
+
+function PinContainerDemo() {
+  return (
+    <Frame label="3D Pin — o card tomba pra trás no hover" noPad>
+      <div className="flex h-80 items-center justify-center">
+        <PinContainer title="cn.kikito.tv" href="https://cn.kikito.tv">
+          <div className="flex h-40 w-60 flex-col p-2 text-white">
+            <p className="text-body-callout font-bold">Kikito CN</p>
+            <p className="mt-1 text-body-caption text-white/70">Design system com 200+ componentes.</p>
+          </div>
+        </PinContainer>
+      </div>
+    </Frame>
+  );
+}
+
+function DraggableCardDemo() {
+  return (
+    <Frame label="Draggable Card — arraste e arremesse o card" noPad>
+      <DraggableCardContainer className="flex h-80 items-center justify-center">
+        <DraggableCardBody className="min-h-0 w-64 p-6">
+          <p className="text-body-title font-bold text-foreground">Kikito CN</p>
+          <p className="mt-2 text-body-callout text-muted">Segure e jogue — a física cuida do resto.</p>
+        </DraggableCardBody>
+      </DraggableCardContainer>
+    </Frame>
+  );
+}
+
+const LAYOUT_GRID_CARDS = [
+  {
+    id: 1,
+    className: "md:col-span-2",
+    thumbnail:
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23234E52'/%3E%3C/svg%3E",
+    alt: "Bloco verde",
+    content: <p className="text-body-title font-bold text-white">Patina</p>,
+  },
+  {
+    id: 2,
+    className: "col-span-1",
+    thumbnail:
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%237C2D12'/%3E%3C/svg%3E",
+    alt: "Bloco laranja",
+    content: <p className="text-body-title font-bold text-white">Kinpaku</p>,
+  },
+  {
+    id: 3,
+    className: "col-span-1",
+    thumbnail:
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%234C1D95'/%3E%3C/svg%3E",
+    alt: "Bloco violeta",
+    content: <p className="text-body-title font-bold text-white">Violet</p>,
+  },
+  {
+    id: 4,
+    className: "md:col-span-2",
+    thumbnail:
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23831843'/%3E%3C/svg%3E",
+    alt: "Bloco rosa",
+    content: <p className="text-body-title font-bold text-white">Rose</p>,
+  },
+];
+
+function LayoutGridDemo() {
+  return (
+    <Frame label="Layout Grid — clique num card pra expandir" noPad>
+      <div className="h-[28rem] w-full">
+        <LayoutGrid cards={LAYOUT_GRID_CARDS} />
+      </div>
+    </Frame>
+  );
+}
+
+const APPLE_CAROUSEL_CARDS = [
+  {
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%23234E52'/%3E%3C/svg%3E",
+    title: "Design tokens",
+    category: "Fundamentos",
+    content: <p className="text-body-paragraph text-muted">Cores, tipografia, espaçamento e motion num só lugar.</p>,
+  },
+  {
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%234C1D95'/%3E%3C/svg%3E",
+    title: "200+ componentes",
+    category: "Biblioteca",
+    content: <p className="text-body-paragraph text-muted">Instale via npx kikitocn add.</p>,
+  },
+  {
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%23831843'/%3E%3C/svg%3E",
+    title: "Dark & light",
+    category: "Temas",
+    content: <p className="text-body-paragraph text-muted">Todo componente reativo ao tema.</p>,
+  },
+];
+
+function AppleCardsCarouselDemo() {
+  return (
+    <Frame label="Apple Cards Carousel — clique num card pra abrir em tela cheia" noPad>
+      <AppleCarousel
+        items={APPLE_CAROUSEL_CARDS.map((card, i) => (
+          <AppleCard key={card.title} card={card} index={i} layout />
+        ))}
+      />
     </Frame>
   );
 }
@@ -9320,6 +9507,15 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/squiggly-text": SquigglyTextDemo,
   "display/layout-text-flip": LayoutTextFlipDemo,
   "display/text-reveal-card": TextRevealCardDemo,
+  "display/glare-card": GlareCardDemo,
+  "display/comet-card": CometCardDemo,
+  "display/card-3d": Card3DDemo,
+  "display/wobble-card": WobbleCardDemo,
+  "display/evervault-card": EvervaultCardDemo,
+  "display/pin-container": PinContainerDemo,
+  "display/draggable-card": DraggableCardDemo,
+  "display/layout-grid": LayoutGridDemo,
+  "display/apple-cards-carousel": AppleCardsCarouselDemo,
   "display/video-card": VideoCardDemo,
   "display/grid-pattern": GridPatternDemo,
   "display/spotlight": SpotlightDemo,

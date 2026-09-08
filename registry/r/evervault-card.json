@@ -1,0 +1,41 @@
+{
+  "name": "evervault-card",
+  "version": "1.1.0",
+  "title": "Evervault Card",
+  "type": "registry:component",
+  "description": "Random-character matrix revealed under a cursor radial mask.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/evervault-card",
+  "files": [
+    {
+      "path": "components/ui/cn/evervault-card/evervault-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/evervault-card/evervault-card.types.ts",
+      "content": "export interface EvervaultCardProps {\n  /** Texto/glifo central (ex.: uma inicial). */\n  text?: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/evervault-card/EvervaultCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/evervault-card/EvervaultCard.tsx",
+      "content": "\"use client\";\n/**\n * EvervaultCard — card com uma matriz de caracteres aleatórios que só\n * aparece (via máscara radial) sob o cursor, sobre um gradiente de marca.\n * Adaptado da Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo, grupo \"display\" — parente do `encrypted-text` (Batch\n * 03) mas como efeito de fundo de card, não de texto em fluxo.\n *\n * Adaptações:\n * - Gradiente revelado `from-green-500 to-blue-700` → `from-patina\n *   to-violet` (mesma dupla multi-tom de marca já usada nos Batches 02/03).\n * - Círculo central `bg-white/80 dark:bg-black/80` → `bg-canvas/80`\n *   (token reativo; o bloco `dark:` some). Texto `dark:text-white\n *   text-black` → `text-foreground`.\n * - `text-4xl` → `text-heading-02`; `text-xs` → `text-body-caption`.\n * - `rounded-3xl`/`rounded-2xl` → `rounded-(--radius-2xl)`.\n * - Tipos `any` de `onMouseMove`/`CardPattern` → tipados.\n * - `generateRandomString(1500)` a cada `mousemove` mantido (é o efeito de\n *   \"cripto vivo\" da origem); os caracteres ficam `aria-hidden`.\n */\nimport { motion, useMotionTemplate, useMotionValue, type MotionValue } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\nimport type React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { EvervaultCardProps } from \"./evervault-card.types\";\n\nconst CHARSET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\";\n\nfunction generateRandomString(length: number) {\n  let out = \"\";\n  for (let i = 0; i < length; i += 1) out += CHARSET.charAt(Math.floor(Math.random() * CHARSET.length));\n  return out;\n}\n\nexport function EvervaultCard({ text, className }: EvervaultCardProps) {\n  const mouseX = useMotionValue(0);\n  const mouseY = useMotionValue(0);\n  const [randomString, setRandomString] = useState(\"\");\n\n  useEffect(() => {\n    setRandomString(generateRandomString(1500));\n  }, []);\n\n  function onMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    const rect = e.currentTarget.getBoundingClientRect();\n    mouseX.set(e.clientX - rect.left);\n    mouseY.set(e.clientY - rect.top);\n    setRandomString(generateRandomString(1500));\n  }\n\n  return (\n    <div\n      className={cn(\n        \"relative flex aspect-square h-full w-full items-center justify-center bg-transparent p-0.5\",\n        className\n      )}\n    >\n      <div\n        onMouseMove={onMouseMove}\n        className=\"group/card relative flex h-full w-full items-center justify-center overflow-hidden rounded-(--radius-2xl) bg-transparent\"\n      >\n        <CardPattern mouseX={mouseX} mouseY={mouseY} randomString={randomString} />\n        <div className=\"relative z-10 flex items-center justify-center\">\n          <div className=\"relative flex h-44 w-44 items-center justify-center rounded-full text-heading-02 font-bold\">\n            <div className=\"absolute h-full w-full rounded-full bg-canvas/80 blur-sm\" />\n            <span className=\"z-20 text-foreground\">{text}</span>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nfunction CardPattern({\n  mouseX,\n  mouseY,\n  randomString,\n}: {\n  mouseX: MotionValue<number>;\n  mouseY: MotionValue<number>;\n  randomString: string;\n}) {\n  const maskImage = useMotionTemplate`radial-gradient(250px at ${mouseX}px ${mouseY}px, white, transparent)`;\n  const style = { maskImage, WebkitMaskImage: maskImage };\n\n  return (\n    <div className=\"pointer-events-none\" aria-hidden>\n      <div className=\"absolute inset-0 rounded-(--radius-2xl) [mask-image:linear-gradient(white,transparent)] group-hover/card:opacity-50\" />\n      <motion.div\n        className=\"absolute inset-0 rounded-(--radius-2xl) bg-gradient-to-r from-patina to-violet opacity-0 backdrop-blur-xl transition duration-500 group-hover/card:opacity-100\"\n        style={style}\n      />\n      <motion.div\n        className=\"absolute inset-0 rounded-(--radius-2xl) opacity-0 mix-blend-overlay group-hover/card:opacity-100\"\n        style={style}\n      >\n        <p className=\"absolute inset-x-0 h-full font-mono text-body-caption font-bold break-words whitespace-pre-wrap text-foreground transition duration-500\">\n          {randomString}\n        </p>\n      </motion.div>\n    </div>\n  );\n}\n\nexport function Icon({ className, ...rest }: React.SVGProps<SVGSVGElement>) {\n  return (\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      fill=\"none\"\n      viewBox=\"0 0 24 24\"\n      strokeWidth=\"1.5\"\n      stroke=\"currentColor\"\n      className={className}\n      {...rest}\n    >\n      <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M12 6v12m6-6H6\" />\n    </svg>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/evervault-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/evervault-card/index.ts",
+      "content": "export { EvervaultCard, Icon } from \"./EvervaultCard\";\nexport type { EvervaultCardProps } from \"./evervault-card.types\";\n"
+    }
+  ]
+}

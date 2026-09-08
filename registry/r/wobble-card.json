@@ -1,0 +1,41 @@
+{
+  "name": "wobble-card",
+  "version": "1.1.0",
+  "title": "Wobble Card",
+  "type": "registry:component",
+  "description": "Card that wobbles toward the cursor over a noise texture.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/wobble-card",
+  "files": [
+    {
+      "path": "components/ui/cn/wobble-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/wobble-card/index.ts",
+      "content": "export { WobbleCard } from \"./WobbleCard\";\nexport type { WobbleCardProps } from \"./wobble-card.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/wobble-card/wobble-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/wobble-card/wobble-card.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface WobbleCardProps {\n  children: React.ReactNode;\n  /** Classe na `<section>` externa (fundo, raio, tamanho). */\n  containerClassName?: string;\n  /** Classe no conteúdo interno (padding). */\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/wobble-card/WobbleCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/wobble-card/WobbleCard.tsx",
+      "content": "\"use client\";\n/**\n * WobbleCard — card que \"cambaleia\" seguindo o mouse (translate3d, sem\n * rotação) com um contra-deslocamento sutil do conteúdo interno e uma\n * textura de ruído por cima. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\" — diferente de `tilt-card` (que rotaciona em X/Y); aqui só\n * translada, dá a sensação de peso/elasticidade.\n *\n * Adaptações:\n * - `bg-indigo-800` (fundo cravado) → `bg-patina` (primary da marca);\n *   sobrescrevível via `containerClassName`.\n * - `url(/noise.webp)` (asset externo em runtime) → SVG `feTurbulence`\n *   embutido como data URI — mesma técnica self-contained de\n *   `noise-background`, zero rede.\n * - `radial-gradient(...rgba(255,255,255,0.5)...)` = reflexo de luz branco\n *   literal, independente do tema (exceção \"glare/reflexo\" do CLAUDE.md).\n * - `boxShadow` de 5 camadas mantido literal (design específico do\n *   componente, não superfície de UI genérica).\n * - `rounded-2xl` (16px) → `rounded-(--radius-xl)` (20px, degrau da escala\n *   mais próximo). `px-4 py-20 sm:px-10` → `px-(--spacing-xl) py-(--spacing-3xl) sm:px-(--spacing-3xl)`.\n */\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\nimport type React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { WobbleCardProps } from \"./wobble-card.types\";\n\n// Ruído self-contained (mesma técnica de noise-background / dark-gradient-background)\nconst NOISE_SVG =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\";\n\nexport function WobbleCard({ children, containerClassName, className }: WobbleCardProps) {\n  const [mouse, setMouse] = useState({ x: 0, y: 0 });\n  const [hovering, setHovering] = useState(false);\n\n  function handleMouseMove(event: React.MouseEvent<HTMLElement>) {\n    const rect = event.currentTarget.getBoundingClientRect();\n    setMouse({\n      x: (event.clientX - (rect.left + rect.width / 2)) / 20,\n      y: (event.clientY - (rect.top + rect.height / 2)) / 20,\n    });\n  }\n\n  return (\n    <motion.section\n      onMouseMove={handleMouseMove}\n      onMouseEnter={() => setHovering(true)}\n      onMouseLeave={() => {\n        setHovering(false);\n        setMouse({ x: 0, y: 0 });\n      }}\n      style={{\n        transform: hovering\n          ? `translate3d(${mouse.x}px, ${mouse.y}px, 0) scale3d(1, 1, 1)`\n          : \"translate3d(0px, 0px, 0) scale3d(1, 1, 1)\",\n        transition: \"transform 0.1s ease-out\",\n      }}\n      className={cn(\"relative mx-auto w-full overflow-hidden rounded-(--radius-xl) bg-patina\", containerClassName)}\n    >\n      <div\n        /* reflexo de luz branco literal — independe do tema (exceção glare do CLAUDE.md) */\n        className=\"relative h-full overflow-hidden [background-image:radial-gradient(88%_100%_at_top,rgba(255,255,255,0.5),rgba(255,255,255,0))] sm:mx-0 sm:rounded-(--radius-xl)\"\n        style={{\n          boxShadow:\n            \"0 10px 32px rgba(34, 42, 53, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.05), 0 4px 6px rgba(34, 42, 53, 0.08), 0 24px 108px rgba(47, 48, 55, 0.10)\",\n        }}\n      >\n        <motion.div\n          style={{\n            transform: hovering\n              ? `translate3d(${-mouse.x}px, ${-mouse.y}px, 0) scale3d(1.03, 1.03, 1)`\n              : \"translate3d(0px, 0px, 0) scale3d(1, 1, 1)\",\n            transition: \"transform 0.1s ease-out\",\n          }}\n          className={cn(\"h-full px-(--spacing-xl) py-(--spacing-3xl) sm:px-(--spacing-3xl)\", className)}\n        >\n          <Noise />\n          {children}\n        </motion.div>\n      </div>\n    </motion.section>\n  );\n}\n\nfunction Noise() {\n  return (\n    <div\n      aria-hidden\n      className=\"absolute inset-0 h-full w-full scale-[1.2] transform opacity-10 [mask-image:radial-gradient(#fff,transparent,75%)]\"\n      style={{ backgroundImage: `url(\"${NOISE_SVG}\")`, backgroundSize: \"30%\" }}\n    />\n  );\n}\n"
+    }
+  ]
+}

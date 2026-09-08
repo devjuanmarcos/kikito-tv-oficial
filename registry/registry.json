@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-08T22:52:48.072Z",
+  "generatedAt": "2026-09-08T23:49:20.430Z",
   "items": [
     {
       "name": "utils",
@@ -144,6 +144,21 @@
         "motion"
       ],
       "registryDependencies": []
+    },
+    {
+      "name": "apple-cards-carousel",
+      "version": "1.1.0",
+      "title": "Apple Cards Carousel",
+      "type": "registry:component",
+      "description": "Horizontal card carousel; cards open in a full-screen modal.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
     },
     {
       "name": "area-chart",
@@ -514,6 +529,19 @@
       ]
     },
     {
+      "name": "card-3d",
+      "version": "1.1.0",
+      "title": "3D Card",
+      "type": "registry:component",
+      "description": "Composable 3D card scene with per-item depth (translateZ).",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "card-hover-effect",
       "version": "1.1.0",
       "title": "Card Hover Effect",
@@ -682,6 +710,21 @@
       ]
     },
     {
+      "name": "colourful-text",
+      "version": "1.1.0",
+      "title": "Colourful Text",
+      "type": "registry:component",
+      "description": "Per-character colour cycling with jitter and a blur pulse.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "combobox",
       "version": "1.1.0",
       "title": "Combobox",
@@ -692,6 +735,21 @@
       "dependencies": [],
       "registryDependencies": [
         "select"
+      ]
+    },
+    {
+      "name": "comet-card",
+      "version": "1.1.0",
+      "title": "Comet Card",
+      "type": "registry:component",
+      "description": "Spring 3D tilt with a cursor-following specular glare.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -992,6 +1050,21 @@
       ]
     },
     {
+      "name": "draggable-card",
+      "version": "1.1.0",
+      "title": "Draggable Card",
+      "type": "registry:component",
+      "description": "Card you can fling around with velocity-based rotation and spring settle.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "drawer",
       "version": "1.1.0",
       "title": "Drawer",
@@ -1034,6 +1107,21 @@
       ]
     },
     {
+      "name": "encrypted-text",
+      "version": "1.1.0",
+      "title": "Encrypted Text",
+      "type": "registry:component",
+      "description": "Text that decodes character-by-character through random glyphs.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "event-calendar",
       "version": "1.1.0",
       "title": "Event Calendar",
@@ -1042,6 +1130,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "evervault-card",
+      "version": "1.1.0",
+      "title": "Evervault Card",
+      "type": "registry:component",
+      "description": "Random-character matrix revealed under a cursor radial mask.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -1144,6 +1247,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "flip-words",
+      "version": "1.1.0",
+      "title": "Flip Words",
+      "type": "registry:component",
+      "description": "Cycles a word list with spring entry and per-letter blur-in.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -1272,6 +1390,19 @@
       "dependencies": [],
       "registryDependencies": [
         "progress"
+      ]
+    },
+    {
+      "name": "glare-card",
+      "version": "1.1.0",
+      "title": "Glare Card",
+      "type": "registry:component",
+      "description": "Holographic foil card reacting to the pointer.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -1582,6 +1713,36 @@
       "group": "inputs",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "layout-grid",
+      "version": "1.1.0",
+      "title": "Layout Grid",
+      "type": "registry:component",
+      "description": "Grid of image cards; clicking one expands it over a scrim (shared layout).",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "layout-text-flip",
+      "version": "1.1.0",
+      "title": "Layout Text Flip",
+      "type": "registry:component",
+      "description": "A word swapping inside a layout-animated box (label or container mode).",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2126,6 +2287,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "pin-container",
+      "version": "1.1.0",
+      "title": "3D Pin",
+      "type": "registry:component",
+      "description": "Card that tips back on hover, revealing a floating label with ping rings.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2756,6 +2932,21 @@
       ]
     },
     {
+      "name": "squiggly-text",
+      "version": "1.1.0",
+      "title": "Squiggly Text",
+      "type": "registry:component",
+      "description": "Looping SVG turbulence filter for a hand-drawn wobble.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "squish-pricing-card",
       "version": "1.1.0",
       "title": "Squish Pricing Card",
@@ -3059,11 +3250,29 @@
       "dependencies": [],
       "registryDependencies": [
         "animated-number",
+        "colourful-text",
+        "flip-words",
         "morphing-text",
+        "text-generate",
         "text-gradient",
         "text-shine",
         "text-wave",
         "typewriter"
+      ]
+    },
+    {
+      "name": "text-generate",
+      "version": "1.1.0",
+      "title": "Text Generate",
+      "type": "registry:component",
+      "description": "Reveals text word-by-word with a staggered fade + deblur on mount.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -3075,6 +3284,36 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "text-hover-effect",
+      "version": "1.1.0",
+      "title": "Text Hover Effect",
+      "type": "registry:component",
+      "description": "SVG text with a self-drawing stroke and a cursor-masked gradient fill.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "text-reveal-card",
+      "version": "1.1.0",
+      "title": "Text Reveal Card",
+      "type": "registry:component",
+      "description": "Dark card where hovering sweeps a ruler revealing a second text.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -3388,6 +3627,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "wobble-card",
+      "version": "1.1.0",
+      "title": "Wobble Card",
+      "type": "registry:component",
+      "description": "Card that wobbles toward the cursor over a noise texture.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]

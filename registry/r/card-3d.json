@@ -1,0 +1,39 @@
+{
+  "name": "card-3d",
+  "version": "1.1.0",
+  "title": "3D Card",
+  "type": "registry:component",
+  "description": "Composable 3D card scene with per-item depth (translateZ).",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/card-3d",
+  "files": [
+    {
+      "path": "components/ui/cn/card-3d/card-3d.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/card-3d/card-3d.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface CardContainerProps {\n  children?: React.ReactNode;\n  /** Classe no wrapper interno (o que rotaciona). */\n  className?: string;\n  /** Classe no container externo (perspective). */\n  containerClassName?: string;\n}\n\nexport interface CardBodyProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport interface CardItemProps {\n  /** Elemento a renderizar. @default \"div\" */\n  as?: React.ElementType;\n  children: React.ReactNode;\n  className?: string;\n  translateX?: number | string;\n  translateY?: number | string;\n  translateZ?: number | string;\n  rotateX?: number | string;\n  rotateY?: number | string;\n  rotateZ?: number | string;\n  [key: string]: unknown;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/card-3d/Card3D.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/card-3d/Card3D.tsx",
+      "content": "\"use client\";\n/**\n * Card3D — cena 3D composta: `CardContainer` cria a perspectiva e\n * rotaciona conforme o mouse; `CardItem` faz cada elemento flutuar numa\n * profundidade própria (`translateZ`) quando o mouse entra. Adaptado da\n * Aceternity UI, origem `3d-card` (slug da página: `3d-card-effect`; ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\" — `tilt-card` do CN inclina o card inteiro como uma placa\n * rígida; aqui os elementos internos ganham parallax de profundidade.\n *\n * Adaptações:\n * - `py-20` do container → `py-(--spacing-3xl)`.\n * - Sem cor hardcoded na origem — nada a tokenizar aqui, só spacing.\n * - Estrutura (context `MouseEnterContext`, `preserve-3d`, perspective\n *   inline, refs mutando `style.transform`) preservada 1:1: é o mecanismo.\n * - Handlers com parâmetro `e` não usado → removido o parâmetro.\n */\nimport type React from \"react\";\nimport { createContext, useContext, useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { CardBodyProps, CardContainerProps, CardItemProps } from \"./card-3d.types\";\n\nconst MouseEnterContext = createContext<[boolean, React.Dispatch<React.SetStateAction<boolean>>] | undefined>(\n  undefined\n);\n\nexport function CardContainer({ children, className, containerClassName }: CardContainerProps) {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const [isMouseEntered, setIsMouseEntered] = useState(false);\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    if (!containerRef.current) return;\n    const { left, top, width, height } = containerRef.current.getBoundingClientRect();\n    const x = (e.clientX - left - width / 2) / 25;\n    const y = (e.clientY - top - height / 2) / 25;\n    containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;\n  }\n\n  function handleMouseLeave() {\n    if (!containerRef.current) return;\n    setIsMouseEntered(false);\n    containerRef.current.style.transform = \"rotateY(0deg) rotateX(0deg)\";\n  }\n\n  return (\n    <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>\n      <div\n        className={cn(\"flex items-center justify-center py-(--spacing-3xl)\", containerClassName)}\n        style={{ perspective: \"1000px\" }}\n      >\n        <div\n          ref={containerRef}\n          onMouseEnter={() => setIsMouseEntered(true)}\n          onMouseMove={handleMouseMove}\n          onMouseLeave={handleMouseLeave}\n          className={cn(\"relative flex items-center justify-center transition-all duration-200 ease-linear\", className)}\n          style={{ transformStyle: \"preserve-3d\" }}\n        >\n          {children}\n        </div>\n      </div>\n    </MouseEnterContext.Provider>\n  );\n}\n\nexport function CardBody({ children, className }: CardBodyProps) {\n  return (\n    <div className={cn(\"h-96 w-96 [transform-style:preserve-3d] [&>*]:[transform-style:preserve-3d]\", className)}>\n      {children}\n    </div>\n  );\n}\n\nexport function CardItem({\n  as: Tag = \"div\",\n  children,\n  className,\n  translateX = 0,\n  translateY = 0,\n  translateZ = 0,\n  rotateX = 0,\n  rotateY = 0,\n  rotateZ = 0,\n  ...rest\n}: CardItemProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [isMouseEntered] = useMouseEnter();\n\n  useEffect(() => {\n    if (!ref.current) return;\n    ref.current.style.transform = isMouseEntered\n      ? `translateX(${translateX}px) translateY(${translateY}px) translateZ(${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`\n      : \"translateX(0px) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)\";\n  }, [isMouseEntered, translateX, translateY, translateZ, rotateX, rotateY, rotateZ]);\n\n  return (\n    <Tag ref={ref} className={cn(\"w-fit transition duration-200 ease-linear\", className)} {...rest}>\n      {children}\n    </Tag>\n  );\n}\n\nexport function useMouseEnter() {\n  const context = useContext(MouseEnterContext);\n  if (context === undefined) {\n    throw new Error(\"useMouseEnter deve ser usado dentro de um <CardContainer>\");\n  }\n  return context;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/card-3d/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/card-3d/index.ts",
+      "content": "export { CardContainer, CardBody, CardItem, useMouseEnter } from \"./Card3D\";\nexport type { CardContainerProps, CardBodyProps, CardItemProps } from \"./card-3d.types\";\n"
+    }
+  ]
+}

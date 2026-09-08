@@ -2941,6 +2941,161 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "card-3d",
+    title: "3D Card",
+    group: "display",
+    description:
+      "Composable 3D scene: container tilts to the mouse while each CardItem floats at its own depth (translateZ) — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/card-3d/Card3D.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["3d card", "3d-card-effect", "perspective", "translateZ", "parallax", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", description: "CardContainer > CardBody > CardItem[]" },
+      { name: "containerClassName", type: "string", description: "CardContainer: classe no wrapper com perspective" },
+      { name: "className", type: "string", description: "CardContainer/CardBody/CardItem: classes extras" },
+      { name: "translateZ", type: "number | string", description: "CardItem: profundidade do elemento no hover" },
+    ],
+  },
+  {
+    name: "comet-card",
+    title: "Comet Card",
+    group: "display",
+    description:
+      "Spring-driven 3D tilt with cursor-following specular glare and scale/z on hover — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/comet-card/CometCard.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["comet card", "3d tilt", "glare", "spring", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do card" },
+      { name: "rotateDepth", type: "number", default: "17.5", description: "Profundidade da rotação 3D em graus" },
+      {
+        name: "translateDepth",
+        type: "number",
+        default: "20",
+        description: "Deslocamento em px acompanhando o cursor",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "glare-card",
+    title: "Glare Card",
+    group: "display",
+    description:
+      "Holographic foil card — rainbow/diagonal/shade layers react to the pointer via CSS vars, plus a light tilt — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/glare-card/GlareCard.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["glare card", "holographic", "foil", "trading card", "iridescent", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do card (atrás do foil)" },
+      { name: "className", type: "string", description: "Classe no corpo do card" },
+    ],
+  },
+  {
+    name: "wobble-card",
+    title: "Wobble Card",
+    group: "display",
+    description:
+      "Card that wobbles (translate3d, no rotation) toward the cursor with an inner counter-shift and a noise texture — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/wobble-card/WobbleCard.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["wobble card", "elastic", "mouse follow", "noise", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do card" },
+      { name: "containerClassName", type: "string", description: "Classe na section externa (fundo, raio)" },
+      { name: "className", type: "string", description: "Classe no conteúdo interno (padding)" },
+    ],
+  },
+  {
+    name: "evervault-card",
+    title: "Evervault Card",
+    group: "display",
+    description:
+      "Card with a random-character matrix revealed only under a cursor radial mask, over a brand gradient — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/evervault-card/EvervaultCard.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["evervault", "encrypted", "matrix reveal", "cursor mask", "aceternity"],
+    props: [
+      { name: "text", type: "string", description: "Texto/glifo central (ex.: uma inicial)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "pin-container",
+    title: "3D Pin",
+    group: "display",
+    description:
+      "A card that tips back in perspective on hover, revealing a floating label with animated ping rings and a light stem — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/pin-container/PinContainer.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["3d pin", "pin container", "map pin", "perspective", "ping rings", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do card" },
+      { name: "title", type: "string", description: "Texto da etiqueta que aparece no hover" },
+      { name: "href", type: "string", description: "URL de destino do link" },
+      { name: "className", type: "string", description: "Classe no conteúdo do card" },
+      { name: "containerClassName", type: "string", description: "Classe no <a> externo" },
+    ],
+  },
+  {
+    name: "draggable-card",
+    title: "Draggable Card",
+    group: "display",
+    description:
+      "Card you can fling around the area with velocity-based rotation, spring settle and a drag-driven glare — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/draggable-card/DraggableCard.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["draggable card", "physics", "throw", "velocity", "spring", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", description: "DraggableCardContainer > DraggableCardBody" },
+      { name: "className", type: "string", description: "Classes CSS extras em cada parte" },
+    ],
+  },
+  {
+    name: "layout-grid",
+    title: "Layout Grid",
+    group: "display",
+    description:
+      "Grid of image cards; clicking one animates it (shared layoutId) to a centered, expanded state over a scrim — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/layout-grid/LayoutGrid.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["layout grid", "expandable grid", "shared layout", "gallery", "aceternity"],
+    props: [
+      {
+        name: "cards",
+        type: "LayoutGridCard[]",
+        required: true,
+        description: "Array de { id, content, thumbnail, className?, alt? }",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "apple-cards-carousel",
+    title: "Apple Cards Carousel",
+    group: "display",
+    description:
+      "Horizontal card carousel where clicking a card opens it in a full-screen modal with a shared layout transition — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/apple-cards-carousel/AppleCardsCarousel.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["apple cards", "carousel", "expandable card", "gallery modal", "aceternity"],
+    props: [
+      {
+        name: "items",
+        type: "React.ReactNode[]",
+        required: true,
+        description: "Cards já renderizados (<Card card={...} index={i} />)",
+      },
+      { name: "initialScroll", type: "number", default: "0", description: "Scroll horizontal inicial em px" },
+      {
+        name: "layout",
+        type: "boolean",
+        default: "false",
+        description: "Card: transição de layout compartilhada card ↔ modal",
+      },
+    ],
+  },
+  {
     name: "carousel",
     title: "Carousel",
     group: "display",
