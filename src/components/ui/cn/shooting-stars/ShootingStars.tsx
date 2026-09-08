@@ -12,6 +12,15 @@
  * container-relative de verdade — funciona em qualquer tamanho de seção.
  * Cores (`starColor`/`trailColor`, gradiente SVG) mantidas literais —
  * é um efeito de "cor livre" configurável por prop, não intent semântico.
+ *
+ * Prop `count` (Decisão 0, ver PLAN.md): absorve o componente `meteors` da
+ * Aceternity UI em vez de virar um componente novo — `meteors` é a MESMA
+ * ideia (estrelas cruzando o container) só que com N simultâneas em vez de
+ * uma de cada vez, e a origem implementava isso via `@keyframes` CSS puro
+ * (`animate-meteor-effect`, não incluído no Tailwind por padrão — exigiria
+ * registrar um keyframe novo). Preferimos reaproveitar o motor
+ * RAF/ResizeObserver já existente aqui (mais correto, container-relative
+ * de verdade) só permitindo múltiplas estrelas independentes via slots.
  */
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -21,6 +30,7 @@ import type { ShootingStarsProps } from "./shooting-stars.types";
 
 interface Star {
   id: number;
+  slot: number;
   x: number;
   y: number;
   angle: number;
@@ -54,10 +64,11 @@ export function ShootingStars({
   trailColor = "#2EB9DF",
   starWidth = 10,
   starHeight = 1,
+  count = 1,
   className,
 }: ShootingStarsProps) {
   const gradientId = `ks-shooting-star-gradient-${useId().replace(/:/g, "")}`;
-  const [star, setStar] = useState<Star | null>(null);
+  const [stars, setStars] = useState<Star[]>([]);
   const svgRef = useRef<SVGSVGElement>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
 
@@ -74,47 +85,62 @@ export function ShootingStars({
     return () => ro.disconnect();
   }, []);
 
+  // 1 setTimeout independente por slot -- cada estrela nasce/morre/renasce
+  // no seu próprio ritmo, sem sincronizar com as outras (mesmo efeito
+  // "chuva" da origem, sem depender de N elementos DOM + keyframe CSS).
   useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout>;
-    const createStar = () => {
-      const { width, height } = sizeRef.current;
-      const { x, y, angle } = randomStartPoint(width, height);
-      setStar({
-        id: Date.now(),
-        x,
-        y,
-        angle,
-        scale: 1,
-        speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
-        distance: 0,
-      });
-      const delay = Math.random() * (maxDelay - minDelay) + minDelay;
-      timeoutId = setTimeout(createStar, delay);
-    };
-    createStar();
-    return () => clearTimeout(timeoutId);
-  }, [minSpeed, maxSpeed, minDelay, maxDelay]);
+    const timeoutIds: ReturnType<typeof setTimeout>[] = [];
+    const slots = Array.from({ length: Math.max(1, count) }, (_, i) => i);
+
+    slots.forEach((slot) => {
+      const spawn = () => {
+        const { width, height } = sizeRef.current;
+        const { x, y, angle } = randomStartPoint(width, height);
+        setStars((prev) => [
+          ...prev.filter((s) => s.slot !== slot),
+          {
+            id: Date.now() + slot,
+            slot,
+            x,
+            y,
+            angle,
+            scale: 1,
+            speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
+            distance: 0,
+          },
+        ]);
+        const delay = Math.random() * (maxDelay - minDelay) + minDelay;
+        timeoutIds[slot] = setTimeout(spawn, delay);
+      };
+      // atraso inicial escalonado -- evita todas as estrelas nascerem no mesmo frame
+      timeoutIds[slot] = setTimeout(spawn, (slot * (minDelay || 1)) / slots.length);
+    });
+
+    return () => timeoutIds.forEach(clearTimeout);
+  }, [minSpeed, maxSpeed, minDelay, maxDelay, count]);
 
   useEffect(() => {
-    const moveStar = () => {
-      setStar((prev) => {
-        if (!prev) return null;
+    const moveStars = () => {
+      setStars((prev) => {
         const { width, height } = sizeRef.current;
-        const newX = prev.x + prev.speed * Math.cos((prev.angle * Math.PI) / 180);
-        const newY = prev.y + prev.speed * Math.sin((prev.angle * Math.PI) / 180);
-        const newDistance = prev.distance + prev.speed;
-        if (newX < -20 || newX > width + 20 || newY < -20 || newY > height + 20) return null;
-        return { ...prev, x: newX, y: newY, distance: newDistance, scale: 1 + newDistance / 100 };
+        return prev.flatMap((s) => {
+          const newX = s.x + s.speed * Math.cos((s.angle * Math.PI) / 180);
+          const newY = s.y + s.speed * Math.sin((s.angle * Math.PI) / 180);
+          const newDistance = s.distance + s.speed;
+          if (newX < -20 || newX > width + 20 || newY < -20 || newY > height + 20) return [];
+          return [{ ...s, x: newX, y: newY, distance: newDistance, scale: 1 + newDistance / 100 }];
+        });
       });
     };
-    const raf = requestAnimationFrame(moveStar);
+    const raf = requestAnimationFrame(moveStars);
     return () => cancelAnimationFrame(raf);
-  }, [star]);
+  }, [stars]);
 
   return (
     <svg ref={svgRef} className={cn("absolute inset-0 h-full w-full", className)}>
-      {star && (
+      {stars.map((star) => (
         <rect
+          key={star.slot}
           x={star.x}
           y={star.y}
           width={starWidth * star.scale}
@@ -122,7 +148,7 @@ export function ShootingStars({
           fill={`url(#${gradientId})`}
           transform={`rotate(${star.angle}, ${star.x + (starWidth * star.scale) / 2}, ${star.y + starHeight / 2})`}
         />
-      )}
+      ))}
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style={{ stopColor: trailColor, stopOpacity: 0 }} />

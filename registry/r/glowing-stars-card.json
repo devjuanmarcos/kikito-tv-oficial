@@ -1,0 +1,41 @@
+{
+  "name": "glowing-stars-card",
+  "version": "1.1.0",
+  "title": "Glowing Stars Card",
+  "type": "registry:component",
+  "description": "Dark card with a twinkling star matrix illustration.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/glowing-stars-card",
+  "files": [
+    {
+      "path": "components/ui/cn/glowing-stars-card/glowing-stars-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/glowing-stars-card/glowing-stars-card.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface GlowingStarsCardProps {\n  className?: string;\n  children?: React.ReactNode;\n}\n\nexport interface GlowingStarsTextProps {\n  className?: string;\n  children?: React.ReactNode;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/glowing-stars-card/GlowingStarsCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/glowing-stars-card/GlowingStarsCard.tsx",
+      "content": "\"use client\";\n/**\n * GlowingStarsCard — card sempre-escuro com uma matriz de pontinhos que\n * piscam sozinhos aleatoriamente e brilham todos juntos ao passar o mouse.\n * Adaptado da Aceternity UI, origem `GlowingStarsBackgroundCard` (ver\n * `docs/component-import/aceternity/PLAN.md`). Renomeado sem \"Background\"\n * pra não confundir com `stars-background` (fundo full-bleed, mecanismo\n * canvas totalmente diferente) — este é um card ilustrativo pequeno, API\n * composta (`GlowingStarsCard`/`GlowingStarsTitle`/`GlowingStarsDescription`).\n * Componente novo, grupo \"display\".\n *\n * Cores: corpo do card (`linear-gradient(110deg,#333,#222)`, borda, texto\n * `text-white`/`#eaeaea`, dots `#666`/`#fff`) mantidos literais — é um\n * card intencionalmente SEMPRE escuro (a ilustração de estrelas só faz\n * sentido contra fundo escuro), mesma categoria de exceção \"hardware\n * sempre escuro\" documentada em `terminal-block`/`macbook-scroll`. Glow\n * do brilho `bg-blue-500 shadow-blue-400` -> `bg-info` +\n * `shadow-[..._var(--ks-info)]`, único elemento que troca de cor livre\n * pra token de marca (é o \"efeito\", não o corpo do hardware).\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { GlowingStarsCardProps, GlowingStarsTextProps } from \"./glowing-stars-card.types\";\n\nexport function GlowingStarsCard({ className, children }: GlowingStarsCardProps) {\n  const [mouseEnter, setMouseEnter] = useState(false);\n\n  return (\n    <div\n      onMouseEnter={() => setMouseEnter(true)}\n      onMouseLeave={() => setMouseEnter(false)}\n      className={cn(\"h-full max-h-[20rem] w-full max-w-md rounded-(--radius-xl) border border-white/10 bg-[linear-gradient(110deg,#333_0.6%,#222)] p-(--spacing-lg)\", className)}\n    >\n      <div className=\"flex items-center justify-center\">\n        <GlowingStarsIllustration mouseEnter={mouseEnter} />\n      </div>\n      <div className=\"px-(--spacing-sm) pb-(--spacing-2xl)\">{children}</div>\n    </div>\n  );\n}\n\nexport function GlowingStarsTitle({ className, children }: GlowingStarsTextProps) {\n  return <h2 className={cn(\"heading-05-bold text-[#eaeaea]\", className)}>{children}</h2>;\n}\n\nexport function GlowingStarsDescription({ className, children }: GlowingStarsTextProps) {\n  return <p className={cn(\"max-w-64 body-paragraph text-white\", className)}>{children}</p>;\n}\n\nfunction GlowingStarsIllustration({ mouseEnter }: { mouseEnter: boolean }) {\n  const starCount = 108;\n  const columns = 18;\n  const [glowingStars, setGlowingStars] = useState<number[]>([]);\n  const highlightedStars = useRef<number[]>([]);\n\n  useEffect(() => {\n    const interval = setInterval(() => {\n      highlightedStars.current = Array.from({ length: 5 }, () => Math.floor(Math.random() * starCount));\n      setGlowingStars([...highlightedStars.current]);\n    }, 3000);\n    return () => clearInterval(interval);\n  }, []);\n\n  return (\n    <div className=\"h-48 w-full p-(--spacing-2xs)\" style={{ display: \"grid\", gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: \"1px\" }}>\n      {Array.from({ length: starCount }, (_, starIdx) => {\n        const isGlowing = glowingStars.includes(starIdx);\n        const delay = (starIdx % 10) * 0.1;\n        const staticDelay = starIdx * 0.01;\n        return (\n          <div key={starIdx} className=\"relative flex items-center justify-center\">\n            <Star isGlowing={mouseEnter ? true : isGlowing} delay={mouseEnter ? staticDelay : delay} />\n            {mouseEnter && <Glow delay={staticDelay} />}\n            <AnimatePresence mode=\"wait\">{isGlowing && <Glow delay={delay} />}</AnimatePresence>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n\nfunction Star({ isGlowing, delay }: { isGlowing: boolean; delay: number }) {\n  return (\n    <motion.div\n      initial={{ scale: 1 }}\n      animate={{ scale: isGlowing ? [1, 1.2, 2.5, 2.2, 1.5] : 1, background: isGlowing ? \"#fff\" : \"#666\" }}\n      transition={{ duration: 2, ease: \"easeInOut\", delay }}\n      className=\"relative z-20 h-px w-px rounded-full bg-[#666]\"\n    />\n  );\n}\n\nfunction Glow({ delay }: { delay: number }) {\n  return (\n    <motion.div\n      initial={{ opacity: 0 }}\n      animate={{ opacity: 1 }}\n      exit={{ opacity: 0 }}\n      transition={{ duration: 2, ease: \"easeInOut\", delay }}\n      className=\"absolute left-1/2 z-10 h-1 w-1 -translate-x-1/2 rounded-full bg-info shadow-[0_25px_50px_-12px_var(--ks-info)] blur-[1px]\"\n    />\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/glowing-stars-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/glowing-stars-card/index.ts",
+      "content": "export { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from \"./GlowingStarsCard\";\nexport type { GlowingStarsCardProps, GlowingStarsTextProps } from \"./glowing-stars-card.types\";\n"
+    }
+  ]
+}

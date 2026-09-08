@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-02",
+    date: "2026-09-08",
+    category: "novo",
+    title: "12 fundos animados novos inspirados na Aceternity UI",
+    body: "Aurora boreal, feixes de luz que colidem e explodem em partículas, grade isométrica de caixas que acendem no hover, vórtice de partículas, ondulação a partir da célula clicada, linhas curvas animadas, gradientes que seguem o cursor e mais. Quase todos entram na categoria Backgrounds — prontos pra hero e páginas de marketing.",
+    href: "/pt/cn/backgrounds/aurora-background",
+  },
+  {
     id: "macbook-scroll",
     date: "2026-09-03",
     category: "novo",

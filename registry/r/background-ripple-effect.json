@@ -1,0 +1,39 @@
+{
+  "name": "background-ripple-effect",
+  "version": "1.1.0",
+  "title": "Background Ripple Effect",
+  "type": "registry:component",
+  "description": "Grid of cells that ripple outward on click.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/background-ripple-effect",
+  "files": [
+    {
+      "path": "components/ui/cn/background-ripple-effect/background-ripple-effect.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/background-ripple-effect/background-ripple-effect.types.ts",
+      "content": "export interface BackgroundRippleEffectProps {\n  rows?: number;\n  cols?: number;\n  /** Tamanho de cada célula, em px. @default 56 */\n  cellSize?: number;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/background-ripple-effect/BackgroundRippleEffect.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/background-ripple-effect/BackgroundRippleEffect.tsx",
+      "content": "\"use client\";\n/**\n * BackgroundRippleEffect — grade de células que, ao clicar numa, propaga um\n * flash de opacidade/escala em onda pras vizinhas (delay proporcional à\n * distância). Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"backgrounds\". Keyframe `cell-ripple` adicionado a `tailwind.config.ts`\n * (não existia, precisa pro `animate-cell-ripple`).\n *\n * Adaptações:\n * - `--cell-border-color`/`--cell-fill-color`/`--cell-shadow-color`\n *   (`var(--color-neutral-300/700)` com bloco `dark:` duplicado pra\n *   inverter) -> `var(--ks-rule)`/`var(--ks-lacquer-raised)`/\n *   `var(--ks-text-muted)` — já reagem ao tema sozinhos (são vars que já\n *   apontam pro par claro/escuro certo), então o bloco `dark:[...]`\n *   inteiro da origem virou desnecessário e foi removido.\n * - `opacity-600` (classe inválida, fora da escala 0-100 do Tailwind,\n *   virava no-op) removida.\n * - `const ref = useRef<any>(null)` no componente raiz nunca era lido em\n *   lugar nenhum (dead code) — removido.\n */\nimport type React from \"react\";\nimport { useMemo, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { BackgroundRippleEffectProps } from \"./background-ripple-effect.types\";\n\ntype CellStyle = React.CSSProperties & { \"--delay\"?: string; \"--duration\"?: string };\n\ninterface DivGridProps {\n  className?: string;\n  rows: number;\n  cols: number;\n  cellSize: number;\n  clickedCell: { row: number; col: number } | null;\n  onCellClick: (row: number, col: number) => void;\n}\n\nfunction DivGrid({ className, rows, cols, cellSize, clickedCell, onCellClick }: DivGridProps) {\n  const cells = useMemo(() => Array.from({ length: rows * cols }, (_, idx) => idx), [rows, cols]);\n\n  const gridStyle: React.CSSProperties = {\n    display: \"grid\",\n    gridTemplateColumns: `repeat(${cols}, ${cellSize}px)`,\n    gridTemplateRows: `repeat(${rows}, ${cellSize}px)`,\n    width: cols * cellSize,\n    height: rows * cellSize,\n    marginInline: \"auto\",\n  };\n\n  return (\n    <div className={cn(\"relative z-[3]\", className)} style={gridStyle}>\n      {cells.map((idx) => {\n        const rowIdx = Math.floor(idx / cols);\n        const colIdx = idx % cols;\n        const distance = clickedCell ? Math.hypot(clickedCell.row - rowIdx, clickedCell.col - colIdx) : 0;\n        const delay = clickedCell ? Math.max(0, distance * 55) : 0;\n        const duration = 200 + distance * 80;\n        const style: CellStyle = clickedCell ? { \"--delay\": `${delay}ms`, \"--duration\": `${duration}ms` } : {};\n\n        return (\n          <button\n            key={idx}\n            type=\"button\"\n            aria-label={`Célula ${rowIdx}, ${colIdx}`}\n            className={cn(\n              \"cell relative border-[0.5px] border-rule bg-raised opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--ks-text-muted)_inset]\",\n              clickedCell && \"animate-cell-ripple [animation-fill-mode:none]\"\n            )}\n            style={style}\n            onClick={() => onCellClick(rowIdx, colIdx)}\n          />\n        );\n      })}\n    </div>\n  );\n}\n\nexport function BackgroundRippleEffect({ rows = 8, cols = 27, cellSize = 56 }: BackgroundRippleEffectProps) {\n  const [clickedCell, setClickedCell] = useState<{ row: number; col: number } | null>(null);\n  const [rippleKey, setRippleKey] = useState(0);\n\n  return (\n    <div className=\"absolute inset-0 h-full w-full\">\n      <div className=\"relative h-auto w-auto overflow-hidden\">\n        <DivGrid\n          key={`base-${rippleKey}`}\n          className=\"mask-radial-from-20% mask-radial-at-top\"\n          rows={rows}\n          cols={cols}\n          cellSize={cellSize}\n          clickedCell={clickedCell}\n          onCellClick={(row, col) => {\n            setClickedCell({ row, col });\n            setRippleKey((k) => k + 1);\n          }}\n        />\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/background-ripple-effect/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/background-ripple-effect/index.ts",
+      "content": "export { BackgroundRippleEffect } from \"./BackgroundRippleEffect\";\nexport type { BackgroundRippleEffectProps } from \"./background-ripple-effect.types\";\n"
+    }
+  ]
+}

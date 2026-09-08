@@ -197,6 +197,16 @@ const config: Config = {
         "spin-color-blobs": "spinColorBlobs 8s linear infinite",
         "slow-spin": "slow-spin 5s linear infinite",
         aurora: "aurora 60s linear infinite",
+        // background-gradient-animation (cn/background-gradient-animation) -- 5 blobs radiais
+        // com trajetórias diferentes, mesma convenção de referência da própria Aceternity UI
+        first: "moveVertical 30s ease infinite",
+        second: "moveInCircle 20s reverse infinite",
+        third: "moveInCircle 40s linear infinite",
+        fourth: "moveHorizontal 40s ease infinite",
+        fifth: "moveInCircle 20s ease infinite",
+        // background-ripple-effect (cn/background-ripple-effect) -- flash de opacidade/escala
+        // ao clicar numa célula do grid, propagado às vizinhas via --delay/--duration inline
+        "cell-ripple": "cell-ripple var(--duration,200ms) ease-out var(--delay,0ms)",
       },
       keyframes: {
         scroll: {
@@ -250,6 +260,26 @@ const config: Config = {
         aurora: {
           "0%": { backgroundPosition: "50% 50%, 50% 50%" },
           "100%": { backgroundPosition: "350% 50%, 350% 50%" },
+        },
+        moveVertical: {
+          "0%": { transform: "translateY(-50%)" },
+          "50%": { transform: "translateY(50%)" },
+          "100%": { transform: "translateY(-50%)" },
+        },
+        moveInCircle: {
+          "0%": { transform: "rotate(0deg)" },
+          "50%": { transform: "rotate(180deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        moveHorizontal: {
+          "0%": { transform: "translateX(-50%) translateY(-10%)" },
+          "50%": { transform: "translateX(50%) translateY(10%)" },
+          "100%": { transform: "translateX(-50%) translateY(-10%)" },
+        },
+        "cell-ripple": {
+          "0%": { opacity: "0.4", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(0.96)" },
+          "100%": { opacity: "0.4", transform: "scale(1)" },
         },
       },
       fontSize: {

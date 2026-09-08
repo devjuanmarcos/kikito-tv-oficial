@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-04T01:30:02.539Z",
+  "generatedAt": "2026-09-08T22:52:48.072Z",
   "items": [
     {
       "name": "utils",
@@ -204,6 +204,19 @@
       ]
     },
     {
+      "name": "aurora-background",
+      "version": "1.1.0",
+      "title": "Aurora Background",
+      "type": "registry:component",
+      "description": "Animated aurora-like color bands.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "autocomplete",
       "version": "1.1.0",
       "title": "Autocomplete",
@@ -242,6 +255,92 @@
       "type": "registry:component",
       "description": "Stacked group of avatars with overflow count.",
       "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-beams",
+      "version": "1.1.0",
+      "title": "Background Beams",
+      "type": "registry:component",
+      "description": "Flowing animated light beams over a subtle grid.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-beams-with-collision",
+      "version": "1.1.0",
+      "title": "Background Beams With Collision",
+      "type": "registry:component",
+      "description": "Falling beams that collide and explode into particles.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-boxes",
+      "version": "1.1.0",
+      "title": "Background Boxes",
+      "type": "registry:component",
+      "description": "Isometric grid of boxes that light up on hover.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-gradient-animation",
+      "version": "1.1.0",
+      "title": "Background Gradient Animation",
+      "type": "registry:component",
+      "description": "5 animated radial gradient blobs with pointer follow.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-lines",
+      "version": "1.1.0",
+      "title": "Background Lines",
+      "type": "registry:component",
+      "description": "21 animated curved stroke lines.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-ripple-effect",
+      "version": "1.1.0",
+      "title": "Background Ripple Effect",
+      "type": "registry:component",
+      "description": "Grid of cells that ripple outward on click.",
+      "group": "backgrounds",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -867,6 +966,19 @@
       ]
     },
     {
+      "name": "dotted-glow-background",
+      "version": "1.1.0",
+      "title": "Dotted Glow Background",
+      "type": "registry:component",
+      "description": "Grid of dots that glow and dim organically.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "draggable",
       "version": "1.1.0",
       "title": "Draggable",
@@ -1189,6 +1301,21 @@
       ]
     },
     {
+      "name": "glowing-stars-card",
+      "version": "1.1.0",
+      "title": "Glowing Stars Card",
+      "type": "registry:component",
+      "description": "Dark card with a twinkling star matrix illustration.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "gradient-border",
       "version": "1.1.0",
       "title": "Gradient Border",
@@ -1456,6 +1583,22 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "light-beam",
+      "version": "1.1.0",
+      "title": "Light Beam",
+      "type": "registry:component",
+      "description": "Decorative fading light beam for hero backdrops.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1780,6 +1923,21 @@
       "dependencies": [],
       "registryDependencies": [
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "noise-background",
+      "version": "1.1.0",
+      "title": "Noise Background",
+      "type": "registry:component",
+      "description": "Card with floating gradients under a noise texture.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -3173,6 +3331,22 @@
       "group": "data",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "vortex",
+      "version": "1.1.0",
+      "title": "Vortex",
+      "type": "registry:component",
+      "description": "Simplex-noise particle vortex with glow.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion",
+        "simplex-noise"
+      ],
       "registryDependencies": [
         "utils"
       ]

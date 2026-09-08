@@ -36,9 +36,16 @@ import {
   AttachmentTitle,
 } from "@/components/ui/cn/attachment";
 import { AudioWaveform } from "@/components/ui/cn/audio-waveform/AudioWaveform";
+import { AuroraBackground } from "@/components/ui/cn/aurora-background";
 import { Autocomplete } from "@/components/ui/cn/autocomplete/Autocomplete";
 import { Avatar } from "@/components/ui/cn/avatar/Avatar";
 import { AvatarGroup } from "@/components/ui/cn/avatar-group/AvatarGroup";
+import { BackgroundBeams } from "@/components/ui/cn/background-beams";
+import { BackgroundBeamsWithCollision } from "@/components/ui/cn/background-beams-with-collision";
+import { BackgroundBoxes } from "@/components/ui/cn/background-boxes";
+import { BackgroundGradientAnimation } from "@/components/ui/cn/background-gradient-animation";
+import { BackgroundLines } from "@/components/ui/cn/background-lines";
+import { BackgroundRippleEffect } from "@/components/ui/cn/background-ripple-effect";
 import { Badge } from "@/components/ui/cn/badge/Badge";
 import { BalloonBackground } from "@/components/ui/cn/balloon-background/BalloonBackground";
 import { Banner } from "@/components/ui/cn/banner/Banner";
@@ -85,6 +92,7 @@ import { DirectionProvider, useDirection } from "@/components/ui/cn/direction";
 import { Dock } from "@/components/ui/cn/dock/Dock";
 import { DonutChart } from "@/components/ui/cn/donut-chart/DonutChart";
 import { DotStepper } from "@/components/ui/cn/dot-stepper/DotStepper";
+import { DottedGlowBackground } from "@/components/ui/cn/dotted-glow-background";
 import { Draggable } from "@/components/ui/cn/draggable/Draggable";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
@@ -116,6 +124,7 @@ import { FunnelChart } from "@/components/ui/cn/funnel-chart/FunnelChart";
 import { Gauge } from "@/components/ui/cn/gauge/Gauge";
 import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
+import { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from "@/components/ui/cn/glowing-stars-card";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
@@ -145,6 +154,7 @@ import { Kbd, KbdSequence } from "@/components/ui/cn/kbd";
 import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
+import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LinkPreview } from "@/components/ui/cn/link-preview";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
@@ -182,6 +192,7 @@ import { MultiStepLoader } from "@/components/ui/cn/multi-step-loader";
 import { NativeSelect } from "@/components/ui/cn/native-select/NativeSelect";
 import { NavigationMenu as CnNavigationMenu } from "@/components/ui/cn/navigation-menu/NavigationMenu";
 import { NewsletterForm } from "@/components/ui/cn/newsletter-form/NewsletterForm";
+import { NoiseBackground } from "@/components/ui/cn/noise-background";
 import { NoteCard } from "@/components/ui/cn/note-card/NoteCard";
 import { NoticeBar } from "@/components/ui/cn/notice-bar/NoticeBar";
 import { NotificationBell } from "@/components/ui/cn/notification-bell/NotificationBell";
@@ -307,6 +318,7 @@ import { UserCard } from "@/components/ui/cn/user-card/UserCard";
 import { VerticalNav } from "@/components/ui/cn/vertical-nav/VerticalNav";
 import { VideoCard } from "@/components/ui/cn/video-card/VideoCard";
 import { VirtualList } from "@/components/ui/cn/virtual-list/VirtualList";
+import { Vortex } from "@/components/ui/cn/vortex";
 import { WarpBackground } from "@/components/ui/cn/warp-background/WarpBackground";
 import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
@@ -2017,6 +2029,136 @@ function MacbookScrollDemo() {
   );
 }
 
+function BackgroundBoxesDemo() {
+  return (
+    <Frame label="Grade isométrica que acende cor de marca no hover" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-canvas">
+        <BackgroundBoxes />
+      </div>
+    </Frame>
+  );
+}
+
+function BackgroundBeamsDemo() {
+  return (
+    <Frame label="Feixes de luz fluindo sobre uma malha sutil" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-canvas">
+        <BackgroundBeams />
+      </div>
+    </Frame>
+  );
+}
+
+function AuroraBackgroundDemo() {
+  return (
+    <Frame label="Faixas de gradiente animadas lembrando aurora boreal" noPad>
+      <AuroraBackground className="h-64 rounded-(--radius-lg)">
+        <p className="relative z-10 text-body-title font-semibold text-foreground">Construído com Kikito CN</p>
+      </AuroraBackground>
+    </Frame>
+  );
+}
+
+function VortexDemo() {
+  return (
+    <Frame label="Vórtice de partículas guiadas por ruído simplex" noPad>
+      <div className="h-64 w-full overflow-hidden rounded-(--radius-lg)">
+        <Vortex particleCount={300} className="flex items-center justify-center">
+          <p className="text-body-title font-semibold text-white">Kikito CN</p>
+        </Vortex>
+      </div>
+    </Frame>
+  );
+}
+
+function BackgroundGradientAnimationDemo() {
+  return (
+    <Frame label="5 blobs radiais animados, o 6º segue o cursor" noPad>
+      <div className="h-64 w-full overflow-hidden rounded-(--radius-lg)">
+        <BackgroundGradientAnimation>
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-body-title font-semibold text-white">
+            Kikito CN
+          </div>
+        </BackgroundGradientAnimation>
+      </div>
+    </Frame>
+  );
+}
+
+function BackgroundLinesDemo() {
+  return (
+    <Frame label="21 traços curvos animados atrás do conteúdo" noPad>
+      <BackgroundLines className="h-64 items-center justify-center rounded-(--radius-lg)">
+        <p className="relative z-10 text-body-title font-semibold text-foreground">Kikito CN</p>
+      </BackgroundLines>
+    </Frame>
+  );
+}
+
+function BackgroundBeamsWithCollisionDemo() {
+  return (
+    <Frame label="Feixes caindo que colidem e explodem em partículas" noPad>
+      <BackgroundBeamsWithCollision className="h-64 rounded-(--radius-lg)">
+        <p className="relative z-10 text-center text-body-title font-semibold text-foreground">
+          Construído com Kikito CN
+        </p>
+      </BackgroundBeamsWithCollision>
+    </Frame>
+  );
+}
+
+function BackgroundRippleEffectDemo() {
+  return (
+    <Frame label="Clique numa célula pra ver a ondulação se propagar" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-canvas">
+        <BackgroundRippleEffect rows={6} cols={16} cellSize={40} />
+      </div>
+    </Frame>
+  );
+}
+
+function NoiseBackgroundDemo() {
+  return (
+    <Frame label="Gradientes flutuando sob uma textura de ruído">
+      <NoiseBackground className="w-full max-w-sm">
+        <p className="text-body-title font-semibold text-white">Kikito CN</p>
+        <p className="text-body-callout text-white/70">card com ruído + gradiente</p>
+      </NoiseBackground>
+    </Frame>
+  );
+}
+
+function DottedGlowBackgroundDemo() {
+  return (
+    <Frame label="Pontos que brilham e apagam organicamente" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-canvas">
+        <DottedGlowBackground />
+      </div>
+    </Frame>
+  );
+}
+
+function GlowingStarsCardDemo() {
+  return (
+    <Frame label="Card sempre-escuro — passe o mouse pra acender todas as estrelas">
+      <GlowingStarsCard>
+        <GlowingStarsTitle>Kikito CN</GlowingStarsTitle>
+        <GlowingStarsDescription>Estrelas piscando sozinhas, todas juntas no hover.</GlowingStarsDescription>
+      </GlowingStarsCard>
+    </Frame>
+  );
+}
+
+function LightBeamDemo() {
+  return (
+    <Frame label="Feixe de luz decorativo com fade — pra backdrop de hero" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-canvas">
+        <LightBeam />
+      </div>
+    </Frame>
+  );
+}
+
 function WebcamPixelGridDemo() {
   return (
     <Frame label="Webcam em grid de pixels 3D — pede permissão de câmera ao montar" noPad>
@@ -2048,12 +2190,24 @@ function StarsBackgroundDemo() {
 
 function ShootingStarsDemo() {
   return (
-    <Frame label="Meteoro cruzando a tela em intervalos aleatórios (container-relative)" noPad>
-      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
-        <StarsBackground />
-        <ShootingStars />
-      </div>
-    </Frame>
+    <div className="flex flex-col">
+      <ShowcaseSection title="Uma estrela por vez (default)">
+        <Frame label="Meteoro cruzando a tela em intervalos aleatórios (container-relative)" noPad>
+          <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+            <StarsBackground />
+            <ShootingStars />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title='count > 1 — "chuva de meteoros" (absorve o componente meteors da Aceternity UI)'>
+        <Frame label="count={15} — várias estrelas simultâneas" noPad>
+          <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+            <StarsBackground />
+            <ShootingStars count={15} minDelay={200} maxDelay={800} />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
   );
 }
 
@@ -8938,6 +9092,18 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/balloon-background": BalloonBackgroundDemo,
   "backgrounds/stars-background": StarsBackgroundDemo,
   "backgrounds/shooting-stars": ShootingStarsDemo,
+  "backgrounds/background-boxes": BackgroundBoxesDemo,
+  "backgrounds/background-beams": BackgroundBeamsDemo,
+  "backgrounds/aurora-background": AuroraBackgroundDemo,
+  "backgrounds/vortex": VortexDemo,
+  "backgrounds/background-gradient-animation": BackgroundGradientAnimationDemo,
+  "backgrounds/background-lines": BackgroundLinesDemo,
+  "backgrounds/background-beams-with-collision": BackgroundBeamsWithCollisionDemo,
+  "backgrounds/background-ripple-effect": BackgroundRippleEffectDemo,
+  "backgrounds/noise-background": NoiseBackgroundDemo,
+  "backgrounds/dotted-glow-background": DottedGlowBackgroundDemo,
+  "backgrounds/light-beam": LightBeamDemo,
+  "display/glowing-stars-card": GlowingStarsCardDemo,
   "backgrounds/webcam-pixel-grid": WebcamPixelGridDemo,
   "charts/chart": ChartDemo,
   "display/text-effect": TextEffectDemo,
