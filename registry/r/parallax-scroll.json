@@ -1,0 +1,41 @@
+{
+  "name": "parallax-scroll",
+  "version": "1.1.0",
+  "title": "Parallax Scroll",
+  "type": "registry:component",
+  "description": "Three-column image grid translating at different rates on scroll.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/parallax-scroll",
+  "files": [
+    {
+      "path": "components/ui/cn/parallax-scroll/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/parallax-scroll/index.ts",
+      "content": "export { ParallaxScroll } from \"./ParallaxScroll\";\nexport type { ParallaxScrollProps } from \"./parallax-scroll.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/parallax-scroll/parallax-scroll.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/parallax-scroll/parallax-scroll.types.ts",
+      "content": "export interface ParallaxScrollProps {\n  images: string[];\n  /** Texto alternativo aplicado a todas as imagens. @default \"\" */\n  imageAlt?: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/parallax-scroll/ParallaxScroll.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/parallax-scroll/ParallaxScroll.tsx",
+      "content": "\"use client\";\n/**\n * ParallaxScroll — grid de 3 colunas de imagens que transladam em ritmos\n * diferentes conforme rola. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\".\n *\n * Adaptações:\n * - `rounded-lg` → `rounded-(--radius-md)`.\n * - `<img alt=\"thumbnail\">` → prop `imageAlt` (default `\"\"`, decorativa).\n * - `!m-0 !p-0` (redundante) e `gap-10` na classe da `<img>` (sem efeito)\n *   removidos. `ref<any>` → `HTMLDivElement`. `ref` duplicado na origem\n *   (no wrapper e no grid) → só no wrapper.\n * - `<img>` mantido (galeria) com `eslint-disable` documentado.\n */\nimport { motion, useScroll, useTransform } from \"motion/react\";\nimport { useRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { ParallaxScrollProps } from \"./parallax-scroll.types\";\n\nexport function ParallaxScroll({ images, imageAlt = \"\", className }: ParallaxScrollProps) {\n  const gridRef = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({ container: gridRef, offset: [\"start start\", \"end start\"] });\n\n  const translateFirst = useTransform(scrollYProgress, [0, 1], [0, -200]);\n  const translateSecond = useTransform(scrollYProgress, [0, 1], [0, 200]);\n  const translateThird = useTransform(scrollYProgress, [0, 1], [0, -200]);\n\n  const third = Math.ceil(images.length / 3);\n  const cols = [\n    { part: images.slice(0, third), y: translateFirst },\n    { part: images.slice(third, 2 * third), y: translateSecond },\n    { part: images.slice(2 * third), y: translateThird },\n  ];\n\n  return (\n    <div className={cn(\"h-[40rem] w-full items-start overflow-y-auto\", className)} ref={gridRef}>\n      <div className=\"mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 px-10 py-40 md:grid-cols-2 lg:grid-cols-3\">\n        {cols.map((col, ci) => (\n          <div className=\"grid gap-10\" key={`col-${ci}`}>\n            {col.part.map((src, idx) => (\n              <motion.div style={{ y: col.y }} key={`col-${ci}-${idx}`}>\n                {/* eslint-disable-next-line @next/next/no-img-element */}\n                <img\n                  src={src}\n                  alt={imageAlt}\n                  className=\"h-80 w-full rounded-(--radius-md) object-cover object-left-top\"\n                  height=\"400\"\n                  width=\"400\"\n                />\n              </motion.div>\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1279,6 +1279,42 @@ export const COMPONENT_META = {
     description: "Full-bleed image slider with keyboard nav and autoplay.",
     status: "live",
   },
+  "sticky-scroll": {
+    title: "Sticky Scroll Reveal",
+    group: "display",
+    description: "Sticky panel that swaps content and background as sections scroll.",
+    status: "live",
+  },
+  "parallax-scroll": {
+    title: "Parallax Scroll",
+    group: "display",
+    description: "Three-column image grid translating at different rates on scroll.",
+    status: "live",
+  },
+  "hero-parallax": {
+    title: "Hero Parallax",
+    group: "display",
+    description: "Hero with 3 rows of product cards sliding on scroll in perspective.",
+    status: "live",
+  },
+  "animated-testimonials": {
+    title: "Animated Testimonials",
+    group: "display",
+    description: "Rotating photo stack with a word-by-word blur-in quote.",
+    status: "live",
+  },
+  "tooltip-card": {
+    title: "Tooltip Card",
+    group: "overlays",
+    description: "Cursor-following tooltip with viewport-edge collision.",
+    status: "live",
+  },
+  "gooey-input": {
+    title: "Gooey Input",
+    group: "inputs",
+    description: "Search button that expands into an input with an SVG goo filter.",
+    status: "live",
+  },
   "sticky-banner": {
     title: "Sticky Banner",
     group: "feedback",

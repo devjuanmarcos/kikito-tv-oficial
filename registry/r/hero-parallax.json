@@ -1,0 +1,39 @@
+{
+  "name": "hero-parallax",
+  "version": "1.1.0",
+  "title": "Hero Parallax",
+  "type": "registry:component",
+  "description": "Hero with 3 rows of product cards sliding on scroll in perspective.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/hero-parallax",
+  "files": [
+    {
+      "path": "components/ui/cn/hero-parallax/hero-parallax.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/hero-parallax/hero-parallax.types.ts",
+      "content": "export interface HeroParallaxProduct {\n  title: string;\n  link: string;\n  thumbnail: string;\n}\n\nexport interface HeroParallaxProps {\n  /** Até 15 produtos, distribuídos em 3 fileiras de 5. */\n  products: HeroParallaxProduct[];\n  title?: string;\n  description?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/hero-parallax/HeroParallax.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/hero-parallax/HeroParallax.tsx",
+      "content": "\"use client\";\n/**\n * HeroParallax — hero da Aceternity: 3 fileiras de cards de produto que\n * deslizam horizontalmente em sentidos alternados conforme rola, com a\n * grade inteira tombando de perspectiva (`rotateX`/`rotateZ` + spring).\n * Adaptado da Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo, grupo \"display\".\n *\n * Adaptações:\n * - `Header` com título hardcoded (\"The Ultimate development studio\") →\n *   props `title`/`description` (defaults em pt).\n * - `dark:text-white`/`dark:text-neutral-200` → `text-foreground`/\n *   `text-muted`.\n * - Scrim de hover `bg-black` → `bg-[oklch(0%_0_0)]`.\n * - `text-2xl md:text-7xl`/`text-base md:text-xl` → tokens de tipografia.\n * - `<img>` com `alt` do produto. `React.useRef(null)` → tipado.\n */\nimport { motion, useScroll, useSpring, useTransform } from \"motion/react\";\nimport type { MotionValue } from \"motion/react\";\nimport { useRef } from \"react\";\n\nimport type { HeroParallaxProduct, HeroParallaxProps } from \"./hero-parallax.types\";\n\nconst springConfig = { stiffness: 300, damping: 30, bounce: 100 };\n\nexport function HeroParallax({\n  products,\n  title = \"O estúdio de produto definitivo\",\n  description = \"Construímos produtos bonitos com as tecnologias mais recentes. Um time de devs e designers apaixonados por criar coisas incríveis.\",\n}: HeroParallaxProps) {\n  const firstRow = products.slice(0, 5);\n  const secondRow = products.slice(5, 10);\n  const thirdRow = products.slice(10, 15);\n  const ref = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start start\", \"end start\"] });\n\n  const translateX = useSpring(useTransform(scrollYProgress, [0, 1], [0, 1000]), springConfig);\n  const translateXReverse = useSpring(useTransform(scrollYProgress, [0, 1], [0, -1000]), springConfig);\n  const rotateX = useSpring(useTransform(scrollYProgress, [0, 0.2], [15, 0]), springConfig);\n  const opacity = useSpring(useTransform(scrollYProgress, [0, 0.2], [0.2, 1]), springConfig);\n  const rotateZ = useSpring(useTransform(scrollYProgress, [0, 0.2], [20, 0]), springConfig);\n  const translateY = useSpring(useTransform(scrollYProgress, [0, 0.2], [-700, 500]), springConfig);\n\n  return (\n    <div\n      ref={ref}\n      className=\"relative flex h-[300vh] flex-col self-auto overflow-hidden py-40 antialiased [perspective:1000px] [transform-style:preserve-3d]\"\n    >\n      <Header title={title} description={description} />\n      <motion.div style={{ rotateX, rotateZ, translateY, opacity }}>\n        <motion.div className=\"mb-20 flex flex-row-reverse space-x-20 space-x-reverse\">\n          {firstRow.map((product) => (\n            <ProductCard product={product} translate={translateX} key={product.title} />\n          ))}\n        </motion.div>\n        <motion.div className=\"mb-20 flex flex-row space-x-20\">\n          {secondRow.map((product) => (\n            <ProductCard product={product} translate={translateXReverse} key={product.title} />\n          ))}\n        </motion.div>\n        <motion.div className=\"flex flex-row-reverse space-x-20 space-x-reverse\">\n          {thirdRow.map((product) => (\n            <ProductCard product={product} translate={translateX} key={product.title} />\n          ))}\n        </motion.div>\n      </motion.div>\n    </div>\n  );\n}\n\nfunction Header({ title, description }: { title: string; description: string }) {\n  return (\n    <div className=\"relative top-0 left-0 mx-auto w-full max-w-7xl px-4 py-20 md:py-40\">\n      <h1 className=\"text-heading-04 font-bold text-foreground md:text-heading-01\">{title}</h1>\n      <p className=\"mt-8 max-w-2xl text-body-paragraph text-muted md:text-body-title\">{description}</p>\n    </div>\n  );\n}\n\nfunction ProductCard({ product, translate }: { product: HeroParallaxProduct; translate: MotionValue<number> }) {\n  return (\n    <motion.div\n      style={{ x: translate }}\n      whileHover={{ y: -20 }}\n      className=\"group/product relative h-96 w-[30rem] shrink-0\"\n    >\n      <a href={product.link} className=\"block group-hover/product:shadow-2xl\">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img\n          src={product.thumbnail}\n          height=\"600\"\n          width=\"600\"\n          className=\"absolute inset-0 h-full w-full object-cover object-left-top\"\n          alt={product.title}\n        />\n      </a>\n      <div className=\"pointer-events-none absolute inset-0 h-full w-full bg-[oklch(0%_0_0)] opacity-0 group-hover/product:opacity-80\" />\n      <h2 className=\"absolute bottom-4 left-4 text-white opacity-0 group-hover/product:opacity-100\">{product.title}</h2>\n    </motion.div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/hero-parallax/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/hero-parallax/index.ts",
+      "content": "export { HeroParallax } from \"./HeroParallax\";\nexport type { HeroParallaxProps, HeroParallaxProduct } from \"./hero-parallax.types\";\n"
+    }
+  ]
+}

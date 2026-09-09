@@ -204,9 +204,39 @@ Descartados / adiados:
 
 Infra tocada: `tailwind.config.ts` (+keyframe `marquee-cards`), `src/lib/cn-registry.tsx` (7), `scripts/registry-meta.mjs` (7), `registry/r/*.json` + `registry.json` (via `registry:build`), `_showcase.tsx` (7 import + demo + mapa), `e2e/cn/**` (7 specs). Changelog `aceternity-batch-07`.
 
-## Próximo passo
+## ✅ Feitos — Batch 08: Misc pt.2 + Gooey Input (2026-09-08, changelog `aceternity-batch-08`)
 
-**Batch 08 (último):** `gooey-input`, `placeholders-and-vanish-input`, `resizable-navbar`, `sticky-scroll-reveal`, `parallax-scroll`, `hero-parallax`, `animated-testimonials`, `tooltip-card`. Todos dep-free (`@tabler/icons` → SVG inline). Depois disso a cobertura da Aceternity fica: tudo que não é Pro nem exige `three`/`dotted-map`/`tsparticles`.
+6 componentes novos:
+
+| Nome origem                | Componente Kikito CN                                     | O que mudou / Decisão 0                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sticky-scroll-reveal`     | `display/sticky-scroll` — `StickyScroll`                 | **Novo**. Painel grudado que troca de conteúdo + cor de fundo conforme rola por seções. `backgroundColors` (`#0f172a`/`#000`/`#171717`) → `var(--ks-graphite/canvas/sunken)`. `linearGradients` (cyan→emerald etc) → pares de accent de marca (`patina→success`/`rose→violet`/`kinpaku→warning`). `text-slate-100`/`text-slate-300` → `text-foreground`/`text-muted`. `text-2xl` → `text-heading-05`. Classe `text-kg` (typo, no-op) removida.   |
+| `parallax-scroll`          | `display/parallax-scroll` — `ParallaxScroll`             | **Novo**. Grid de 3 colunas de imagens que transladam em ritmos diferentes no scroll. `rounded-lg` → `rounded-(--radius-md)`. `<img alt="thumbnail">` → prop `imageAlt` / `""`. `!m-0 !p-0` (redundante) removido.                                                                                                                                                                                                                               |
+| `hero-parallax`            | `display/hero-parallax` — `HeroParallax`                 | **Novo**. Hero da Aceternity: 3 fileiras de cards de produto com parallax por scroll + spring. `Header` (título hardcoded "development studio") → props `title`/`description`. `dark:text-white`/`dark:text-neutral-200` → `text-foreground`/`text-muted`. `bg-black` (scrim de hover) → `bg-[oklch(0%_0_0)]`. `text-2xl md:text-7xl`/`text-base md:text-xl` → tokens. `<img>` com `alt` do produto.                                             |
+| `animated-testimonials`    | `display/animated-testimonials` — `AnimatedTestimonials` | **Novo**. Pilha de fotos com rotação aleatória + texto revelado palavra a palavra (blur-in) + prev/next. `@tabler/icons` (2 setas) → SVG inline. `text-black dark:text-white`/`text-gray-500 dark:text-neutral-*` → tokens. Botões `bg-gray-100 dark:bg-neutral-800` → `bg-raised border border-rule`. `rounded-3xl` → `rounded-(--radius-2xl)`. `text-2xl`/`text-sm`/`text-lg` → tokens.                                                        |
+| `tooltip-card` (`tooltip`) | `overlays/tooltip-card` — `TooltipCard`                  | **Novo** (renomeado de `Tooltip` — colide com o `tooltip` CN). Tooltip que SEGUE o cursor com detecção de borda da viewport, altura por spring e suporte a toque — o `tooltip`/`rich-tooltip` do CN são ancorados ao elemento. `bg-white dark:bg-neutral-900`/`ring-black/5` → `bg-raised border border-rule`. `text-neutral-600 dark:text-neutral-400` → `text-muted`. `text-sm` → `text-body-callout`. `rounded-md` → `rounded-(--radius-md)`. |
+| `gooey-input`              | `inputs/gooey-input` — `GooeyInput`                      | **Novo**. Botão de busca que expande num input, com filtro SVG "goo" (`feGaussianBlur` + `feColorMatrix`) fundindo o ícone destacado ao campo. Origem escrita com tokens shadcn (`bg-foreground text-background`, `ring-border`, `ring-ring`, `ring-offset-background`) → tokens CN (`bg-foreground text-canvas`, `ring-rule`, `ring-patina`, `ring-offset-canvas`). `filterId` já usava `useId()` sanitizado. `text-sm` → `text-body-callout`.  |
+
+Adiados (genuinamente grandes, sessão própria):
+
+| Origem                          | Por quê                                                                                                                                                                                                                                                              |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `placeholders-and-vanish-input` | Efeito de "desintegração" do texto em partículas via canvas por pixel (`getImageData` + rAF de partículas) — ~250 linhas, merece extração cuidadosa isolada.                                                                                                         |
+| `resizable-navbar`              | Navbar compositível de ~8 subcomponentes (`Navbar`/`NavBody`/`NavItems`/`MobileNav`/`MobileNavHeader`/`MobileNavMenu`/`NavbarLogo`/`NavbarButton`) que redimensiona no scroll com `React.Children.map` injetando props — grande e mexe em muita superfície de token. |
+
+Infra tocada: `src/lib/cn-registry.tsx` (6), `scripts/registry-meta.mjs` (6), `registry/r/*.json` + `registry.json` (via `registry:build`), `_showcase.tsx` (6 import + demo + mapa), `e2e/cn/**` (6 specs). Changelog `aceternity-batch-08`.
+
+## Estado da cobertura Aceternity (2026-09-08)
+
+Portado: **~60 componentes** em 8 levas (batches 01–08). Não portado, com motivo documentado:
+
+- **Pro (401):** `lamp-effect` original (usei `lamp`), `grid-and-dot-backgrounds`, `container-cover`, `github-globe`, `3d-card-effect` original (usei `3d-card`).
+- **Precisa de dep pesada:** `sparkles` (`@tsparticles/*`), `canvas-reveal-effect` (`three` + `@react-three/fiber`), `3d-globe` (`three` + drei), `world-map` (`dotted-map` + `next-themes`).
+- **Redundante com primo CN:** `stateful-button` (Button `status`), `animated-modal` (Modal), `compare` (image-compare), `background-gradient` (gradient-border), `meteors` (shooting-stars `count>1`), `card-stack`, `bento-grid`, `tailwindcss-buttons` (casca de galeria), `typewriter-effect` (typewriter).
+- **Adiado (grande, sessão própria):** `placeholders-and-vanish-input`, `resizable-navbar`.
+- **Blocos/seções** (`hero-sections`, `feature-sections`, `footers`, `navbars`, `pricing-sections`, `testimonials`, `blog-sections`, `cta-sections`, `login-and-signup-sections`, `contact-sections`, `stats-sections`, `team-sections`, `bento-grids`, `logo-clouds`, `sidebars`, `empty-states`, `faqs`, `carousel`, `hero-sections-free`, `feature-sections-free`, `cards-free`): são **templates de página**, não primitivos — fora do escopo desta importação de componentes.
+
+Próximo trabalho possível: `placeholders-and-vanish-input` + `resizable-navbar` numa leva final, e/ou revisitar os dep-pesados se `three`/`tsparticles` entrarem no projeto.
 
 ## Nota — achado de inconsistência com doc antigo
 

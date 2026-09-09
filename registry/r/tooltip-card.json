@@ -1,0 +1,41 @@
+{
+  "name": "tooltip-card",
+  "version": "1.1.0",
+  "title": "Tooltip Card",
+  "type": "registry:component",
+  "description": "Cursor-following tooltip with viewport-edge collision.",
+  "group": "overlays",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/tooltip-card",
+  "files": [
+    {
+      "path": "components/ui/cn/tooltip-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/tooltip-card/index.ts",
+      "content": "export { TooltipCard } from \"./TooltipCard\";\nexport type { TooltipCardProps } from \"./tooltip-card.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/tooltip-card/tooltip-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/tooltip-card/tooltip-card.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface TooltipCardProps {\n  /** Conteúdo do tooltip. */\n  content: React.ReactNode;\n  /** Alvo que dispara o tooltip. */\n  children: React.ReactNode;\n  containerClassName?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/tooltip-card/TooltipCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/tooltip-card/TooltipCard.tsx",
+      "content": "\"use client\";\n/**\n * TooltipCard — tooltip que SEGUE o cursor dentro do alvo, com detecção de\n * borda da viewport (nunca sai da tela), altura animada por spring e\n * suporte a toque/clique em dispositivos sem hover. Adaptado da Aceternity\n * UI, origem `tooltip-card` (export `Tooltip`, renomeado — colide com o\n * `tooltip` do CN, que é ancorado ao elemento). Ver\n * `docs/component-import/aceternity/PLAN.md`. Componente novo, grupo\n * \"overlays\".\n *\n * Adaptações:\n * - `bg-white dark:bg-neutral-900`, `ring-black/5 dark:ring-white/5` →\n *   `bg-raised border border-rule` (tokens reativos).\n * - `text-neutral-600 dark:text-neutral-400` → `text-muted`.\n * - `text-sm` → `text-body-callout`. `rounded-md` → `rounded-(--radius-md)`.\n * - `content?: string | React.ReactNode` → `React.ReactNode`. Lógica de\n *   posicionamento/colisão preservada 1:1.\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport type React from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { TooltipCardProps } from \"./tooltip-card.types\";\n\nconst TOOLTIP_WIDTH = 240; // min-w-[15rem]\n\nexport function TooltipCard({ content, children, containerClassName }: TooltipCardProps) {\n  const [isVisible, setIsVisible] = useState(false);\n  const [mouse, setMouse] = useState({ x: 0, y: 0 });\n  const [height, setHeight] = useState(0);\n  const [position, setPosition] = useState({ x: 0, y: 0 });\n  const contentRef = useRef<HTMLDivElement>(null);\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  useEffect(() => {\n    if (isVisible && contentRef.current) setHeight(contentRef.current.scrollHeight);\n  }, [isVisible, content]);\n\n  const calc = (mx: number, my: number) => {\n    if (!contentRef.current || !containerRef.current) return { x: mx + 12, y: my + 12 };\n    const rect = containerRef.current.getBoundingClientRect();\n    const th = contentRef.current.scrollHeight;\n    const absX = rect.left + mx;\n    const absY = rect.top + my;\n    let x = mx + 12;\n    let y = my + 12;\n    if (absX + 12 + TOOLTIP_WIDTH > window.innerWidth) x = mx - TOOLTIP_WIDTH - 12;\n    if (absX + x < 0) x = -rect.left + 12;\n    if (absY + 12 + th > window.innerHeight) y = my - th - 12;\n    if (absY + y < 0) y = -rect.top + 12;\n    return { x, y };\n  };\n\n  const update = (mx: number, my: number) => {\n    setMouse({ x: mx, y: my });\n    setPosition(calc(mx, my));\n  };\n\n  const localXY = (e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {\n    const rect = e.currentTarget.getBoundingClientRect();\n    const point = \"touches\" in e ? e.touches[0] : e;\n    return { x: (point?.clientX ?? 0) - rect.left, y: (point?.clientY ?? 0) - rect.top };\n  };\n\n  const hide = () => {\n    setMouse({ x: 0, y: 0 });\n    setPosition({ x: 0, y: 0 });\n    setIsVisible(false);\n  };\n\n  useEffect(() => {\n    if (isVisible && contentRef.current) setPosition(calc(mouse.x, mouse.y));\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [isVisible, height, mouse.x, mouse.y]);\n\n  return (\n    // wrapper de posicionamento — o elemento interativo real é `children`; os handlers\n    // aqui só rastreiam o cursor/toque pra posicionar o tooltip\n    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events\n    <div\n      ref={containerRef}\n      className={cn(\"relative inline-block\", containerClassName)}\n      onMouseEnter={(e) => {\n        setIsVisible(true);\n        const { x, y } = localXY(e);\n        update(x, y);\n      }}\n      onMouseLeave={hide}\n      onMouseMove={(e) => {\n        if (!isVisible) return;\n        const { x, y } = localXY(e);\n        update(x, y);\n      }}\n      onTouchStart={(e) => {\n        const { x, y } = localXY(e);\n        update(x, y);\n        setIsVisible(true);\n      }}\n      onTouchEnd={() => setTimeout(hide, 2000)}\n      onClick={(e) => {\n        if (!window.matchMedia(\"(hover: none)\").matches) return;\n        e.preventDefault();\n        if (isVisible) hide();\n        else {\n          const { x, y } = localXY(e);\n          update(x, y);\n          setIsVisible(true);\n        }\n      }}\n    >\n      {children}\n      <AnimatePresence>\n        {isVisible && (\n          <motion.div\n            initial={{ height: 0, opacity: 1 }}\n            animate={{ height, opacity: 1 }}\n            exit={{ height: 0, opacity: 0 }}\n            transition={{ type: \"spring\", stiffness: 200, damping: 20 }}\n            className=\"pointer-events-none absolute z-50 min-w-[15rem] overflow-hidden rounded-(--radius-md) border border-rule bg-raised shadow-sm\"\n            style={{ top: position.y, left: position.x }}\n          >\n            <div ref={contentRef} className=\"p-2 text-body-callout text-muted md:p-4\">\n              {content}\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

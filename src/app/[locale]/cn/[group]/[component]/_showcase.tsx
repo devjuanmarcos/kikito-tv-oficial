@@ -23,6 +23,7 @@ import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
 import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumber";
+import { AnimatedTestimonials } from "@/components/ui/cn/animated-testimonials";
 import { AnimatedTooltip } from "@/components/ui/cn/animated-tooltip";
 import { Card as AppleCard, Carousel as AppleCarousel } from "@/components/ui/cn/apple-cards-carousel";
 import { AreaChart } from "@/components/ui/cn/area-chart/AreaChart";
@@ -91,6 +92,7 @@ import { ContextCard } from "@/components/ui/cn/context-card/ContextCard";
 import { ContextMenu } from "@/components/ui/cn/context-menu/ContextMenu";
 import { CopyButton } from "@/components/ui/cn/copy-button/CopyButton";
 import { CountdownTimer } from "@/components/ui/cn/countdown-timer/CountdownTimer";
+import { CreditCard } from "@/components/ui/cn/credit-card/CreditCard";
 import { CurrencyInput } from "@/components/ui/cn/currency-input/CurrencyInput";
 import { DarkGradientBackground } from "@/components/ui/cn/dark-gradient-background/DarkGradientBackground";
 import { DataGrid } from "@/components/ui/cn/data-grid/DataGrid";
@@ -98,6 +100,7 @@ import { DataList } from "@/components/ui/cn/data-list/DataList";
 import { DatePicker } from "@/components/ui/cn/date-picker/DatePicker";
 import { DateRangePicker } from "@/components/ui/cn/date-range-picker/DateRangePicker";
 import { DirectionProvider, useDirection } from "@/components/ui/cn/direction";
+import { DirectionAwareHover } from "@/components/ui/cn/direction-aware-hover";
 import { Dock } from "@/components/ui/cn/dock/Dock";
 import { DonutChart } from "@/components/ui/cn/donut-chart/DonutChart";
 import { DotStepper } from "@/components/ui/cn/dot-stepper/DotStepper";
@@ -118,8 +121,6 @@ import { FileUpload } from "@/components/ui/cn/file-upload/FileUpload";
 import { FilterBar } from "@/components/ui/cn/filter-bar/FilterBar";
 import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
 import { FlipWords } from "@/components/ui/cn/flip-words";
-import { CreditCard } from "@/components/ui/cn/credit-card/CreditCard";
-import { DirectionAwareHover } from "@/components/ui/cn/direction-aware-hover";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
@@ -143,11 +144,13 @@ import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
 import { GlowingEffect } from "@/components/ui/cn/glowing-effect";
 import { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from "@/components/ui/cn/glowing-stars-card";
+import { GooeyInput } from "@/components/ui/cn/gooey-input";
 import { GoogleGeminiEffect } from "@/components/ui/cn/google-gemini-effect";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
 import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
+import { HeroParallax } from "@/components/ui/cn/hero-parallax";
 import { HoverBorderGradient } from "@/components/ui/cn/hover-border-gradient";
 import { HoverCard } from "@/components/ui/cn/hover-card/HoverCard";
 import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
@@ -231,6 +234,7 @@ import { NumberPad } from "@/components/ui/cn/number-pad/NumberPad";
 import { OnboardingTour } from "@/components/ui/cn/onboarding-tour/OnboardingTour";
 import { OtpInput } from "@/components/ui/cn/otp-input/OtpInput";
 import { Pagination } from "@/components/ui/cn/pagination/Pagination";
+import { ParallaxScroll } from "@/components/ui/cn/parallax-scroll";
 import { ParticleField } from "@/components/ui/cn/particle-field/ParticleField";
 import { PasswordInput } from "@/components/ui/cn/password-input/PasswordInput";
 import { PasswordStrength } from "@/components/ui/cn/password-strength/PasswordStrength";
@@ -315,6 +319,7 @@ import { StatusPage } from "@/components/ui/cn/status-page/StatusPage";
 import { StepForm } from "@/components/ui/cn/step-form/StepForm";
 import { Stepper, useStepper } from "@/components/ui/cn/stepper/Stepper";
 import { StickyBanner } from "@/components/ui/cn/sticky-banner";
+import { StickyScroll } from "@/components/ui/cn/sticky-scroll";
 import { Stopwatch } from "@/components/ui/cn/stopwatch/Stopwatch";
 import { SurveyForm } from "@/components/ui/cn/survey-form/SurveyForm";
 import { SwipeCard } from "@/components/ui/cn/swipe-card/SwipeCard";
@@ -349,6 +354,7 @@ import { ToggleGroup } from "@/components/ui/cn/toggle-group/ToggleGroup";
 import { ColorsTokens } from "@/components/ui/cn/tokens/ColorsTokens";
 import { TypographyTokens } from "@/components/ui/cn/tokens/TypographyTokens";
 import { Tooltip } from "@/components/ui/cn/tooltip/Tooltip";
+import { TooltipCard } from "@/components/ui/cn/tooltip-card";
 import { TreeTable } from "@/components/ui/cn/tree-table/TreeTable";
 import { TreeView } from "@/components/ui/cn/tree-view/TreeView";
 import { Typewriter } from "@/components/ui/cn/typewriter/Typewriter";
@@ -2475,6 +2481,113 @@ function LensDemo() {
           </div>
         </Lens>
       </div>
+    </Frame>
+  );
+}
+
+function StickyScrollDemo() {
+  const content = [
+    {
+      title: "Design tokens",
+      description: "Cores, tipografia, espaçamento e motion — uma fonte de verdade.",
+      content: (
+        <div className="flex h-full items-center justify-center text-heading-05 font-bold text-white">Tokens</div>
+      ),
+    },
+    {
+      title: "200+ componentes",
+      description: "Instale via npx kikitocn add e comece a produzir.",
+      content: <div className="flex h-full items-center justify-center text-heading-05 font-bold text-white">CLI</div>,
+    },
+    {
+      title: "Dark & light",
+      description: "Todo componente reativo ao tema, sem esforço.",
+      content: (
+        <div className="flex h-full items-center justify-center text-heading-05 font-bold text-white">Temas</div>
+      ),
+    },
+  ];
+  return (
+    <Frame label="Sticky Scroll Reveal — role a coluna e o painel troca" noPad>
+      <div className="w-full">
+        <StickyScroll content={content} />
+      </div>
+    </Frame>
+  );
+}
+
+function ParallaxScrollDemo() {
+  const imgs = ["234E52", "4C1D95", "831843", "7C2D12", "1E3A8A", "064E3B", "701A75", "9A3412", "155E75"].map((c) =>
+    DEMO_IMG(c, 400, 400)
+  );
+  return (
+    <Frame label="Parallax Scroll — as colunas rolam em ritmos diferentes" noPad>
+      <div className="w-full">
+        <ParallaxScroll images={imgs} className="h-96" />
+      </div>
+    </Frame>
+  );
+}
+
+function HeroParallaxDemo() {
+  const products = Array.from({ length: 15 }, (_, i) => ({
+    title: `Produto ${i + 1}`,
+    link: "#",
+    thumbnail: DEMO_IMG(["234E52", "4C1D95", "831843", "7C2D12", "1E3A8A"][i % 5], 600, 600),
+  }));
+  return (
+    <Frame label="Hero Parallax — role a página; os cards deslizam" noPad>
+      <div className="h-[28rem] w-full overflow-y-auto rounded-(--radius-lg) border border-rule bg-base">
+        <HeroParallax products={products} />
+      </div>
+    </Frame>
+  );
+}
+
+function AnimatedTestimonialsDemo() {
+  const testimonials = [
+    {
+      quote: "Os tokens deixam tudo consistente sem esforço nenhum.",
+      name: "Ana Prado",
+      designation: "Design Lead",
+      src: DEMO_IMG("234E52", 500, 500),
+    },
+    {
+      quote: "Instalei via CLI e em minutos já estava produzindo telas.",
+      name: "Bruno Dias",
+      designation: "Frontend",
+      src: DEMO_IMG("4C1D95", 500, 500),
+    },
+    {
+      quote: "Dark e light saem de graça em todo componente.",
+      name: "Carla Reis",
+      designation: "Product",
+      src: DEMO_IMG("831843", 500, 500),
+    },
+  ];
+  return (
+    <Frame label="Animated Testimonials — pilha de fotos + texto blur-in" noPad>
+      <AnimatedTestimonials testimonials={testimonials} autoplay />
+    </Frame>
+  );
+}
+
+function TooltipCardDemo() {
+  return (
+    <Frame label="Tooltip Card — segue o cursor sem sair da tela">
+      <TooltipCard content={<p>Este tooltip acompanha o mouse e nunca escapa da viewport.</p>}>
+        <span className="rounded-(--radius-md) border border-rule bg-raised px-4 py-2 text-body-callout text-foreground">
+          Passe o mouse
+        </span>
+      </TooltipCard>
+    </Frame>
+  );
+}
+
+function GooeyInputDemo() {
+  return (
+    <Frame label="Gooey Input — clique pra expandir; o ícone se funde ao campo">
+      <GooeyInput placeholder="Buscar componente…" />
     </Frame>
   );
 }
@@ -9716,6 +9829,12 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/animated-tooltip": AnimatedTooltipDemo,
   "display/following-pointer": FollowingPointerDemo,
   "display/lens": LensDemo,
+  "display/sticky-scroll": StickyScrollDemo,
+  "display/parallax-scroll": ParallaxScrollDemo,
+  "display/hero-parallax": HeroParallaxDemo,
+  "display/animated-testimonials": AnimatedTestimonialsDemo,
+  "overlays/tooltip-card": TooltipCardDemo,
+  "inputs/gooey-input": GooeyInputDemo,
   "display/direction-aware-hover": DirectionAwareHoverDemo,
   "display/infinite-moving-cards": InfiniteMovingCardsDemo,
   "feedback/sticky-banner": StickyBannerDemo,

@@ -6844,6 +6844,79 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "sticky-scroll",
+    title: "Sticky Scroll Reveal",
+    group: "display",
+    description:
+      "Scrolling text column beside a sticky panel that swaps content and background as each section comes into focus — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/sticky-scroll/StickyScroll.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["sticky scroll", "scroll reveal sections", "sticky panel", "aceternity"],
+    props: [
+      {
+        name: "content",
+        type: "StickyScrollItem[]",
+        required: true,
+        description: "{ title, description, content? }[]",
+      },
+      { name: "contentClassName", type: "string", description: "Classe no painel grudado" },
+    ],
+  },
+  {
+    name: "parallax-scroll",
+    title: "Parallax Scroll",
+    group: "display",
+    description:
+      "Three-column image grid whose columns translate at different rates on scroll — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/parallax-scroll/ParallaxScroll.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["parallax scroll", "image grid parallax", "gallery scroll", "aceternity"],
+    props: [
+      { name: "images", type: "string[]", required: true, description: "URLs — distribuídas em 3 colunas" },
+      { name: "imageAlt", type: "string", default: "''", description: "Texto alternativo comum às imagens" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "hero-parallax",
+    title: "Hero Parallax",
+    group: "display",
+    description:
+      "Hero with 3 rows of product cards sliding horizontally in alternating directions on scroll, the whole grid tipping in perspective — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/hero-parallax/HeroParallax.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["hero parallax", "product showcase", "parallax hero", "aceternity"],
+    props: [
+      {
+        name: "products",
+        type: "HeroParallaxProduct[]",
+        required: true,
+        description: "{ title, link, thumbnail }[] (até 15, 3 fileiras de 5)",
+      },
+      { name: "title", type: "string", description: "Título do hero" },
+      { name: "description", type: "string", description: "Subtítulo" },
+    ],
+  },
+  {
+    name: "animated-testimonials",
+    title: "Animated Testimonials",
+    group: "display",
+    description:
+      "Photo stack with random rotation (active card comes forward) plus a word-by-word blur-in quote and prev/next — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/animated-testimonials/AnimatedTestimonials.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["animated testimonials", "testimonial carousel", "photo stack", "aceternity"],
+    props: [
+      {
+        name: "testimonials",
+        type: "Testimonial[]",
+        required: true,
+        description: "{ quote, name, designation, src }[]",
+      },
+      { name: "autoplay", type: "boolean", default: "false", description: "Avança sozinho a cada 5s" },
+    ],
+  },
+  {
     name: "pointer-highlight",
     title: "Pointer Highlight",
     group: "display",
@@ -7593,6 +7666,21 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         default: "260",
         description: "Largura máxima do tooltip em px",
       },
+    ],
+  },
+  {
+    name: "tooltip-card",
+    title: "Tooltip Card",
+    group: "overlays",
+    description:
+      "A tooltip that follows the cursor with viewport-edge collision, spring height and touch support — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/tooltip-card/TooltipCard.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["tooltip card", "cursor tooltip", "follow cursor", "edge aware tooltip", "aceternity"],
+    props: [
+      { name: "content", type: "React.ReactNode", required: true, description: "Conteúdo do tooltip" },
+      { name: "children", type: "React.ReactNode", required: true, description: "Alvo que dispara o tooltip" },
+      { name: "containerClassName", type: "string", description: "Classe no wrapper do alvo" },
     ],
   },
   {
@@ -10768,6 +10856,26 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "disabled", type: "boolean", default: "false", description: "Desabilitar campo" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline pro container" },
+    ],
+  },
+  {
+    name: "gooey-input",
+    title: "Gooey Input",
+    group: "inputs",
+    description:
+      "Search button that expands into an input, with an SVG 'goo' filter melting the detached icon bubble into the field — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/gooey-input/GooeyInput.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["gooey input", "goo filter", "expanding search", "morphing input", "aceternity"],
+    props: [
+      { name: "placeholder", type: "string", default: "'Buscar…'", description: "Placeholder do input" },
+      { name: "collapsedWidth", type: "number", default: "115", description: "Largura (px) recolhido" },
+      { name: "expandedWidth", type: "number", default: "200", description: "Largura (px) expandido" },
+      { name: "gooeyBlur", type: "number", default: "5", description: "Blur do filtro goo" },
+      { name: "value", type: "string", description: "Valor controlado" },
+      { name: "onValueChange", type: "(value: string) => void", description: "Callback ao digitar" },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback ao expandir/recolher" },
+      { name: "disabled", type: "boolean", default: "false", description: "Desabilita o controle" },
     ],
   },
   // ── signature-pad
