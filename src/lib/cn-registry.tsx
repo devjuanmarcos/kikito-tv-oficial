@@ -6727,6 +6727,123 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "lens",
+    title: "Lens",
+    group: "display",
+    description:
+      "Magnifying lens that zooms the content under the cursor (or a fixed spot) via a radial mask — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/lens/Lens.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["lens", "lupa", "magnify", "zoom", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo ampliado pela lupa" },
+      { name: "zoomFactor", type: "number", default: "1.5", description: "Fator de ampliação" },
+      { name: "lensSize", type: "number", default: "170", description: "Diâmetro (px) da lupa" },
+      {
+        name: "isStatic",
+        type: "boolean",
+        default: "false",
+        description: "Lupa fixa na `position` em vez de seguir o cursor",
+      },
+      {
+        name: "position",
+        type: "{ x: number; y: number }",
+        default: "{ x: 200, y: 150 }",
+        description: "Posição fixa (com isStatic)",
+      },
+    ],
+  },
+  {
+    name: "direction-aware-hover",
+    title: "Direction Aware Hover",
+    group: "display",
+    description:
+      "Image card whose label slides in from the edge the cursor entered (atan2) — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/direction-aware-hover/DirectionAwareHover.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["direction aware hover", "reveal from direction", "image card hover", "aceternity"],
+    props: [
+      { name: "imageUrl", type: "string", required: true, description: "URL da imagem de fundo" },
+      { name: "imageAlt", type: "string", description: "Texto alternativo da imagem" },
+      {
+        name: "children",
+        type: "React.ReactNode | string",
+        required: true,
+        description: "Conteúdo que desliza da borda de entrada",
+      },
+      { name: "childrenClassName", type: "string", description: "Classe no rótulo" },
+      { name: "imageClassName", type: "string", description: "Classe na imagem" },
+      { name: "className", type: "string", description: "Classe no card" },
+    ],
+  },
+  {
+    name: "infinite-moving-cards",
+    title: "Infinite Moving Cards",
+    group: "display",
+    description:
+      "Testimonial cards scrolling in an infinite loop (list cloned at runtime), pause-on-hover — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/infinite-moving-cards/InfiniteMovingCards.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["infinite moving cards", "testimonials marquee", "card scroller", "aceternity"],
+    props: [
+      { name: "items", type: "InfiniteMovingCardItem[]", required: true, description: "{ quote, name, title }[]" },
+      { name: "direction", type: "'left' | 'right'", default: "'left'", description: "Sentido do movimento" },
+      { name: "speed", type: "'fast' | 'normal' | 'slow'", default: "'fast'", description: "Velocidade (20s/40s/80s)" },
+      { name: "pauseOnHover", type: "boolean", default: "true", description: "Pausa ao passar o mouse" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "container-scroll",
+    title: "Container Scroll Animation",
+    group: "display",
+    description:
+      "A 3D 'monitor' that tips from rotateX(20deg) to flat as you scroll, with the title rising — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/container-scroll/ContainerScroll.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["container scroll", "scroll animation", "3d monitor", "scroll reveal card", "aceternity"],
+    props: [
+      {
+        name: "titleComponent",
+        type: "React.ReactNode",
+        required: true,
+        description: "Título acima do monitor (sobe no scroll)",
+      },
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo dentro da tela" },
+    ],
+  },
+  {
+    name: "three-d-marquee",
+    title: "3D Marquee",
+    group: "display",
+    description:
+      "Isometric grid of images (rotateX 55 / rotateZ -45) with 4 columns scrolling in alternating directions — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/three-d-marquee/ThreeDMarquee.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["3d marquee", "image grid", "isometric", "perspective marquee", "aceternity"],
+    props: [
+      { name: "images", type: "string[]", required: true, description: "URLs distribuídas em 4 colunas" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "images-slider",
+    title: "Images Slider",
+    group: "display",
+    description:
+      "Full-bleed image slider with preloading, keyboard nav (arrows), autoplay and a vertical 3D exit — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/images-slider/ImagesSlider.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["images slider", "fullscreen slider", "hero slider", "carousel", "aceternity"],
+    props: [
+      { name: "images", type: "string[]", required: true, description: "URLs das imagens" },
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo sobre o slide" },
+      { name: "overlay", type: "boolean", default: "true", description: "Scrim escuro sobre a imagem" },
+      { name: "autoplay", type: "boolean", default: "true", description: "Troca automática a cada 5s" },
+      { name: "direction", type: "'up' | 'down'", default: "'up'", description: "Direção da saída do slide" },
+    ],
+  },
+  {
     name: "pointer-highlight",
     title: "Pointer Highlight",
     group: "display",
@@ -10311,6 +10428,21 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "action", type: "{ label: string; onClick: () => void }", description: "Botão de ação" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "sticky-banner",
+    title: "Sticky Banner",
+    group: "feedback",
+    description:
+      "Sticky top banner that slides in from the top, with a close button and an optional hide-on-scroll — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/sticky-banner/StickyBanner.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["sticky banner", "top banner", "hide on scroll", "announcement bar", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo da faixa" },
+      { name: "hideOnScroll", type: "boolean", default: "false", description: "Esconde ao rolar além de 40px" },
+      { name: "className", type: "string", description: "Classes CSS extras (fundo, cor)" },
     ],
   },
   // ── notification-bell

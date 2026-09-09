@@ -1,0 +1,39 @@
+{
+  "name": "lens",
+  "version": "1.1.0",
+  "title": "Lens",
+  "type": "registry:component",
+  "description": "Magnifying lens that zooms the content under the cursor.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/lens",
+  "files": [
+    {
+      "path": "components/ui/cn/lens/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/lens/index.ts",
+      "content": "export { Lens } from \"./Lens\";\nexport type { LensProps } from \"./lens.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/lens/Lens.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/lens/Lens.tsx",
+      "content": "\"use client\";\n/**\n * Lens — lupa que amplia o conteúdo sob o cursor (ou numa posição fixa),\n * recortada por uma `mask-image` radial. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\".\n *\n * Adaptações:\n * - `React.FC` → `export function` (convenção CN).\n * - `rounded-lg` → `rounded-(--radius-md)`.\n * - Comentário de código morto (`// const [isHovering…`) removido.\n * - `WebkitMaskImage` mantido junto de `maskImage` (Safari) — já vinha na\n *   origem. Sem cor: o efeito é puramente óptico.\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport type React from \"react\";\nimport { useState } from \"react\";\n\nimport type { LensProps } from \"./lens.types\";\n\nexport function Lens({\n  children,\n  zoomFactor = 1.5,\n  lensSize = 170,\n  isStatic = false,\n  position = { x: 200, y: 150 },\n  hovering,\n  setHovering,\n}: LensProps) {\n  const [localHovering, setLocalHovering] = useState(false);\n  const isHovering = hovering ?? localHovering;\n  const setIsHovering = setHovering ?? setLocalHovering;\n  const [mouse, setMouse] = useState({ x: 100, y: 100 });\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    const rect = e.currentTarget.getBoundingClientRect();\n    setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top });\n  }\n\n  const p = isStatic ? position : mouse;\n  const maskImage = `radial-gradient(circle ${lensSize / 2}px at ${p.x}px ${p.y}px, black 100%, transparent 100%)`;\n\n  const magnifier = (\n    <motion.div\n      initial={{ opacity: 0, scale: 0.58 }}\n      animate={{ opacity: 1, scale: 1 }}\n      exit={{ opacity: 0, scale: 0.8 }}\n      transition={{ duration: 0.3, ease: \"easeOut\" }}\n      className=\"absolute inset-0 z-50 overflow-hidden\"\n      style={{ maskImage, WebkitMaskImage: maskImage, transformOrigin: `${p.x}px ${p.y}px` }}\n    >\n      <div\n        className=\"absolute inset-0\"\n        style={{ transform: `scale(${zoomFactor})`, transformOrigin: `${p.x}px ${p.y}px` }}\n      >\n        {children}\n      </div>\n    </motion.div>\n  );\n\n  return (\n    <div\n      className=\"relative z-20 overflow-hidden rounded-(--radius-md)\"\n      onMouseEnter={() => setIsHovering(true)}\n      onMouseLeave={() => setIsHovering(false)}\n      onMouseMove={handleMouseMove}\n    >\n      {children}\n      {isStatic ? magnifier : <AnimatePresence>{isHovering && magnifier}</AnimatePresence>}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/lens/lens.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/lens/lens.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface LensProps {\n  children: React.ReactNode;\n  /** Fator de ampliação sob a lupa. @default 1.5 */\n  zoomFactor?: number;\n  /** Diâmetro (px) da lupa. @default 170 */\n  lensSize?: number;\n  /** Posição fixa da lupa (só com `isStatic`). @default { x: 200, y: 150 } */\n  position?: { x: number; y: number };\n  /** Lupa fixa na `position` em vez de seguir o cursor. @default false */\n  isStatic?: boolean;\n  /** Estado de hover controlado. */\n  hovering?: boolean;\n  setHovering?: (hovering: boolean) => void;\n}\n"
+    }
+  ]
+}

@@ -1243,6 +1243,48 @@ export const COMPONENT_META = {
     description: "Custom cursor with name bubble following the mouse.",
     status: "live",
   },
+  lens: {
+    title: "Lens",
+    group: "display",
+    description: "Magnifying lens that zooms the content under the cursor.",
+    status: "live",
+  },
+  "direction-aware-hover": {
+    title: "Direction Aware Hover",
+    group: "display",
+    description: "Image card whose label slides in from the cursor's entry edge.",
+    status: "live",
+  },
+  "infinite-moving-cards": {
+    title: "Infinite Moving Cards",
+    group: "display",
+    description: "Testimonial cards scrolling in an infinite loop.",
+    status: "live",
+  },
+  "container-scroll": {
+    title: "Container Scroll Animation",
+    group: "display",
+    description: "A 3D monitor that tips flat as you scroll.",
+    status: "live",
+  },
+  "three-d-marquee": {
+    title: "3D Marquee",
+    group: "display",
+    description: "Isometric grid of images scrolling in alternating columns.",
+    status: "live",
+  },
+  "images-slider": {
+    title: "Images Slider",
+    group: "display",
+    description: "Full-bleed image slider with keyboard nav and autoplay.",
+    status: "live",
+  },
+  "sticky-banner": {
+    title: "Sticky Banner",
+    group: "feedback",
+    description: "Sticky top banner with close button and hide-on-scroll.",
+    status: "live",
+  },
   "pointer-highlight": {
     title: "Pointer Highlight",
     group: "display",

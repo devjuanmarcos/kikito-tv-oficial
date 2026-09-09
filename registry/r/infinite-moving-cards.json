@@ -1,0 +1,39 @@
+{
+  "name": "infinite-moving-cards",
+  "version": "1.1.0",
+  "title": "Infinite Moving Cards",
+  "type": "registry:component",
+  "description": "Testimonial cards scrolling in an infinite loop.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/infinite-moving-cards",
+  "files": [
+    {
+      "path": "components/ui/cn/infinite-moving-cards/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/infinite-moving-cards/index.ts",
+      "content": "export { InfiniteMovingCards } from \"./InfiniteMovingCards\";\nexport type { InfiniteMovingCardsProps, InfiniteMovingCardItem } from \"./infinite-moving-cards.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/infinite-moving-cards/infinite-moving-cards.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/infinite-moving-cards/infinite-moving-cards.types.ts",
+      "content": "export interface InfiniteMovingCardItem {\n  quote: string;\n  name: string;\n  title: string;\n}\n\nexport interface InfiniteMovingCardsProps {\n  items: InfiniteMovingCardItem[];\n  /** Sentido do movimento. @default \"left\" */\n  direction?: \"left\" | \"right\";\n  /** Velocidade. @default \"fast\" */\n  speed?: \"fast\" | \"normal\" | \"slow\";\n  /** Pausa ao passar o mouse. @default true */\n  pauseOnHover?: boolean;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/infinite-moving-cards/InfiniteMovingCards.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/infinite-moving-cards/InfiniteMovingCards.tsx",
+      "content": "\"use client\";\n/**\n * InfiniteMovingCards — carrossel de cards de depoimento que rola em loop\n * infinito (a lista é clonada em runtime). Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"display\" — `marquee-text` do CN é só texto; aqui são cards.\n *\n * Adaptações:\n * - Keyframe `marquee-cards` adicionado a `tailwind.config.ts`\n *   (`translate(-50% - 0.5rem)`, duração/sentido via `--marquee-duration`/\n *   `--marquee-direction`). O `scroll` que já existia tem `translateX`\n *   fixo, incompatível com a lista clonada.\n * - `border-zinc-200 dark:border-zinc-700` → `border-rule`.\n * - `bg-[linear-gradient(#fafafa,#f5f5f5)] dark:bg-[…]` → `bg-raised`.\n * - `text-neutral-800 dark:text-gray-100` → `text-foreground`;\n *   `text-neutral-500 dark:text-gray-400` → `text-muted`.\n * - `rounded-2xl` → `rounded-(--radius-xl)`. `text-sm` → `text-body-callout`.\n * - `div` decorativa vazia (`aria-hidden`, `-z-1`, sem conteúdo) removida.\n */\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { InfiniteMovingCardsProps } from \"./infinite-moving-cards.types\";\n\nconst DURATION = { fast: \"20s\", normal: \"40s\", slow: \"80s\" } as const;\n\nexport function InfiniteMovingCards({\n  items,\n  direction = \"left\",\n  speed = \"fast\",\n  pauseOnHover = true,\n  className,\n}: InfiniteMovingCardsProps) {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const scrollerRef = useRef<HTMLUListElement>(null);\n  const [start, setStart] = useState(false);\n\n  useEffect(() => {\n    const container = containerRef.current;\n    const scroller = scrollerRef.current;\n    if (!container || !scroller || scroller.dataset.cloned === \"true\") return;\n\n    Array.from(scroller.children).forEach((item) => scroller.appendChild(item.cloneNode(true)));\n    scroller.dataset.cloned = \"true\";\n    container.style.setProperty(\"--marquee-direction\", direction === \"left\" ? \"forwards\" : \"reverse\");\n    container.style.setProperty(\"--marquee-duration\", DURATION[speed]);\n    setStart(true);\n  }, [direction, speed]);\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"relative z-20 max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]\",\n        className\n      )}\n    >\n      <ul\n        ref={scrollerRef}\n        className={cn(\n          \"flex w-max min-w-full shrink-0 flex-nowrap gap-4 py-4\",\n          start && \"animate-marquee-cards\",\n          pauseOnHover && \"hover:[animation-play-state:paused]\"\n        )}\n      >\n        {items.map((item) => (\n          <li\n            key={item.name}\n            className=\"relative w-[350px] max-w-full shrink-0 rounded-(--radius-xl) border border-rule bg-raised px-8 py-6 md:w-[450px]\"\n          >\n            <blockquote>\n              <span className=\"relative z-20 text-body-callout leading-[1.6] font-normal text-foreground\">\n                {item.quote}\n              </span>\n              <div className=\"relative z-20 mt-6 flex flex-row items-center\">\n                <span className=\"flex flex-col gap-1\">\n                  <span className=\"text-body-callout leading-[1.6] font-normal text-muted\">{item.name}</span>\n                  <span className=\"text-body-callout leading-[1.6] font-normal text-muted\">{item.title}</span>\n                </span>\n              </div>\n            </blockquote>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

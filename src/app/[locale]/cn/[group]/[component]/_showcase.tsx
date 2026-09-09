@@ -86,11 +86,11 @@ import { CommandBar } from "@/components/ui/cn/command-bar/CommandBar";
 import { ComparisonTable } from "@/components/ui/cn/comparison-table/ComparisonTable";
 import { ConfettiButton } from "@/components/ui/cn/confetti-button/ConfettiButton";
 import { ConfirmButton } from "@/components/ui/cn/confirm-button/ConfirmButton";
+import { ContainerScroll } from "@/components/ui/cn/container-scroll";
 import { ContextCard } from "@/components/ui/cn/context-card/ContextCard";
 import { ContextMenu } from "@/components/ui/cn/context-menu/ContextMenu";
 import { CopyButton } from "@/components/ui/cn/copy-button/CopyButton";
 import { CountdownTimer } from "@/components/ui/cn/countdown-timer/CountdownTimer";
-import { CreditCard } from "@/components/ui/cn/credit-card/CreditCard";
 import { CurrencyInput } from "@/components/ui/cn/currency-input/CurrencyInput";
 import { DarkGradientBackground } from "@/components/ui/cn/dark-gradient-background/DarkGradientBackground";
 import { DataGrid } from "@/components/ui/cn/data-grid/DataGrid";
@@ -118,6 +118,8 @@ import { FileUpload } from "@/components/ui/cn/file-upload/FileUpload";
 import { FilterBar } from "@/components/ui/cn/filter-bar/FilterBar";
 import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
 import { FlipWords } from "@/components/ui/cn/flip-words";
+import { CreditCard } from "@/components/ui/cn/credit-card/CreditCard";
+import { DirectionAwareHover } from "@/components/ui/cn/direction-aware-hover";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
@@ -153,6 +155,8 @@ import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
 import { ImageCropper } from "@/components/ui/cn/image-cropper/ImageCropper";
 import { ImageViewer } from "@/components/ui/cn/image-viewer/ImageViewer";
 import { ImagesBadge } from "@/components/ui/cn/images-badge";
+import { ImagesSlider } from "@/components/ui/cn/images-slider";
+import { InfiniteMovingCards } from "@/components/ui/cn/infinite-moving-cards";
 import { InfiniteScroll } from "@/components/ui/cn/infinite-scroll/InfiniteScroll";
 import { InlineEdit } from "@/components/ui/cn/inline-edit/InlineEdit";
 import { Input } from "@/components/ui/cn/input/Input";
@@ -176,6 +180,7 @@ import { Label } from "@/components/ui/cn/label/Label";
 import { LampContainer } from "@/components/ui/cn/lamp-container";
 import { LayoutGrid } from "@/components/ui/cn/layout-grid";
 import { LayoutTextFlip } from "@/components/ui/cn/layout-text-flip";
+import { Lens } from "@/components/ui/cn/lens";
 import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LinkPreview } from "@/components/ui/cn/link-preview";
@@ -309,6 +314,7 @@ import { StatusBadge } from "@/components/ui/cn/status-badge/StatusBadge";
 import { StatusPage } from "@/components/ui/cn/status-page/StatusPage";
 import { StepForm } from "@/components/ui/cn/step-form/StepForm";
 import { Stepper, useStepper } from "@/components/ui/cn/stepper/Stepper";
+import { StickyBanner } from "@/components/ui/cn/sticky-banner";
 import { Stopwatch } from "@/components/ui/cn/stopwatch/Stopwatch";
 import { SurveyForm } from "@/components/ui/cn/survey-form/SurveyForm";
 import { SwipeCard } from "@/components/ui/cn/swipe-card/SwipeCard";
@@ -332,6 +338,7 @@ import { TextShine } from "@/components/ui/cn/text-shine/TextShine";
 import { TextWave } from "@/components/ui/cn/text-wave/TextWave";
 import { Textarea } from "@/components/ui/cn/textarea/Textarea";
 import { ThemeSelector } from "@/components/ui/cn/theme-selector/ThemeSelector";
+import { ThreeDMarquee } from "@/components/ui/cn/three-d-marquee";
 import { TiltCard } from "@/components/ui/cn/tilt-card/TiltCard";
 import { TimePicker } from "@/components/ui/cn/time-picker/TimePicker";
 import { Timeline } from "@/components/ui/cn/timeline/Timeline";
@@ -2451,6 +2458,108 @@ function FollowingPointerDemo() {
           <p className="text-body-callout text-muted">Mova o mouse por aqui</p>
         </div>
       </FollowingPointer>
+    </Frame>
+  );
+}
+
+const DEMO_IMG = (fill: string, w = 400, h = 300) =>
+  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='${w}' height='${h}' fill='%23${fill}'/%3E%3C/svg%3E`;
+
+function LensDemo() {
+  return (
+    <Frame label="Lens — passe o mouse pra ampliar" noPad>
+      <div className="w-72">
+        <Lens>
+          <div className="flex aspect-video items-center justify-center rounded-(--radius-md) bg-gradient-to-br from-patina to-violet">
+            <span className="text-heading-04 font-extrabold text-white">Kikito CN</span>
+          </div>
+        </Lens>
+      </div>
+    </Frame>
+  );
+}
+
+function DirectionAwareHoverDemo() {
+  return (
+    <Frame label="Direction Aware Hover — o rótulo entra pela borda de onde o mouse veio" noPad>
+      <DirectionAwareHover imageUrl={DEMO_IMG("234E52", 600, 600)} imageAlt="Bloco verde" className="h-60 w-60">
+        <p className="text-body-title font-bold">Kikito CN</p>
+        <p className="text-body-caption text-white/80">Design system componível</p>
+      </DirectionAwareHover>
+    </Frame>
+  );
+}
+
+function InfiniteMovingCardsDemo() {
+  const items = [
+    { quote: "Os tokens deixam tudo consistente sem esforço.", name: "Ana", title: "Design Lead" },
+    { quote: "Instalei via CLI e já estava produzindo.", name: "Bruno", title: "Frontend" },
+    { quote: "Dark e light saem de graça em todo componente.", name: "Carla", title: "PM" },
+  ];
+  return (
+    <Frame label="Infinite Moving Cards — cards de depoimento em loop" noPad>
+      <div className="w-full py-4">
+        <InfiniteMovingCards items={items} speed="slow" />
+      </div>
+    </Frame>
+  );
+}
+
+function StickyBannerDemo() {
+  return (
+    <Frame label="Sticky Banner — gruda no topo enquanto rola" noPad>
+      <div className="h-64 w-full overflow-y-auto rounded-(--radius-lg) border border-rule bg-base">
+        <StickyBanner className="bg-patina text-patina-fg">
+          <p className="text-body-callout font-medium">Novidade: 200+ componentes no Kikito CN 🎉</p>
+        </StickyBanner>
+        <div className="h-[40rem] p-6 text-body-callout text-muted">
+          Role — a faixa gruda no topo. Com `hideOnScroll` ela some ao rolar a página.
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function ContainerScrollDemo() {
+  return (
+    <Frame label="Container Scroll — o monitor se endireita conforme rola" noPad>
+      <div className="h-[26rem] w-full overflow-y-auto rounded-(--radius-lg) border border-rule bg-base">
+        <ContainerScroll
+          titleComponent={<p className="pb-6 text-heading-04 font-bold text-foreground">Role aqui dentro</p>}
+        >
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-patina to-violet">
+            <span className="text-heading-03 font-extrabold text-white">Kikito CN</span>
+          </div>
+        </ContainerScroll>
+      </div>
+    </Frame>
+  );
+}
+
+function ThreeDMarqueeDemo() {
+  const imgs = ["234E52", "4C1D95", "831843", "7C2D12", "1E3A8A", "064E3B", "701A75", "9A3412"].flatMap((c) => [
+    DEMO_IMG(c, 970, 700),
+    DEMO_IMG(c, 970, 700),
+  ]);
+  return (
+    <Frame label="3D Marquee — grade de imagens em perspectiva isométrica" noPad>
+      <div className="w-full">
+        <ThreeDMarquee images={imgs} className="h-80" />
+      </div>
+    </Frame>
+  );
+}
+
+function ImagesSliderDemo() {
+  return (
+    <Frame label="Images Slider — troca automática + setas do teclado" noPad>
+      <div className="h-72 w-full overflow-hidden rounded-(--radius-lg)">
+        <ImagesSlider
+          images={[DEMO_IMG("234E52", 1200, 700), DEMO_IMG("4C1D95", 1200, 700), DEMO_IMG("831843", 1200, 700)]}
+        >
+          <p className="z-50 text-center text-heading-04 font-extrabold text-white">Kikito CN</p>
+        </ImagesSlider>
+      </div>
     </Frame>
   );
 }
@@ -9606,6 +9715,13 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/focus-cards": FocusCardsDemo,
   "display/animated-tooltip": AnimatedTooltipDemo,
   "display/following-pointer": FollowingPointerDemo,
+  "display/lens": LensDemo,
+  "display/direction-aware-hover": DirectionAwareHoverDemo,
+  "display/infinite-moving-cards": InfiniteMovingCardsDemo,
+  "feedback/sticky-banner": StickyBannerDemo,
+  "display/container-scroll": ContainerScrollDemo,
+  "display/three-d-marquee": ThreeDMarqueeDemo,
+  "display/images-slider": ImagesSliderDemo,
   "display/pointer-highlight": PointerHighlightDemo,
   "display/shortcut-key": ShortcutKeyDemo,
   "display/kbd": KbdDemo,

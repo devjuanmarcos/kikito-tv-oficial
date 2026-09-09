@@ -207,6 +207,9 @@ const config: Config = {
         // background-ripple-effect (cn/background-ripple-effect) -- flash de opacidade/escala
         // ao clicar numa célula do grid, propagado às vizinhas via --delay/--duration inline
         "cell-ripple": "cell-ripple var(--duration,200ms) ease-out var(--delay,0ms)",
+        // infinite-moving-cards (cn/infinite-moving-cards) -- lista clonada rolando em loop;
+        // duração/sentido vêm de --marquee-duration/--marquee-direction setados no componente
+        "marquee-cards": "marquee-cards var(--marquee-duration,20s) var(--marquee-direction,forwards) linear infinite",
       },
       keyframes: {
         scroll: {
@@ -215,6 +218,11 @@ const config: Config = {
           },
           "100%": {
             transform: "translateX(calc(-250px * 14))",
+          },
+        },
+        "marquee-cards": {
+          to: {
+            transform: "translate(calc(-50% - 0.5rem))",
           },
         },
         "accordion-down": {

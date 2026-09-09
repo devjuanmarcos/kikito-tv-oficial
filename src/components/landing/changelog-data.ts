@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-07",
+    date: "2026-09-08",
+    category: "novo",
+    title: "7 componentes de interação novos inspirados na Aceternity UI",
+    body: "Lupa que amplia sob o cursor, card cujo texto entra pela borda de onde o mouse veio, cards de depoimento rolando em loop, faixa fixa que some no scroll, monitor 3D que se endireita conforme rola, grade de imagens em perspectiva e um slider de imagens em tela cheia.",
+    href: "/pt/cn/display/lens",
+  },
+  {
     id: "aceternity-batch-06",
     date: "2026-09-08",
     category: "novo",

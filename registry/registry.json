@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-09T00:52:49.140Z",
+  "generatedAt": "2026-09-09T01:15:15.036Z",
   "items": [
     {
       "name": "utils",
@@ -820,6 +820,19 @@
       ]
     },
     {
+      "name": "container-scroll",
+      "version": "1.1.0",
+      "title": "Container Scroll Animation",
+      "type": "registry:component",
+      "description": "A 3D monitor that tips flat as you scroll.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": []
+    },
+    {
       "name": "context-card",
       "version": "1.1.0",
       "title": "Context Card",
@@ -976,6 +989,21 @@
         "@radix-ui/react-direction"
       ],
       "registryDependencies": []
+    },
+    {
+      "name": "direction-aware-hover",
+      "version": "1.1.0",
+      "title": "Direction Aware Hover",
+      "type": "registry:component",
+      "description": "Image card whose label slides in from the cursor's entry edge.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
     },
     {
       "name": "dock",
@@ -1646,6 +1674,34 @@
       ]
     },
     {
+      "name": "images-slider",
+      "version": "1.1.0",
+      "title": "Images Slider",
+      "type": "registry:component",
+      "description": "Full-bleed image slider with keyboard nav and autoplay.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "infinite-moving-cards",
+      "version": "1.1.0",
+      "title": "Infinite Moving Cards",
+      "type": "registry:component",
+      "description": "Testimonial cards scrolling in an infinite loop.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "infinite-scroll",
       "version": "1.1.0",
       "title": "Infinite Scroll",
@@ -1836,6 +1892,19 @@
       "registryDependencies": [
         "utils"
       ]
+    },
+    {
+      "name": "lens",
+      "version": "1.1.0",
+      "title": "Lens",
+      "type": "registry:component",
+      "description": "Magnifying lens that zooms the content under the cursor.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": []
     },
     {
       "name": "light-beam",
@@ -3203,6 +3272,21 @@
       ]
     },
     {
+      "name": "sticky-banner",
+      "version": "1.1.0",
+      "title": "Sticky Banner",
+      "type": "registry:component",
+      "description": "Sticky top banner with close button and hide-on-scroll.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "stopwatch",
       "version": "1.1.0",
       "title": "Stopwatch",
@@ -3517,6 +3601,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "three-d-marquee",
+      "version": "1.1.0",
+      "title": "3D Marquee",
+      "type": "registry:component",
+      "description": "Isometric grid of images scrolling in alternating columns.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
