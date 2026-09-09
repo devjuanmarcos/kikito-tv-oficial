@@ -79,7 +79,7 @@ export function HoverBorderGradient({
         animate={{ background: hovered ? [MOVING_MAP[direction], HIGHLIGHT] : MOVING_MAP[direction] }}
         transition={{ ease: "linear", duration }}
       />
-      <div className="absolute inset-[2px] z-[1] flex-none rounded-[100px] bg-raised" />
+      <div className="absolute inset-[2px] z-[1] flex-none rounded-(--radius-pill) bg-raised" />
     </Tag>
   );
 }
