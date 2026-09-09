@@ -5,9 +5,10 @@
  * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo
  * "display" — nenhum componente de `cn/` desfoca irmãos de grid no hover.
  *
- * Overlay escuro sobre a foto (`bg-black/50`) e gradiente do título:
- * mantidos literais — glare/overlay sobre imagem, mesma exceção já
- * documentada em `Card.tsx`.
+ * Overlay escuro sobre a foto (`bg-black/50`) e título em `text-white`:
+ * mantidos literais — texto/scrim sobre imagem é sempre claro,
+ * independente do tema (mesmo padrão de `apple-cards-carousel`/
+ * `hero-parallax`).
  */
 import React, { useState } from "react";
 
@@ -43,9 +44,7 @@ const FocusCard = React.memo(function FocusCard({
           hovered === index ? "opacity-100" : "opacity-0"
         )}
       >
-        <div className="bg-gradient-to-b from-neutral-50 to-neutral-200 bg-clip-text text-heading-05 font-medium text-transparent">
-          {card.title}
-        </div>
+        <div className="text-heading-05 font-medium text-white">{card.title}</div>
       </div>
     </div>
   );

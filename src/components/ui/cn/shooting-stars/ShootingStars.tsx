@@ -10,8 +10,9 @@
  * componente ocupar a tela inteira. Trocado por `ResizeObserver` no
  * próprio `<svg>` (mesmo padrão de `stars-background`/`ParticleField`),
  * container-relative de verdade — funciona em qualquer tamanho de seção.
- * Cores (`starColor`/`trailColor`, gradiente SVG) mantidas literais —
- * é um efeito de "cor livre" configurável por prop, não intent semântico.
+ * Cores (`starColor`/`trailColor`) são prop de "cor livre" configurável;
+ * defaults apontam pros tokens de marca (`--ks-violet`/`--ks-info`), o
+ * consumidor sobrescreve com o que quiser.
  *
  * Prop `count` (Decisão 0, ver PLAN.md): absorve o componente `meteors` da
  * Aceternity UI em vez de virar um componente novo — `meteors` é a MESMA
@@ -60,8 +61,8 @@ export function ShootingStars({
   maxSpeed = 30,
   minDelay = 1200,
   maxDelay = 4200,
-  starColor = "#9E00FF",
-  trailColor = "#2EB9DF",
+  starColor = "var(--ks-violet)",
+  trailColor = "var(--ks-info)",
   starWidth = 10,
   starHeight = 1,
   count = 1,

@@ -10,6 +10,10 @@
  * -> `bg-kinpaku`/`bg-kinpaku-soft` — Kinpaku ("folha de ouro") é
  * literalmente o token dourado da paleta, encaixe semântico direto, não
  * só visual.
+ *
+ * `rounded-[3px]`/`[4px]`/`rounded-t-[2px]`: raio real do canto de uma
+ * pasta/foto de papel pequena, não escala de UI — mesma lógica das
+ * keycaps do `keyboard`, fica abaixo da escala de `--radius-*` por design.
  */
 import { motion } from "motion/react";
 import type React from "react";
@@ -76,7 +80,7 @@ export function ImagesBadge({
           return (
             <motion.div
               key={image}
-              className="absolute top-0.5 left-1/2 origin-bottom overflow-hidden rounded-[3px] bg-base shadow-sm ring-1 shadow-black/10 ring-black/10"
+              className="absolute top-0.5 left-1/2 origin-bottom overflow-hidden rounded-[3px] bg-base shadow-sm ring-1 ring-rule"
               animate={{
                 x: `calc(-50% + ${isHovered ? hoverX : 0}px)`,
                 y: isHovered ? hoverY : teaseY,

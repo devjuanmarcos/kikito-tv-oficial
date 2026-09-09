@@ -13,7 +13,10 @@
  * - Teclas (`bg-gray-100`/`text-neutral-700`): mantidas literais — mockup
  *   de teclado físico claro, mesma categoria de exceção do chassi do
  *   `macbook-scroll` (não deveria escurecer no tema dark do site, é uma
- *   "foto" de teclado, não uma superfície de UI).
+ *   "foto" de teclado, não uma superfície de UI). Pela mesma razão,
+ *   `text-[5px]` (glifo gravado na keycap) e `rounded-[3.5px]`/`[4px]`
+ *   (raio real de keycap) ficam abaixo da escala de tipografia/radius:
+ *   é dimensão física do objeto, não escala de UI.
  * - Som: usa `/sounds/sound.ogg` (mesmo sprite do `terminal-typewriter`) —
  *   arquivo NÃO incluído no pacote (áudio real, fora do escopo de adaptar
  *   código). Com `enableSound=false` (default) não faz nenhuma tentativa

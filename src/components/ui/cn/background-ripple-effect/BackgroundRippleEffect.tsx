@@ -65,6 +65,9 @@ function DivGrid({ className, rows, cols, cellSize, clickedCell, onCellClick }: 
             type="button"
             aria-label={`Célula ${rowIdx}, ${colIdx}`}
             className={cn(
+              // border-[0.5px]: sub-hairline (abaixo do --border-width-hairline de 1px) — a malha
+              // de células precisa de uma linha mais fina que o contorno normal pra não virar grade
+              // pesada; fora da escala de --border-width-* por design, ver CLAUDE.md §Bordas.
               "cell relative border-[0.5px] border-rule bg-raised opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--ks-text-muted)_inset]",
               clickedCell && "animate-cell-ripple [animation-fill-mode:none]"
             )}
