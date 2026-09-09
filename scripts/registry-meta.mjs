@@ -1315,6 +1315,18 @@ export const COMPONENT_META = {
     description: "Search button that expands into an input with an SVG goo filter.",
     status: "live",
   },
+  "placeholders-and-vanish-input": {
+    title: "Placeholders And Vanish Input",
+    group: "inputs",
+    description: "Search field whose text dissolves pixel-by-pixel on submit, with a rotating placeholder.",
+    status: "live",
+  },
+  "resizable-navbar": {
+    title: "Resizable Navbar",
+    group: "layout",
+    description: "Navbar that shrinks on scroll — backdrop blur, glass shadow, narrows with spring.",
+    status: "live",
+  },
   "sticky-banner": {
     title: "Sticky Banner",
     group: "feedback",

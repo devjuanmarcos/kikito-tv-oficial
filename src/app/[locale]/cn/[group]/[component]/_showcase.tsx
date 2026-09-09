@@ -244,6 +244,7 @@ import type { PinNote } from "@/components/ui/cn/pin-board/pin-board.types";
 import { PinBoard } from "@/components/ui/cn/pin-board/PinBoard";
 import { PinContainer } from "@/components/ui/cn/pin-container";
 import { Ping } from "@/components/ui/cn/ping/Ping";
+import { PlaceholdersAndVanishInput } from "@/components/ui/cn/placeholders-and-vanish-input";
 import { PointerHighlight } from "@/components/ui/cn/pointer-highlight";
 import { Popover } from "@/components/ui/cn/popover/Popover";
 import { PriceTable } from "@/components/ui/cn/price-table/PriceTable";
@@ -263,6 +264,17 @@ import { RatingInput } from "@/components/ui/cn/rating-input/RatingInput";
 import { ReadMore } from "@/components/ui/cn/read-more/ReadMore";
 import { ReceiptCard } from "@/components/ui/cn/receipt-card/ReceiptCard";
 import { Resizable } from "@/components/ui/cn/resizable/Resizable";
+import {
+  Navbar as ResizableNavbar,
+  NavBody as ResizableNavBody,
+  NavItems as ResizableNavItems,
+  MobileNav as ResizableMobileNav,
+  MobileNavHeader as ResizableMobileNavHeader,
+  MobileNavMenu as ResizableMobileNavMenu,
+  MobileNavToggle as ResizableMobileNavToggle,
+  NavbarLogo as ResizableNavbarLogo,
+  NavbarButton as ResizableNavbarButton,
+} from "@/components/ui/cn/resizable-navbar";
 import { Ribbon } from "@/components/ui/cn/ribbon/Ribbon";
 import { RichSelect } from "@/components/ui/cn/rich-select/RichSelect";
 import { RichTooltip } from "@/components/ui/cn/rich-tooltip/RichTooltip";
@@ -2590,6 +2602,68 @@ function GooeyInputDemo() {
   return (
     <Frame label="Gooey Input — clique pra expandir; o ícone se funde ao campo">
       <GooeyInput placeholder="Buscar componente…" />
+    </Frame>
+  );
+}
+
+function PlaceholdersAndVanishInputDemo() {
+  return (
+    <Frame label="Placeholders And Vanish Input — digite e aperte Enter; o texto se dissolve">
+      <PlaceholdersAndVanishInput
+        placeholders={[
+          "Qual componente você procura?",
+          "Tente 'timeline', 'chart', 'dialog'…",
+          "Aperte Enter pra ver o texto sumir",
+          "Instale via npx kikitocn add",
+        ]}
+      />
+    </Frame>
+  );
+}
+
+function ResizableNavbarDemo() {
+  const [open, setOpen] = useState(false);
+  const items = [
+    { name: "Recursos", link: "#recursos" },
+    { name: "Preços", link: "#precos" },
+    { name: "Docs", link: "#docs" },
+  ];
+  return (
+    <Frame label="Resizable Navbar — role dentro do quadro; a barra encolhe ao passar de 100px" noPad>
+      <div className="h-[26rem] w-full overflow-y-auto rounded-(--radius-md) bg-canvas">
+        <ResizableNavbar>
+          <ResizableNavBody>
+            <ResizableNavbarLogo />
+            <ResizableNavItems items={items} />
+            <ResizableNavbarButton variant="gradient">Começar</ResizableNavbarButton>
+          </ResizableNavBody>
+          <ResizableMobileNav>
+            <ResizableMobileNavHeader>
+              <ResizableNavbarLogo />
+              <ResizableMobileNavToggle isOpen={open} onClick={() => setOpen((v) => !v)} />
+            </ResizableMobileNavHeader>
+            <ResizableMobileNavMenu isOpen={open} onClose={() => setOpen(false)}>
+              {items.map((it) => (
+                <a key={it.link} href={it.link} className="text-body-callout text-muted">
+                  {it.name}
+                </a>
+              ))}
+              <ResizableNavbarButton variant="gradient" className="w-full">
+                Começar
+              </ResizableNavbarButton>
+            </ResizableMobileNavMenu>
+          </ResizableMobileNav>
+        </ResizableNavbar>
+        <div className="space-y-4 px-6 pt-32 pb-10">
+          <p className="text-heading-05 font-bold text-foreground">Role para ver a barra encolher</p>
+          {Array.from({ length: 12 }).map((_, i) => (
+            <p key={i} className="text-body-paragraph text-muted">
+              Parágrafo {i + 1} — conteúdo de exemplo para gerar altura de scroll suficiente e disparar a transição de
+              resize da navbar ao passar dos 100px.
+            </p>
+          ))}
+        </div>
+      </div>
     </Frame>
   );
 }
@@ -9837,6 +9911,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/animated-testimonials": AnimatedTestimonialsDemo,
   "overlays/tooltip-card": TooltipCardDemo,
   "inputs/gooey-input": GooeyInputDemo,
+  "inputs/placeholders-and-vanish-input": PlaceholdersAndVanishInputDemo,
   "display/direction-aware-hover": DirectionAwareHoverDemo,
   "display/infinite-moving-cards": InfiniteMovingCardsDemo,
   "feedback/sticky-banner": StickyBannerDemo,
@@ -10017,6 +10092,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/hover-border-gradient": HoverBorderGradientDemo,
   "layout/floating-navbar": FloatingNavbarDemo,
   "layout/navbar-menu": NavbarMenuDemo,
+  "layout/resizable-navbar": ResizableNavbarDemo,
   "inputs/form": FormDemo,
   "inputs/form-field": FormFieldDemo,
   "display/keyboard-shortcuts": KeyboardShortcutsDemo,

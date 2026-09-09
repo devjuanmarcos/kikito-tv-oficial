@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-09T01:24:59.192Z",
+  "generatedAt": "2026-09-09T02:01:17.674Z",
   "items": [
     {
       "name": "utils",
@@ -2580,6 +2580,21 @@
       ]
     },
     {
+      "name": "placeholders-and-vanish-input",
+      "version": "1.1.0",
+      "title": "Placeholders And Vanish Input",
+      "type": "registry:component",
+      "description": "Search field whose text dissolves pixel-by-pixel on submit, with a rotating placeholder.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "pointer-highlight",
       "version": "1.1.0",
       "title": "Pointer Highlight",
@@ -2836,6 +2851,21 @@
       "group": "layout",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "resizable-navbar",
+      "version": "1.1.0",
+      "title": "Resizable Navbar",
+      "type": "registry:component",
+      "description": "Navbar that shrinks on scroll — backdrop blur, glass shadow, narrows with spring.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]

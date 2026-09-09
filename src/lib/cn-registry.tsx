@@ -10035,6 +10035,44 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "resizable-navbar",
+    title: "Resizable Navbar",
+    group: "layout",
+    description:
+      "Navbar that shrinks on scroll past 100px — backdrop blur, glass shadow, drops 20px and narrows (40% desktop / 90% mobile) with spring. Composable subcomponents. Adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/resizable-navbar/ResizableNavbar.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["resizable navbar", "shrink on scroll", "sticky nav", "scroll aware nav", "aceternity"],
+    props: [
+      {
+        name: "Navbar",
+        type: "{ children, className? }",
+        description: "Wrapper: injeta `visible` nos filhos via scroll",
+      },
+      {
+        name: "NavBody",
+        type: "{ children, className?, visible? }",
+        description: "Barra desktop que encolhe (spring width/y/shadow)",
+      },
+      {
+        name: "NavItems",
+        type: "{ items: {name,link}[], className?, onItemClick? }",
+        description: "Links com pílula de hover (layoutId compartilhado)",
+      },
+      {
+        name: "MobileNav / MobileNavHeader / MobileNavMenu / MobileNavToggle",
+        type: "—",
+        description: "Conjunto mobile: header, menu colapsável e botão sanduíche",
+      },
+      { name: "NavbarLogo", type: "—", description: "Marca neutra (quadrado patina + rótulo)" },
+      {
+        name: "NavbarButton",
+        type: "{ href?, as?, variant?: 'primary'|'secondary'|'dark'|'gradient' }",
+        description: "CTA em 4 variantes",
+      },
+    ],
+  },
+  {
     name: "navbar-menu",
     title: "Navbar Menu",
     group: "layout",
@@ -10876,6 +10914,29 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "onValueChange", type: "(value: string) => void", description: "Callback ao digitar" },
       { name: "onOpenChange", type: "(open: boolean) => void", description: "Callback ao expandir/recolher" },
       { name: "disabled", type: "boolean", default: "false", description: "Desabilita o controle" },
+    ],
+  },
+  {
+    name: "placeholders-and-vanish-input",
+    title: "Placeholders And Vanish Input",
+    group: "inputs",
+    description:
+      "Search field whose text rasterises to a canvas and dissolves pixel-by-pixel on submit, with a rotating blurred placeholder — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/placeholders-and-vanish-input/PlaceholdersAndVanishInput.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["vanish input", "dissolve text", "pixel particles", "rotating placeholder", "aceternity"],
+    props: [
+      { name: "placeholders", type: "string[]", description: "Frases que giram no placeholder (troca a cada 3s)" },
+      {
+        name: "onChange",
+        type: "(e: ChangeEvent<HTMLInputElement>) => void",
+        description: "Callback a cada digitação",
+      },
+      {
+        name: "onSubmit",
+        type: "(e: FormEvent<HTMLFormElement>) => void",
+        description: "Callback no submit, após disparar o efeito",
+      },
     ],
   },
   // ── signature-pad
