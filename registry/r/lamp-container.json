@@ -1,0 +1,41 @@
+{
+  "name": "lamp-container",
+  "version": "1.1.0",
+  "title": "Lamp",
+  "type": "registry:component",
+  "description": "Conic-gradient lamp glow behind a section header.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/lamp-container",
+  "files": [
+    {
+      "path": "components/ui/cn/lamp-container/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/lamp-container/index.ts",
+      "content": "export { LampContainer } from \"./LampContainer\";\nexport type { LampContainerProps } from \"./lamp-container.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/lamp-container/lamp-container.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/lamp-container/lamp-container.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface LampContainerProps {\n  children: React.ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/lamp-container/LampContainer.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/lamp-container/LampContainer.tsx",
+      "content": "\"use client\";\n/**\n * LampContainer — cabeçalho de seção com um glow de \"lâmpada\"\n * (conic-gradient) que abre atrás do conteúdo ao entrar na viewport.\n * Adaptado da Aceternity UI, origem `lamp`/`lamp-effect` (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"backgrounds\".\n *\n * Adaptações:\n * - `bg-slate-950` (5×) → `bg-graphite` (superfície escura tokenizada; o\n *   componente é intencionalmente escuro — o glow só faz sentido sobre\n *   fundo escuro, mesma categoria de `glowing-stars-card`).\n * - `from-cyan-500`/`to-cyan-500`/`bg-cyan-500`/`bg-cyan-400` →\n *   `var(--ks-patina)` / `bg-patina` / `bg-info` (feixe de marca).\n * - `text-white` inútil nas divs de conic-gradient (não há texto ali) —\n *   removido.\n * - `min-h-screen` → `min-h-full` (altura via consumidor).\n * - `LampDemo` (default export com heading hardcoded) removido — só o\n *   `LampContainer` genérico.\n * - Animações `whileInView` + delays preservadas 1:1.\n */\nimport { motion } from \"motion/react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { LampContainerProps } from \"./lamp-container.types\";\n\nconst IN_VIEW = { delay: 0.3, duration: 0.8, ease: \"easeInOut\" as const };\n\nexport function LampContainer({ children, className }: LampContainerProps) {\n  return (\n    <div\n      className={cn(\n        \"relative z-0 flex min-h-full w-full flex-col items-center justify-center overflow-hidden rounded-(--radius-md) bg-graphite\",\n        className\n      )}\n    >\n      <div className=\"relative isolate z-0 flex w-full flex-1 scale-y-125 items-center justify-center\">\n        <motion.div\n          initial={{ opacity: 0.5, width: \"15rem\" }}\n          whileInView={{ opacity: 1, width: \"30rem\" }}\n          transition={IN_VIEW}\n          style={{ backgroundImage: \"conic-gradient(var(--conic-position), var(--tw-gradient-stops))\" }}\n          className=\"bg-gradient-conic absolute inset-auto right-1/2 h-56 w-[30rem] overflow-visible from-[var(--ks-patina)] via-transparent to-transparent [--conic-position:from_70deg_at_center_top]\"\n        >\n          <div className=\"absolute bottom-0 left-0 z-20 h-40 w-[100%] bg-graphite [mask-image:linear-gradient(to_top,white,transparent)]\" />\n          <div className=\"absolute bottom-0 left-0 z-20 h-[100%] w-40 bg-graphite [mask-image:linear-gradient(to_right,white,transparent)]\" />\n        </motion.div>\n        <motion.div\n          initial={{ opacity: 0.5, width: \"15rem\" }}\n          whileInView={{ opacity: 1, width: \"30rem\" }}\n          transition={IN_VIEW}\n          style={{ backgroundImage: \"conic-gradient(var(--conic-position), var(--tw-gradient-stops))\" }}\n          className=\"bg-gradient-conic absolute inset-auto left-1/2 h-56 w-[30rem] from-transparent via-transparent to-[var(--ks-patina)] [--conic-position:from_290deg_at_center_top]\"\n        >\n          <div className=\"absolute right-0 bottom-0 z-20 h-[100%] w-40 bg-graphite [mask-image:linear-gradient(to_left,white,transparent)]\" />\n          <div className=\"absolute right-0 bottom-0 z-20 h-40 w-[100%] bg-graphite [mask-image:linear-gradient(to_top,white,transparent)]\" />\n        </motion.div>\n        <div className=\"absolute top-1/2 h-48 w-full translate-y-12 scale-x-150 bg-graphite blur-2xl\" />\n        <div className=\"absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-10 backdrop-blur-md\" />\n        <div className=\"absolute inset-auto z-50 h-36 w-[28rem] -translate-y-1/2 rounded-full bg-patina opacity-50 blur-3xl\" />\n        <motion.div\n          initial={{ width: \"8rem\" }}\n          whileInView={{ width: \"16rem\" }}\n          transition={IN_VIEW}\n          className=\"absolute inset-auto z-30 h-36 w-64 -translate-y-[6rem] rounded-full bg-info blur-2xl\"\n        />\n        <motion.div\n          initial={{ width: \"15rem\" }}\n          whileInView={{ width: \"30rem\" }}\n          transition={IN_VIEW}\n          className=\"absolute inset-auto z-50 h-0.5 w-[30rem] -translate-y-[7rem] bg-info\"\n        />\n        <div className=\"absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-graphite\" />\n      </div>\n\n      <div className=\"relative z-50 flex -translate-y-80 flex-col items-center px-5\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

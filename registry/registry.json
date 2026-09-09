@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-08T23:49:20.430Z",
+  "generatedAt": "2026-09-09T00:13:39.490Z",
   "items": [
     {
       "name": "utils",
@@ -1432,11 +1432,41 @@
       ]
     },
     {
+      "name": "glowing-effect",
+      "version": "1.1.0",
+      "title": "Glowing Effect",
+      "type": "registry:component",
+      "description": "Conic border glow that rotates toward the cursor.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "glowing-stars-card",
       "version": "1.1.0",
       "title": "Glowing Stars Card",
       "type": "registry:component",
       "description": "Dark card with a twinkling star matrix illustration.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "google-gemini-effect",
+      "version": "1.1.0",
+      "title": "Google Gemini Effect",
+      "type": "registry:component",
+      "description": "Five SVG trails that draw themselves on scroll.",
       "group": "display",
       "status": "live",
       "dependencies": [
@@ -1487,6 +1517,21 @@
         "pagination",
         "select",
         "table",
+        "utils"
+      ]
+    },
+    {
+      "name": "hero-highlight",
+      "version": "1.1.0",
+      "title": "Hero Highlight",
+      "type": "registry:component",
+      "description": "Dot-pattern backdrop with a cursor-mask accent reveal.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -1718,6 +1763,21 @@
       ]
     },
     {
+      "name": "lamp-container",
+      "version": "1.1.0",
+      "title": "Lamp",
+      "type": "registry:component",
+      "description": "Conic-gradient lamp glow behind a section header.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "layout-grid",
       "version": "1.1.0",
       "title": "Layout Grid",
@@ -1871,6 +1931,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "mask-container",
+      "version": "1.1.0",
+      "title": "SVG Mask Effect",
+      "type": "registry:component",
+      "description": "Cursor-following circular mask that reveals text underneath.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2919,6 +2994,19 @@
       ]
     },
     {
+      "name": "spotlight-new",
+      "version": "1.1.0",
+      "title": "Spotlight New",
+      "type": "registry:component",
+      "description": "Two mirrored oscillating beam groups.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": []
+    },
+    {
       "name": "spotlight-search",
       "version": "1.1.0",
       "title": "Spotlight Search",
@@ -3600,6 +3688,21 @@
       "status": "live",
       "dependencies": [
         "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "wavy-background",
+      "version": "1.1.0",
+      "title": "Wavy Background",
+      "type": "registry:component",
+      "description": "Five simplex-noise wave lines on a blurred canvas.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "simplex-noise"
       ],
       "registryDependencies": [
         "utils"

@@ -10,6 +10,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { useScroll, useTransform } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -137,10 +138,13 @@ import { Gauge } from "@/components/ui/cn/gauge/Gauge";
 import { GlareCard } from "@/components/ui/cn/glare-card";
 import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
+import { GlowingEffect } from "@/components/ui/cn/glowing-effect";
 import { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from "@/components/ui/cn/glowing-stars-card";
+import { GoogleGeminiEffect } from "@/components/ui/cn/google-gemini-effect";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
+import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
 import { HoverCard } from "@/components/ui/cn/hover-card/HoverCard";
 import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
 import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
@@ -167,6 +171,7 @@ import { Kbd, KbdSequence } from "@/components/ui/cn/kbd";
 import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
+import { LampContainer } from "@/components/ui/cn/lamp-container";
 import { LayoutGrid } from "@/components/ui/cn/layout-grid";
 import { LayoutTextFlip } from "@/components/ui/cn/layout-text-flip";
 import { LightBeam } from "@/components/ui/cn/light-beam";
@@ -178,6 +183,7 @@ import { MagneticButton } from "@/components/ui/cn/magnetic-button/MagneticButto
 import { MarkdownRenderer } from "@/components/ui/cn/markdown-renderer/MarkdownRenderer";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/cn/marker";
 import { MarqueeText } from "@/components/ui/cn/marquee-text/MarqueeText";
+import { MaskContainer } from "@/components/ui/cn/mask-container";
 import { Masonry } from "@/components/ui/cn/masonry/Masonry";
 import { MediaPlayer } from "@/components/ui/cn/media-player/MediaPlayer";
 import { Menubar } from "@/components/ui/cn/menubar";
@@ -288,6 +294,7 @@ import { Sparkline } from "@/components/ui/cn/sparkline/Sparkline";
 import { Spinner } from "@/components/ui/cn/spinner/Spinner";
 import { SplitButton } from "@/components/ui/cn/split-button/SplitButton";
 import { Spotlight } from "@/components/ui/cn/spotlight/Spotlight";
+import { SpotlightNew } from "@/components/ui/cn/spotlight-new";
 import { SpotlightSearch } from "@/components/ui/cn/spotlight-search/SpotlightSearch";
 import { SquigglyText } from "@/components/ui/cn/squiggly-text";
 import { SquishPricingCard } from "@/components/ui/cn/squish-pricing-card/SquishPricingCard";
@@ -340,6 +347,7 @@ import { VideoCard } from "@/components/ui/cn/video-card/VideoCard";
 import { VirtualList } from "@/components/ui/cn/virtual-list/VirtualList";
 import { Vortex } from "@/components/ui/cn/vortex";
 import { WarpBackground } from "@/components/ui/cn/warp-background/WarpBackground";
+import { WavyBackground } from "@/components/ui/cn/wavy-background";
 import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
@@ -2087,6 +2095,100 @@ function VortexDemo() {
         <Vortex particleCount={300} className="flex items-center justify-center">
           <p className="text-body-title font-semibold text-white">Kikito CN</p>
         </Vortex>
+      </div>
+    </Frame>
+  );
+}
+
+function WavyBackgroundDemo() {
+  return (
+    <Frame label="Wavy Background — ondas em canvas guiadas por ruído simplex" noPad>
+      <WavyBackground containerClassName="h-64 w-full rounded-(--radius-lg)" waveOpacity={0.4}>
+        <p className="text-body-title font-semibold text-foreground">Kikito CN</p>
+      </WavyBackground>
+    </Frame>
+  );
+}
+
+function LampContainerDemo() {
+  return (
+    <Frame label="Lamp — glow de lâmpada atrás do heading" noPad>
+      <div className="h-[34rem] w-full overflow-hidden rounded-(--radius-md)">
+        <LampContainer className="min-h-[34rem]">
+          <p className="bg-gradient-to-br from-[oklch(85%_0.02_260)] to-[oklch(60%_0.02_260)] bg-clip-text text-center text-heading-03 font-medium text-transparent">
+            Construído do jeito certo
+          </p>
+        </LampContainer>
+      </div>
+    </Frame>
+  );
+}
+
+function SpotlightNewDemo() {
+  return (
+    <Frame label="Spotlight New — holofote duplo animado" noPad>
+      <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-(--radius-lg) bg-graphite">
+        <SpotlightNew />
+        <p className="relative z-10 text-body-title font-semibold text-white">Kikito CN</p>
+      </div>
+    </Frame>
+  );
+}
+
+function HeroHighlightDemo() {
+  return (
+    <Frame label="Hero Highlight — pontos acendem sob o cursor" noPad>
+      <HeroHighlight containerClassName="min-h-64 rounded-(--radius-lg)">
+        <p className="max-w-xl text-center text-heading-05 font-bold text-foreground">
+          Construa interfaces com <Highlight>componentes prontos</Highlight> e tokens consistentes.
+        </p>
+      </HeroHighlight>
+    </Frame>
+  );
+}
+
+function MaskContainerDemo() {
+  return (
+    <Frame label="SVG Mask Effect — passe o mouse pra revelar o texto de baixo" noPad>
+      <div className="h-64 w-full overflow-hidden rounded-(--radius-lg)">
+        <MaskContainer
+          revealText={
+            <p className="mx-auto max-w-2xl text-center">O design system do Kikito, componível e reativo ao tema.</p>
+          }
+        >
+          Passe o mouse aqui
+        </MaskContainer>
+      </div>
+    </Frame>
+  );
+}
+
+function GoogleGeminiEffectDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const p0 = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+  const p1 = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+  const p2 = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+  const p3 = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+  const p4 = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+  return (
+    <Frame label="Google Gemini Effect — as trilhas se desenham conforme rola" noPad>
+      <div ref={ref} className="relative h-[24rem] w-full overflow-y-auto rounded-(--radius-lg) bg-graphite">
+        <div className="h-[60rem]">
+          <GoogleGeminiEffect pathLengths={[p0, p1, p2, p3, p4]} />
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function GlowingEffectDemo() {
+  return (
+    <Frame label="Glowing Effect — a borda gira apontando pro cursor">
+      <div className="relative h-40 w-72 rounded-(--radius-lg) border border-rule bg-raised p-6">
+        <GlowingEffect spread={40} glow proximity={64} />
+        <p className="relative text-body-title font-bold text-foreground">Kikito CN</p>
+        <p className="relative mt-1 text-body-callout text-muted">Mova o mouse por perto do card.</p>
       </div>
     </Frame>
   );
@@ -9373,6 +9475,13 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/background-beams": BackgroundBeamsDemo,
   "backgrounds/aurora-background": AuroraBackgroundDemo,
   "backgrounds/vortex": VortexDemo,
+  "backgrounds/wavy-background": WavyBackgroundDemo,
+  "backgrounds/lamp-container": LampContainerDemo,
+  "backgrounds/spotlight-new": SpotlightNewDemo,
+  "backgrounds/hero-highlight": HeroHighlightDemo,
+  "display/mask-container": MaskContainerDemo,
+  "display/google-gemini-effect": GoogleGeminiEffectDemo,
+  "display/glowing-effect": GlowingEffectDemo,
   "backgrounds/background-gradient-animation": BackgroundGradientAnimationDemo,
   "backgrounds/background-lines": BackgroundLinesDemo,
   "backgrounds/background-beams-with-collision": BackgroundBeamsWithCollisionDemo,

@@ -1,0 +1,39 @@
+{
+  "name": "spotlight-new",
+  "version": "1.1.0",
+  "title": "Spotlight New",
+  "type": "registry:component",
+  "description": "Two mirrored oscillating beam groups.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/spotlight-new",
+  "files": [
+    {
+      "path": "components/ui/cn/spotlight-new/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/spotlight-new/index.ts",
+      "content": "export { SpotlightNew } from \"./SpotlightNew\";\nexport type { SpotlightNewProps } from \"./spotlight-new.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/spotlight-new/spotlight-new.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/spotlight-new/spotlight-new.types.ts",
+      "content": "export interface SpotlightNewProps {\n  /** Gradiente da faixa maior de cada lado. */\n  gradientFirst?: string;\n  /** Gradiente da faixa média. */\n  gradientSecond?: string;\n  /** Gradiente da faixa menor. */\n  gradientThird?: string;\n  /** Deslocamento vertical (px) das faixas. @default -350 */\n  translateY?: number;\n  /** Largura (px) da faixa maior. @default 560 */\n  width?: number;\n  /** Altura (px) das faixas. @default 1380 */\n  height?: number;\n  /** Largura (px) das faixas menores. @default 240 */\n  smallWidth?: number;\n  /** Duração (s) da oscilação. @default 7 */\n  duration?: number;\n  /** Amplitude (px) da oscilação em X. @default 100 */\n  xOffset?: number;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/spotlight-new/SpotlightNew.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/spotlight-new/SpotlightNew.tsx",
+      "content": "\"use client\";\n/**\n * SpotlightNew — dois grupos de feixes espelhados (esquerda/direita) que\n * oscilam suavemente em X, dando um \"holofote\" duplo atrás do conteúdo.\n * Adaptado da Aceternity UI, origem `spotlight-new` (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"backgrounds\" — mais elaborado que `light-beam` (Batch 02), que é um\n * feixe único estático em fade.\n *\n * Adaptações:\n * - `w-screen h-screen` → `w-full h-full` (fica dentro do container do\n *   consumidor, não força a viewport).\n * - Gradientes default `hsla(210, 100%, …)` (azul) → tons de\n *   `var(--ks-patina)` via `color-mix`. Continuam props de cor livre\n *   (arte, mesma exceção de `Vortex`) — quem quiser outro tom passa a prop.\n * - Estrutura (2 `motion.div` com `x: [0, ±xOffset, 0]` em loop reverse)\n *   preservada 1:1.\n */\nimport { motion } from \"motion/react\";\n\nimport type { SpotlightNewProps } from \"./spotlight-new.types\";\n\nconst G1 =\n  \"radial-gradient(68.54% 68.72% at 55.02% 31.46%, color-mix(in srgb, var(--ks-patina) 10%, transparent) 0, color-mix(in srgb, var(--ks-patina) 3%, transparent) 50%, transparent 80%)\";\nconst G2 =\n  \"radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--ks-patina) 8%, transparent) 0, color-mix(in srgb, var(--ks-patina) 3%, transparent) 80%, transparent 100%)\";\nconst G3 =\n  \"radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--ks-patina) 6%, transparent) 0, color-mix(in srgb, var(--ks-patina) 3%, transparent) 80%, transparent 100%)\";\n\nexport function SpotlightNew({\n  gradientFirst = G1,\n  gradientSecond = G2,\n  gradientThird = G3,\n  translateY = -350,\n  width = 560,\n  height = 1380,\n  smallWidth = 240,\n  duration = 7,\n  xOffset = 100,\n}: SpotlightNewProps) {\n  const loop = { duration, repeat: Infinity, repeatType: \"reverse\" as const, ease: \"easeInOut\" as const };\n\n  return (\n    <motion.div\n      initial={{ opacity: 0 }}\n      animate={{ opacity: 1 }}\n      transition={{ duration: 1.5 }}\n      className=\"pointer-events-none absolute inset-0 h-full w-full\"\n    >\n      <motion.div\n        animate={{ x: [0, xOffset, 0] }}\n        transition={loop}\n        className=\"pointer-events-none absolute top-0 left-0 z-40 h-full w-full\"\n      >\n        <div\n          style={{ transform: `translateY(${translateY}px) rotate(-45deg)`, background: gradientFirst, width, height }}\n          className=\"absolute top-0 left-0\"\n        />\n        <div\n          style={{\n            transform: \"rotate(-45deg) translate(5%, -50%)\",\n            background: gradientSecond,\n            width: smallWidth,\n            height,\n          }}\n          className=\"absolute top-0 left-0 origin-top-left\"\n        />\n        <div\n          style={{\n            transform: \"rotate(-45deg) translate(-180%, -70%)\",\n            background: gradientThird,\n            width: smallWidth,\n            height,\n          }}\n          className=\"absolute top-0 left-0 origin-top-left\"\n        />\n      </motion.div>\n\n      <motion.div\n        animate={{ x: [0, -xOffset, 0] }}\n        transition={loop}\n        className=\"pointer-events-none absolute top-0 right-0 z-40 h-full w-full\"\n      >\n        <div\n          style={{ transform: `translateY(${translateY}px) rotate(45deg)`, background: gradientFirst, width, height }}\n          className=\"absolute top-0 right-0\"\n        />\n        <div\n          style={{\n            transform: \"rotate(45deg) translate(-5%, -50%)\",\n            background: gradientSecond,\n            width: smallWidth,\n            height,\n          }}\n          className=\"absolute top-0 right-0 origin-top-right\"\n        />\n        <div\n          style={{\n            transform: \"rotate(45deg) translate(180%, -70%)\",\n            background: gradientThird,\n            width: smallWidth,\n            height,\n          }}\n          className=\"absolute top-0 right-0 origin-top-right\"\n        />\n      </motion.div>\n    </motion.div>\n  );\n}\n"
+    }
+  ]
+}

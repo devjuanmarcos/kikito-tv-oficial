@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-05",
+    date: "2026-09-08",
+    category: "novo",
+    title: "7 fundos e efeitos especiais novos inspirados na Aceternity UI",
+    body: "Fundo de ondas em canvas, glow de lâmpada atrás de títulos, holofote duplo animado, texto revelado por uma máscara que segue o cursor, fundo de pontos que acende no hover, trilhas SVG que se desenham no scroll e uma borda com glow que aponta pro mouse.",
+    href: "/pt/cn/backgrounds/lamp-container",
+  },
+  {
     id: "aceternity-batch-04",
     date: "2026-09-08",
     category: "novo",

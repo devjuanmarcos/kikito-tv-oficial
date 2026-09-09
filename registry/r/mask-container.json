@@ -1,0 +1,41 @@
+{
+  "name": "mask-container",
+  "version": "1.1.0",
+  "title": "SVG Mask Effect",
+  "type": "registry:component",
+  "description": "Cursor-following circular mask that reveals text underneath.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/mask-container",
+  "files": [
+    {
+      "path": "components/ui/cn/mask-container/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mask-container/index.ts",
+      "content": "export { MaskContainer } from \"./MaskContainer\";\nexport type { MaskContainerProps } from \"./mask-container.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/mask-container/mask-container.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mask-container/mask-container.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MaskContainerProps {\n  /** Conteúdo mostrado através do \"buraco\" da máscara. */\n  children?: React.ReactNode;\n  /** Conteúdo do fundo, revelado por baixo. */\n  revealText?: React.ReactNode;\n  /** Diâmetro (px) da máscara em repouso. @default 40 */\n  size?: number;\n  /** Diâmetro (px) da máscara no hover. @default 600 */\n  revealSize?: number;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/mask-container/MaskContainer.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/mask-container/MaskContainer.tsx",
+      "content": "\"use client\";\n/**\n * MaskContainer — um texto de fundo (`revealText`) coberto por uma camada\n * opaca; uma máscara circular segue o cursor e cresce no hover, \"furando\"\n * a camada e revelando `children` por dentro. Adaptado da Aceternity UI,\n * origem `svg-mask-effect` (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo, grupo \"display\".\n *\n * Adaptações:\n * - `[mask-image:url(/mask.svg)]` (asset externo) → círculo SVG inline\n *   como data URI, zero rede.\n * - `backgroundColor: \"var(--slate-900)\" | \"var(--white)\"` (vars que não\n *   existem no projeto) → `var(--ks-graphite)` / `var(--ks-canvas)`.\n *   Camada opaca `bg-black dark:bg-white` → `bg-foreground` (reativo).\n * - `text-6xl` → `text-heading-01`; `text-4xl` → `text-heading-03`.\n * - `h-screen` → `h-full` (altura via `className`).\n * - Refs/handlers `any` → tipados. Cleanup do listener captura o nó no\n *   escopo do efeito (o original lia `containerRef.current` já possivelmente\n *   nulo no unmount).\n */\nimport { motion } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { MaskContainerProps } from \"./mask-container.types\";\n\n// círculo branco central — substitui o /mask.svg externo da origem\nconst MASK_SVG =\n  \"url(\\\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='white'/%3E%3C/svg%3E\\\")\";\n\nexport function MaskContainer({ children, revealText, size = 40, revealSize = 600, className }: MaskContainerProps) {\n  const [isHovered, setIsHovered] = useState(false);\n  const [mouse, setMouse] = useState<{ x: number | null; y: number | null }>({ x: null, y: null });\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  useEffect(() => {\n    const node = containerRef.current;\n    if (!node) return;\n    const onMove = (e: MouseEvent) => {\n      const rect = node.getBoundingClientRect();\n      setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top });\n    };\n    node.addEventListener(\"mousemove\", onMove);\n    return () => node.removeEventListener(\"mousemove\", onMove);\n  }, []);\n\n  const maskSize = isHovered ? revealSize : size;\n  const mx = mouse.x ?? 0;\n  const my = mouse.y ?? 0;\n\n  return (\n    <motion.div\n      ref={containerRef}\n      className={cn(\"relative h-full w-full\", className)}\n      animate={{ backgroundColor: isHovered ? \"var(--ks-graphite)\" : \"var(--ks-canvas)\" }}\n      transition={{ backgroundColor: { duration: 0.3 } }}\n    >\n      <motion.div\n        className=\"absolute flex h-full w-full items-center justify-center bg-foreground [mask-repeat:no-repeat]\"\n        style={{ maskImage: MASK_SVG, WebkitMaskImage: MASK_SVG }}\n        animate={{\n          // motion aplica o prefixo -webkit- sozinho pra mask-*\n          maskPosition: `${mx - maskSize / 2}px ${my - maskSize / 2}px`,\n          maskSize: `${maskSize}px`,\n        }}\n        transition={{\n          maskSize: { duration: 0.3, ease: \"easeInOut\" },\n          maskPosition: { duration: 0.15, ease: \"linear\" },\n        }}\n      >\n        <div className=\"absolute inset-0 z-0 h-full w-full bg-foreground opacity-50\" />\n        <div\n          onMouseEnter={() => setIsHovered(true)}\n          onMouseLeave={() => setIsHovered(false)}\n          className=\"relative z-20 mx-auto max-w-4xl text-center text-heading-03 font-bold text-canvas\"\n        >\n          {children}\n        </div>\n      </motion.div>\n\n      <div className=\"flex h-full w-full items-center justify-center text-heading-01 font-bold text-foreground\">\n        {revealText}\n      </div>\n    </motion.div>\n  );\n}\n"
+    }
+  ]
+}

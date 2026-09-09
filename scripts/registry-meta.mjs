@@ -1087,6 +1087,48 @@ export const COMPONENT_META = {
     description: "Simplex-noise particle vortex with glow.",
     status: "live",
   },
+  "wavy-background": {
+    title: "Wavy Background",
+    group: "backgrounds",
+    description: "Five simplex-noise wave lines on a blurred canvas.",
+    status: "live",
+  },
+  "lamp-container": {
+    title: "Lamp",
+    group: "backgrounds",
+    description: "Conic-gradient lamp glow behind a section header.",
+    status: "live",
+  },
+  "spotlight-new": {
+    title: "Spotlight New",
+    group: "backgrounds",
+    description: "Two mirrored oscillating beam groups.",
+    status: "live",
+  },
+  "hero-highlight": {
+    title: "Hero Highlight",
+    group: "backgrounds",
+    description: "Dot-pattern backdrop with a cursor-mask accent reveal.",
+    status: "live",
+  },
+  "mask-container": {
+    title: "SVG Mask Effect",
+    group: "display",
+    description: "Cursor-following circular mask that reveals text underneath.",
+    status: "live",
+  },
+  "google-gemini-effect": {
+    title: "Google Gemini Effect",
+    group: "display",
+    description: "Five SVG trails that draw themselves on scroll.",
+    status: "live",
+  },
+  "glowing-effect": {
+    title: "Glowing Effect",
+    group: "display",
+    description: "Conic border glow that rotates toward the cursor.",
+    status: "live",
+  },
   "background-gradient-animation": {
     title: "Background Gradient Animation",
     group: "backgrounds",

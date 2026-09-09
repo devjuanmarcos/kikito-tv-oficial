@@ -1,0 +1,41 @@
+{
+  "name": "wavy-background",
+  "version": "1.1.0",
+  "title": "Wavy Background",
+  "type": "registry:component",
+  "description": "Five simplex-noise wave lines on a blurred canvas.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [
+    "simplex-noise"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/wavy-background",
+  "files": [
+    {
+      "path": "components/ui/cn/wavy-background/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/wavy-background/index.ts",
+      "content": "export { WavyBackground } from \"./WavyBackground\";\nexport type { WavyBackgroundProps } from \"./wavy-background.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/wavy-background/wavy-background.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/wavy-background/wavy-background.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface WavyBackgroundProps extends React.HTMLAttributes<HTMLDivElement> {\n  children?: React.ReactNode;\n  /** Classe no conteúdo (z-10, acima das ondas). */\n  className?: string;\n  /** Classe no container externo. */\n  containerClassName?: string;\n  /**\n   * Cores das 5 ondas. Valores literais — canvas 2D `strokeStyle` não\n   * aceita CSS var (mesma limitação de `particle-field`/`vortex`).\n   * @default tons próximos de info/patina/violet/rose\n   */\n  colors?: string[];\n  /** Largura do traço de cada onda. @default 50 */\n  waveWidth?: number;\n  /** Cor de preenchimento do fundo a cada frame. @default \"transparent\" */\n  backgroundFill?: string;\n  /** Blur (px) aplicado ao canvas. @default 10 */\n  blur?: number;\n  /** Velocidade da animação. @default \"fast\" */\n  speed?: \"slow\" | \"fast\";\n  /** Opacidade global das ondas. @default 0.5 */\n  waveOpacity?: number;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/wavy-background/WavyBackground.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/wavy-background/WavyBackground.tsx",
+      "content": "\"use client\";\n/**\n * WavyBackground — 5 ondas horizontais desenhadas em canvas, moduladas por\n * ruído simplex 3D, com blur. Adaptado da Aceternity UI (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"backgrounds\".\n *\n * Adaptações:\n * - `window.innerWidth/Height` + `window.onresize` (sobrescreve o handler\n *   global) → `ResizeObserver` no container, container-relative de verdade\n *   (mesmo bug corrigido em `vortex`/`shooting-stars`).\n * - `h-screen` cravado → sem altura própria; o consumidor define via\n *   `className`/`containerClassName`.\n * - Paleta `#38bdf8…` vira prop `colors`; defaults literais tunados pra\n *   marca. Canvas 2D `strokeStyle` não aceita CSS var — mesma exceção\n *   documentada em `particle-field`/`vortex`.\n * - `backgroundFill` default `\"black\"` → `\"transparent\"` (compõe com o\n *   fundo do consumidor em vez de forçar preto).\n * - `let` de escopo de módulo compartilhado entre closures → refs/locais.\n */\nimport { useEffect, useRef, useState } from \"react\";\nimport { createNoise3D } from \"simplex-noise\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { WavyBackgroundProps } from \"./wavy-background.types\";\n\n// literais: canvas strokeStyle não aceita CSS var (exceção particle-field/vortex)\nconst DEFAULT_COLORS = [\"#4a9eff\", \"#7c6cf0\", \"#b06ce8\", \"#e06ca8\", \"#4ac6e0\"];\n\nexport function WavyBackground({\n  children,\n  className,\n  containerClassName,\n  colors,\n  waveWidth = 50,\n  backgroundFill = \"transparent\",\n  blur = 10,\n  speed = \"fast\",\n  waveOpacity = 0.5,\n  ...props\n}: WavyBackgroundProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const wrapRef = useRef<HTMLDivElement>(null);\n  const rafRef = useRef<number>(0);\n  const [isSafari, setIsSafari] = useState(false);\n\n  useEffect(() => {\n    setIsSafari(\n      typeof navigator !== \"undefined\" &&\n        navigator.userAgent.includes(\"Safari\") &&\n        !navigator.userAgent.includes(\"Chrome\")\n    );\n  }, []);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const wrap = wrapRef.current;\n    if (!canvas || !wrap) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const noise = createNoise3D();\n    const waveColors = colors ?? DEFAULT_COLORS;\n    const stepSpeed = speed === \"slow\" ? 0.001 : 0.002;\n    let nt = 0;\n\n    const resize = () => {\n      canvas.width = wrap.clientWidth;\n      canvas.height = wrap.clientHeight;\n      ctx.filter = `blur(${blur}px)`;\n    };\n    resize();\n    const ro = new ResizeObserver(resize);\n    ro.observe(wrap);\n\n    const drawWave = (n: number) => {\n      nt += stepSpeed;\n      for (let i = 0; i < n; i++) {\n        ctx.beginPath();\n        ctx.lineWidth = waveWidth;\n        ctx.strokeStyle = waveColors[i % waveColors.length];\n        for (let x = 0; x < canvas.width; x += 5) {\n          const y = noise(x / 800, 0.3 * i, nt) * 100;\n          ctx.lineTo(x, y + canvas.height * 0.5);\n        }\n        ctx.stroke();\n        ctx.closePath();\n      }\n    };\n\n    const render = () => {\n      ctx.globalAlpha = 1;\n      if (backgroundFill === \"transparent\") {\n        ctx.clearRect(0, 0, canvas.width, canvas.height);\n      } else {\n        ctx.fillStyle = backgroundFill;\n        ctx.globalAlpha = waveOpacity;\n        ctx.fillRect(0, 0, canvas.width, canvas.height);\n      }\n      ctx.globalAlpha = waveOpacity;\n      drawWave(5);\n      rafRef.current = requestAnimationFrame(render);\n    };\n    render();\n\n    return () => {\n      cancelAnimationFrame(rafRef.current);\n      ro.disconnect();\n    };\n  }, [colors, waveWidth, backgroundFill, blur, speed, waveOpacity]);\n\n  return (\n    <div\n      ref={wrapRef}\n      className={cn(\"relative flex flex-col items-center justify-center overflow-hidden\", containerClassName)}\n    >\n      <canvas\n        ref={canvasRef}\n        className=\"absolute inset-0 z-0\"\n        style={isSafari ? { filter: `blur(${blur}px)` } : undefined}\n      />\n      <div className={cn(\"relative z-10\", className)} {...props}>\n        {children}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
