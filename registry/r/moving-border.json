@@ -1,0 +1,41 @@
+{
+  "name": "moving-border",
+  "version": "1.1.0",
+  "title": "Moving Border",
+  "type": "registry:component",
+  "description": "Button with a light dot travelling around the border.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/moving-border",
+  "files": [
+    {
+      "path": "components/ui/cn/moving-border/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/moving-border/index.ts",
+      "content": "export { MovingBorderButton, MovingBorder } from \"./MovingBorder\";\nexport type { MovingBorderButtonProps, MovingBorderProps } from \"./moving-border.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/moving-border/moving-border.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/moving-border/moving-border.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MovingBorderButtonProps extends React.HTMLAttributes<HTMLElement> {\n  children: React.ReactNode;\n  /** Raio da borda (qualquer unidade CSS). @default \"1.75rem\" */\n  borderRadius?: string;\n  /** Elemento externo. @default \"button\" */\n  as?: React.ElementType;\n  /** Duração (ms) de uma volta completa do ponto de luz. @default 3000 */\n  duration?: number;\n  containerClassName?: string;\n  borderClassName?: string;\n  className?: string;\n}\n\nexport interface MovingBorderProps {\n  children: React.ReactNode;\n  duration?: number;\n  rx?: string;\n  ry?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/moving-border/MovingBorder.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/moving-border/MovingBorder.tsx",
+      "content": "\"use client\";\n/**\n * MovingBorderButton — botão com um ponto de luz que percorre a borda,\n * calculado por `getPointAtLength` sobre um `<rect>` SVG. Adaptado da\n * Aceternity UI (ver `docs/component-import/aceternity/PLAN.md`).\n * Componente novo, grupo \"inputs\" — diferente de `gradient-border`\n * (borda em conic-gradient contínuo); aqui é um único ponto viajando.\n *\n * Adaptações:\n * - `Button` (export) → `MovingBorderButton` (colidia com `button`). O\n *   helper `MovingBorder` continua exportado pra uso avulso.\n * - `bg-[radial-gradient(#0ea5e9…)]` → `var(--ks-patina)`.\n * - `border-slate-800 bg-slate-900/[0.8] text-white` → `border-rule\n *   bg-raised text-foreground` (tokens reativos; some o `backdrop-blur`\n *   sobre fundo escuro fixo).\n * - `text-xl`/`text-sm` → `text-body-title`/`text-body-callout`.\n * - `as: any` → `React.ElementType`; `pathRef<any>` → `SVGRectElement`.\n */\nimport { motion, useAnimationFrame, useMotionTemplate, useMotionValue, useTransform } from \"motion/react\";\nimport { useRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { MovingBorderButtonProps, MovingBorderProps } from \"./moving-border.types\";\n\nexport function MovingBorderButton({\n  borderRadius = \"1.75rem\",\n  children,\n  as: Component = \"button\",\n  containerClassName,\n  borderClassName,\n  duration,\n  className,\n  ...rest\n}: MovingBorderButtonProps) {\n  return (\n    <Component\n      className={cn(\"relative h-16 w-40 overflow-hidden bg-transparent p-[1px] text-body-title\", containerClassName)}\n      style={{ borderRadius }}\n      {...rest}\n    >\n      <div className=\"absolute inset-0\" style={{ borderRadius: `calc(${borderRadius} * 0.96)` }}>\n        <MovingBorder duration={duration} rx=\"30%\" ry=\"30%\">\n          <div\n            className={cn(\n              \"h-20 w-20 opacity-80 [background:radial-gradient(var(--ks-patina)_40%,transparent_60%)]\",\n              borderClassName\n            )}\n          />\n        </MovingBorder>\n      </div>\n\n      <div\n        className={cn(\n          \"relative flex h-full w-full items-center justify-center border border-rule bg-raised text-body-callout text-foreground antialiased backdrop-blur-xl\",\n          className\n        )}\n        style={{ borderRadius: `calc(${borderRadius} * 0.96)` }}\n      >\n        {children}\n      </div>\n    </Component>\n  );\n}\n\nexport function MovingBorder({ children, duration = 3000, rx, ry }: MovingBorderProps) {\n  const pathRef = useRef<SVGRectElement>(null);\n  const progress = useMotionValue(0);\n\n  useAnimationFrame((time) => {\n    const length = pathRef.current?.getTotalLength();\n    if (length) progress.set(((time * length) / duration) % length);\n  });\n\n  const x = useTransform(progress, (val) => pathRef.current?.getPointAtLength(val).x ?? 0);\n  const y = useTransform(progress, (val) => pathRef.current?.getPointAtLength(val).y ?? 0);\n  const transform = useMotionTemplate`translateX(${x}px) translateY(${y}px) translateX(-50%) translateY(-50%)`;\n\n  return (\n    <>\n      <svg\n        xmlns=\"http://www.w3.org/2000/svg\"\n        preserveAspectRatio=\"none\"\n        className=\"absolute h-full w-full\"\n        width=\"100%\"\n        height=\"100%\"\n      >\n        <rect fill=\"none\" width=\"100%\" height=\"100%\" rx={rx} ry={ry} ref={pathRef} />\n      </svg>\n      <motion.div style={{ position: \"absolute\", top: 0, left: 0, display: \"inline-block\", transform }}>\n        {children}\n      </motion.div>\n    </>\n  );\n}\n"
+    }
+  ]
+}

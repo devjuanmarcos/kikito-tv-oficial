@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-09T00:13:39.490Z",
+  "generatedAt": "2026-09-09T00:52:49.140Z",
   "items": [
     {
       "name": "utils",
@@ -1307,6 +1307,21 @@
       ]
     },
     {
+      "name": "floating-navbar",
+      "version": "1.1.0",
+      "title": "Floating Navbar",
+      "type": "registry:component",
+      "description": "Pill nav that hides on scroll-down, reappears on scroll-up.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "focus-cards",
       "version": "1.1.0",
       "title": "Focus Cards",
@@ -1527,6 +1542,21 @@
       "type": "registry:component",
       "description": "Dot-pattern backdrop with a cursor-mask accent reveal.",
       "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "hover-border-gradient",
+      "version": "1.1.0",
+      "title": "Hover Border Gradient",
+      "type": "registry:component",
+      "description": "Button border light that hops edges and highlights on hover.",
+      "group": "inputs",
       "status": "live",
       "dependencies": [
         "motion"
@@ -2078,6 +2108,21 @@
       ]
     },
     {
+      "name": "moving-border",
+      "version": "1.1.0",
+      "title": "Moving Border",
+      "type": "registry:component",
+      "description": "Button with a light dot travelling around the border.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "multi-accordion",
       "version": "1.1.0",
       "title": "Multi Accordion",
@@ -2127,6 +2172,21 @@
       "group": "inputs",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "navbar-menu",
+      "version": "1.1.0",
+      "title": "Navbar Menu",
+      "type": "registry:component",
+      "description": "Nav bar with a hover-triggered spring-physics mega-menu.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]

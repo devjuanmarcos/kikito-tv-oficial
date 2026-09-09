@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-06",
+    date: "2026-09-08",
+    category: "novo",
+    title: "4 botões e navbars animados novos inspirados na Aceternity UI",
+    body: "Botão com um ponto de luz percorrendo a borda, botão cuja borda acende e salta entre os lados, barra de navegação que some ao rolar pra baixo e volta ao rolar pra cima, e uma navbar com mega-menu que abre no hover.",
+    href: "/pt/cn/inputs/moving-border",
+  },
+  {
     id: "aceternity-batch-05",
     date: "2026-09-08",
     category: "novo",

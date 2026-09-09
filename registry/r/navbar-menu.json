@@ -1,0 +1,41 @@
+{
+  "name": "navbar-menu",
+  "version": "1.1.0",
+  "title": "Navbar Menu",
+  "type": "registry:component",
+  "description": "Nav bar with a hover-triggered spring-physics mega-menu.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/navbar-menu",
+  "files": [
+    {
+      "path": "components/ui/cn/navbar-menu/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/navbar-menu/index.ts",
+      "content": "export { Menu, MenuItem, ProductItem, HoveredLink } from \"./NavbarMenu\";\nexport type { MenuProps, MenuItemProps, ProductItemProps, HoveredLinkProps } from \"./navbar-menu.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/navbar-menu/navbar-menu.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/navbar-menu/navbar-menu.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MenuProps {\n  /** Recebe o item ativo (ou null quando o mouse sai da nav). */\n  setActive: (item: string | null) => void;\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport interface MenuItemProps {\n  setActive: (item: string) => void;\n  active: string | null;\n  /** Rótulo do item (também é a chave). */\n  item: string;\n  children?: React.ReactNode;\n}\n\nexport interface ProductItemProps {\n  title: string;\n  description: string;\n  href: string;\n  src: string;\n}\n\nexport interface HoveredLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {\n  children: React.ReactNode;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/navbar-menu/NavbarMenu.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/navbar-menu/NavbarMenu.tsx",
+      "content": "\"use client\";\n/**\n * NavbarMenu — barra de navegação com mega-menu que abre no hover, painel\n * com física de mola e `layoutId` compartilhado pra transição suave entre\n * itens. API composta: `<Menu><MenuItem>…<ProductItem/>…</MenuItem></Menu>`.\n * Adaptado da Aceternity UI, origem `navbar-menu` (ver\n * `docs/component-import/aceternity/PLAN.md`). Componente novo, grupo\n * \"layout\" — diferente de `navigation-menu` do CN (`items`-driven, abre\n * no clique).\n *\n * Adaptações:\n * - `bg-white dark:bg-black`, `border-black/[0.2] dark:border-white/[0.2]`\n *   → `bg-raised border-rule` (tokens reativos).\n * - `shadow-input` (util Aceternity, não existe no CN) → `shadow-md`.\n * - `rounded-2xl` → `rounded-(--radius-xl)`.\n * - `text-black dark:text-white` → `text-foreground`;\n *   `text-neutral-700 dark:text-neutral-*` → `text-muted`.\n * - `text-xl`/`text-sm` do `ProductItem` → `text-body-title`/\n *   `text-body-callout`.\n * - `layoutId=\"active\"` → `\"ks-navbar-menu-active\"` (namespaced). Continua\n *   compartilhado entre os `MenuItem` do mesmo `Menu` (é o que faz o painel\n *   deslizar de um item pro outro). Duas navs abertas ao mesmo tempo na\n *   mesma página compartilhariam o slide — edge case aceitável, igual à\n *   origem.\n * - `HoveredLink` props `any` → `React.AnchorHTMLAttributes`.\n * - `<img>` do `ProductItem` mantido (galeria) com `alt` + eslint-disable\n *   documentado.\n */\nimport { motion } from \"motion/react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { HoveredLinkProps, MenuItemProps, MenuProps, ProductItemProps } from \"./navbar-menu.types\";\n\nconst transition = {\n  type: \"spring\" as const,\n  mass: 0.5,\n  damping: 11.5,\n  stiffness: 100,\n  restDelta: 0.001,\n  restSpeed: 0.001,\n};\n\nexport function MenuItem({ setActive, active, item, children }: MenuItemProps) {\n  return (\n    <div onMouseEnter={() => setActive(item)} className=\"relative\">\n      <motion.p transition={{ duration: 0.3 }} className=\"cursor-pointer text-foreground hover:opacity-90\">\n        {item}\n      </motion.p>\n      {active !== null && (\n        <motion.div\n          initial={{ opacity: 0, scale: 0.85, y: 10 }}\n          animate={{ opacity: 1, scale: 1, y: 0 }}\n          transition={transition}\n        >\n          {active === item && (\n            <div className=\"absolute top-[calc(100%_+_1.2rem)] left-1/2 -translate-x-1/2 transform pt-4\">\n              <motion.div\n                transition={transition}\n                layoutId=\"ks-navbar-menu-active\"\n                className=\"overflow-hidden rounded-(--radius-xl) border border-rule bg-raised shadow-md backdrop-blur-sm\"\n              >\n                <motion.div layout className=\"h-full w-max p-4\">\n                  {children}\n                </motion.div>\n              </motion.div>\n            </div>\n          )}\n        </motion.div>\n      )}\n    </div>\n  );\n}\n\nexport function Menu({ setActive, children, className }: MenuProps) {\n  return (\n    <nav\n      onMouseLeave={() => setActive(null)}\n      className={cn(\n        \"relative flex justify-center space-x-4 rounded-full border border-rule bg-raised px-8 py-6 shadow-md\",\n        className\n      )}\n    >\n      {children}\n    </nav>\n  );\n}\n\nexport function ProductItem({ title, description, href, src }: ProductItemProps) {\n  return (\n    <a href={href} className=\"flex space-x-2\">\n      {/* galeria — <img> de propósito */}\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img src={src} width={140} height={70} alt={title} className=\"shrink-0 rounded-(--radius-sm) shadow-2xl\" />\n      <div>\n        <h4 className=\"mb-1 text-body-title font-bold text-foreground\">{title}</h4>\n        <p className=\"max-w-[10rem] text-body-callout text-muted\">{description}</p>\n      </div>\n    </a>\n  );\n}\n\nexport function HoveredLink({ children, className, ...rest }: HoveredLinkProps) {\n  return (\n    <a {...rest} className={cn(\"text-muted hover:text-foreground\", className)}>\n      {children}\n    </a>\n  );\n}\n"
+    }
+  ]
+}

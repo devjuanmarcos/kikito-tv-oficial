@@ -759,6 +759,30 @@ export const COMPONENT_META = {
     description: "Floating toolbar that appears on selection.",
     status: "live",
   },
+  "moving-border": {
+    title: "Moving Border",
+    group: "inputs",
+    description: "Button with a light dot travelling around the border.",
+    status: "live",
+  },
+  "hover-border-gradient": {
+    title: "Hover Border Gradient",
+    group: "inputs",
+    description: "Button border light that hops edges and highlights on hover.",
+    status: "live",
+  },
+  "floating-navbar": {
+    title: "Floating Navbar",
+    group: "layout",
+    description: "Pill nav that hides on scroll-down, reappears on scroll-up.",
+    status: "live",
+  },
+  "navbar-menu": {
+    title: "Navbar Menu",
+    group: "layout",
+    description: "Nav bar with a hover-triggered spring-physics mega-menu.",
+    status: "live",
+  },
   "floating-menu": {
     title: "Floating Menu",
     group: "overlays",

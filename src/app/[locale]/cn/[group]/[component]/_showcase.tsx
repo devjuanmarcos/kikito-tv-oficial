@@ -121,6 +121,7 @@ import { FlipWords } from "@/components/ui/cn/flip-words";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
+import { FloatingNav } from "@/components/ui/cn/floating-navbar";
 import { FocusCards } from "@/components/ui/cn/focus-cards";
 import { FollowingPointer } from "@/components/ui/cn/following-pointer";
 import {
@@ -145,6 +146,7 @@ import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorde
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
 import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
+import { HoverBorderGradient } from "@/components/ui/cn/hover-border-gradient";
 import { HoverCard } from "@/components/ui/cn/hover-card/HoverCard";
 import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
 import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
@@ -207,10 +209,12 @@ import { MetricCard } from "@/components/ui/cn/metric-card/MetricCard";
 import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
+import { MovingBorderButton } from "@/components/ui/cn/moving-border";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
 import { MultiSelect } from "@/components/ui/cn/multi-select/MultiSelect";
 import { MultiStepLoader } from "@/components/ui/cn/multi-step-loader";
 import { NativeSelect } from "@/components/ui/cn/native-select/NativeSelect";
+import { HoveredLink, Menu, MenuItem, ProductItem } from "@/components/ui/cn/navbar-menu";
 import { NavigationMenu as CnNavigationMenu } from "@/components/ui/cn/navigation-menu/NavigationMenu";
 import { NewsletterForm } from "@/components/ui/cn/newsletter-form/NewsletterForm";
 import { NoiseBackground } from "@/components/ui/cn/noise-background";
@@ -6514,6 +6518,68 @@ function FloatingBarDemo() {
   );
 }
 
+function MovingBorderDemo() {
+  return (
+    <Frame label="Moving Border — o ponto de luz percorre a borda">
+      <MovingBorderButton className="text-body-callout">Kikito CN</MovingBorderButton>
+    </Frame>
+  );
+}
+
+function HoverBorderGradientDemo() {
+  return (
+    <Frame label="Hover Border Gradient — a borda acende e salta entre os lados">
+      <HoverBorderGradient className="text-body-callout font-medium">Passe o mouse</HoverBorderGradient>
+    </Frame>
+  );
+}
+
+function FloatingNavbarDemo() {
+  return (
+    <Frame label="Floating Navbar — some ao rolar pra baixo, volta ao rolar pra cima" noPad>
+      {/* [contain:layout]: containing-block pro position:fixed do FloatingNav (mesmo cuidado do FloatingBar) */}
+      <div className="relative h-64 w-full overflow-y-auto rounded-(--radius-lg) border border-rule bg-base [contain:layout]">
+        <FloatingNav
+          navItems={[
+            { name: "Componentes", link: "#" },
+            { name: "Blocos", link: "#" },
+            { name: "Changelog", link: "#" },
+          ]}
+          className="!absolute"
+        />
+        <div className="h-[48rem] p-6 text-body-callout text-muted">Role esta área pra ver a nav aparecer e sumir.</div>
+      </div>
+    </Frame>
+  );
+}
+
+function NavbarMenuDemo() {
+  const [active, setActive] = useState<string | null>(null);
+  return (
+    <Frame label="Navbar Menu — mega-menu no hover" noPad>
+      <div className="flex h-64 w-full items-start justify-center pt-6">
+        <Menu setActive={setActive}>
+          <MenuItem setActive={setActive} active={active} item="Produtos">
+            <div className="flex flex-col gap-3">
+              <HoveredLink href="#">Kikito CN</HoveredLink>
+              <HoveredLink href="#">Templates</HoveredLink>
+              <HoveredLink href="#">Blocos</HoveredLink>
+            </div>
+          </MenuItem>
+          <MenuItem setActive={setActive} active={active} item="Recursos">
+            <ProductItem
+              title="Design tokens"
+              description="Cores, tipografia, espaçamento e motion."
+              href="#"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Crect width='140' height='70' fill='%23234E52'/%3E%3C/svg%3E"
+            />
+          </MenuItem>
+        </Menu>
+      </div>
+    </Frame>
+  );
+}
+
 function FloatingMenuDemo() {
   return (
     <div className="flex flex-col">
@@ -9710,6 +9776,10 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/fab": FabDemo,
   "display/feature-list": FeatureListDemo,
   "layout/floating-bar": FloatingBarDemo,
+  "inputs/moving-border": MovingBorderDemo,
+  "inputs/hover-border-gradient": HoverBorderGradientDemo,
+  "layout/floating-navbar": FloatingNavbarDemo,
+  "layout/navbar-menu": NavbarMenuDemo,
   "inputs/form": FormDemo,
   "inputs/form-field": FormFieldDemo,
   "display/keyboard-shortcuts": KeyboardShortcutsDemo,

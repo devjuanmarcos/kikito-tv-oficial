@@ -9771,6 +9771,85 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
+  {
+    name: "moving-border",
+    title: "Moving Border",
+    group: "inputs",
+    description:
+      "Button with a single light dot travelling around the border via getPointAtLength — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/moving-border/MovingBorder.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["moving border", "border animation", "traveling light", "botão animado", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do botão" },
+      {
+        name: "borderRadius",
+        type: "string",
+        default: "'1.75rem'",
+        description: "Raio da borda (qualquer unidade CSS)",
+      },
+      { name: "as", type: "React.ElementType", default: "'button'", description: "Elemento externo" },
+      { name: "duration", type: "number", default: "3000", description: "ms por volta completa do ponto de luz" },
+      { name: "containerClassName", type: "string", description: "Classe no elemento externo" },
+      { name: "borderClassName", type: "string", description: "Classe no ponto de luz" },
+      { name: "className", type: "string", description: "Classe no corpo do botão" },
+    ],
+  },
+  {
+    name: "hover-border-gradient",
+    title: "Hover Border Gradient",
+    group: "inputs",
+    description:
+      "Button where a radial light hops between the four edges and converges into a highlight on hover — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/hover-border-gradient/HoverBorderGradient.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["hover border gradient", "border light", "botão animado", "aceternity"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do botão" },
+      { name: "as", type: "React.ElementType", default: "'button'", description: "Elemento externo" },
+      { name: "duration", type: "number", default: "1", description: "Segundos por salto da luz entre bordas" },
+      { name: "clockwise", type: "boolean", default: "true", description: "Sentido horário do ciclo" },
+      { name: "containerClassName", type: "string", description: "Classe no wrapper externo" },
+      { name: "className", type: "string", description: "Classe na pílula interna" },
+    ],
+  },
+  {
+    name: "floating-navbar",
+    title: "Floating Navbar",
+    group: "layout",
+    description:
+      "Pill nav fixed at top-10 that hides on scroll-down and reappears on scroll-up — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/floating-navbar/FloatingNavbar.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["floating navbar", "scroll aware nav", "hide on scroll", "sticky nav", "aceternity"],
+    props: [
+      { name: "navItems", type: "FloatingNavItem[]", required: true, description: "{ name, link, icon? }[]" },
+      { name: "ctaLabel", type: "string", default: "'Entrar'", description: "Rótulo do botão CTA" },
+      { name: "onCtaClick", type: "() => void", description: "Callback do CTA" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "navbar-menu",
+    title: "Navbar Menu",
+    group: "layout",
+    description:
+      "Nav bar with a hover-triggered mega-menu; spring-physics panel with a shared layoutId that slides between items. Adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/navbar-menu/NavbarMenu.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["navbar menu", "mega menu", "hover dropdown", "nav bar", "aceternity"],
+    props: [
+      {
+        name: "setActive",
+        type: "(item: string | null) => void",
+        required: true,
+        description: "Menu: recebe o item ativo ou null",
+      },
+      { name: "active", type: "string | null", required: true, description: "MenuItem: item ativo atual" },
+      { name: "item", type: "string", required: true, description: "MenuItem: rótulo/chave do item" },
+      { name: "children", type: "React.ReactNode", description: "Menu: MenuItem[]; MenuItem: conteúdo do painel" },
+    ],
+  },
   // ── floating-label-input
   {
     name: "floating-label-input",
