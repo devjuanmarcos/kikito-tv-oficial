@@ -21,6 +21,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { LayoutGridCard, LayoutGridProps } from "./layout-grid.types";
@@ -97,7 +98,7 @@ function SelectedCard({ selected }: { selected: LayoutGridCard }) {
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 100 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
+          transition={{ duration: MOTION_DURATION.slow, ease: "easeInOut" }}
           className="relative z-[70] px-8 pb-4"
         >
           {selected.content}

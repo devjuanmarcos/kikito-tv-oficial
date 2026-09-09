@@ -21,6 +21,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { LoadingState, MultiStepLoaderProps } from "./multi-step-loader.types";
@@ -61,7 +62,7 @@ function LoaderCore({ loadingStates, value = 0 }: { loadingStates: LoadingState[
             className="mb-(--spacing-md) flex gap-(--spacing-sm) text-left"
             initial={{ opacity: 0, y: -(value * 40) }}
             animate={{ opacity, y: -(value * 40) }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: MOTION_DURATION.slower }}
           >
             <div>
               {index > value && <CheckIcon className="text-foreground" />}

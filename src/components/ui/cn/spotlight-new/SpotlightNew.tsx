@@ -39,12 +39,15 @@ export function SpotlightNew({
   xOffset = 100,
 }: SpotlightNewProps) {
   const loop = { duration, repeat: Infinity, repeatType: "reverse" as const, ease: "easeInOut" as const };
+  // fade-in inicial do spotlight — timing de origem (Aceternity) preservado 1:1,
+  // acima do teto de --ks-motion-* (0.5s); é aparição ambiente, não interação.
+  const appear = { duration: 1.5 } as const;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
+      transition={appear}
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
       <motion.div

@@ -16,6 +16,8 @@ import { AnimatePresence, motion } from "motion/react";
 import type React from "react";
 import { useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
+
 import type { LensProps } from "./lens.types";
 
 export function Lens({
@@ -45,7 +47,7 @@ export function Lens({
       initial={{ opacity: 0, scale: 0.58 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      transition={{ duration: MOTION_DURATION.slow, ease: "easeOut" }}
       className="absolute inset-0 z-50 overflow-hidden"
       style={{ maskImage, WebkitMaskImage: maskImage, transformOrigin: `${p.x}px ${p.y}px` }}
     >

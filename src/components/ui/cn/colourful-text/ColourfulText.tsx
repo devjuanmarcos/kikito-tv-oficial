@@ -22,6 +22,7 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { ColourfulTextProps } from "./colourful-text.types";
@@ -69,7 +70,7 @@ export function ColourfulText({
             filter: ["blur(0px)", "blur(5px)", "blur(0px)"],
             opacity: [1, 0.8, 1],
           }}
-          transition={{ duration: 0.5, delay: index * 0.05 }}
+          transition={{ duration: MOTION_DURATION.slower, delay: index * 0.05 }}
           className="inline-block whitespace-pre"
         >
           {char}

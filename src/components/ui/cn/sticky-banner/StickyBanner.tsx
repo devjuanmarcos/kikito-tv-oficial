@@ -18,6 +18,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import type React from "react";
 import { useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { StickyBannerProps } from "./sticky-banner.types";
@@ -38,7 +39,7 @@ export function StickyBanner({ children, hideOnScroll = false, className }: Stic
       )}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: open ? 0 : -100, opacity: open ? 1 : 0 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      transition={{ duration: MOTION_DURATION.slow, ease: "easeInOut" }}
     >
       {children}
       <motion.button

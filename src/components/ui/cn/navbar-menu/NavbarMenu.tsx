@@ -28,6 +28,7 @@
  */
 import { motion } from "motion/react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { HoveredLinkProps, MenuItemProps, MenuProps, ProductItemProps } from "./navbar-menu.types";
@@ -44,7 +45,10 @@ const transition = {
 export function MenuItem({ setActive, active, item, children }: MenuItemProps) {
   return (
     <div onMouseEnter={() => setActive(item)} className="relative">
-      <motion.p transition={{ duration: 0.3 }} className="cursor-pointer text-foreground hover:opacity-90">
+      <motion.p
+        transition={{ duration: MOTION_DURATION.slow }}
+        className="cursor-pointer text-foreground hover:opacity-90"
+      >
         {item}
       </motion.p>
       {active !== null && (

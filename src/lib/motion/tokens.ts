@@ -17,6 +17,11 @@ export const MOTION_DURATION = {
   fast: 0.15,
   standard: 0.2,
   slow: 0.3,
+  // 0.4s — transição um pouco mais longa que `slow`, para entradas/saídas com
+  // deslocamento maior. Colhido do import Aceternity (2026-09-09), consumidores
+  // reais: animated-testimonials, gooey-input, layout-text-flip, entre outros.
+  // CLAUDE.md regra 1: não inventar sem uso real.
+  deliberate: 0.4,
   slower: 0.5,
 } as const;
 

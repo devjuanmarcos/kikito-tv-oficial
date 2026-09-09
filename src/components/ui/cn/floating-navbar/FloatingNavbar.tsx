@@ -22,6 +22,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { FloatingNavProps } from "./floating-navbar.types";
@@ -42,7 +43,7 @@ export function FloatingNav({ navItems, ctaLabel = "Entrar", onCtaClick, classNa
       <motion.div
         initial={{ opacity: 1, y: -100 }}
         animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: MOTION_DURATION.standard }}
         className={cn("fixed inset-x-0 top-10 z-[5000] mx-auto flex max-w-fit items-center justify-center", className)}
       >
         <div className="flex items-center justify-center gap-2 rounded-full border border-rule bg-raised/90 px-2 py-1.5 shadow-lg backdrop-blur-md">

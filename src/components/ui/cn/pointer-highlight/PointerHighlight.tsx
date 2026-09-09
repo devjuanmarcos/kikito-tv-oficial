@@ -16,9 +16,17 @@ import { motion } from "motion/react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { PointerHighlightProps } from "./pointer-highlight.types";
+
+// desenho do retângulo + deslize do ponteiro — timings de origem (Aceternity) 1:1;
+// `duration: 1` está acima do teto de --ks-motion-* (0.5s) — é revelação
+// deliberada, não micro-interação; `0.1` do fade de opacidade idem (abaixo de
+// `fast`/0.15), calibração própria do efeito.
+const DRAW = { duration: 1, ease: "easeInOut" } as const;
+const POINTER_FADE = { ...DRAW, opacity: { duration: 0.1, ease: "easeInOut" as const } } as const;
 
 export function PointerHighlight({
   children,
@@ -53,20 +61,20 @@ export function PointerHighlight({
           className="pointer-events-none absolute inset-0 z-0"
           initial={{ opacity: 0, scale: 0.95, originX: 0, originY: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: MOTION_DURATION.slower, ease: "easeOut" }}
         >
           <motion.div
             className={cn("absolute inset-0 border-(length:--border-width-hairline) border-rule", rectangleClassName)}
             initial={{ width: 0, height: 0 }}
             whileInView={{ width: dimensions.width, height: dimensions.height }}
-            transition={{ duration: 1, ease: "easeInOut" }}
+            transition={DRAW}
           />
           <motion.div
             className="pointer-events-none absolute"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1, x: dimensions.width + 4, y: dimensions.height + 4 }}
             style={{ rotate: -90 }}
-            transition={{ opacity: { duration: 0.1, ease: "easeInOut" }, duration: 1, ease: "easeInOut" }}
+            transition={POINTER_FADE}
           >
             <PointerIcon className={cn("h-5 w-5 text-patina", pointerClassName)} />
           </motion.div>

@@ -61,12 +61,16 @@ export function HeroHighlight({ children, className, containerClassName }: HeroH
   );
 }
 
+// varredura do realce sob o texto — timing de origem (Aceternity) preservado 1:1,
+// acima do teto de --ks-motion-* (0.5s); é revelação deliberada, não micro-interação.
+const HIGHLIGHT_SWEEP = { duration: 2, ease: "linear", delay: 0.5 } as const;
+
 export function Highlight({ children, className }: HighlightProps) {
   return (
     <motion.span
       initial={{ backgroundSize: "0% 100%" }}
       animate={{ backgroundSize: "100% 100%" }}
-      transition={{ duration: 2, ease: "linear", delay: 0.5 }}
+      transition={HIGHLIGHT_SWEEP}
       style={{ backgroundRepeat: "no-repeat", backgroundPosition: "left center", display: "inline" }}
       className={cn(
         "relative inline-block rounded-(--radius-md) bg-gradient-to-r from-patina/30 to-violet/30 px-1 pb-1 text-foreground",

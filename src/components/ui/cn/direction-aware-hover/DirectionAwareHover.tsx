@@ -21,6 +21,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type React from "react";
 import { useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { DirectionAwareHoverProps } from "./direction-aware-hover.types";
@@ -79,7 +80,7 @@ export function DirectionAwareHover({
           <motion.div className="absolute inset-0 z-10 hidden h-full w-full bg-[oklch(0%_0_0/0.4)] transition duration-500 group-hover/card:block" />
           <motion.div
             variants={imgVariants}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{ duration: MOTION_DURATION.standard, ease: "easeOut" }}
             className="relative h-full w-full bg-base"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,7 +94,7 @@ export function DirectionAwareHover({
           </motion.div>
           <motion.div
             variants={textVariants}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: MOTION_DURATION.slower, ease: "easeOut" }}
             className={cn("absolute bottom-4 left-4 z-40 text-white", childrenClassName)}
           >
             {children}
