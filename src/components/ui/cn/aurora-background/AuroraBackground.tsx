@@ -26,11 +26,31 @@
  *   (`p-20`, sem forçar tamanho): quem usa como hero decide `min-h-screen`
  *   via `className`, quem usa embutido numa seção menor também consegue.
  */
-import type React from "react";
-
 import { cn } from "@/lib/utils";
 
 import type { AuroraBackgroundProps } from "./aurora-background.types";
+
+/*
+ * As três vars de gradiente são definidas como *arbitrary properties* no
+ * className (não em `style` inline): o Tailwind converte o `_` em espaço ao
+ * gerar a regra, produzindo um `repeating-linear-gradient` válido. Em
+ * `style={{}}` o `_` fica literal e o gradiente vira inválido → o
+ * `background-image` computa `none` (bug que existia no primeiro port).
+ * `--aurora` usa os accents de marca; `--white-gradient`/`--dark-gradient`
+ * são máscara de luminância pura (#000/#fff) consumida por
+ * `mix-blend-difference` + `invert` pra recortar a faixa — no token
+ * equivalent, é mecânica do efeito.
+ */
+const AURORA_LAYER = cn(
+  "after:animate-aurora pointer-events-none absolute -inset-[10px]",
+  "[--aurora:repeating-linear-gradient(100deg,var(--ks-info)_10%,var(--ks-patina)_15%,var(--ks-info)_20%,var(--ks-violet)_25%,var(--ks-info)_30%)]",
+  "[--dark-gradient:repeating-linear-gradient(100deg,#000_0%,#000_7%,transparent_10%,transparent_12%,#000_16%)]",
+  "[--white-gradient:repeating-linear-gradient(100deg,#fff_0%,#fff_7%,transparent_10%,transparent_12%,#fff_16%)]",
+  "[background-image:var(--white-gradient),var(--aurora)] [background-size:300%,_200%] [background-position:50%_50%,50%_50%]",
+  "opacity-50 blur-[10px] invert filter will-change-transform",
+  'after:absolute after:inset-0 after:[background-image:var(--white-gradient),var(--aurora)] after:[background-size:200%,_100%] after:[background-attachment:fixed] after:mix-blend-difference after:content-[""]',
+  "dark:[background-image:var(--dark-gradient),var(--aurora)] dark:invert-0 after:dark:[background-image:var(--dark-gradient),var(--aurora)]"
+);
 
 export function AuroraBackground({ className, children, showRadialGradient = true, ...props }: AuroraBackgroundProps) {
   return (
@@ -41,26 +61,10 @@ export function AuroraBackground({ className, children, showRadialGradient = tru
       )}
       {...props}
     >
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={
-          {
-            "--aurora":
-              "repeating-linear-gradient(100deg,var(--ks-info)_10%,var(--ks-patina)_15%,var(--ks-info)_20%,var(--ks-violet)_25%,var(--ks-info)_30%)",
-            /* #000/#fff aqui não são cor de tema: são a máscara de luminância pura que o `mix-blend-difference` + `invert` consomem pra recortar a faixa colorida. no token equivalent */
-            "--dark-gradient":
-              "repeating-linear-gradient(100deg,#000_0%,#000_7%,transparent_10%,transparent_12%,#000_16%)",
-            "--white-gradient":
-              "repeating-linear-gradient(100deg,#fff_0%,#fff_7%,transparent_10%,transparent_12%,#fff_16%)",
-          } as React.CSSProperties
-        }
-      >
+      <div className="absolute inset-0 overflow-hidden">
         <div
-          // truque de camadas da origem: `after:` + `invert` + `mix-blend-difference` pra
-          // combinar a faixa colorida com uma máscara preto/branco que se inverte no dark
-          // mode -- mantido como está, é o mecanismo real do efeito, não decoração à toa
           className={cn(
-            'after:animate-aurora pointer-events-none absolute -inset-[10px] [background-image:var(--white-gradient),var(--aurora)] [background-size:300%,_200%] [background-position:50%_50%,50%_50%] opacity-50 blur-[10px] invert filter will-change-transform after:absolute after:inset-0 after:[background-image:var(--white-gradient),var(--aurora)] after:[background-size:200%,_100%] after:[background-attachment:fixed] after:mix-blend-difference after:content-[""] dark:[background-image:var(--dark-gradient),var(--aurora)] dark:invert-0 after:dark:[background-image:var(--dark-gradient),var(--aurora)]',
+            AURORA_LAYER,
             showRadialGradient && "[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,transparent_70%)]"
           )}
         />
