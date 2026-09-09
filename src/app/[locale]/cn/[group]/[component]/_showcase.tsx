@@ -2544,27 +2544,29 @@ function HeroParallaxDemo() {
   );
 }
 
+const ANIMATED_TESTIMONIALS = [
+  {
+    quote: "Os tokens deixam tudo consistente sem esforço nenhum.",
+    name: "Ana Prado",
+    designation: "Design Lead",
+    src: DEMO_IMG("234E52", 500, 500),
+  },
+  {
+    quote: "Instalei via CLI e em minutos já estava produzindo telas.",
+    name: "Bruno Dias",
+    designation: "Frontend",
+    src: DEMO_IMG("4C1D95", 500, 500),
+  },
+  {
+    quote: "Dark e light saem de graça em todo componente.",
+    name: "Carla Reis",
+    designation: "Product",
+    src: DEMO_IMG("831843", 500, 500),
+  },
+];
+
 function AnimatedTestimonialsDemo() {
-  const testimonials = [
-    {
-      quote: "Os tokens deixam tudo consistente sem esforço nenhum.",
-      name: "Ana Prado",
-      designation: "Design Lead",
-      src: DEMO_IMG("234E52", 500, 500),
-    },
-    {
-      quote: "Instalei via CLI e em minutos já estava produzindo telas.",
-      name: "Bruno Dias",
-      designation: "Frontend",
-      src: DEMO_IMG("4C1D95", 500, 500),
-    },
-    {
-      quote: "Dark e light saem de graça em todo componente.",
-      name: "Carla Reis",
-      designation: "Product",
-      src: DEMO_IMG("831843", 500, 500),
-    },
-  ];
+  const testimonials = ANIMATED_TESTIMONIALS;
   return (
     <Frame label="Animated Testimonials — pilha de fotos + texto blur-in" noPad>
       <AnimatedTestimonials testimonials={testimonials} autoplay />

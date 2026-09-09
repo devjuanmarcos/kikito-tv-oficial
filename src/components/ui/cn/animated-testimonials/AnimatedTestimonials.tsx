@@ -16,7 +16,7 @@
  * - `<img>` com `alt` do depoente; `eslint-disable` documentado.
  */
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { AnimatedTestimonialsProps } from "./animated-testimonials.types";
 
@@ -38,7 +38,16 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
   const [active, setActive] = useState(0);
   const next = () => setActive((p) => (p + 1) % testimonials.length);
   const prev = () => setActive((p) => (p - 1 + testimonials.length) % testimonials.length);
-  const randomRotate = () => Math.floor(Math.random() * 21) - 10;
+
+  // Rotações da pilha calculadas UMA vez por depoimento (2 valores: estado
+  // repouso e estado ativo). `Math.random()` no corpo do render é render
+  // impuro — sob StrictMode/concurrent o React descarta e refaz o render, e
+  // o `motion` nunca faz commit da animação de entrada (bloco fica preso no
+  // `initial`, opacity 0). Fixar aqui resolve.
+  const rotations = useMemo(
+    () => testimonials.map(() => [Math.floor(Math.random() * 21) - 10, Math.floor(Math.random() * 21) - 10]),
+    [testimonials]
+  );
 
   useEffect(() => {
     if (!autoplay) return;
@@ -55,16 +64,16 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
             {testimonials.map((t, index) => (
               <motion.div
                 key={t.src}
-                initial={{ opacity: 0, scale: 0.9, z: -100, rotate: randomRotate() }}
+                initial={{ opacity: 0, scale: 0.9, z: -100, rotate: rotations[index][0] }}
                 animate={{
                   opacity: index === active ? 1 : 0.7,
                   scale: index === active ? 1 : 0.95,
                   z: index === active ? 0 : -100,
-                  rotate: index === active ? 0 : randomRotate(),
+                  rotate: index === active ? 0 : rotations[index][1],
                   zIndex: index === active ? 40 : testimonials.length + 2 - index,
                   y: index === active ? [0, -80, 0] : 0,
                 }}
-                exit={{ opacity: 0, scale: 0.9, z: 100, rotate: randomRotate() }}
+                exit={{ opacity: 0, scale: 0.9, z: 100, rotate: rotations[index][0] }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
                 className="absolute inset-0 origin-bottom"
               >
@@ -83,29 +92,36 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
         </div>
 
         <div className="flex flex-col justify-between py-4">
-          <motion.div
-            key={active}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeInOut" }}
-          >
-            <h3 className="text-heading-05 font-bold text-foreground">{testimonials[active].name}</h3>
-            <p className="text-body-callout text-muted">{testimonials[active].designation}</p>
-            <motion.p className="mt-8 text-body-title text-muted">
-              {testimonials[active].quote.split(" ").map((word, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ filter: "blur(10px)", opacity: 0, y: 5 }}
-                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, ease: "easeInOut", delay: 0.02 * i }}
-                  className="inline-block"
-                >
-                  {word}&nbsp;
-                </motion.span>
-              ))}
-            </motion.p>
-          </motion.div>
+          {/* AnimatePresence mode="wait": sem um ancestral de presença, o `exit`
+              deste bloco era código morto e — com `reducedMotion="user"` global
+              no MotionConfig — a animação de entrada não fazia commit (bloco
+              preso no `initial`, opacity 0). Com o AnimatePresence próprio a
+              troca de depoimento anima de novo. */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -20, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeInOut" }}
+            >
+              <h3 className="text-heading-05 font-bold text-foreground">{testimonials[active].name}</h3>
+              <p className="text-body-callout text-muted">{testimonials[active].designation}</p>
+              <motion.p className="mt-8 text-body-title text-muted">
+                {testimonials[active].quote.split(" ").map((word, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ filter: "blur(10px)", opacity: 0, y: 5 }}
+                    animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2, ease: "easeInOut", delay: 0.02 * i }}
+                    className="inline-block"
+                  >
+                    {word}&nbsp;
+                  </motion.span>
+                ))}
+              </motion.p>
+            </motion.div>
+          </AnimatePresence>
           <div className="flex gap-4 pt-12 md:pt-0">
             <button
               type="button"
