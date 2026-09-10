@@ -65,7 +65,7 @@
     "@radix-ui/react-label": "^2.1.1",
     "@radix-ui/react-menubar": "^1.1.1",
     "@radix-ui/react-navigation-menu": "^1.2.14",
-    "@radix-ui/react-popover": "^1.1.1",
+    "@radix-ui/react-popover": "^1.1.23",
     "@radix-ui/react-progress": "^1.1.8",
     "@radix-ui/react-scroll-area": "^1.2.2",
     "@radix-ui/react-select": "^2.1.4",
@@ -76,7 +76,7 @@
     "@radix-ui/react-tabs": "^1.1.2",
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
-    "@radix-ui/react-tooltip": "^1.1.6",
+    "@radix-ui/react-tooltip": "^1.2.16",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tanstack/react-query": "^5.90.17",
     "@tanstack/react-table": "^8.21.3",
@@ -128,9 +128,9 @@
     "nookies": "^2.5.2",
     "nuqs": "^2.8.6",
     "pino": "^10.3.1",
-    "react": "^18.3.1",
+    "react": "^19.3.0",
     "react-day-picker": "^9.11.2",
-    "react-dom": "^18.3.1",
+    "react-dom": "^19.3.0",
     "react-flagkit": "^2.0.4",
     "react-hook-form": "^7.52.0",
     "react-icons": "^5.2.1",
@@ -162,8 +162,8 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^25.0.8",
-    "@types/react": "^18.3.31",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "@vitejs/plugin-react": "^4.7.0",
@@ -198,6 +198,10 @@
       "msw",
       "sharp",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "@types/react": "19.3.0",
+      "@types/react-dom": "19.3.0"
+    }
   }
 }

@@ -11,10 +11,12 @@ const TooltipProvider = TooltipPrimitive.Provider;
 // Context tracks open state from the Root's onOpenChange — no DOM observation needed
 const TooltipOpenContext = React.createContext(false);
 
-const Tooltip = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>
->(({ onOpenChange, open: controlledOpen, defaultOpen, ...props }, ref) => {
+function Tooltip({
+  onOpenChange,
+  open: controlledOpen,
+  defaultOpen,
+  ...props
+}: Parameters<typeof TooltipPrimitive.Root>[0]) {
   const [isOpen, setIsOpen] = React.useState(controlledOpen ?? defaultOpen ?? false);
 
   const handleOpenChange = React.useCallback(
@@ -37,13 +39,13 @@ const Tooltip = React.forwardRef<
       />
     </TooltipOpenContext.Provider>
   );
-});
-Tooltip.displayName = TooltipPrimitive.Root.displayName;
+}
+Tooltip.displayName = "Tooltip";
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
 const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
+  React.ComponentRef<typeof TooltipPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
 >(({ className, sideOffset = 4, children, ...props }, ref) => {
   const isOpen = React.useContext(TooltipOpenContext);

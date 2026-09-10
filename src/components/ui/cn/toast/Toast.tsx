@@ -130,7 +130,7 @@ function uid() {
 function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: string) => void }) {
   const [barW, setBarW] = useState(100);
   const startRef = useRef(Date.now());
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | undefined>(undefined);
   const colors = INTENT_COLORS[item.intent] ?? INTENT_COLORS.neutral;
   const isSolid = item.variant === "solid";
   const resolvedIcon = item.icon !== undefined ? item.icon : ICONS[item.intent as keyof typeof ICONS];

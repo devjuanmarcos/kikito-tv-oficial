@@ -291,7 +291,8 @@ interface PopoverImplProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  children: React.ReactElement;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- slot child (cloneElement); React 19 props: unknown
+  children: React.ReactElement<any>;
 }
 
 function PopoverImpl({
@@ -360,7 +361,7 @@ function PopoverImpl({
     onClick: (e: React.MouseEvent) => {
       e.stopPropagation();
       setOpen(!open);
-      children.props.onClick?.(e);
+      (children.props as { onClick?: (e: React.MouseEvent) => void }).onClick?.(e);
     },
   });
 

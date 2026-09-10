@@ -9,10 +9,12 @@ import { cn } from "@/lib/utils";
 // Context tracks open state from the Root's onOpenChange — no DOM observation needed
 const PopoverOpenContext = React.createContext(false);
 
-const Popover = React.forwardRef<
-  React.ElementRef<typeof PopoverPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Root>
->(({ onOpenChange, open: controlledOpen, defaultOpen, ...props }, ref) => {
+function Popover({
+  onOpenChange,
+  open: controlledOpen,
+  defaultOpen,
+  ...props
+}: Parameters<typeof PopoverPrimitive.Root>[0]) {
   const [isOpen, setIsOpen] = React.useState(controlledOpen ?? defaultOpen ?? false);
 
   const handleOpenChange = React.useCallback(
@@ -35,14 +37,14 @@ const Popover = React.forwardRef<
       />
     </PopoverOpenContext.Provider>
   );
-});
-Popover.displayName = PopoverPrimitive.Root.displayName;
+}
+Popover.displayName = "Popover";
 
 const PopoverTrigger = PopoverPrimitive.Trigger;
 const PopoverAnchor = PopoverPrimitive.Anchor;
 
 const PopoverContent = React.forwardRef<
-  React.ElementRef<typeof PopoverPrimitive.Content>,
+  React.ComponentRef<typeof PopoverPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
 >(({ className, align = "center", sideOffset = 4, children, ...props }, ref) => {
   const isOpen = React.useContext(PopoverOpenContext);

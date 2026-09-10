@@ -34,7 +34,8 @@ export type HoverMenuPlacement = MenuPlacement | "left" | "right";
 export interface DropdownMenuProps {
   items: MenuEntry[];
   placement?: MenuPlacement | HoverMenuPlacement;
-  children: React.ReactElement;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- slot child clonado com cloneElement; React 19 tipa props como unknown, <any> restaura o comportamento
+  children: React.ReactElement<any>;
   /**
    * Conteúdo livre renderizado no topo do menu, antes de todos os grupos/itens
    * (ex.: cabeçalho com avatar+nome do usuário). Origem: shadcndashboard,

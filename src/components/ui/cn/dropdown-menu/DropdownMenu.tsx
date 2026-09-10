@@ -166,7 +166,7 @@ function ClickMenu({
     onClick: (e: React.MouseEvent) => {
       e.stopPropagation();
       setOpen((v) => !v);
-      children.props.onClick?.(e);
+      (children.props as { onClick?: (e: React.MouseEvent) => void }).onClick?.(e);
     },
   });
 

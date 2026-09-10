@@ -25,7 +25,8 @@ export type PopoverPlacement = TooltipPlacement;
 
 interface TooltipBase {
   /** Element that triggers the floating content (must forward ref). */
-  children: React.ReactElement;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- slot child clonado com cloneElement; React 19 tipa props como unknown, <any> restaura o comportamento
+  children: React.ReactElement<any>;
 }
 
 export interface TooltipSimpleProps extends TooltipBase {

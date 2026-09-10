@@ -47,12 +47,12 @@ import type {
 const AT_EDGE_THRESHOLD = 24;
 
 interface MessageScrollerContextValue {
-  viewportRef: React.RefObject<HTMLDivElement>;
+  viewportRef: React.RefObject<HTMLDivElement | null>;
   /** Observado (ResizeObserver) pra saber quando conteúdo novo chegou — precisa ser o elemento
    *  que CRESCE (a transcrição), não o viewport, que tem altura fixa (`flex-1`) e nunca redimensiona
    *  sozinho por causa de overflow interno. Achado real: apontar o observer pro viewport nunca
    *  disparava o auto-scroll, porque o viewport nunca muda de tamanho quando o conteúdo transborda. */
-  contentRef: React.RefObject<HTMLDivElement>;
+  contentRef: React.RefObject<HTMLDivElement | null>;
   atBottom: boolean;
   atTop: boolean;
   handleScroll: (e: React.UIEvent<HTMLDivElement>) => void;

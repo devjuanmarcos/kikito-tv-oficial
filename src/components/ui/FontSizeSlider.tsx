@@ -20,8 +20,8 @@ const FontSizeSlider: React.FC = () => {
     setHtmlFontSize((prev) => (prev > MIN_SIZE ? prev - 1 : prev));
   };
 
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value, 10);
+  const handleSliderChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const value = parseInt(e.currentTarget.value, 10);
     setHtmlFontSize(Math.min(MAX_SIZE, Math.max(MIN_SIZE, value)));
   };
 

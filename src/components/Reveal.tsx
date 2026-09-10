@@ -1,11 +1,11 @@
 "use client";
 
-import React, { ReactNode } from "react";
-import { useTheme } from "next-themes";
 import { motion, useAnimation, useInView } from "framer-motion";
+import { useTheme } from "next-themes";
+import React, { ReactNode } from "react";
 
 interface Props {
-  children: JSX.Element;
+  children: React.JSX.Element;
   width?: "fit-content" | "100%";
 }
 
