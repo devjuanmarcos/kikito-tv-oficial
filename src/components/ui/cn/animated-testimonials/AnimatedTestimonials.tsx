@@ -18,6 +18,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
+
 import type { AnimatedTestimonialsProps } from "./animated-testimonials.types";
 
 const Arrow = ({ dir }: { dir: "left" | "right" }) => (
@@ -74,7 +76,7 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
                   y: index === active ? [0, -80, 0] : 0,
                 }}
                 exit={{ opacity: 0, scale: 0.9, z: 100, rotate: rotations[index][0] }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                transition={{ duration: MOTION_DURATION.deliberate, ease: "easeInOut" }}
                 className="absolute inset-0 origin-bottom"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -103,7 +105,7 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
+              transition={{ duration: MOTION_DURATION.standard, ease: "easeInOut" }}
             >
               <h3 className="text-heading-05 font-bold text-foreground">{testimonials[active].name}</h3>
               <p className="text-body-callout text-muted">{testimonials[active].designation}</p>
@@ -113,7 +115,7 @@ export function AnimatedTestimonials({ testimonials, autoplay = false }: Animate
                     key={i}
                     initial={{ filter: "blur(10px)", opacity: 0, y: 5 }}
                     animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                    transition={{ duration: 0.2, ease: "easeInOut", delay: 0.02 * i }}
+                    transition={{ duration: MOTION_DURATION.standard, ease: "easeInOut", delay: 0.02 * i }}
                     className="inline-block"
                   >
                     {word}&nbsp;

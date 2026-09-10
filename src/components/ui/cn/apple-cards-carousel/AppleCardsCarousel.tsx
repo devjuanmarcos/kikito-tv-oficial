@@ -33,6 +33,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type React from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { BlurImageProps, CardProps, CarouselProps } from "./apple-cards-carousel.types";
@@ -140,7 +141,11 @@ export function Carousel({ items, initialScroll = 0 }: CarouselProps) {
               <motion.div
                 key={`card-${index}`}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 * index, ease: "easeOut" } }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: MOTION_DURATION.slower, delay: 0.2 * index, ease: "easeOut" },
+                }}
                 className="rounded-(--radius-2xl) last:pr-[5%] md:last:pr-[33%]"
               >
                 {item}

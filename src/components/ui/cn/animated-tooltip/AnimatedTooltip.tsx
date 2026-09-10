@@ -21,6 +21,9 @@ import { useRef, useState } from "react";
 
 import type { AnimatedTooltipProps } from "./animated-tooltip.types";
 
+// pop de entrada do card — spring de origem (Aceternity) preservado 1:1.
+const POP_SPRING = { type: "spring" as const, stiffness: 260, damping: 10 };
+
 export function AnimatedTooltip({ items }: AnimatedTooltipProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const springConfig = { stiffness: 100, damping: 15 };
@@ -51,7 +54,7 @@ export function AnimatedTooltip({ items }: AnimatedTooltipProps) {
             {hoveredIndex === item.id && (
               <motion.div
                 initial={{ opacity: 0, y: 20, scale: 0.6 }}
-                animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 10 } }}
+                animate={{ opacity: 1, y: 0, scale: 1, transition: POP_SPRING }}
                 exit={{ opacity: 0, y: 20, scale: 0.6 }}
                 style={{ translateX, rotate, whiteSpace: "nowrap" }}
                 className="absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center justify-center rounded-(--radius-md) border border-rule bg-raised px-(--spacing-lg) py-(--spacing-sm) shadow-xl"

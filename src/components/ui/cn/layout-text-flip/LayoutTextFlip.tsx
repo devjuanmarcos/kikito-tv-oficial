@@ -29,12 +29,17 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { LayoutTextFlipProps } from "./layout-text-flip.types";
 
 const BOX_CLASS =
   "relative inline-block w-fit overflow-hidden rounded-(--radius-md) border border-rule bg-raised px-(--spacing-lg) py-(--spacing-sm) text-heading-05 font-bold tracking-tight text-foreground shadow-sm md:text-heading-03";
+
+// troca da caixa de texto — 0.35s, timing de origem (Aceternity) 1:1;
+// entre `slow` (0.3) e `deliberate` (0.4), calibração própria do efeito.
+const FLIP_TRANSITION = { duration: 0.35, ease: "easeInOut" } as const;
 
 export function LayoutTextFlip({
   variant = "label",
@@ -62,7 +67,7 @@ export function LayoutTextFlip({
       <motion.p
         layout
         layoutId={`ks-ltf-${uid}`}
-        transition={{ duration: 0.35, ease: "easeInOut" }}
+        transition={FLIP_TRANSITION}
         className={cn(BOX_CLASS, "text-center", className)}
       >
         <AnimatePresence mode="popLayout">
@@ -71,7 +76,7 @@ export function LayoutTextFlip({
             initial={{ y: -32, filter: "blur(10px)", opacity: 0 }}
             animate={{ y: 0, filter: "blur(0px)", opacity: 1 }}
             exit={{ y: 32, filter: "blur(10px)", opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: MOTION_DURATION.deliberate }}
             className={cn("inline-block whitespace-nowrap", textClassName)}
           >
             {words[index]}
@@ -99,7 +104,7 @@ export function LayoutTextFlip({
               initial={{ y: -40, filter: "blur(10px)" }}
               animate={{ y: 0, filter: "blur(0px)" }}
               exit={{ y: 50, filter: "blur(10px)", opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: MOTION_DURATION.slower }}
               className="inline-block whitespace-nowrap"
             >
               {words[index]}

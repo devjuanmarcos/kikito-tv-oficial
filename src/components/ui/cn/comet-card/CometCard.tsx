@@ -21,6 +21,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } fr
 import { useRef } from "react";
 import type React from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { CometCardProps } from "./comet-card.types";
@@ -70,14 +71,14 @@ export function CometCard({ rotateDepth = 17.5, translateDepth = 20, className, 
             "rgba(0, 0, 0, 0.01) 0px 520px 146px 0px, rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px",
         }}
         initial={{ scale: 1, z: 0 }}
-        whileHover={{ scale: 1.05, z: 50, transition: { duration: 0.2 } }}
+        whileHover={{ scale: 1.05, z: 50, transition: { duration: MOTION_DURATION.standard } }}
         className="relative rounded-(--radius-xl)"
       >
         {children}
         <motion.div
           className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-(--radius-xl) mix-blend-overlay"
           style={{ background: glareBackground, opacity: 0.6 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: MOTION_DURATION.standard }}
         />
       </motion.div>
     </div>

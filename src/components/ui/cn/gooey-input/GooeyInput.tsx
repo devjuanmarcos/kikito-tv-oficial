@@ -19,11 +19,12 @@
 import { motion } from "motion/react";
 import { type ChangeEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { GooeyInputProps } from "./gooey-input.types";
 
-const transition = { duration: 0.4, type: "spring" as const, bounce: 0.25 };
+const transition = { duration: MOTION_DURATION.deliberate, type: "spring" as const, bounce: 0.25 };
 const iconBubbleVariants = { collapsed: { scale: 0, opacity: 0 }, expanded: { scale: 1, opacity: 1 } };
 // superfície invertida — não há token de texto pra fundo escuro sólido
 const SURFACE = "bg-foreground text-[var(--ks-canvas)] shadow-sm ring-1 ring-rule";

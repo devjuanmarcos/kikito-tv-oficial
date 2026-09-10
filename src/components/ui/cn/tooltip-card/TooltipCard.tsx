@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 import type { TooltipCardProps } from "./tooltip-card.types";
 
 const TOOLTIP_WIDTH = 240; // min-w-[15rem]
+// altura do tooltip por spring — física de origem (Aceternity) preservada 1:1.
+const HEIGHT_SPRING = { type: "spring" as const, stiffness: 200, damping: 20 };
 
 export function TooltipCard({ content, children, containerClassName }: TooltipCardProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -117,7 +119,7 @@ export function TooltipCard({ content, children, containerClassName }: TooltipCa
             initial={{ height: 0, opacity: 1 }}
             animate={{ height, opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            transition={HEIGHT_SPRING}
             className="pointer-events-none absolute z-50 min-w-[15rem] overflow-hidden rounded-(--radius-md) border border-rule bg-raised shadow-sm"
             style={{ top: position.y, left: position.x }}
           >

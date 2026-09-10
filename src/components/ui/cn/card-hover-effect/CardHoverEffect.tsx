@@ -11,6 +11,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { CardHoverEffectProps } from "./card-hover-effect.types";
@@ -34,8 +35,8 @@ export function CardHoverEffect({ items, className }: CardHoverEffectProps) {
                 className="absolute inset-0 block h-full w-full rounded-(--radius-xl) bg-graphite"
                 layoutId="ks-card-hover-background"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.15 } }}
-                exit={{ opacity: 0, transition: { duration: 0.15, delay: 0.2 } }}
+                animate={{ opacity: 1, transition: { duration: MOTION_DURATION.fast } }}
+                exit={{ opacity: 0, transition: { duration: MOTION_DURATION.fast, delay: 0.2 } }}
               />
             )}
           </AnimatePresence>
