@@ -167,10 +167,9 @@ use-konami-code, use-local-storage, use-location, use-measure, use-memory, use-m
 use-network-status, use-online-status, use-rerender, use-session-storage, use-speech-to-text,
 use-step, use-stopwatch, use-text-to-speech, use-throttle, use-video, use-window-scroll-position.
 
-**Decisão de arquitetura pendente:** hoje `src/hooks/` é interno (não publicado no registry).
-A cuicui publica hooks como itens de catálogo. Opções: (a) só copiar pra `src/hooks/` interno;
-(b) criar grupo `hooks` no registry e publicar via `kikitocn add`. Recomendação: (b) se o
-objetivo é o catálogo público ter "tudo".
+**Decidido (usuário, 2026-09-10):** hooks **publicáveis no registry** (grupo `hooks`,
+`kikitocn add use-x`) **e** consumidos pelos próprios componentes `cn/`. Infra em
+"Prep B" acima; batch `cuicui-hooks-00` monta a infra antes do `-01`.
 
 ### utils (5)
 
@@ -223,18 +222,42 @@ quase idêntico ao dos batches Aceternity):
 | `export default`                                                                                                      | `export const <Pascal>` nomeado                                                                                                               |
 | shader/`<canvas>`/`fillStyle`                                                                                         | exceção documentada com comentário (igual CLAUDE.md)                                                                                          |
 
-**B. Decisão de arquitetura pendente (usuário):** grupo `hooks` publicável no registry
-(`kikitocn add use-mouse`) ou só copiar pra `src/hooks/` interno? Recomendação: **grupo
-`hooks` publicável** — é o que faz o catálogo ter "tudo". Se for isso: novo `id` em
-`CN_GROUPS`, `check-registry-sync.mjs` aceita, `build-registry.mjs` varre `src/hooks/**`
-como já faz com `src/lib/motion/**` (`buildLib`). Cada hook = `src/hooks/use-x/` com
-`index.ts` + `use-x.types.ts` + demo no `_showcase`.
+**B. Arquitetura dos hooks — DECIDIDO (usuário, 2026-09-10):** os hooks são
+**publicáveis no registry** (`kikitocn add use-mouse`) **E** usados pelos nossos próprios
+componentes `cn/`. Infra necessária (batch `cuicui-hooks-00`, antes do `-01`):
+
+1. **Onde vivem:** `src/hooks/cn/<use-x>/` — dir próprio por hook (`index.ts` com o hook
+   nomeado + `<use-x>.types.ts` se precisar). Separado dos hooks internos do dashboard
+   (`src/hooks/use-data-grid` etc.) pra o scan do registry não arrastar o que é
+   dashboard-only. `_showcase.tsx` ganha uma demo por hook (grupo `hooks`).
+2. **`CN_GROUPS`** (`src/lib/cn-registry.tsx`): novo `{ id: "hooks", label: "Hooks",
+description: "React hooks para composição", icon: "🪝" }`. `check-registry-sync.mjs`
+   passa a aceitar automaticamente (lê de `CN_GROUPS`).
+3. **`build-registry.mjs`:** novo `buildHook(name)` espelhando `buildLib` — lê
+   `src/hooks/cn/<name>/*.ts`, `type: "registry:hook"` (ou `registry:lib`), `group: "hooks"`.
+   `main()` varre `src/hooks/cn/*` além de `CN_DIR`. `HOOKS` list em `registry-meta.mjs`
+   (título/descrição por hook), igual `COMPONENT_META`.
+4. **Detecção de import** (pra um componente `cn/` puxar o hook automaticamente): em
+   `parseImports`, estender `sharedLibDep(mod)` — `@/hooks/cn/use-x` (ou `@/hooks/use-x`)
+   → `registryDep "use-x"`. Assim `DynamicIslandNotification` importando
+   `@/hooks/cn/use-measure` já sai com `use-measure` em `registryDependencies` do JSON, e
+   `kikitocn add dynamic-island-notification` instala o hook junto — mesmo mecanismo de
+   `@/lib/motion` hoje.
+5. **`registry:lib` empacota junto:** conferir se o CLI (`kikitocn add`) resolve
+   `registry:hook` como resolve `registry:lib`/`registry:file` (ver
+   `docs/design-system-maintenance/registry-shared-libs/PLAN.md`). Se não, adaptar o
+   resolver do CLI.
+6. **Consumo interno:** componentes `cn/` importam `@/hooks/cn/use-x` direto. Os 4 que já
+   existem em `src/hooks/` (`use-copy-to-clipboard`, `use-debounce`,
+   `use-isomorphic-layout-effect`, `use-window-size`) — mover pra `src/hooks/cn/`,
+   comparar impl com a da cuicui, ficar com a melhor, e reapontar os imports internos que
+   já usavam.
 
 ---
 
 ## Plano por seção
 
-Ordem geral: **application-ui → common-ui → other → hooks → utils**. `marketing-ui`
+Ordem geral: **utils → hooks → application-ui → common-ui → other**. `marketing-ui`
 não tem batch próprio — cada rota vira variante de um bloco da frente
 `../page-blocks/PLAN.md` (ver "marketing-ui" no fim).
 
@@ -265,10 +288,17 @@ não tem batch próprio — cada rota vira variante de um bloco da frente
 | `cuicui-other-03` (movimento/cursor)       | `creative-effects`×5 (`animated-noise`→`noise-background` variante; `border-trail`, `bottom-blur-out`, `trailing-images`, `wavy-line` = **novos**), `cursors`×2 (→ `following-pointer` variantes), `transition-wrappers/blur-appear` + `slide-in-on-scroll` (→ `scroll-reveal`/`text-effect` variantes) | `transition-wrappers/{animated-number,text-effect,text-effect-wrapper}` = **dup** (pular).                                                                   |
 | `cuicui-other-04` (novos autônomos)        | `books/modern-book-cover`, `equalizer/equalizer`, `mock-ups`×3 (`airpods`, `laptops`, `smartphone`), `qr-code`×2 (`qr-code-generator`, `bar-code-generator`)                                                                                                                                            | 7 componentes novos. `qr-code` e `bar-code` provavelmente puxam lib de geração — checar dep (candidato a `NPM_DEP_MAP`). `mock-ups` = CSS/SVG puro, sem dep. |
 
-### hooks — 3 batches (`cuicui-hooks-01..03`), depende da Decisão B
+### hooks — `cuicui-hooks-00` (infra) + `-01..03`
 
-33 hooks novos (4 já existem: `use-copy-to-clipboard`, `use-debounce`,
-`use-isomorphic-layout-effect`, `use-window-size` — comparar impl, ficar com a melhor).
+`cuicui-hooks-00`: monta a infra de hooks publicáveis (Prep B, passos 1–6) — grupo
+`hooks` em `CN_GROUPS`, `buildHook` no `build-registry.mjs`, `HOOKS` em
+`registry-meta.mjs`, `sharedLibDep` reconhecendo `@/hooks/cn/*`, mover os 4 hooks que já
+existem pra `src/hooks/cn/`. Sem componente novo — é infra + 4 hooks migrados. 1 changelog
+("Nova categoria: Hooks").
+
+Depois, 33 hooks novos em 3 batches (4 já existem: `use-copy-to-clipboard`, `use-debounce`,
+`use-isomorphic-layout-effect`, `use-window-size` — migrados no `-00`, comparar impl com a
+da cuicui e ficar com a melhor).
 
 | Batch             | Hooks                                                                                                                                                                                                     | Tema                                            |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
@@ -305,22 +335,22 @@ layout** (MIT), adaptado aos tokens — não port 1:1, mas acelera.
 
 ## Ordem de execução consolidada
 
-1. `cuicui-utils-01` (destrava hooks/componentes que usam esses helpers)
-2. Decisão B → se `hooks` publicável: `cuicui-hooks-01..03`
+1. `cuicui-utils-01` (destrava componentes/hooks que usam esses helpers)
+2. `cuicui-hooks-00` (infra de hooks publicáveis) → `cuicui-hooks-01..03` (33 hooks)
 3. `cuicui-app-01..04`
 4. `cuicui-common-01..04`
 5. `cuicui-other-01..04`
 6. `marketing-ui` junto da frente page-blocks
 
-~16 batches de componente + 3 de hooks + 1 de utils.
+~16 batches de componente + 1 infra + 3 de hooks + 1 de utils = **21 batches**.
 
 ## Status
 
 - [x] Recon completo (2026-09-10)
 - [x] Plano por seção (2026-09-10)
-- [ ] **Decisão do usuário:** grupo `hooks` publicável no registry? (Decisão B)
+- [x] Decisão B: hooks **publicáveis no registry** + consumidos pelos componentes `cn/` (2026-09-10)
 - [ ] `cuicui-utils-01`
-- [ ] `cuicui-hooks-01..03`
+- [ ] `cuicui-hooks-00` (infra) + `-01..03`
 - [ ] `cuicui-app-01..04`
 - [ ] `cuicui-common-01..04`
 - [ ] `cuicui-other-01..04`
