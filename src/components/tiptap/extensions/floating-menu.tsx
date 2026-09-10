@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import type { Editor } from "@tiptap/core";
+import { FloatingMenu } from "@tiptap/react";
 import {
   Heading1,
   Heading2,
@@ -17,13 +19,12 @@ import {
   CodeSquare,
   TextQuote,
 } from "lucide-react";
-import { FloatingMenu } from "@tiptap/react";
-import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import type { Editor } from "@tiptap/core";
+
+import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useDebounce } from "@/hooks/use-debounce";
+import { useDebounce } from "@/hooks/cn/use-debounce";
+import { cn } from "@/lib/utils";
 
 interface CommandItemType {
   title: string;

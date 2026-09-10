@@ -1,0 +1,23 @@
+{
+  "name": "use-window-size",
+  "version": "1.1.0",
+  "title": "useWindowSize",
+  "type": "registry:hook",
+  "description": "Largura/altura da janela, com debounce no resize e guarda de hidratação.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-window-size",
+  "files": [
+    {
+      "path": "hooks/cn/use-window-size/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-window-size/index.ts",
+      "content": "import * as React from \"react\";\n\ninterface WindowSize {\n  width: number;\n  height: number;\n}\n\ninterface UseWindowSizeProps {\n  defaultWidth?: number;\n  defaultHeight?: number;\n}\n\nexport function useWindowSize(props: UseWindowSizeProps = {}): WindowSize {\n  const { defaultWidth = 0, defaultHeight = 0 } = props;\n\n  const [windowSize, setWindowSize] = React.useState<WindowSize>({\n    width: defaultWidth,\n    height: defaultHeight,\n  });\n\n  React.useEffect(() => {\n    if (typeof window === \"undefined\") return;\n\n    // Set initial size after mount to avoid hydration mismatch\n    setWindowSize({\n      width: window.innerWidth,\n      height: window.innerHeight,\n    });\n\n    let timeoutId: NodeJS.Timeout | null = null;\n\n    function onResize() {\n      if (timeoutId) {\n        clearTimeout(timeoutId);\n      }\n\n      timeoutId = setTimeout(() => {\n        setWindowSize({\n          width: window.innerWidth,\n          height: window.innerHeight,\n        });\n      }, 150);\n    }\n\n    window.addEventListener(\"resize\", onResize);\n    return () => {\n      window.removeEventListener(\"resize\", onResize);\n      if (timeoutId) {\n        clearTimeout(timeoutId);\n      }\n    };\n  }, []);\n\n  return windowSize;\n}\n"
+    }
+  ]
+}

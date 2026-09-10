@@ -14,11 +14,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { checkRegistrySync } from "./check-registry-sync.mjs";
-import { COMPONENT_META, SKIP_COMPONENTS, NPM_DEP_MAP } from "./registry-meta.mjs";
+import { COMPONENT_META, HOOK_META, SKIP_COMPONENTS, NPM_DEP_MAP } from "./registry-meta.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CN_DIR = path.join(ROOT, "src", "components", "ui", "cn");
+const HOOKS_DIR = path.join(ROOT, "src", "hooks", "cn");
 const OUT_DIR = path.join(ROOT, "registry");
 const TOKENS_SRC = path.join(ROOT, "src", "styles", "kikitocn-tokens.css");
 const VERSION = "1.1.0";
@@ -54,6 +55,9 @@ function sharedLibDep(mod) {
   if (mod === "@/lib/async") return "async";
   if (mod === "@/lib/errors") return "errors";
   if (mod === "@/lib/format") return "format";
+  // Hooks publicáveis: "@/hooks/cn/use-x" -> registry item "use-x"
+  const cnHook = mod.match(/^@\/hooks\/cn\/([^/'"]+)/);
+  if (cnHook) return cnHook[1];
   return null;
 }
 
@@ -208,6 +212,56 @@ function buildLib(name, { title, description, sourceDir, sourceFile }) {
   };
 }
 
+/**
+ * Build a hook registry entry — hooks publicáveis vivem em src/hooks/cn/<name>/
+ * (separado dos hooks internos do dashboard em src/hooks/*). Grupo "hooks".
+ */
+function buildHook(name) {
+  const dir = path.join(HOOKS_DIR, name);
+  if (!fs.statSync(dir).isDirectory()) return null;
+
+  const meta = HOOK_META[name] ?? {
+    title: toTitleCase(name),
+    description: `${toTitleCase(name)} hook.`,
+    status: "live",
+  };
+
+  const fileNames = fs.readdirSync(dir).filter((f) => /\.(tsx|ts)$/.test(f) && !f.endsWith(".d.ts"));
+  if (fileNames.length === 0) return null;
+
+  const allNpmDeps = new Set();
+  const allRegistryDeps = new Set();
+  const files = [];
+
+  for (const fileName of fileNames) {
+    const content = fs.readFileSync(path.join(dir, fileName), "utf-8");
+    const { npmDeps, registryDeps } = parseImports(content, name);
+    npmDeps.forEach((d) => allNpmDeps.add(d));
+    registryDeps.forEach((d) => allRegistryDeps.add(d));
+    files.push({
+      path: `hooks/cn/${name}/${fileName}`,
+      type: "registry:hook",
+      target: `hooks/${name}/${fileName}`,
+      content,
+    });
+  }
+
+  return {
+    name,
+    version: VERSION,
+    title: meta.title,
+    type: "registry:hook",
+    description: meta.description,
+    group: "hooks",
+    status: meta.status,
+    dependencies: [...allNpmDeps],
+    registryDependencies: [...allRegistryDeps],
+    tailwind: { requires: [] },
+    docs: `https://cn.kikito.tv/components/${name}`,
+    files,
+  };
+}
+
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 function main() {
@@ -336,6 +390,41 @@ function main() {
     } catch (err) {
       console.error(`  ERROR ${name}:`, err.message);
       skipped++;
+    }
+  }
+
+  // Hooks publicáveis (src/hooks/cn/<name>/) — grupo "hooks".
+  if (fs.existsSync(HOOKS_DIR)) {
+    for (const name of fs.readdirSync(HOOKS_DIR)) {
+      const full = path.join(HOOKS_DIR, name);
+      if (!fs.statSync(full).isDirectory()) {
+        skipped++;
+        continue;
+      }
+      try {
+        const hook = buildHook(name);
+        if (!hook) {
+          skipped++;
+          continue;
+        }
+        fs.writeFileSync(path.join(OUT_DIR, "r", `${name}.json`), JSON.stringify(hook, null, 2), "utf-8");
+        index.push({
+          name: hook.name,
+          version: hook.version,
+          title: hook.title,
+          type: hook.type,
+          description: hook.description,
+          group: hook.group,
+          status: hook.status,
+          dependencies: hook.dependencies,
+          registryDependencies: hook.registryDependencies,
+        });
+        console.log(`  built ${name} (hook, deps: [${hook.dependencies.join(", ")}])`);
+        built++;
+      } catch (err) {
+        console.error(`  ERROR ${name} (hook):`, err.message);
+        skipped++;
+      }
     }
   }
 

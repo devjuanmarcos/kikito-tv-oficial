@@ -30,8 +30,8 @@ import type {
   SearchState,
   SelectionState,
 } from "@/@types/data-grid";
+import { useIsomorphicLayoutEffect } from "@/hooks/cn/use-isomorphic-layout-effect";
 import { useAsRef } from "@/hooks/use-as-ref";
-import { useIsomorphicLayoutEffect } from "@/hooks/use-isomorphic-layout-effect";
 import { useLazyRef } from "@/hooks/use-lazy-ref";
 import {
   getCellKey,

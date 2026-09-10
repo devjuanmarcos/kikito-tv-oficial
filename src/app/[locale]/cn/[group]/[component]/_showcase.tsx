@@ -387,6 +387,10 @@ import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
 import { WorldMap } from "@/components/ui/cn/world-map";
+import { useCopyToClipboard } from "@/hooks/cn/use-copy-to-clipboard";
+import { useDebounce } from "@/hooks/cn/use-debounce";
+import { useIsomorphicLayoutEffect } from "@/hooks/cn/use-isomorphic-layout-effect";
+import { useWindowSize } from "@/hooks/cn/use-window-size";
 
 interface ShowcaseProps {
   group: string;
@@ -9909,8 +9913,81 @@ function BalloonBackgroundDemo() {
   );
 }
 
+// ── Hooks ──────────────────────────────────────────────────────────────
+function UseCopyToClipboardDemo() {
+  const { copyToClipboard, isCopied } = useCopyToClipboard();
+  return (
+    <Frame label="useCopyToClipboard — isCopied volta a false sozinho após 2s">
+      <div className="flex items-center gap-3">
+        <code className="rounded-(--radius-sm) bg-raised px-2 py-1 text-body-callout text-foreground">
+          npx kikitocn add use-copy-to-clipboard
+        </code>
+        <button
+          type="button"
+          onClick={() => copyToClipboard("npx kikitocn add use-copy-to-clipboard")}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          {isCopied ? "Copiado!" : "Copiar"}
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseDebounceDemo() {
+  const [text, setText] = useState("");
+  const debounced = useDebounce(text, 500);
+  return (
+    <Frame label="useDebounce — o valor de baixo só acompanha 500ms após você parar de digitar">
+      <div className="flex flex-col gap-2">
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Digite aqui…"
+          className="rounded-(--radius-sm) border border-rule bg-base px-3 py-2 text-body-paragraph text-foreground"
+        />
+        <p className="text-body-callout text-muted">
+          imediato: <span className="text-foreground">{text || "—"}</span>
+        </p>
+        <p className="text-body-callout text-muted">
+          debounced: <span className="text-patina">{debounced || "—"}</span>
+        </p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseIsomorphicLayoutEffectDemo() {
+  const [w, setW] = useState<number | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    setW(window.innerWidth);
+  }, []);
+  return (
+    <Frame label="useIsomorphicLayoutEffect — roda antes da pintura no client, sem warning de SSR no server">
+      <p className="text-body-callout text-muted">
+        Largura medida antes da primeira pintura: <span className="text-foreground">{w ?? "—"}px</span>
+      </p>
+    </Frame>
+  );
+}
+
+function UseWindowSizeDemo() {
+  const { width, height } = useWindowSize();
+  return (
+    <Frame label="useWindowSize — redimensione a janela; atualiza com debounce">
+      <p className="text-heading-05 text-foreground">
+        {width} × {height}
+      </p>
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
+  "hooks/use-copy-to-clipboard": UseCopyToClipboardDemo,
+  "hooks/use-debounce": UseDebounceDemo,
+  "hooks/use-isomorphic-layout-effect": UseIsomorphicLayoutEffectDemo,
+  "hooks/use-window-size": UseWindowSizeDemo,
   "backgrounds/dark-gradient-background": DarkGradientBackgroundDemo,
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,

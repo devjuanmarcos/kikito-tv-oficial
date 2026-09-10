@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-10T21:35:32.057Z",
+  "generatedAt": "2026-09-10T22:03:05.057Z",
   "items": [
     {
       "name": "utils",
@@ -4162,6 +4162,50 @@
       "registryDependencies": [
         "utils"
       ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "version": "1.1.0",
+      "title": "useCopyToClipboard",
+      "type": "registry:hook",
+      "description": "Copia texto pra área de transferência com flag isCopied que reseta sozinha.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-debounce",
+      "version": "1.1.0",
+      "title": "useDebounce",
+      "type": "registry:hook",
+      "description": "Retorna um valor que só atualiza depois de `delay` ms sem mudança.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-isomorphic-layout-effect",
+      "version": "1.1.0",
+      "title": "useIsomorphicLayoutEffect",
+      "type": "registry:hook",
+      "description": "useLayoutEffect no client, useEffect no server — sem warning de SSR.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-window-size",
+      "version": "1.1.0",
+      "title": "useWindowSize",
+      "type": "registry:hook",
+      "description": "Largura/altura da janela, com debounce no resize e guarda de hidratação.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
     }
   ]
 }

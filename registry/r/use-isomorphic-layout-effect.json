@@ -1,0 +1,23 @@
+{
+  "name": "use-isomorphic-layout-effect",
+  "version": "1.1.0",
+  "title": "useIsomorphicLayoutEffect",
+  "type": "registry:hook",
+  "description": "useLayoutEffect no client, useEffect no server — sem warning de SSR.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-isomorphic-layout-effect",
+  "files": [
+    {
+      "path": "hooks/cn/use-isomorphic-layout-effect/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-isomorphic-layout-effect/index.ts",
+      "content": "import * as React from \"react\";\n\nconst useIsomorphicLayoutEffect = typeof window !== \"undefined\" ? React.useLayoutEffect : React.useEffect;\n\nexport { useIsomorphicLayoutEffect };\n"
+    }
+  ]
+}

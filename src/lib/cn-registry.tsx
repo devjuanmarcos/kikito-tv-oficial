@@ -8,7 +8,8 @@
   | "overlays"
   | "charts"
   | "backgrounds"
-  | "chat";
+  | "chat"
+  | "hooks";
 
 export interface PropDoc {
   name: string;
@@ -183,6 +184,12 @@ export const CN_GROUPS: CnGroupMeta[] = [
     label: "Chat",
     description: "Composable primitives for building conversation/chat UIs",
     icon: "💭",
+  },
+  {
+    id: "hooks",
+    label: "Hooks",
+    description: "React hooks para composição — estado, eventos, APIs do browser",
+    icon: "🪝",
   },
 ];
 
@@ -11706,6 +11713,49 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline extras" },
     ],
+  },
+
+  // ── Hooks (grupo `hooks`, publicável via `kikitocn add`) ─────────────
+  {
+    name: "use-copy-to-clipboard",
+    title: "useCopyToClipboard",
+    group: "hooks",
+    description:
+      "Copia texto pra área de transferência e expõe uma flag `isCopied` que volta a `false` sozinha após 2s.",
+    filePath: "src/hooks/cn/use-copy-to-clipboard/index.ts",
+    peerDeps: [],
+    keywords: ["clipboard", "copy", "copiar", "hook"],
+    props: [],
+  },
+  {
+    name: "use-debounce",
+    title: "useDebounce",
+    group: "hooks",
+    description: "Retorna uma cópia de um valor que só atualiza depois de `delay` ms sem novas mudanças.",
+    filePath: "src/hooks/cn/use-debounce/index.ts",
+    peerDeps: [],
+    keywords: ["debounce", "delay", "throttle", "hook"],
+    props: [],
+  },
+  {
+    name: "use-isomorphic-layout-effect",
+    title: "useIsomorphicLayoutEffect",
+    group: "hooks",
+    description: "`useLayoutEffect` no client, `useEffect` no server — evita o warning de SSR do React.",
+    filePath: "src/hooks/cn/use-isomorphic-layout-effect/index.ts",
+    peerDeps: [],
+    keywords: ["layout effect", "ssr", "isomorphic", "hook"],
+    props: [],
+  },
+  {
+    name: "use-window-size",
+    title: "useWindowSize",
+    group: "hooks",
+    description: "Largura e altura da janela, com debounce no `resize` e guarda contra mismatch de hidratação.",
+    filePath: "src/hooks/cn/use-window-size/index.ts",
+    peerDeps: [],
+    keywords: ["window size", "viewport", "resize", "responsive", "hook"],
+    props: [],
   },
 ];
 

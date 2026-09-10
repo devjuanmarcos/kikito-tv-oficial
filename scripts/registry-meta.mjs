@@ -1492,6 +1492,33 @@ export const COMPONENT_META = {
   },
 };
 
+/**
+ * Hooks publicáveis (grupo "hooks") — vivem em src/hooks/cn/<name>/.
+ * @type {Record<string, { title: string; description: string; status: string; }>}
+ */
+export const HOOK_META = {
+  "use-copy-to-clipboard": {
+    title: "useCopyToClipboard",
+    description: "Copia texto pra área de transferência com flag isCopied que reseta sozinha.",
+    status: "live",
+  },
+  "use-debounce": {
+    title: "useDebounce",
+    description: "Retorna um valor que só atualiza depois de `delay` ms sem mudança.",
+    status: "live",
+  },
+  "use-isomorphic-layout-effect": {
+    title: "useIsomorphicLayoutEffect",
+    description: "useLayoutEffect no client, useEffect no server — sem warning de SSR.",
+    status: "live",
+  },
+  "use-window-size": {
+    title: "useWindowSize",
+    description: "Largura/altura da janela, com debounce no resize e guarda de hidratação.",
+    status: "live",
+  },
+};
+
 /** Components to skip (internal/showcase only) */
 export const SKIP_COMPONENTS = new Set([
   "tokens",

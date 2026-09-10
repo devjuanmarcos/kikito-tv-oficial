@@ -1,0 +1,23 @@
+{
+  "name": "use-debounce",
+  "version": "1.1.0",
+  "title": "useDebounce",
+  "type": "registry:hook",
+  "description": "Retorna um valor que só atualiza depois de `delay` ms sem mudança.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-debounce",
+  "files": [
+    {
+      "path": "hooks/cn/use-debounce/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-debounce/index.ts",
+      "content": "import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay: number): T {\n  const [debouncedValue, setDebouncedValue] = useState<T>(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => {\n      setDebouncedValue(value);\n    }, delay);\n\n    return () => {\n      clearTimeout(timer);\n    };\n  }, [value, delay]);\n\n  return debouncedValue;\n}\n"
+    }
+  ]
+}

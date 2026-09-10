@@ -1,0 +1,23 @@
+{
+  "name": "use-copy-to-clipboard",
+  "version": "1.1.0",
+  "title": "useCopyToClipboard",
+  "type": "registry:hook",
+  "description": "Copia texto pra área de transferência com flag isCopied que reseta sozinha.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-copy-to-clipboard",
+  "files": [
+    {
+      "path": "hooks/cn/use-copy-to-clipboard/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-copy-to-clipboard/index.ts",
+      "content": "\"use client\";\nimport { useState, useCallback } from \"react\";\n\nexport function useCopyToClipboard() {\n  const [isCopied, setIsCopied] = useState(false);\n\n  const copyToClipboard = useCallback((text: string) => {\n    if (typeof window === \"undefined\") return;\n    navigator.clipboard.writeText(text).then(() => {\n      setIsCopied(true);\n      setTimeout(() => setIsCopied(false), 2000);\n    });\n  }, []);\n\n  return { copyToClipboard, isCopied };\n}\n"
+    }
+  ]
+}

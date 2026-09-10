@@ -50,6 +50,47 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-10 — categoria Hooks ───────────────────────────────────────
+  {
+    id: "hooks-category",
+    date: D_2026_09_10,
+    category: "novo",
+    title: "Nova categoria: Hooks",
+    body: "Hooks React agora entram no catálogo e no CLI — `npx kikitocn add use-x` instala o hook, e componentes que dependem dele já o trazem junto. Veja a categoria inteira em um lugar só.",
+    href: "/pt/cn/hooks",
+  },
+  {
+    id: "use-copy-to-clipboard",
+    date: D_2026_09_10,
+    category: "novo",
+    title: "useCopyToClipboard — copiar com feedback",
+    body: "Copia texto pra área de transferência e devolve uma flag `isCopied` que volta a `false` sozinha depois de 2s — pronta pra um botão 'Copiado!'.",
+    href: "/pt/cn/hooks/use-copy-to-clipboard",
+  },
+  {
+    id: "use-debounce",
+    date: D_2026_09_10,
+    category: "novo",
+    title: "useDebounce — valor com atraso",
+    body: "Retorna uma cópia de um valor que só acompanha depois de um tempo sem mudança. Bom pra busca em tempo real sem disparar request a cada tecla.",
+    href: "/pt/cn/hooks/use-debounce",
+  },
+  {
+    id: "use-isomorphic-layout-effect",
+    date: D_2026_09_10,
+    category: "novo",
+    title: "useIsomorphicLayoutEffect — layout effect sem warning de SSR",
+    body: "`useLayoutEffect` no navegador, `useEffect` no servidor — mede e ajusta o DOM antes da pintura sem o aviso de hidratação do React.",
+    href: "/pt/cn/hooks/use-isomorphic-layout-effect",
+  },
+  {
+    id: "use-window-size",
+    date: D_2026_09_10,
+    category: "novo",
+    title: "useWindowSize — tamanho da janela",
+    body: "Largura e altura da janela em estado reativo, com debounce no `resize` e guarda contra mismatch de hidratação (começa em 0 no server).",
+    href: "/pt/cn/hooks/use-window-size",
+  },
   // ── 2026-09-10 — componentes 3D (Three.js) ──────────────────────────────
   {
     id: "3d-globe",
