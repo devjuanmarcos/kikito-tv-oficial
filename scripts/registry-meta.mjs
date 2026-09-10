@@ -309,6 +309,12 @@ export const COMPONENT_META = {
     description: "Dotted world map with animated arcs between coordinates and pulsing endpoints.",
     status: "live",
   },
+  "3d-globe": {
+    title: "3D Globe",
+    group: "display",
+    description: "Texture-mapped Earth sphere with photo markers on pins, atmosphere glow and OrbitControls.",
+    status: "live",
+  },
   "evervault-card": {
     title: "Evervault Card",
     group: "display",
@@ -1097,6 +1103,12 @@ export const COMPONENT_META = {
     title: "Sparkles",
     group: "backgrounds",
     description: "Configurable twinkling particle field driven by tsparticles.",
+    status: "live",
+  },
+  "canvas-reveal-effect": {
+    title: "Canvas Reveal Effect",
+    group: "backgrounds",
+    description: "GLSL dot-grid revealed over time on a React Three Fiber canvas; colors configurable per prop.",
     status: "live",
   },
   "background-boxes": {

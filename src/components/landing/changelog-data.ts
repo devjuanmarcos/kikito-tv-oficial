@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-12-13",
+    date: "2026-09-10",
+    category: "novo",
+    title: "Componentes 3D: Canvas Reveal Effect e 3D Globe",
+    body: "Primeiros componentes 3D do catálogo, sobre Three.js: um campo de dots que se revela por shader (cores configuráveis) para fundos de hero, e um globo terrestre com marcadores-foto em pinos, atmosfera e rotação automática. Opt-in pesado — só carregam a biblioteca 3D nas páginas que os usam.",
+    href: "/pt/cn/display/3d-globe",
+  },
+  {
     id: "aceternity-batch-11",
     date: "2026-09-09",
     category: "novo",

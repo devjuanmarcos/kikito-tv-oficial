@@ -27,5 +27,11 @@
     "target": "ES2017"
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "src/types/r3f-jsx.d.ts",
+    "src/components/ui/cn/canvas-reveal-effect/**",
+    "src/components/ui/cn/3d-globe/**",
+    "src/components/r3f/**/*.js"
+  ]
 }

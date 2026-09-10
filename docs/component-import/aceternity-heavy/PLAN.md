@@ -99,11 +99,22 @@ Recomendação: opção 3 agora, (1) como trilha futura. Deps `three`/`@react-th
 | ----- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | 10    | `world-map`            | ✅ feito — commit `a9d1e6a`, changelog `aceternity-batch-10`. Dep `dotted-map`.                                             |
 | 11    | `sparkles`             | ✅ feito — commit `f5248bd`, changelog `aceternity-batch-11`. Deps `@tsparticles/react@3` + engine + slim (v4 mudou a API). |
-| 12    | `canvas-reveal-effect` | ⛔ bloqueado — R3F v8 ↔ React 18.3.1 (`ReactCurrentOwner`). Revertido. Ver bloco acima.                                    |
-| 13    | `3d-globe`             | ⛔ bloqueado — mesmo motivo. Não iniciado.                                                                                  |
+| 12    | `canvas-reveal-effect` | ✅ feito — React 19 + R3F v9 + isolamento de tipo. changelog `aceternity-batch-12-13`. Deps `three` + `@react-three/fiber`. |
+| 13    | `3d-globe`             | ✅ feito — mesmo passe. Deps `three` + `@react-three/fiber` + `@react-three/drei`. Textura de exemplo vem de unpkg.         |
+
+### Como os batches 12–13 foram destravados (2026-09-10)
+
+1. **React 18.3 → 19.3** (branch `chore/react-19`, 14 fixes de tipo mecânicos) — libera `@react-three/fiber@9`, que não depende mais do `react-reconciler@0.27` incompatível.
+2. **Isolamento de tipo do R3F.** A augmentation global `declare module 'react' { namespace JSX { interface IntrinsicElements extends ThreeElements {} } }` do R3F v9 colapsa a resolução de props de todo componente polimórfico do app (`motion.div`, `<Icon>`, radix `<Slot>`, `as?: ElementType`) → ~50 erros de `tsc --noEmit` em arquivos sem relação com 3D. Solução:
+   - `tsconfig.json` exclui os dirs R3F + `src/types/r3f-jsx.d.ts` → programa principal nunca vê `@react-three/fiber` → 0 poison.
+   - `tsconfig.r3f.json` — passe isolado que typecheca SÓ os dirs R3F com a augmentation ligada. `pnpm typecheck` encadeia os dois.
+   - Shim `src/components/r3f/<slug>.d.ts` (tipos à mão) + `.js` (re-export runtime). `_showcase.tsx` importa de `@/components/r3f/<slug>` — nunca de `@/components/ui/cn/<slug>` direto. Ver `src/components/r3f/README.md`.
+   - Dirs dos componentes ficam 100% normais → `registry:build` os varre igual; consumidor do `npx kikitocn add` recebe a fonte real.
+   - **Padrão reutilizável** pra toda a "leva de componentes 3D" futura — passos em `src/components/r3f/README.md`.
 
 ## Pendências de decisão do usuário
 
+- **Merge `chore/react-19` → `main`:** o trabalho de 12–13 vive nessa branch (precisa do React 19). Está verde (tsc 2 passes, lint, `next build`). Recomendação: mergear.
 - **Blocos:** sem fonte acessível (100% Pro). Confirmar: descartar, ou virar frente de design original?
 - **`sparkles` vs `particle-field`:** manter os dois (API tsparticles declarativa × motor próprio) ou só um?
-- **Bundle `three`:** OK inchar as rotas de showcase de `canvas-reveal-effect`/`3d-globe` com ~600 KB de `three`? (alternativa: marcar como "demo pesado, carrega sob clique").
+- **Textura do `3d-globe`:** default vem de `unpkg.com/three-globe/example/img/*`. OK pra showcase; consumidor pode passar `config.textureUrl` próprio.

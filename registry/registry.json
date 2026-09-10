@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-10T01:51:09.371Z",
+  "generatedAt": "2026-09-10T17:55:56.721Z",
   "items": [
     {
       "name": "utils",
@@ -42,6 +42,23 @@
         "echarts"
       ],
       "registryDependencies": []
+    },
+    {
+      "name": "3d-globe",
+      "version": "1.1.0",
+      "title": "3D Globe",
+      "type": "registry:component",
+      "description": "Texture-mapped Earth sphere with photo markers on pins, atmosphere glow and OrbitControls.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
     },
     {
       "name": "accordion",
@@ -527,6 +544,22 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "canvas-reveal-effect",
+      "version": "1.1.0",
+      "title": "Canvas Reveal Effect",
+      "type": "registry:component",
+      "description": "GLSL dot-grid revealed over time on a React Three Fiber canvas; colors configurable per prop.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "@react-three/fiber",
+        "three"
+      ],
       "registryDependencies": [
         "utils"
       ]

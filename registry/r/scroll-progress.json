@@ -21,13 +21,13 @@
       "path": "components/ui/cn/scroll-progress/index.ts",
       "type": "registry:file",
       "target": "components/ui/cn/scroll-progress/index.ts",
-      "content": "export { ScrollProgress } from './ScrollProgress'\r\nexport type { ScrollProgressProps } from './scroll-progress.types'\r\n"
+      "content": "export { ScrollProgress } from \"./ScrollProgress\";\nexport type { ScrollProgressProps } from \"./scroll-progress.types\";\n"
     },
     {
       "path": "components/ui/cn/scroll-progress/scroll-progress.types.ts",
       "type": "registry:file",
       "target": "components/ui/cn/scroll-progress/scroll-progress.types.ts",
-      "content": "import type React from 'react'\r\n\r\nexport interface ScrollProgressProps {\r\n  target?: 'page' | React.RefObject<HTMLElement>\r\n  height?: number\r\n  color?: string\r\n  position?: 'top' | 'bottom'\r\n  zIndex?: number\r\n  className?: string\r\n  style?: React.CSSProperties\r\n}\r\n"
+      "content": "import type React from \"react\";\n\nexport interface ScrollProgressProps {\n  target?: \"page\" | React.RefObject<HTMLElement | null>;\n  height?: number;\n  color?: string;\n  position?: \"top\" | \"bottom\";\n  zIndex?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
     },
     {
       "path": "components/ui/cn/scroll-progress/ScrollProgress.tsx",

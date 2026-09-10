@@ -16,6 +16,8 @@ import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { Globe3D } from "@/components/r3f/3d-globe";
+import { CanvasRevealEffect } from "@/components/r3f/canvas-reveal-effect";
 import { Accordion } from "@/components/ui/cn/accordion/Accordion";
 import { AccordionGroup } from "@/components/ui/cn/accordion-group/AccordionGroup";
 import { ActivityFeed } from "@/components/ui/cn/activity-feed/ActivityFeed";
@@ -315,6 +317,8 @@ import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { Slider } from "@/components/ui/cn/slider/Slider";
 import { SortableList } from "@/components/ui/cn/sortable-list/SortableList";
+// Componentes 3D (R3F): importados pelo shim de fronteira, nunca de @/components/ui/cn/* direto.
+// A augmentação global de JSX do @react-three/fiber quebra tsc no app inteiro — ver src/components/r3f/README.md.
 import { SparklesCore } from "@/components/ui/cn/sparkles";
 import { Sparkline } from "@/components/ui/cn/sparkline/Sparkline";
 import { Spinner } from "@/components/ui/cn/spinner/Spinner";
@@ -2354,6 +2358,44 @@ function SparklesDemo() {
           className="absolute inset-0 h-full w-full"
         />
         <p className="relative z-10 text-heading-04 font-bold text-foreground">Kikito CN</p>
+      </div>
+    </Frame>
+  );
+}
+
+function CanvasRevealEffectDemo() {
+  return (
+    <Frame label="Canvas Reveal Effect — grade de dots revelada por shader GLSL" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+        <CanvasRevealEffect
+          animationSpeed={3}
+          colors={[
+            [34, 197, 94],
+            [16, 185, 129],
+          ]}
+          dotSize={3}
+        />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <p className="text-heading-04 font-bold text-foreground">Kikito CN</p>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function Globe3DDemo() {
+  return (
+    <Frame label="3D Globe — Terra com textura, marcadores-foto e auto-rotate" noPad>
+      <div className="mx-auto max-w-2xl p-(--spacing-lg)">
+        <Globe3D
+          config={{ showAtmosphere: true, autoRotateSpeed: 0.5 }}
+          markers={[
+            { lat: -23.55, lng: -46.63, label: "São Paulo", src: "https://i.pravatar.cc/64?img=12" },
+            { lat: 40.71, lng: -74.0, label: "Nova York", src: "https://i.pravatar.cc/64?img=24" },
+            { lat: 51.51, lng: -0.13, label: "Londres", src: "https://i.pravatar.cc/64?img=36" },
+            { lat: 35.68, lng: 139.69, label: "Tóquio", src: "https://i.pravatar.cc/64?img=48" },
+          ]}
+        />
       </div>
     </Frame>
   );
@@ -9873,6 +9915,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,
   "backgrounds/sparkles": SparklesDemo,
+  "backgrounds/canvas-reveal-effect": CanvasRevealEffectDemo,
   "backgrounds/stars-background": StarsBackgroundDemo,
   "backgrounds/shooting-stars": ShootingStarsDemo,
   "backgrounds/background-boxes": BackgroundBoxesDemo,
@@ -10039,6 +10082,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/card-3d": Card3DDemo,
   "display/wobble-card": WobbleCardDemo,
   "display/world-map": WorldMapDemo,
+  "display/3d-globe": Globe3DDemo,
   "display/evervault-card": EvervaultCardDemo,
   "display/pin-container": PinContainerDemo,
   "display/draggable-card": DraggableCardDemo,

@@ -3032,6 +3032,33 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "3d-globe",
+    title: "3D Globe",
+    group: "display",
+    description:
+      "Texture-mapped Earth sphere with photo markers on pins, atmosphere glow (shader) and OrbitControls, on React Three Fiber + drei — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/3d-globe/Globe3D.tsx",
+    peerDeps: ["@/lib/utils", "three", "@react-three/fiber", "@react-three/drei"],
+    keywords: ["globe", "3d", "earth", "three", "react three fiber", "drei", "orbit controls", "aceternity"],
+    props: [
+      {
+        name: "markers",
+        type: "{ lat, lng, src, label? }[]",
+        default: "[]",
+        description: "Marcadores-foto posicionados por lat/long em pinos",
+      },
+      {
+        name: "config",
+        type: "Globe3DConfig",
+        default: "{}",
+        description: "Raio, textura, atmosfera, auto-rotate, zoom/pan, luzes; cores de cena são cor livre",
+      },
+      { name: "onMarkerClick", type: "(marker) => void", description: "Callback ao clicar num marcador" },
+      { name: "onMarkerHover", type: "(marker | null) => void", description: "Callback ao passar o mouse" },
+      { name: "className", type: "string", description: "Classes CSS extras no container" },
+    ],
+  },
+  {
     name: "evervault-card",
     title: "Evervault Card",
     group: "display",
@@ -6232,6 +6259,39 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       },
       { name: "particleDensity", type: "number", default: "120", description: "Quantidade de partículas" },
       { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "canvas-reveal-effect",
+    title: "Canvas Reveal Effect",
+    group: "backgrounds",
+    description:
+      "GLSL dot-grid that reveals itself over time (noise + time-based intro), colors configurable per prop, on a React Three Fiber canvas — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/canvas-reveal-effect/CanvasRevealEffect.tsx",
+    peerDeps: ["@/lib/utils", "three", "@react-three/fiber"],
+    keywords: ["canvas reveal", "shader", "glsl", "dot matrix", "three", "react three fiber", "aceternity"],
+    props: [
+      {
+        name: "animationSpeed",
+        type: "number",
+        default: "0.4",
+        description: "Velocidade da revelação (0.1 = lento, 1.0 = rápido)",
+      },
+      {
+        name: "colors",
+        type: "number[][]",
+        default: "[[0, 255, 255]]",
+        description: "Cores dos dots em RGB 0–255 (1, 2 ou 3 triplas); sem token (shader lê número cru)",
+      },
+      { name: "opacities", type: "number[]", description: "Faixa de opacidades sorteadas por dot (10 valores)" },
+      { name: "dotSize", type: "number", default: "3", description: "Tamanho do dot em px de shader" },
+      {
+        name: "showGradient",
+        type: "boolean",
+        default: "true",
+        description: "Scrim em gradiente (from-canvas) cobrindo a base",
+      },
+      { name: "containerClassName", type: "string", description: "Classes CSS extras no container" },
     ],
   },
   {

@@ -1,0 +1,25 @@
+{
+  // ───────────────────────────────────────────────────────────────────────────
+  // Passe de typecheck ISOLADO pros componentes que importam
+  // `@react-three/fiber`. Roda junto do `tsc --noEmit` principal via
+  // `pnpm typecheck` (ver package.json). Motivo do isolamento: a augmentação
+  // global de `JSX.IntrinsicElements` do R3F v9 quebra componentes
+  // polimórficos no app inteiro — detalhes em `src/types/r3f-jsx.d.ts`.
+  //
+  // `include`/`exclude` NÃO são herdados por `extends` (são substituídos), então
+  // este arquivo define o seu próprio escopo: só os dirs R3F + a augmentation.
+  // ───────────────────────────────────────────────────────────────────────────
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "src/types/r3f-jsx.d.ts",
+    "src/components/ui/cn/canvas-reveal-effect/**/*.ts",
+    "src/components/ui/cn/canvas-reveal-effect/**/*.tsx",
+    "src/components/ui/cn/3d-globe/**/*.ts",
+    "src/components/ui/cn/3d-globe/**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
+}
