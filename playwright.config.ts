@@ -6,6 +6,11 @@ import { config } from "dotenv";
 // Lê credenciais de teste de .env.test.local (gitignored)
 config({ path: path.resolve(process.cwd(), ".env.test.local") });
 
+// baseURL E webServer.url saem do mesmo lugar: por padrão a :3000 do playwright,
+// mas quando outro projeto Next ocupa a :3000/:3001 (BIOMOB, KEENER…), suba o
+// Kikito noutra porta e rode com `PLAYWRIGHT_BASE_URL=http://localhost:3005`.
+const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000";
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -14,7 +19,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]],
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000",
+    baseURL: BASE_URL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "on-first-retry",
@@ -37,7 +42,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "pnpm dev",
-    url: "http://localhost:3000",
+    url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
