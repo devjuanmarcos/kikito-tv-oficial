@@ -249,6 +249,38 @@ Portado: **~62 componentes** em 9 levas (batches 01–09). Não portado, com mot
 
 **Cobertura de primitivos = fechada.** Nada mais a portar sem entrar em dep pesada (`three`/`tsparticles`/`dotted-map`) ou nos blocos de página (fora de escopo). Próximo trabalho possível só se `three`/`tsparticles` entrarem no projeto por outro motivo — aí revisitar `sparkles`/`canvas-reveal-effect`/`3d-globe`/`world-map`.
 
+## Conformidade de token do import (auditoria + correção 2026-09-09)
+
+Varredura grep de cor/tipografia/radius/borda/sombra/motion em todos os 72 componentes tocados pelo import.
+
+**Já conforme (nada a fazer):**
+
+- **Tipografia** — zero `text-sm/base/lg/xl/2xl…`. Só `.heading-*`/`.body-*`.
+- **Cor** — zero token shadcn (`bg-primary`, `border-border`…). Literais restantes são todos categoria de exceção **com comentário no docstring**: "sempre escuro" (chassi/terminal/text-reveal-card/glowing-stars-card/keyboard), glare/reflexo branco (`glare-card`/`comet-card`/`hover-border-gradient`…), máscara de luminância (`aurora-background`/`glowing-effect`), canvas 2D `fillStyle` (`vortex`/`stars-background`/`webcam-pixel-grid`/`wavy-background`), scrim preto sobre imagem (`apple-cards-carousel`/`hero-parallax`/`images-slider`/`layout-grid`), arte generativa configurável (`background-gradient-animation`/`noise-background` — props de "cor livre").
+- **Radius** — zero `rounded` pelado. `rounded-[inherit]`/`rounded-[50%]` legítimos.
+- **Sombra** — o design system **não tem categoria de token de sombra**; `shadow-[…]` custom são inevitáveis (glow/glass). Os bons usam `var(--ks-*)` dentro (`glowing-stars-card`, `timeline`).
+
+**Corrigido (commit `4024a90`):**
+
+- `shooting-stars` — defaults `starColor`/`trailColor` `#9E00FF`/`#2EB9DF` → `var(--ks-violet)`/`var(--ks-info)`.
+- `focus-cards` — título `bg-gradient from-neutral-50 to-neutral-200 bg-clip-text` → `text-white` (padrão texto-sobre-imagem dos irmãos).
+- `images-badge` — `ring-black/10` → `ring-rule`; docstring dos raios skeuo 3–4px.
+- `keyboard` — docstring de `text-[5px]`/`rounded-[3.5px]` como dimensão física do objeto.
+- `background-ripple-effect` — comentário no `border-[0.5px]` sub-hairline.
+- `aurora-background` (commit `e0425a8`, antes) — bug real: vars de gradiente só no `style` inline com `_` literal → `background-image: none`. Movidas p/ arbitrary properties no className.
+
+### Motion — política decidida e aplicada (commits `7ac61c4`, `6c0624f`, `02d99c9`, `b5aa661`)
+
+CLAUDE.md regra 1: motion nunca usa número mágico solto — sempre preset de `@/lib/motion` (e "se o padrão de origem não existir, adicionar ao preset primeiro"). O import tinha ~40 componentes com `transition={{ duration/ease }}` / spring inline (fiel à Aceternity, mas fora do sistema).
+
+**Regra aplicada (zero mudança de valor — "motion 1:1" preservado):**
+
+1. Duração que **bate exato** com `--ks-motion-*` (0.15/0.2/0.3/0.5) → `MOTION_DURATION.fast/standard/slow/slower`. `0.4` (recorrente no import) virou preset novo `MOTION_DURATION.deliberate`.
+2. Spring de origem e duração de **loop/revelação ambiente** (>0.5s, `repeat: Infinity`, ou calibração própria do efeito tipo 0.05/0.35/0.8) → **`const` nomeada no módulo** com comentário `timing de origem (Aceternity) preservado 1:1 — fora da escala de interação`. Mesma lógica do carve-out de "escala própria do componente" que o CLAUDE.md já usa pra spacing. Ex.: `RESIZE_SPRING`, `STAR_PULSE`, `HIGHLIGHT_SWEEP`, `FLASH`, `SNAP_OUT`.
+3. Já-conformes (spring/loop já em `const` nomeada de módulo): `draggable-card`, `google-gemini-effect`, `hero-parallax`, `lamp-container`, `pin-container`, `spinner` — sem mudança.
+
+Resultado: nenhum `transition={{ <número solto> }}` em JSX nos componentes importados. `MOTION_DURATION` novo export: `deliberate: 0.4`.
+
 ## Nota — achado de inconsistência com doc antigo
 
 `../new-components/PLAN.md` (rodada anterior, biblioteca vendorizada diferente — não é este projeto Aceternity) tinha marcado `toggle.tsx`, `native-select.tsx` e `direction.tsx` como "descartados, redundante com Switch/Select existente". Nesta sessão (2026-09-03), numa varredura à parte contra o **shadcn/ui oficial**, os 3 foram construídos mesmo assim como componentes novos genuinamente distintos (`Toggle` = botão aria-pressed isolado ≠ `Switch`; `NativeSelect` = `<select>` nativo pro picker mobile ≠ listbox customizado; `Direction` = provider de LTR/RTL real, ainda que fino). A conclusão antiga parece ter sido apressada (confundiu Toggle com Switch). Não revertido — os 3 já estão em produção e documentados no changelog público. Deixado registrado aqui pra não confundir quem ler o doc antigo depois.
