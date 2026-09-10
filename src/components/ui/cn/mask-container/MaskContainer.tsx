@@ -21,6 +21,7 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { MaskContainerProps } from "./mask-container.types";
@@ -54,7 +55,7 @@ export function MaskContainer({ children, revealText, size = 40, revealSize = 60
       ref={containerRef}
       className={cn("relative h-full w-full", className)}
       animate={{ backgroundColor: isHovered ? "var(--ks-graphite)" : "var(--ks-canvas)" }}
-      transition={{ backgroundColor: { duration: 0.3 } }}
+      transition={{ backgroundColor: { duration: MOTION_DURATION.slow } }}
     >
       <motion.div
         className="absolute flex h-full w-full items-center justify-center bg-foreground [mask-repeat:no-repeat]"
@@ -65,8 +66,8 @@ export function MaskContainer({ children, revealText, size = 40, revealSize = 60
           maskSize: `${maskSize}px`,
         }}
         transition={{
-          maskSize: { duration: 0.3, ease: "easeInOut" },
-          maskPosition: { duration: 0.15, ease: "linear" },
+          maskSize: { duration: MOTION_DURATION.slow, ease: "easeInOut" },
+          maskPosition: { duration: MOTION_DURATION.fast, ease: "linear" },
         }}
       >
         <div className="absolute inset-0 z-0 h-full w-full bg-foreground opacity-50" />

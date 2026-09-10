@@ -25,6 +25,10 @@ import { cn } from "@/lib/utils";
 
 import type { GlowingStarsCardProps, GlowingStarsTextProps } from "./glowing-stars-card.types";
 
+// pulso das estrelas — loop ambiente de 2s, timing de origem (Aceternity) 1:1;
+// acima do teto de --ks-motion-* (0.5s), é animação de fundo, não interação.
+const STAR_PULSE = { duration: 2, ease: "easeInOut" } as const;
+
 export function GlowingStarsCard({ className, children }: GlowingStarsCardProps) {
   const [mouseEnter, setMouseEnter] = useState(false);
 
@@ -93,7 +97,7 @@ function Star({ isGlowing, delay }: { isGlowing: boolean; delay: number }) {
     <motion.div
       initial={{ scale: 1 }}
       animate={{ scale: isGlowing ? [1, 1.2, 2.5, 2.2, 1.5] : 1, background: isGlowing ? "#fff" : "#666" }}
-      transition={{ duration: 2, ease: "easeInOut", delay }}
+      transition={{ ...STAR_PULSE, delay }}
       className="relative z-20 h-px w-px rounded-full bg-[#666]"
     />
   );
@@ -105,7 +109,7 @@ function Glow({ delay }: { delay: number }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 2, ease: "easeInOut", delay }}
+      transition={{ ...STAR_PULSE, delay }}
       className="absolute left-1/2 z-10 h-1 w-1 -translate-x-1/2 rounded-full bg-info shadow-[0_25px_50px_-12px_var(--ks-info)] blur-[1px]"
     />
   );

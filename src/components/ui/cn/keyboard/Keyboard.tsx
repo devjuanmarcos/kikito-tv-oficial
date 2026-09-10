@@ -31,6 +31,9 @@ import { cn } from "@/lib/utils";
 
 import type { KeyboardProps } from "./keyboard.types";
 
+// entrada/saída do preview da última tecla — spring de origem (Aceternity) 1:1.
+const KEY_PREVIEW_SPRING = { type: "spring" as const, stiffness: 500, damping: 30, mass: 0.5 };
+
 const SOUND_DOWN: Record<string, [number, number]> = {
   Escape: [2894, 113],
   F1: [3610, 98],
@@ -401,13 +404,15 @@ function KeystrokePreview() {
             initial={{ opacity: 0, scale: 0.5, y: 5 }}
             animate={{ opacity: 1, scale: isPressed ? 0.95 : 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: -5 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30, mass: 0.5 }}
+            transition={KEY_PREVIEW_SPRING}
             className="absolute flex items-center justify-center rounded-(--radius-md) px-(--spacing-lg) py-(--spacing-sm) font-mono text-heading-05 font-black text-neutral-700"
           >
             <motion.span
               initial={{ opacity: 0, scale: 1.2, filter: "blur(10px)" }}
               animate={{ opacity: 0.6, scale: 1, filter: "blur(0px)" }}
-              transition={{ duration: 0.05 }}
+              transition={{
+                duration: 0.05,
+              }} /* below scale minimum: blur-in do glifo, 0.05s de origem (Aceternity) 1:1 */
             >
               {displayKey}
             </motion.span>

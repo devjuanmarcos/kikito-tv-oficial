@@ -18,9 +18,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { ImagesSliderProps } from "./images-slider.types";
+
+// saída do slide (sobe/desce 150%) — loop de 1s, timing de origem (Aceternity) 1:1;
+// acima do teto de --ks-motion-* (0.5s), é transição de carrossel ambiente.
+const SLIDE_EXIT = { duration: 1 } as const;
 
 const slideVariants = {
   initial: { scale: 0, opacity: 0, rotateX: 45 },
@@ -28,10 +33,10 @@ const slideVariants = {
     scale: 1,
     rotateX: 0,
     opacity: 1,
-    transition: { duration: 0.5, ease: [0.645, 0.045, 0.355, 1.0] as const },
+    transition: { duration: MOTION_DURATION.slower, ease: [0.645, 0.045, 0.355, 1.0] as const },
   },
-  upExit: { opacity: 1, y: "-150%", transition: { duration: 1 } },
-  downExit: { opacity: 1, y: "150%", transition: { duration: 1 } },
+  upExit: { opacity: 1, y: "-150%", transition: SLIDE_EXIT },
+  downExit: { opacity: 1, y: "150%", transition: SLIDE_EXIT },
 };
 
 export function ImagesSlider({

@@ -29,6 +29,10 @@ import { cn } from "@/lib/utils";
 
 import type { TextHoverEffectProps } from "./text-hover-effect.types";
 
+// desenho do contorno do texto — loop de 4s, timing de origem (Aceternity) 1:1;
+// acima do teto de --ks-motion-* (0.5s), é animação ambiente contínua.
+const STROKE_DRAW = { duration: 4, ease: "easeInOut" } as const;
+
 export function TextHoverEffect({ text, duration = 0, fontSize = 56, className }: TextHoverEffectProps) {
   const uid = useId().replace(/[:]/g, "");
   const gradientId = `ks-the-grad-${uid}`;
@@ -110,7 +114,7 @@ export function TextHoverEffect({ text, duration = 0, fontSize = 56, className }
         className="fill-transparent [stroke:var(--ks-rule)]"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         animate={{ strokeDashoffset: 0, strokeDasharray: 1000 }}
-        transition={{ duration: 4, ease: "easeInOut" }}
+        transition={STROKE_DRAW}
       >
         {text}
       </motion.text>

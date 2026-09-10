@@ -28,6 +28,7 @@
 import { motion } from "motion/react";
 import { memo, useEffect, useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type {
@@ -94,7 +95,7 @@ export function TextRevealCard({ text, revealText, children, className }: TextRe
               ? { opacity: widthPercentage > 0 ? 1 : 0, clipPath: `inset(0 ${100 - widthPercentage}% 0 0)` }
               : { clipPath: `inset(0 ${100 - widthPercentage}% 0 0)` }
           }
-          transition={isMouseOver ? { duration: 0 } : { duration: 0.4 }}
+          transition={isMouseOver ? { duration: 0 } : { duration: MOTION_DURATION.deliberate }}
           className="absolute z-20 bg-[#1d1c20] will-change-transform"
         >
           <p
@@ -110,7 +111,7 @@ export function TextRevealCard({ text, revealText, children, className }: TextRe
             rotate: `${rotateDeg}deg`,
             opacity: widthPercentage > 0 ? 1 : 0,
           }}
-          transition={isMouseOver ? { duration: 0 } : { duration: 0.4 }}
+          transition={isMouseOver ? { duration: 0 } : { duration: MOTION_DURATION.deliberate }}
           className="absolute z-50 h-40 w-[8px] bg-gradient-to-b from-transparent via-neutral-800 to-transparent will-change-transform"
         />
 

@@ -29,6 +29,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { PlaceholdersAndVanishInputProps, VanishParticle } from "./placeholders-and-vanish-input.types";
@@ -235,7 +236,7 @@ export function PlaceholdersAndVanishInput({ placeholders, onChange, onSubmit }:
             d="M5 12l14 0"
             initial={{ strokeDasharray: "50%", strokeDashoffset: "50%" }}
             animate={{ strokeDashoffset: value ? 0 : "50%" }}
-            transition={{ duration: 0.3, ease: "linear" }}
+            transition={{ duration: MOTION_DURATION.slow, ease: "linear" }}
           />
           <path d="M13 18l6 -6" />
           <path d="M13 6l6 6" />
@@ -250,7 +251,7 @@ export function PlaceholdersAndVanishInput({ placeholders, onChange, onSubmit }:
               key={`current-placeholder-${currentPlaceholder}`}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -15, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "linear" }}
+              transition={{ duration: MOTION_DURATION.slow, ease: "linear" }}
               className="w-[calc(100%-2rem)] truncate pl-4 text-left text-body-callout font-normal text-muted sm:pl-12 sm:text-body-paragraph"
             >
               {placeholders[currentPlaceholder]}

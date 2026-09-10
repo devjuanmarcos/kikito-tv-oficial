@@ -20,6 +20,7 @@
 import { motion } from "motion/react";
 import type React from "react";
 
+import { MOTION_DURATION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import type { ThreeDMarqueeProps } from "./three-d-marquee.types";
@@ -49,7 +50,7 @@ export function ThreeDMarquee({ images, className }: ThreeDMarqueeProps) {
                     <GridLineHorizontal className="-top-4" offset="20px" />
                     <motion.img
                       whileHover={{ y: -10 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      transition={{ duration: MOTION_DURATION.slow, ease: "easeInOut" }}
                       src={image}
                       alt={`Imagem ${colIndex * chunkSize + imageIndex + 1}`}
                       className="aspect-[970/700] rounded-(--radius-md) object-cover ring-1 ring-rule hover:shadow-2xl"

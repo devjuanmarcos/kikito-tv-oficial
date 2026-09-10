@@ -33,6 +33,10 @@ import { cn } from "@/lib/utils";
 
 import type { ExpandableCardItem, ExpandableCardListProps } from "./expandable-card.types";
 
+// saída quase instantânea do backdrop — 0.05s, timing de origem (Aceternity) 1:1;
+// abaixo de `instant` (0.08), calibração própria do efeito (sumir sem chamar atenção).
+const SNAP_OUT = { duration: 0.05 } as const;
+
 function useOutsideClick(ref: React.RefObject<HTMLElement | null>, onOutside: () => void) {
   useEffect(() => {
     function handler(event: MouseEvent | TouchEvent) {
@@ -54,7 +58,7 @@ function CloseIcon() {
     <motion.svg
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.05 } }}
+      exit={{ opacity: 0, transition: SNAP_OUT }}
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
@@ -109,7 +113,7 @@ export function ExpandableCardList({ items, className }: ExpandableCardListProps
               layout
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.05 } }}
+              exit={{ opacity: 0, transition: SNAP_OUT }}
               className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-raised lg:hidden"
               onClick={() => setActive(null)}
               aria-label="Fechar"
