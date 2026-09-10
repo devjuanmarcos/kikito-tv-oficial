@@ -1,0 +1,93 @@
+# Aceternity — componentes com dependência pesada + blocos
+
+Continuação de `../aceternity/PLAN.md` (batches 01–09, cobertura de primitivos fechada). Aqui: os 4 componentes que dependem de libs que o projeto ainda não tem, e a situação dos blocos/seções.
+
+## Recon (2026-09-09)
+
+| Slug                   | Registry      | Deps declaradas                                                               | Tamanho fonte               |
+| ---------------------- | ------------- | ----------------------------------------------------------------------------- | --------------------------- |
+| `world-map`            | **200**       | `dotted-map`, `motion`                                                        | 5,2 KB                      |
+| `sparkles`             | **200**       | `@tsparticles/react` + `@tsparticles/engine` + `@tsparticles/slim` + `motion` | 11,5 KB                     |
+| `canvas-reveal-effect` | **200**       | `three` + `@react-three/fiber`                                                | 8,3 KB (shader GLSL inline) |
+| `3d-globe`             | **200**       | `three` + `@react-three/fiber` + `@react-three/drei`                          | 16,4 KB (maior)             |
+| `github-globe`         | **401 (Pro)** | —                                                                             | — inacessível               |
+
+### Blocos / seções — TODOS 401 (Pro)
+
+Testados e todos retornam 401: `hero-section-1`, `hero-sections`, `hero-sections-free`, `feature-sections`, `feature-sections-free`, `cards-free`, `bento-grid-1`, `signup-form-1`, `sidebar-1`, `footer-1`, `pricing-section-1`, `cta-1`.
+
+**Não há fonte acessível pra nenhum bloco da Aceternity.** Não dá pra "importar" o que não dá pra ler, e reconstruir layout pago a partir de screenshot/memória = reproduzir material com direitos. **Blocos saem do escopo deste import.** Se o time quiser seções de página (hero/footer/pricing/faq/cta), é trabalho de design **original** do Kikito CN — outra frente, não um port.
+
+---
+
+## Estratégia de dependência
+
+- Gerenciador: **pnpm**. `next-themes ^0.3.0` já existe (não precisa adicionar — `world-map` da origem usa `next-themes` pra detectar tema; adaptamos pro `ThemeProvider`/`useTheme` do próprio projeto).
+- Libs a adicionar como `dependencies` (runtime, componentes usam):
+  - `dotted-map` (leve, ~30 KB)
+  - `@tsparticles/react` `@tsparticles/engine` `@tsparticles/slim`
+  - `three` `@react-three/fiber` `@react-three/drei` (pesado — `three` ~600 KB min)
+- **SSR:** `<Canvas>` do R3F e o motor do tsparticles são client-only. Cada componente:
+  - `"use client"` no topo (já padrão),
+  - o corpo 3D/canvas isolado num subcomponente carregado via `next/dynamic(() => import(...), { ssr: false })` OU guardado por `useState(mounted)` — o que a origem já fizer, mantém; se não fizer, adiciona (mesmo cuidado de `WavyBackground`/`Vortex`).
+- **Registry:** cada componente declara as libs em `dependencies` no `cn-registry.tsx` (o build detecta e escreve no `registry/r/*.json`). `npx kikitocn add 3d-globe` avisa o consumidor a instalar `three` etc. — não empacotamos as libs.
+- **Bundle:** `canvas-reveal-effect` e `3d-globe` incham qualquer página que os use. Aceitável pra showcase (rota isolada). Documentar no docstring que são "opt-in pesado".
+
+---
+
+## Batches
+
+Ordem por risco crescente. Mesmo fluxo dos batches 01–09: extrair → Decisão 0 → adaptar tokens/motion (motion via `@/lib/motion`, cor via `--ks-*`, canvas/GLSL = exceção documentada) → `pnpm add` → wire (cn-registry + registry-meta + \_showcase + e2e) → verificar (tsc, eslint, playwright chromium 1-worker servidor limpo :3000) → changelog → commit → push.
+
+### Batch 10 — `world-map` (grupo `backgrounds` ou `display`)
+
+- **Dep:** `pnpm add dotted-map`.
+- **O que é:** mapa-múndi pontilhado (SVG gerado pelo `dotted-map`) com arcos animados entre pontos (lat/long) + ponto pulsante. `props`: `dots: {start:{lat,lng,label?}, end:{...}}[]`, `lineColor?`.
+- **Decisão 0:** novo — nada em `cn/` desenha mapa. Não colide com `globe`/`3d-globe`.
+- **Adaptações:** `next-themes` `useTheme()` → hook de tema do projeto (ver `ThemeProvider`); cor do mapa `#00000040`/`#FFFFFF40` (dark) → `var(--ks-rule)` ou `text-faint`; `lineColor` default `#0ea5e9` → `var(--ks-info)`; `bg-white dark:bg-black` do container → `bg-canvas`; SVG `dotted-map` embutido como `<img src={dataURI}>` (mantém). Arco `motion.path` `pathLength` 0→1 → `transition` via `@/lib/motion` ou const local nomeada (loop). Ponto pulsante `<circle>` com `animate` `r`/`opacity` → idem.
+- **Wire:** grupo provável `backgrounds` (fundo decorativo) — confirmar no `_showcase`. e2e: 2 testes padrão + assert do `<img>`/`<svg>` do mapa.
+- **Risco:** baixo. `dotted-map` é síncrono, sem canvas/three.
+
+### Batch 11 — `sparkles` (grupo `backgrounds`)
+
+- **Dep:** `pnpm add @tsparticles/react @tsparticles/engine @tsparticles/slim`.
+- **O que é:** campo de partículas "brilho" configurável (densidade, velocidade, cor, min/max size) via `@tsparticles`. `props`: `background?`, `minSize?`, `maxSize?`, `particleDensity?`, `particleColor?`, `speed?`, `className?`, `id?`.
+- **Decisão 0:** novo — `particle-field` do CN é o primo mais próximo, mas é motor próprio (canvas 2D手写); `sparkles` é tsparticles de verdade, config declarativa, absorve o `sparkles` da Aceternity 1:1. **Não descartar** (a nota antiga do PLAN dizia "particle-field cobre" — cobre visualmente, não a API declarativa nem o preset de física do tsparticles). Confirmar com o usuário se quer os dois ou só um.
+- **Adaptações:** `initParticlesEngine` + `loadSlim` — manter. `particleColor` default `#FFFFFF` → `var(--ks-foreground)` (resolver p/ string, tsparticles não lê CSS var — usar `getComputedStyle` no mount OU aceitar `#FFF` com comentário "cor livre por prop"). `background` default `#0d47a1`/transparent → `transparent`. `motion.div` de fade-in do container → `@/lib/motion`. Overlay de máscara radial `[mask-image:radial-gradient(...)]` → manter (padrão já usado). `useId` p/ o id do container.
+- **Wire:** grupo `backgrounds`. e2e: 2 padrão + assert do container `<div id>` do tsparticles montado.
+- **Risco:** médio. tsparticles v3 tem quirks de init assíncrono (engine só uma vez por página) — cuidar de múltiplas instâncias.
+
+### Batch 12 — `canvas-reveal-effect` (grupo `backgrounds` ou `display`)
+
+- **Dep:** `pnpm add three @react-three/fiber` (drei NÃO — só este componente, sem drei).
+- **O que é:** grade de "dots" que se revelam com shader GLSL (ruído + reveal por tempo), cor(es) configuráveis, sobre `<Canvas>` do R3F. `props`: `animationSpeed?`, `opacities?`, `colors?: number[][]`, `dotSize?`, `containerClassName?`, `showGradient?`.
+- **Decisão 0:** novo — efeito de shader, nada parecido em `cn/`.
+- **Adaptações:** shader GLSL inline (`u_colors`, `u_opacities`, `u_total_size`, `u_dot_size`) = **exceção documentada** (é o efeito, não superfície de UI — cor entra como `number[][]` RGB 0–1 por prop, default → tripla de `--ks-*` resolvida via helper `oklchToRgb`/valor fixo com comentário). `<Canvas>` do R3F já é client — garantir `ssr:false` via `dynamic` se a origem não isolar. `showGradient` overlay `bg-gradient-to-t from-gray-950` → `from-canvas`. `DotMatrix`/`Shader`/`ShaderMaterial` subcomponentes — manter estrutura.
+- **Wire:** grupo `backgrounds`. e2e: 2 padrão + assert do `<canvas>` presente (não dá pra assertar pixel de shader).
+- **Risco:** alto. GLSL + R3F + SSR. Testar isolado. Provável precisar `@ts-expect-error` em `extend({ ... })` do R3F (tipos de material custom).
+
+### Batch 13 — `3d-globe` (grupo `display`)
+
+- **Dep:** `pnpm add @react-three/drei` (three + fiber já vieram no batch 12).
+- **O que é:** globo 3D (three + `ThreeGlobe` via drei/loader) com arcs animados entre coordenadas, pontos, auto-rotate, config de cor de globo/atmosfera/arco. `props`: `globeConfig`, `data: {startLat,startLng,endLat,endLng,arcAlt,color,order}[]`. ~400 linhas.
+- **Decisão 0:** novo — não colide com `world-map` (2D pontilhado) nem `globe` (se `globe` != `3d-globe`, checar; provável alias).
+- **Adaptações:** cores do `globeConfig` (`globeColor` `#1d072e`, `atmosphereColor` `#ffffff`, `polygonColor` `rgba(255,255,255,0.7)`, `ambientLight` `#38bdf8`, `directionalLeftLight` etc.) → defaults com `var(--ks-*)` resolvidos p/ hex no mount (three não lê CSS var) OU documentar como "config de cena 3D, cor livre". `pointLight`/`ambientLight` cores → idem. Auto-rotate + `Autorotate` — manter. `<Canvas>` client-only via `dynamic ssr:false`. `hexPolygonsData` (mapa de países) vem de um JSON embutido na origem — manter. `WebGLRendererConfig` — manter.
+- **Wire:** grupo `display`. e2e: 2 padrão + `<canvas>` presente.
+- **Risco:** alto. Maior arquivo, three + drei + globe.gl-style loader, JSON de países pesado. Pode precisar `next.config` tweak pra `.json`/worker do three.
+
+---
+
+## Ordem de execução
+
+1. Batch 10 `world-map` (baixo risco, valida o fluxo de `pnpm add`)
+2. Batch 11 `sparkles` (médio — **confirmar com usuário: manter `particle-field` + `sparkles` os dois?**)
+3. Batch 12 `canvas-reveal-effect` (alto — primeiro three/R3F, valida SSR)
+4. Batch 13 `3d-globe` (alto — depende do 12 pra three/fiber já instalados)
+
+Cada batch = 1 commit + push. Changelog: 1 entrada `aceternity-batch-NN` por batch.
+
+## Pendências de decisão do usuário
+
+- **Blocos:** sem fonte acessível (100% Pro). Confirmar: descartar, ou virar frente de design original?
+- **`sparkles` vs `particle-field`:** manter os dois (API tsparticles declarativa × motor próprio) ou só um?
+- **Bundle `three`:** OK inchar as rotas de showcase de `canvas-reveal-effect`/`3d-globe` com ~600 KB de `three`? (alternativa: marcar como "demo pesado, carrega sob clique").
