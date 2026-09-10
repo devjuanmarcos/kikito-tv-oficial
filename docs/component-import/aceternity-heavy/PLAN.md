@@ -4,13 +4,14 @@ Continuação de `../aceternity/PLAN.md` (batches 01–09, cobertura de primitiv
 
 ## Recon (2026-09-09)
 
-| Slug                   | Registry      | Deps declaradas                                                               | Tamanho fonte               |
-| ---------------------- | ------------- | ----------------------------------------------------------------------------- | --------------------------- |
-| `world-map`            | **200**       | `dotted-map`, `motion`                                                        | 5,2 KB                      |
-| `sparkles`             | **200**       | `@tsparticles/react` + `@tsparticles/engine` + `@tsparticles/slim` + `motion` | 11,5 KB                     |
-| `canvas-reveal-effect` | **200**       | `three` + `@react-three/fiber`                                                | 8,3 KB (shader GLSL inline) |
-| `3d-globe`             | **200**       | `three` + `@react-three/fiber` + `@react-three/drei`                          | 16,4 KB (maior)             |
-| `github-globe`         | **401 (Pro)** | —                                                                             | — inacessível               |
+| Slug                   | Registry | Deps declaradas                                                               | Tamanho fonte               |
+| ---------------------- | -------- | ----------------------------------------------------------------------------- | --------------------------- |
+| `world-map`            | **200**  | `dotted-map`, `motion`                                                        | 5,2 KB                      |
+| `sparkles`             | **200**  | `@tsparticles/react` + `@tsparticles/engine` + `@tsparticles/slim` + `motion` | 11,5 KB                     |
+| `canvas-reveal-effect` | **200**  | `three` + `@react-three/fiber`                                                | 8,3 KB (shader GLSL inline) |
+| `3d-globe`             | **200**  | `three` + `@react-three/fiber` + `@react-three/drei`                          | 16,4 KB (maior)             |
+
+`github-globe` era o 5º candidato: **401 (Pro), sem fonte acessível — DESCARTADO** (2026-09-10, decisão do usuário). Fora do escopo, não volta.
 
 ### Blocos / seções — TODOS 401 (Pro)
 
@@ -116,11 +117,14 @@ Recomendação: opção 3 agora, (1) como trilha futura. Deps `three`/`@react-th
 
 `chore/react-19` mergeada em `main` (fast-forward) e **pushada** — `origin/main` @ `fa13634` (React 19.3 + batch 12–13 + infra de isolamento R3F). Deploy Vercel disparado.
 
+## Decisões do usuário (2026-09-10)
+
+- **`sparkles` + `particle-field`:** manter **os dois** — não consolidar. APIs distintas (tsparticles declarativo × motor 2D próprio).
+- **`github-globe`:** descartado. Pro/401, sem fonte. Não volta.
+- **Blocos/seções de página:** aprovada a **frente de design original** — ver `docs/component-import/page-blocks/PLAN.md`. Não é port da Aceternity (todos Pro/401); é design próprio do Kikito CN sobre os tokens.
+- **Peers React 19 defasados** — resolvidos de verdade: `kbar` `0.1.0-beta.45` → `^1.0.0` (o 1.0 estável já declara peer `react ^17 || ^18 || ^19`; API compatível, tsc 0). `react-speech-kit` (abandonado, peer `react ^16.8`) **removido** — substituído por hook local `src/hooks/use-speech-synthesis.ts` (wrapper mínimo da Web Speech API); shim `src/@types/react-speech-kit.d.ts` apagado.
+
 ## Pendências
 
-- **e2e dos 2 novos nunca rodou** — portas 3000 **e** 3001 ocupadas por outros projetos Next do usuário (Agora Vai / KEENER); `playwright.config` fixa 3000 com `reuseExistingServer`. Specs prontos (`e2e/cn/backgrounds/canvas-reveal-effect.spec.ts`, `e2e/cn/display/3d-globe.spec.ts`). Rodar quando liberar a 3000 (`npx kill-port 3000`). Verificação visual na 3005 já feita (canvas + globo renderizam, 0 erro de console).
-- **`sparkles` vs `particle-field`:** decisão do usuário — manter os dois (API tsparticles declarativa × motor 2D próprio) ou consolidar.
-- **Blocos/seções Aceternity** (hero, footer, pricing, cta, bento, sidebar, signup-form): 100% Pro/401, sem fonte acessível. Fora do escopo de _port_. Vira frente de **design original** do Kikito CN se o time quiser.
-- **`github-globe`:** Pro/401 — fora.
-- **Peers React 19 defasados:** `kbar` (peer `^18`), `react-speech-kit` (`^16.8`) — funcionam na prática, só warning de peer. Baixa prioridade.
+- **e2e dos 2 novos 3D:** rodado 2026-09-10 contra a :3005 (`PLAYWRIGHT_BASE_URL`) — ver commit. (portas 3000/3001 seguem ocupadas por Agora Vai / KEENER; `PLAYWRIGHT_BASE_URL=http://localhost:3005` contorna sem depender da 3000).
 - **Textura do `3d-globe`:** default vem de `unpkg.com/three-globe/example/img/*`. OK pra showcase; consumidor passa `config.textureUrl` próprio.

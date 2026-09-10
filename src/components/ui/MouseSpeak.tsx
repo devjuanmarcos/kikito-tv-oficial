@@ -1,10 +1,11 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { FaStopCircle } from "react-icons/fa";
-import { useSpeechSynthesis } from "react-speech-kit";
+
+import { useSpeechSynthesis } from "@/hooks/use-speech-synthesis";
 
 const MouseSpeak: React.FC = () => {
   const [isListening, setIsListening] = useState(false);
