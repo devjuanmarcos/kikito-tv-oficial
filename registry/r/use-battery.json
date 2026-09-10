@@ -1,0 +1,23 @@
+{
+  "name": "use-battery",
+  "version": "1.1.0",
+  "title": "useBattery",
+  "type": "registry:hook",
+  "description": "Nível, carga e tempo de bateria via Battery Status API, com flag isSupported.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-battery",
+  "files": [
+    {
+      "path": "hooks/cn/use-battery/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-battery/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-battery`) — MIT. */\n\nexport interface BatteryState {\n  isSupported: boolean;\n  isLoading: boolean;\n  level: number | null;\n  isCharging: boolean | null;\n  chargingTime: number | null;\n  dischargingTime: number | null;\n}\n\ninterface BatteryManager extends EventTarget {\n  level: number;\n  charging: boolean;\n  chargingTime: number;\n  dischargingTime: number;\n}\n\ntype NavigatorWithBattery = Navigator & {\n  getBattery?: () => Promise<BatteryManager>;\n};\n\nconst BATTERY_EVENTS = [\"levelchange\", \"chargingchange\", \"chargingtimechange\", \"dischargingtimechange\"] as const;\n\nexport function useBattery(): BatteryState {\n  const [state, setState] = useState<BatteryState>({\n    isSupported: true,\n    isLoading: true,\n    level: null,\n    isCharging: null,\n    chargingTime: null,\n    dischargingTime: null,\n  });\n\n  useEffect(() => {\n    const nav = typeof navigator !== \"undefined\" ? (navigator as NavigatorWithBattery) : undefined;\n    if (!nav?.getBattery) {\n      setState((s) => ({ ...s, isSupported: false, isLoading: false }));\n      return;\n    }\n\n    let battery: BatteryManager | null = null;\n    let cancelled = false;\n\n    const sync = () => {\n      if (!battery) return;\n      setState({\n        isSupported: true,\n        isLoading: false,\n        level: battery.level,\n        isCharging: battery.charging,\n        chargingTime: battery.chargingTime,\n        dischargingTime: battery.dischargingTime,\n      });\n    };\n\n    nav.getBattery().then((b) => {\n      if (cancelled) return;\n      battery = b;\n      sync();\n      for (const evt of BATTERY_EVENTS) b.addEventListener(evt, sync);\n    });\n\n    return () => {\n      cancelled = true;\n      if (battery) {\n        for (const evt of BATTERY_EVENTS) battery.removeEventListener(evt, sync);\n      }\n    };\n  }, []);\n\n  return state;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "use-online-status",
+  "version": "1.1.0",
+  "title": "useOnlineStatus",
+  "type": "registry:hook",
+  "description": "Booleano reativo pro estado de conexão (eventos online/offline).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-online-status",
+  "files": [
+    {
+      "path": "hooks/cn/use-online-status/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-online-status/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-online-status`) — MIT. */\n\nfunction getOnlineStatus(): boolean {\n  return typeof navigator !== \"undefined\" && typeof navigator.onLine === \"boolean\" ? navigator.onLine : true;\n}\n\n/** `true`/`false` reativo pro estado de conexão (eventos `online`/`offline`). */\nexport function useOnlineStatus(): boolean {\n  const [online, setOnline] = useState<boolean>(getOnlineStatus());\n\n  useEffect(() => {\n    const goOnline = () => setOnline(true);\n    const goOffline = () => setOnline(false);\n    window.addEventListener(\"online\", goOnline);\n    window.addEventListener(\"offline\", goOffline);\n    return () => {\n      window.removeEventListener(\"online\", goOnline);\n      window.removeEventListener(\"offline\", goOffline);\n    };\n  }, []);\n\n  return online;\n}\n"
+    }
+  ]
+}

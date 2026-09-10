@@ -1517,6 +1517,46 @@ export const HOOK_META = {
     description: "Largura/altura da janela, com debounce no resize e guarda de hidratação.",
     status: "live",
   },
+  "use-battery": {
+    title: "useBattery",
+    description: "Nível, carga e tempo de bateria via Battery Status API, com flag isSupported.",
+    status: "live",
+  },
+  "use-bluetooth": {
+    title: "useBluetooth",
+    description: "Parear e conectar a um dispositivo via Web Bluetooth (Chromium, contexto seguro).",
+    status: "live",
+  },
+  "use-geolocation": {
+    title: "useGeolocation",
+    description: "Posição atual + watch contínuo (lat/long, precisão, altitude, velocidade).",
+    status: "live",
+  },
+  "use-network-status": {
+    title: "useNetworkStatus",
+    description: "online + effectiveType/downlink/rtt/saveData via navigator.connection (useSyncExternalStore).",
+    status: "live",
+  },
+  "use-online-status": {
+    title: "useOnlineStatus",
+    description: "Booleano reativo pro estado de conexão (eventos online/offline).",
+    status: "live",
+  },
+  "use-memory": {
+    title: "useMemory",
+    description: "Amostra performance.memory num intervalo (heap usado/total/limite). Só Chromium.",
+    status: "live",
+  },
+  "use-video": {
+    title: "useVideo",
+    description: "Controle de um <video ref>: play/pause, volume, seek, mute, fullscreen + estado reativo.",
+    status: "live",
+  },
+  "use-speech-synthesis": {
+    title: "useSpeechSynthesis",
+    description: "Wrapper da Web Speech API: speak/cancel, vozes disponíveis, flag speaking.",
+    status: "live",
+  },
 };
 
 /** Components to skip (internal/showcase only) */

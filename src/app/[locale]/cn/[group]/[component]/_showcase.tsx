@@ -387,9 +387,17 @@ import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
 import { WorldMap } from "@/components/ui/cn/world-map";
+import { useBattery } from "@/hooks/cn/use-battery";
+import { useBluetooth } from "@/hooks/cn/use-bluetooth";
 import { useCopyToClipboard } from "@/hooks/cn/use-copy-to-clipboard";
 import { useDebounce } from "@/hooks/cn/use-debounce";
+import { useGeolocation } from "@/hooks/cn/use-geolocation";
 import { useIsomorphicLayoutEffect } from "@/hooks/cn/use-isomorphic-layout-effect";
+import { useMemory } from "@/hooks/cn/use-memory";
+import { useNetworkStatus } from "@/hooks/cn/use-network-status";
+import { useOnlineStatus } from "@/hooks/cn/use-online-status";
+import { useSpeechSynthesis } from "@/hooks/cn/use-speech-synthesis";
+import { useVideo } from "@/hooks/cn/use-video";
 import { useWindowSize } from "@/hooks/cn/use-window-size";
 
 interface ShowcaseProps {
@@ -9982,12 +9990,218 @@ function UseWindowSizeDemo() {
   );
 }
 
+// ── Hooks — batch 01 (APIs do browser) ─────────────────────────────────
+function HookStat({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 border-b border-rule py-1 last:border-0">
+      <span className="text-body-caption text-faint">{label}</span>
+      <span className="text-body-callout text-foreground">{value}</span>
+    </div>
+  );
+}
+
+function UseBatteryDemo() {
+  const b = useBattery();
+  return (
+    <Frame label="useBattery — Battery Status API (não suportada em todo browser)">
+      {b.isSupported ? (
+        <div className="w-full max-w-xs">
+          <HookStat label="nível" value={b.level != null ? `${Math.round(b.level * 100)}%` : "—"} />
+          <HookStat label="carregando" value={b.isCharging == null ? "—" : b.isCharging ? "sim" : "não"} />
+          <HookStat label="carregada." value={b.isLoading ? "carregando…" : "pronto"} />
+        </div>
+      ) : (
+        <p className="text-body-callout text-muted">Battery Status API não suportada neste browser.</p>
+      )}
+    </Frame>
+  );
+}
+
+function UseBluetoothDemo() {
+  const { isSupported } = useBluetooth();
+  return (
+    <Frame label="useBluetooth — parear via Web Bluetooth (Chromium, contexto seguro)">
+      <p className="text-body-callout text-muted">
+        Web Bluetooth suportada: <span className="text-foreground">{isSupported ? "sim" : "não"}</span>. O pareamento
+        abre o seletor nativo do browser (exige gesto do usuário) — não disparado no showcase.
+      </p>
+    </Frame>
+  );
+}
+
+function GeolocationLive() {
+  const { data, error, isLoading } = useGeolocation();
+  if (error) return <p className="text-body-callout text-danger">{error.message}</p>;
+  if (isLoading) return <p className="text-body-callout text-muted">Aguardando permissão / posição…</p>;
+  return (
+    <div className="w-full max-w-xs">
+      <HookStat label="latitude" value={data?.latitude.toFixed(4) ?? "—"} />
+      <HookStat label="longitude" value={data?.longitude.toFixed(4) ?? "—"} />
+      <HookStat label="precisão" value={data ? `${Math.round(data.accuracy)}m` : "—"} />
+    </div>
+  );
+}
+
+function UseGeolocationDemo() {
+  // O hook pede permissão no mount — só montamos após clique (evita o prompt
+  // ao abrir a página e o erro de permissions-policy em iframe/sandbox).
+  const [armed, setArmed] = useState(false);
+  return (
+    <Frame label="useGeolocation — pede permissão; watch contínuo">
+      {armed ? (
+        <GeolocationLive />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setArmed(true)}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          Pedir minha localização
+        </button>
+      )}
+    </Frame>
+  );
+}
+
+function UseNetworkStatusDemo() {
+  const net = useNetworkStatus();
+  return (
+    <Frame label="useNetworkStatus — online + navigator.connection">
+      <div className="w-full max-w-xs">
+        <HookStat label="online" value={net.online ? "sim" : "não"} />
+        <HookStat label="effectiveType" value={net.effectiveType ?? "—"} />
+        <HookStat label="downlink" value={net.downlink != null ? `${net.downlink} Mb/s` : "—"} />
+        <HookStat label="rtt" value={net.rtt != null ? `${net.rtt} ms` : "—"} />
+        <HookStat label="saveData" value={net.saveData == null ? "—" : net.saveData ? "sim" : "não"} />
+      </div>
+    </Frame>
+  );
+}
+
+function UseOnlineStatusDemo() {
+  const online = useOnlineStatus();
+  return (
+    <Frame label="useOnlineStatus — desligue o wi-fi pra ver mudar">
+      <p className="text-heading-05" style={{ color: online ? "var(--ks-success)" : "var(--ks-danger)" }}>
+        {online ? "online" : "offline"}
+      </p>
+    </Frame>
+  );
+}
+
+function UseMemoryDemo() {
+  const { isSupported, memory } = useMemory({ immediate: true, interval: 1000 });
+  const mb = (n?: number) => (n != null ? `${(n / 1024 / 1024).toFixed(1)} MB` : "—");
+  return (
+    <Frame label="useMemory — performance.memory (só Chromium), amostra a cada 1s">
+      {isSupported ? (
+        <div className="w-full max-w-xs">
+          <HookStat label="heap usado" value={mb(memory?.usedJSHeapSize)} />
+          <HookStat label="heap total" value={mb(memory?.totalJSHeapSize)} />
+          <HookStat label="limite" value={mb(memory?.jsHeapSizeLimit)} />
+        </div>
+      ) : (
+        <p className="text-body-callout text-muted">performance.memory não disponível neste browser.</p>
+      )}
+    </Frame>
+  );
+}
+
+function UseVideoDemo() {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  const v = useVideo(ref);
+  return (
+    <Frame label="useVideo — controle de um <video> por ref" noPad>
+      <div className="flex flex-col gap-3 p-(--spacing-lg)">
+        <video
+          ref={ref}
+          className="w-full max-w-md rounded-(--radius-lg)"
+          src="https://www.w3schools.com/html/mov_bbb.mp4"
+          playsInline
+          muted
+        >
+          <track kind="captions" />
+        </video>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={v.togglePause}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            {v.isPaused ? "Play" : "Pause"}
+          </button>
+          <button
+            type="button"
+            onClick={() => v.back(5)}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            −5s
+          </button>
+          <button
+            type="button"
+            onClick={() => v.forward(5)}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            +5s
+          </button>
+          <button
+            type="button"
+            onClick={v.toggleMute}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            {v.isMuted ? "Unmute" : "Mute"}
+          </button>
+        </div>
+        <p className="text-body-caption text-faint">
+          t = {v.currentTime.toFixed(1)}s · vol = {Math.round(v.currentVolume)}%
+        </p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseSpeechSynthesisDemo() {
+  const { speak, cancel, speaking, supported } = useSpeechSynthesis();
+  return (
+    <Frame label="useSpeechSynthesis — Web Speech API">
+      {supported ? (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => speak({ text: "Kikito CN — biblioteca de componentes", rate: 1, pitch: 1 })}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            {speaking ? "Falando…" : "Falar"}
+          </button>
+          <button
+            type="button"
+            onClick={cancel}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            Parar
+          </button>
+        </div>
+      ) : (
+        <p className="text-body-callout text-muted">Web Speech API não suportada neste browser.</p>
+      )}
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
   "hooks/use-copy-to-clipboard": UseCopyToClipboardDemo,
   "hooks/use-debounce": UseDebounceDemo,
   "hooks/use-isomorphic-layout-effect": UseIsomorphicLayoutEffectDemo,
   "hooks/use-window-size": UseWindowSizeDemo,
+  "hooks/use-battery": UseBatteryDemo,
+  "hooks/use-bluetooth": UseBluetoothDemo,
+  "hooks/use-geolocation": UseGeolocationDemo,
+  "hooks/use-network-status": UseNetworkStatusDemo,
+  "hooks/use-online-status": UseOnlineStatusDemo,
+  "hooks/use-memory": UseMemoryDemo,
+  "hooks/use-video": UseVideoDemo,
+  "hooks/use-speech-synthesis": UseSpeechSynthesisDemo,
   "backgrounds/dark-gradient-background": DarkGradientBackgroundDemo,
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,

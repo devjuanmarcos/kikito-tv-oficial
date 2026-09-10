@@ -11757,6 +11757,94 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     keywords: ["window size", "viewport", "resize", "responsive", "hook"],
     props: [],
   },
+  {
+    name: "use-battery",
+    title: "useBattery",
+    group: "hooks",
+    description:
+      "Nível, estado de carga e tempo estimado de bateria via Battery Status API. `isSupported` false onde a API não existe.",
+    filePath: "src/hooks/cn/use-battery/index.ts",
+    peerDeps: [],
+    keywords: ["battery", "bateria", "power", "charging", "hook"],
+    props: [],
+  },
+  {
+    name: "use-bluetooth",
+    title: "useBluetooth",
+    group: "hooks",
+    description:
+      "Parear e conectar a um dispositivo GATT via Web Bluetooth (Chromium, contexto seguro). Tipos vêm de `@types/web-bluetooth`.",
+    filePath: "src/hooks/cn/use-bluetooth/index.ts",
+    peerDeps: [],
+    keywords: ["bluetooth", "web bluetooth", "gatt", "device", "hook"],
+    props: [],
+  },
+  {
+    name: "use-geolocation",
+    title: "useGeolocation",
+    group: "hooks",
+    description:
+      "Posição atual e watch contínuo: latitude, longitude, precisão, altitude, velocidade. Trata API indisponível e permissão negada.",
+    filePath: "src/hooks/cn/use-geolocation/index.ts",
+    peerDeps: [],
+    keywords: ["geolocation", "gps", "position", "coordinates", "hook"],
+    props: [],
+  },
+  {
+    name: "use-network-status",
+    title: "useNetworkStatus",
+    group: "hooks",
+    description:
+      "`online` mais `effectiveType`, `downlink`, `rtt`, `saveData` quando o browser expõe `navigator.connection`. Via `useSyncExternalStore` (client-only).",
+    filePath: "src/hooks/cn/use-network-status/index.ts",
+    peerDeps: [],
+    keywords: ["network", "connection", "effective type", "downlink", "hook"],
+    props: [],
+  },
+  {
+    name: "use-online-status",
+    title: "useOnlineStatus",
+    group: "hooks",
+    description:
+      "Booleano reativo pro estado de conexão, ouvindo os eventos `online`/`offline`. Versão leve do `useNetworkStatus`.",
+    filePath: "src/hooks/cn/use-online-status/index.ts",
+    peerDeps: [],
+    keywords: ["online", "offline", "connection", "network", "hook"],
+    props: [],
+  },
+  {
+    name: "use-memory",
+    title: "useMemory",
+    group: "hooks",
+    description:
+      "Amostra `performance.memory` num intervalo configurável (heap usado / total / limite). Só existe no Chromium — `isSupported` avisa.",
+    filePath: "src/hooks/cn/use-memory/index.ts",
+    peerDeps: [],
+    keywords: ["memory", "heap", "performance", "profiling", "hook"],
+    props: [],
+  },
+  {
+    name: "use-video",
+    title: "useVideo",
+    group: "hooks",
+    description:
+      "Controle completo de um `<video>` por ref: play/pause, volume, seek, mute, fullscreen — com estado reativo sincronizado pelos eventos do elemento.",
+    filePath: "src/hooks/cn/use-video/index.ts",
+    peerDeps: [],
+    keywords: ["video", "player", "playback", "volume", "fullscreen", "hook"],
+    props: [],
+  },
+  {
+    name: "use-speech-synthesis",
+    title: "useSpeechSynthesis",
+    group: "hooks",
+    description:
+      "Wrapper mínimo da Web Speech API: `speak(options)`, `cancel()`, lista de vozes e flag `speaking`. SSR-safe.",
+    filePath: "src/hooks/cn/use-speech-synthesis/index.ts",
+    peerDeps: [],
+    keywords: ["speech", "text to speech", "tts", "speech synthesis", "voice", "hook"],
+    props: [],
+  },
 ];
 
 export function getComponent(group: string, name: string): CnComponentMeta | undefined {

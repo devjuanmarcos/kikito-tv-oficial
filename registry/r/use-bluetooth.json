@@ -1,0 +1,23 @@
+{
+  "name": "use-bluetooth",
+  "version": "1.1.0",
+  "title": "useBluetooth",
+  "type": "registry:hook",
+  "description": "Parear e conectar a um dispositivo via Web Bluetooth (Chromium, contexto seguro).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-bluetooth",
+  "files": [
+    {
+      "path": "hooks/cn/use-bluetooth/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-bluetooth/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useState } from \"react\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-bluetooth`) — MIT.\n * Web Bluetooth API (Chromium, contexto seguro). Tipos vêm de `@types/web-bluetooth`.\n */\n\ninterface UseBluetoothRequestDeviceOptions {\n  filters?: BluetoothLEScanFilter[];\n  optionalServices?: BluetoothServiceUUID[];\n}\n\nexport interface UseBluetoothOptions extends UseBluetoothRequestDeviceOptions {\n  acceptAllDevices?: boolean;\n}\n\nexport interface UseBluetoothReturn {\n  isSupported: boolean;\n  isConnected: boolean;\n  device: BluetoothDevice | undefined;\n  server: BluetoothRemoteGATTServer | undefined;\n  error: unknown;\n  requestDevice: () => Promise<void>;\n}\n\nexport function useBluetooth(options: UseBluetoothOptions = {}): UseBluetoothReturn {\n  const { acceptAllDevices = false, filters, optionalServices } = options;\n\n  const [device, setDevice] = useState<BluetoothDevice | undefined>();\n  const [server, setServer] = useState<BluetoothRemoteGATTServer | undefined>();\n  const [isConnected, setIsConnected] = useState(false);\n  const [error, setError] = useState<unknown>(null);\n\n  const isSupported = typeof navigator !== \"undefined\" && \"bluetooth\" in navigator;\n\n  const reset = useCallback(() => {\n    setIsConnected(false);\n    setDevice(undefined);\n    setServer(undefined);\n  }, []);\n\n  const connect = useCallback(async () => {\n    setError(null);\n    if (!device?.gatt) return;\n    try {\n      const next = await device.gatt.connect();\n      setServer(next);\n      setIsConnected(next.connected);\n    } catch (err) {\n      setError(err);\n    }\n  }, [device]);\n\n  const requestDevice = useCallback(async () => {\n    if (!isSupported) return;\n    setError(null);\n    try {\n      const next = await navigator.bluetooth.requestDevice({\n        acceptAllDevices: filters && filters.length > 0 ? false : acceptAllDevices,\n        filters,\n        optionalServices,\n      });\n      setDevice(next);\n    } catch (err) {\n      setError(err);\n    }\n  }, [isSupported, acceptAllDevices, filters, optionalServices]);\n\n  useEffect(() => {\n    if (!device) return;\n    connect();\n    const onDisconnect = () => reset();\n    device.addEventListener(\"gattserverdisconnected\", onDisconnect);\n    return () => {\n      device.removeEventListener(\"gattserverdisconnected\", onDisconnect);\n      device.gatt?.disconnect();\n    };\n  }, [device, connect, reset]);\n\n  return { isSupported, isConnected, device, server, error, requestDevice };\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "use-memory",
+  "version": "1.1.0",
+  "title": "useMemory",
+  "type": "registry:hook",
+  "description": "Amostra performance.memory num intervalo (heap usado/total/limite). Só Chromium.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-memory",
+  "files": [
+    {
+      "path": "hooks/cn/use-memory/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-memory/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useState } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-memory`) — MIT. `performance.memory` só existe no Chromium. */\n\nexport interface MemoryInfo {\n  readonly jsHeapSizeLimit: number;\n  readonly totalJSHeapSize: number;\n  readonly usedJSHeapSize: number;\n}\n\nexport interface UseMemoryOptions {\n  /** Intervalo de amostragem em ms (default 1000). */\n  interval?: number;\n  /** Amostra uma vez logo no mount. */\n  immediate?: boolean;\n}\n\ntype PerformanceWithMemory = Performance & { memory: MemoryInfo };\n\nexport function useMemory(options: UseMemoryOptions = {}): {\n  isSupported: boolean;\n  memory: MemoryInfo | undefined;\n} {\n  const { interval = 1000, immediate = false } = options;\n  const [memory, setMemory] = useState<MemoryInfo>();\n  const [isSupported, setIsSupported] = useState(false);\n\n  useEffect(() => {\n    setIsSupported(typeof performance !== \"undefined\" && \"memory\" in performance);\n  }, []);\n\n  const update = useCallback(() => {\n    if (isSupported) setMemory((performance as PerformanceWithMemory).memory);\n  }, [isSupported]);\n\n  useEffect(() => {\n    if (!isSupported) return;\n    if (immediate) update();\n    const id = setInterval(update, interval);\n    return () => clearInterval(id);\n  }, [isSupported, immediate, interval, update]);\n\n  return { isSupported, memory };\n}\n"
+    }
+  ]
+}

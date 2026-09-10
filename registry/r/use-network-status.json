@@ -1,0 +1,23 @@
+{
+  "name": "use-network-status",
+  "version": "1.1.0",
+  "title": "useNetworkStatus",
+  "type": "registry:hook",
+  "description": "online + effectiveType/downlink/rtt/saveData via navigator.connection (useSyncExternalStore).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-network-status",
+  "files": [
+    {
+      "path": "hooks/cn/use-network-status/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-network-status/index.ts",
+      "content": "\"use client\";\n\nimport { useRef, useSyncExternalStore } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-network-status`) — MIT. Client-only. */\n\ninterface NetworkInformation extends EventTarget {\n  readonly type?: string;\n  readonly effectiveType?: string;\n  readonly downlink?: number;\n  readonly downlinkMax?: number;\n  readonly rtt?: number;\n  readonly saveData?: boolean;\n}\n\ntype NavigatorWithConnection = Navigator & {\n  connection?: NetworkInformation;\n  mozConnection?: NetworkInformation;\n  webkitConnection?: NetworkInformation;\n};\n\nexport interface NetworkState {\n  online: boolean;\n  downlink?: number;\n  downlinkMax?: number;\n  effectiveType?: string;\n  rtt?: number;\n  saveData?: boolean;\n  type?: string;\n}\n\nfunction isShallowEqual(a: NetworkState, b: NetworkState): boolean {\n  const keys = Object.keys(a) as Array<keyof NetworkState>;\n  if (keys.length !== Object.keys(b).length) return false;\n  return keys.every((k) => a[k] === b[k]);\n}\n\nfunction getConnection(): NetworkInformation | undefined {\n  const nav = navigator as NavigatorWithConnection;\n  return nav.connection || nav.mozConnection || nav.webkitConnection;\n}\n\nfunction subscribe(callback: () => void): () => void {\n  window.addEventListener(\"online\", callback, { passive: true });\n  window.addEventListener(\"offline\", callback, { passive: true });\n  const connection = getConnection();\n  connection?.addEventListener(\"change\", callback, { passive: true });\n  return () => {\n    window.removeEventListener(\"online\", callback);\n    window.removeEventListener(\"offline\", callback);\n    connection?.removeEventListener(\"change\", callback);\n  };\n}\n\nfunction getServerSnapshot(): never {\n  throw new Error(\"useNetworkStatus is a client-only hook\");\n}\n\n/**\n * Estado de rede via `useSyncExternalStore`: online + (quando o browser\n * expõe `navigator.connection`) effectiveType, downlink, rtt, saveData…\n */\nexport function useNetworkStatus(): NetworkState {\n  const cache = useRef<NetworkState>({ online: true });\n\n  const getSnapshot = (): NetworkState => {\n    const connection = getConnection();\n    const next: NetworkState = {\n      online: navigator.onLine,\n      downlink: connection?.downlink,\n      downlinkMax: connection?.downlinkMax,\n      effectiveType: connection?.effectiveType,\n      rtt: connection?.rtt,\n      saveData: connection?.saveData,\n      type: connection?.type,\n    };\n    if (isShallowEqual(cache.current, next)) return cache.current;\n    cache.current = next;\n    return next;\n  };\n\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n"
+    }
+  ]
+}

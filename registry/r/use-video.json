@@ -1,0 +1,23 @@
+{
+  "name": "use-video",
+  "version": "1.1.0",
+  "title": "useVideo",
+  "type": "registry:hook",
+  "description": "Controle de um <video ref>: play/pause, volume, seek, mute, fullscreen + estado reativo.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-video",
+  "files": [
+    {
+      "path": "hooks/cn/use-video/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-video/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useState, type RefObject } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-video`) — MIT. Controle de um `<video ref>`. */\n\nexport function useVideo(ref: RefObject<HTMLVideoElement | null>) {\n  const video = ref.current;\n\n  const [videoState, setVideoState] = useState({\n    isPaused: video ? video.paused : true,\n    isMuted: video ? video.muted : false,\n    currentVolume: video ? video.volume : 100,\n    currentTime: video ? video.currentTime : 0,\n  });\n\n  const play = useCallback(() => {\n    video?.play();\n    setVideoState((prev) => ({ ...prev, isPaused: false, isMuted: video ? video.muted : prev.isMuted }));\n  }, [video]);\n\n  const pause = useCallback(() => {\n    video?.pause();\n    setVideoState((prev) => ({ ...prev, isPaused: true }));\n  }, [video]);\n\n  const togglePause = useCallback(() => (video?.paused ? play() : pause()), [video, play, pause]);\n\n  const handleMute = useCallback(\n    (mute: boolean) => {\n      if (!video) return;\n      video.muted = mute;\n      setVideoState((prev) => ({ ...prev, isMuted: mute }));\n    },\n    [video]\n  );\n\n  const handleVolume = useCallback(\n    (delta: number) => {\n      if (!video) return;\n      const next = Math.min(1, Math.max(0, video.volume + delta / 100));\n      video.volume = next;\n      setVideoState((prev) => ({ ...prev, currentVolume: next * 100 }));\n    },\n    [video]\n  );\n\n  const handleTime = useCallback(\n    (delta = 5) => {\n      if (!video) return;\n      const next = Math.min(video.duration, Math.max(0, video.currentTime + delta));\n      video.currentTime = next;\n      setVideoState((prev) => ({ ...prev, currentTime: next }));\n    },\n    [video]\n  );\n\n  const toggleFullscreen = useCallback(() => {\n    if (document.fullscreenElement) {\n      document.exitFullscreen();\n    } else {\n      video?.requestFullscreen().catch(() => {\n        /* fullscreen negado pelo browser — sem ação */\n      });\n    }\n  }, [video]);\n\n  useEffect(() => {\n    return () => {\n      pause();\n    };\n  }, [pause]);\n\n  useEffect(() => {\n    if (!video) return;\n    const onPlayPause = (e: Event) =>\n      setVideoState((prev) => ({ ...prev, isPaused: (e.target as HTMLVideoElement).paused }));\n    const onVolume = (e: Event) =>\n      setVideoState((prev) => ({ ...prev, currentVolume: (e.target as HTMLVideoElement).volume * 100 }));\n    const onTime = (e: Event) =>\n      setVideoState((prev) => ({ ...prev, currentTime: (e.target as HTMLVideoElement).currentTime }));\n\n    video.addEventListener(\"volumechange\", onVolume);\n    video.addEventListener(\"play\", onPlayPause);\n    video.addEventListener(\"pause\", onPlayPause);\n    video.addEventListener(\"timeupdate\", onTime);\n    return () => {\n      video.removeEventListener(\"volumechange\", onVolume);\n      video.removeEventListener(\"play\", onPlayPause);\n      video.removeEventListener(\"pause\", onPlayPause);\n      video.removeEventListener(\"timeupdate\", onTime);\n    };\n  }, [video]);\n\n  return {\n    ...videoState,\n    play,\n    pause,\n    togglePause,\n    increaseVolume: (increase = 5) => handleVolume(increase),\n    decreaseVolume: (decrease = 5) => handleVolume(decrease * -1),\n    mute: () => handleMute(true),\n    unmute: () => handleMute(false),\n    toggleMute: () => handleMute(!video?.muted),\n    forward: (increase = 5) => handleTime(increase),\n    back: (decrease = 5) => handleTime(decrease * -1),\n    toggleFullscreen,\n  };\n}\n"
+    }
+  ]
+}

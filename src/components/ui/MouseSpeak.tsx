@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { FaStopCircle } from "react-icons/fa";
 
-import { useSpeechSynthesis } from "@/hooks/use-speech-synthesis";
+import { useSpeechSynthesis } from "@/hooks/cn/use-speech-synthesis";
 
 const MouseSpeak: React.FC = () => {
   const [isListening, setIsListening] = useState(false);

@@ -1,0 +1,23 @@
+{
+  "name": "use-geolocation",
+  "version": "1.1.0",
+  "title": "useGeolocation",
+  "type": "registry:hook",
+  "description": "Posição atual + watch contínuo (lat/long, precisão, altitude, velocidade).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-geolocation",
+  "files": [
+    {
+      "path": "hooks/cn/use-geolocation/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-geolocation/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-geolocation`) — MIT. */\n\nexport interface GeolocationData {\n  accuracy: number;\n  altitude: number | null;\n  altitudeAccuracy: number | null;\n  heading: number | null;\n  latitude: number;\n  longitude: number;\n  speed: number | null;\n  timestamp: number;\n}\n\nexport interface GeolocationError {\n  code: number;\n  message: string;\n}\n\nexport interface UseGeolocationReturn {\n  data: GeolocationData | null;\n  error: GeolocationError | null;\n  isLoading: boolean;\n}\n\n/** Posição atual + watch contínuo. `error.code === 0` = API indisponível. */\nexport function useGeolocation(): UseGeolocationReturn {\n  const [data, setData] = useState<GeolocationData | null>(null);\n  const [error, setError] = useState<GeolocationError | null>(null);\n  const [isLoading, setIsLoading] = useState(true);\n  const watchIdRef = useRef<number | null>(null);\n\n  useEffect(() => {\n    if (typeof navigator === \"undefined\" || !navigator.geolocation) {\n      setError({ code: 0, message: \"Geolocation is not supported by your browser.\" });\n      setIsLoading(false);\n      return;\n    }\n\n    const handleSuccess = (position: GeolocationPosition) => {\n      const { accuracy, altitude, altitudeAccuracy, heading, latitude, longitude, speed } = position.coords;\n      setData({\n        accuracy,\n        altitude,\n        altitudeAccuracy,\n        heading,\n        latitude,\n        longitude,\n        speed,\n        timestamp: position.timestamp,\n      });\n      setIsLoading(false);\n    };\n\n    const handleError = (geolocationError: GeolocationPositionError) => {\n      setError({ code: geolocationError.code, message: geolocationError.message });\n      setIsLoading(false);\n    };\n\n    navigator.geolocation.getCurrentPosition(handleSuccess, handleError);\n    watchIdRef.current = navigator.geolocation.watchPosition(handleSuccess, handleError);\n\n    return () => {\n      if (watchIdRef.current !== null) {\n        navigator.geolocation.clearWatch(watchIdRef.current);\n      }\n    };\n  }, []);\n\n  return { data, error, isLoading };\n}\n"
+    }
+  ]
+}

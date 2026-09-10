@@ -1,0 +1,23 @@
+{
+  "name": "use-speech-synthesis",
+  "version": "1.1.0",
+  "title": "useSpeechSynthesis",
+  "type": "registry:hook",
+  "description": "Wrapper da Web Speech API: speak/cancel, vozes disponíveis, flag speaking.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-speech-synthesis",
+  "files": [
+    {
+      "path": "hooks/cn/use-speech-synthesis/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-speech-synthesis/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nexport interface SpeakOptions {\n  text: string;\n  /** SpeechSynthesisUtterance.voice */\n  voice?: SpeechSynthesisVoice | null;\n  /** 0.1–10, default 1 */\n  rate?: number;\n  /** 0–2, default 1 */\n  pitch?: number;\n  /** 0–1, default 1 */\n  volume?: number;\n  lang?: string;\n}\n\nexport interface UseSpeechSynthesis {\n  speak: (options: SpeakOptions) => void;\n  cancel: () => void;\n  speaking: boolean;\n  supported: boolean;\n  voices: SpeechSynthesisVoice[];\n}\n\n/**\n * Wrapper mínimo sobre a Web Speech API (`window.speechSynthesis`).\n * Substitui o pacote abandonado `react-speech-kit` (peer `react@^16.8`,\n * sem release desde 2020) — a superfície usada era só `speak`/`cancel`.\n */\nexport function useSpeechSynthesis(): UseSpeechSynthesis {\n  const [supported, setSupported] = useState(false);\n  const [speaking, setSpeaking] = useState(false);\n  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);\n  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);\n\n  useEffect(() => {\n    if (typeof window === \"undefined\" || !(\"speechSynthesis\" in window)) return;\n    setSupported(true);\n\n    const loadVoices = () => setVoices(window.speechSynthesis.getVoices());\n    loadVoices();\n    window.speechSynthesis.addEventListener(\"voiceschanged\", loadVoices);\n    return () => {\n      window.speechSynthesis.removeEventListener(\"voiceschanged\", loadVoices);\n      window.speechSynthesis.cancel();\n    };\n  }, []);\n\n  const speak = useCallback(({ text, voice, rate = 1, pitch = 1, volume = 1, lang }: SpeakOptions) => {\n    if (typeof window === \"undefined\" || !(\"speechSynthesis\" in window)) return;\n    const utterance = new SpeechSynthesisUtterance(text);\n    if (voice) utterance.voice = voice;\n    if (lang) utterance.lang = lang;\n    utterance.rate = rate;\n    utterance.pitch = pitch;\n    utterance.volume = volume;\n    utterance.onend = () => setSpeaking(false);\n    utterance.onerror = () => setSpeaking(false);\n    utteranceRef.current = utterance;\n    setSpeaking(true);\n    window.speechSynthesis.speak(utterance);\n  }, []);\n\n  const cancel = useCallback(() => {\n    if (typeof window === \"undefined\" || !(\"speechSynthesis\" in window)) return;\n    setSpeaking(false);\n    window.speechSynthesis.cancel();\n  }, []);\n\n  return { speak, cancel, speaking, supported, voices };\n}\n"
+    }
+  ]
+}
