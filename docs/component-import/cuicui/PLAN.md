@@ -198,18 +198,130 @@ Ordem de grandeza: **~50 componentes novos** + **~90 variantes** + **33 hooks** 
 
 ## Fluxo por item (mesmo dos batches Aceternity)
 
-extrair (`gh api …/contents/<path>`) → Decisão 0 → adaptar tokens/tipografia/motion
-(`--ks-*`, `@/lib/motion`, canvas/GLSL = exceção documentada) → wire (cn-registry +
-registry-meta + `_showcase` + e2e) → `registry:build` → verificar (`pnpm typecheck` [2
-passes], `pnpm lint`, playwright chromium 1-worker `PLAYWRIGHT_BASE_URL=http://localhost:3005`)
-→ **1 entrada de changelog POR ITEM** (regra não-negociável 2 do CLAUDE.md) → commit.
+extrair (`gh api …/contents/<path>`) → Decisão 0 → adaptar tokens/tipografia/motion →
+wire (cn-registry + registry-meta + `_showcase` + e2e) → `registry:build` → verificar
+(`pnpm typecheck` [2 passes], `pnpm lint`, playwright chromium 1-worker
+`PLAYWRIGHT_BASE_URL=http://localhost:3005`) → **1 entrada de changelog POR ITEM**
+(regra não-negociável 2 do CLAUDE.md) → commit.
 
-Batches sugeridos por seção (uma seção ≈ uma leva ≈ um commit), na ordem:
-application-ui → common-ui → other → hooks → utils → marketing-ui (dobra na frente page-blocks).
+---
+
+## Prep — uma vez, antes do batch 01
+
+**A. Perfil de adaptação da cuicui** (confirmado inspecionando fontes 2026-09-10 — é
+quase idêntico ao dos batches Aceternity):
+
+| Origem cuicui                                                                                                         | Vira                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `import { cn } from "@/cuicui/utils/cn"`                                                                              | `@/lib/utils`                                                                                                                                 |
+| `import … from "@/cuicui/hooks/use-*"`                                                                                | `@/hooks/use-*` (portar o hook primeiro, ou usar o equivalente Kikito)                                                                        |
+| paleta Tailwind crua (`bg-neutral-50`, `dark:bg-neutral-900`, `bg-amber-500`, `border-neutral-400/15`, `text-white`…) | tokens `--ks-*` / classes semânticas (`bg-base`, `bg-raised`, `border-rule`, `text-foreground`, accent `patina`/`warning`/…)                  |
+| `rounded-xl` / `rounded-2xl` / `rounded-[Npx]`                                                                        | `--radius-*` (`rounded-(--radius-lg)` etc.)                                                                                                   |
+| `text-sm` / `text-xl` / `text-[Npx]`                                                                                  | tokens de tipografia (`.body-callout`, `.heading-05`…)                                                                                        |
+| `motion/react` (JÁ é o pacote do Kikito)                                                                              | manter; número mágico em `transition`/spring → preset de `@/lib/motion` ou `const` nomeada no módulo (mesmo carve-out dos batches Aceternity) |
+| `lucide-react`                                                                                                        | manter (o dashboard já usa) **ou** inline SVG se o padrão do grupo `cn/` for inline — decidir por grupo                                       |
+| `export default`                                                                                                      | `export const <Pascal>` nomeado                                                                                                               |
+| shader/`<canvas>`/`fillStyle`                                                                                         | exceção documentada com comentário (igual CLAUDE.md)                                                                                          |
+
+**B. Decisão de arquitetura pendente (usuário):** grupo `hooks` publicável no registry
+(`kikitocn add use-mouse`) ou só copiar pra `src/hooks/` interno? Recomendação: **grupo
+`hooks` publicável** — é o que faz o catálogo ter "tudo". Se for isso: novo `id` em
+`CN_GROUPS`, `check-registry-sync.mjs` aceita, `build-registry.mjs` varre `src/hooks/**`
+como já faz com `src/lib/motion/**` (`buildLib`). Cada hook = `src/hooks/use-x/` com
+`index.ts` + `use-x.types.ts` + demo no `_showcase`.
+
+---
+
+## Plano por seção
+
+Ordem geral: **application-ui → common-ui → other → hooks → utils**. `marketing-ui`
+não tem batch próprio — cada rota vira variante de um bloco da frente
+`../page-blocks/PLAN.md` (ver "marketing-ui" no fim).
+
+### application-ui — 4 batches (`cuicui-app-01..04`)
+
+| Batch                   | Itens                                                                                                                                                               | Nota                                                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cuicui-app-01`         | `alert`×2, `banners/floating-growing-banner`, `code`×4                                                                                                              | tudo variante; `code/*` no `code-block` como `variant` (`advanced`/`card`/`snippet`/`inline`). Baixo risco.                                                                                         |
+| `cuicui-app-02`         | `color-picker/arc`, `context-menu/mac-os`, `dropdown-menu/mac-os`, `kbd`×2, `search-bars/growing-search`, `table-of-contents/modul-inspired`, `tree/recursive-tree` | variantes; `mac-os-*` são estilo de skin — entram como `variant="macos"`.                                                                                                                           |
+| `cuicui-app-03`         | `sliders`×2, `theme`×2, `static-steppers/code`, `notification/dynamic-island`                                                                                       | variantes; dynamic-island vira `variant` do `toast` (usa `useMeasure` → portar hook antes ou usar `useResizeObserver` do Kikito).                                                                   |
+| `cuicui-app-04` (novos) | `action-menu/advanced-bottom-action-menu`, `battery/battery-indicator`, `cookie-banner/simple`, `settings/dynamic-settings`                                         | 4 componentes novos. `authentication/half-sided-glassmorphism` → mandar pra frente `page-blocks` (bloco `auth`). `signature/react-signature` → comparar com `signature-pad`; se distinto, variante. |
+
+### common-ui — 4 batches (`cuicui-common-01..04`)
+
+| Batch              | Itens                                                                                                                                                                                                                                    | Nota                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `cuicui-common-01` | `buttons`×4 (`before-effect`, `call-to-action`, `growing`, `modern-animated`)                                                                                                                                                            | variantes de `button`. `magnetic-button` = **dup** (pular).                               |
+| `cuicui-common-02` | `buttons/dual-action` (→ `split-button`), `buttons/shiny-rotating-border` (→ `moving-border` variante), `buttons/github-stars` (**novo**), `badges`×3, `blockquotes/modern-simple-quote`                                                 | mix variante + 1 novo.                                                                    |
+| `cuicui-common-03` | `cards`×5 (`dynamic-square-background`, `hover-effect-card`, `modern-inner-shadow`, `notification-card` **novo**, `testimony-card`), `skeletons`×2, `loaders`×2                                                                          | maioria variante; `notification-card` novo.                                               |
+| `cuicui-common-04` | `inputs/droppable-file` (→ `file-upload` variante), `navbar/simple-with-cta` (→ `navbar-menu`; candidato a `blocks`), `navigation`×3 (`mac-dock`→`dock`, `side-menu-smooth-hover`→`vertical-nav`, `vercel-navigation`→`navigation-menu`) | variantes. `checkboxes/simple-checkbox` e `inputs/modern-simple-input` = **dup** (pular). |
+
+### other — 4 batches (`cuicui-other-01..04`)
+
+| Batch                                      | Itens                                                                                                                                                                                                                                                                                                   | Nota                                                                                                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cuicui-other-01` (patterns)               | `patterns`×6 (`dashed`, `dots`, `flickering`, `lines` → variantes de `grid-pattern`; `moving-bands` **novo** `backgrounds`; `grid` = dup base, virar `variant="grid"`)                                                                                                                                  | SVG/`<canvas>` — cor via `--ks-rule`/`text-faint`, exceção onde precisar.                                                                                    |
+| `cuicui-other-02` (efeitos de texto/fonte) | `text-animation/scramble-hover` (→ `encrypted-text` variante), `text-animation/word-list-swap` (→ `flip-words`/`morphing-text` variante), `font-effects/glow-text` (→ `text-shine` variante), `font-effects/variable-font-cursor` (**novo**)                                                            | `shiny-text`, `typewritter` = **dup** (pular).                                                                                                               |
+| `cuicui-other-03` (movimento/cursor)       | `creative-effects`×5 (`animated-noise`→`noise-background` variante; `border-trail`, `bottom-blur-out`, `trailing-images`, `wavy-line` = **novos**), `cursors`×2 (→ `following-pointer` variantes), `transition-wrappers/blur-appear` + `slide-in-on-scroll` (→ `scroll-reveal`/`text-effect` variantes) | `transition-wrappers/{animated-number,text-effect,text-effect-wrapper}` = **dup** (pular).                                                                   |
+| `cuicui-other-04` (novos autônomos)        | `books/modern-book-cover`, `equalizer/equalizer`, `mock-ups`×3 (`airpods`, `laptops`, `smartphone`), `qr-code`×2 (`qr-code-generator`, `bar-code-generator`)                                                                                                                                            | 7 componentes novos. `qr-code` e `bar-code` provavelmente puxam lib de geração — checar dep (candidato a `NPM_DEP_MAP`). `mock-ups` = CSS/SVG puro, sem dep. |
+
+### hooks — 3 batches (`cuicui-hooks-01..03`), depende da Decisão B
+
+33 hooks novos (4 já existem: `use-copy-to-clipboard`, `use-debounce`,
+`use-isomorphic-layout-effect`, `use-window-size` — comparar impl, ficar com a melhor).
+
+| Batch             | Hooks                                                                                                                                                                                                     | Tema                                            |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `cuicui-hooks-01` | use-battery, use-bluetooth, use-geolocation, use-network-status, use-online-status, use-memory, use-video, use-speech-to-text, use-text-to-speech                                                         | APIs do browser (feature-detect + fallback SSR) |
+| `cuicui-hooks-02` | use-click-outside, use-event-listener, use-event-callback, use-key-press, use-konami-code, use-in-view, use-measure, use-mouse, use-window-scroll-position, use-draggable, use-drop-zone, use-auto-scroll | DOM / eventos / observers                       |
+| `cuicui-hooks-03` | use-counter, use-step, use-stopwatch, use-throttle, use-cookies, use-local-storage, use-session-storage, use-history, use-location, use-first-visit, use-input-value, use-rerender                        | estado / storage / navegação                    |
+
+Cada hook: SSR-safe (`typeof window`), tipado, sem dep nova (exceto o que a origem já
+usa). e2e leve por hook (monta a demo, sem crash). 1 changelog por hook.
+
+### utils — 1 batch (`cuicui-utils-01`)
+
+`catch-error` (`[error, data]` tuple), `create-error` (factory tipado), `sleep(ms)`.
+Vão pra `src/lib/` (ou `src/lib/utils/`). `format-string` → comparar com
+`src/lib/format.ts`; provável merge, não item separado. `cn` = **dup** (pular).
+1 changelog só se algum for exposto no catálogo; senão, é infra (sem changelog).
+
+### marketing-ui — sem batch próprio, alimenta `../page-blocks/PLAN.md`
+
+| cuicui                    | Bloco alvo (page-blocks)                                  |
+| ------------------------- | --------------------------------------------------------- |
+| `features`×3              | `feature-grid` — 3 variantes                              |
+| `footer/sticky-footer`    | `footer` — variante                                       |
+| `pricing-tables`×2        | `pricing` — 2 variantes (+ `price-table` no `cn/`)        |
+| `questions-and-answers`×3 | `faq` — 3 variantes                                       |
+| `statistics`×4            | `stats` — variantes (+ `animated-number`/`stat` no `cn/`) |
+| `testimonials`×2          | `testimonials` — variantes                                |
+| `carousels`×2             | variantes de `carousel` (esse fica no `cn/`, não é bloco) |
+
+Quando a frente page-blocks rodar, usar o código cuicio dessas rotas como **base de
+layout** (MIT), adaptado aos tokens — não port 1:1, mas acelera.
+
+---
+
+## Ordem de execução consolidada
+
+1. `cuicui-utils-01` (destrava hooks/componentes que usam esses helpers)
+2. Decisão B → se `hooks` publicável: `cuicui-hooks-01..03`
+3. `cuicui-app-01..04`
+4. `cuicui-common-01..04`
+5. `cuicui-other-01..04`
+6. `marketing-ui` junto da frente page-blocks
+
+~16 batches de componente + 3 de hooks + 1 de utils.
 
 ## Status
 
 - [x] Recon completo (2026-09-10)
-- [ ] Decisão do usuário: grupo `hooks` publicável no registry? (arquitetura)
-- [ ] Batch 01 — application-ui
-- [ ] Batches 02+ — restante
+- [x] Plano por seção (2026-09-10)
+- [ ] **Decisão do usuário:** grupo `hooks` publicável no registry? (Decisão B)
+- [ ] `cuicui-utils-01`
+- [ ] `cuicui-hooks-01..03`
+- [ ] `cuicui-app-01..04`
+- [ ] `cuicui-common-01..04`
+- [ ] `cuicui-other-01..04`
+- [ ] `marketing-ui` → page-blocks
