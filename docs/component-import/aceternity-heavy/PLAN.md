@@ -57,34 +57,50 @@ Ordem por risco crescente. Mesmo fluxo dos batches 01–09: extrair → Decisão
 - **Wire:** grupo `backgrounds`. e2e: 2 padrão + assert do container `<div id>` do tsparticles montado.
 - **Risco:** médio. tsparticles v3 tem quirks de init assíncrono (engine só uma vez por página) — cuidar de múltiplas instâncias.
 
-### Batch 12 — `canvas-reveal-effect` (grupo `backgrounds` ou `display`)
+### ⛔ Batches 12–13 (`canvas-reveal-effect`, `3d-globe`) — BLOQUEADOS por incompatibilidade R3F
+
+**Tentado 2026-09-10 no batch 12, revertido.** `@react-three/fiber@8.18.0` (a linha p/ React 18) depende de `react-reconciler@^0.27.0` + `scheduler@^0.21.0`, que foram feitos p/ React **18.0–18.2**. Este projeto está em **React 18.3.1**, cujos internals (`ReactSharedInternals`/`ReactCurrentOwner`) mudaram de shape. Resultado: `TypeError: Cannot read properties of undefined (reading 'ReactCurrentOwner')` já no import do `events-*.esm.js` do R3F — quebra no SSR **e** no client. Isolar via `next/dynamic({ ssr:false })` tira do bundle do servidor mas o client ainda quebra.
+
+Caminhos possíveis (decisão do usuário):
+
+1. **Upgrade React 18.3 → 19** — libera `@react-three/fiber@9` (limpo, mantido). É mudança project-wide, iniciativa separada (afeta todo o app, não só `cn/`).
+2. **`pnpm.overrides` forçando `scheduler`/`react-reconciler` compatíveis** ou `patch-package` no R3F v8 — frágil, pode quebrar em `pnpm install` futuro / bump de dep.
+3. **Deixar de fora** — `world-map` + `sparkles` já cobrem "mapa" e "campo de partículas"; `canvas-reveal-effect` (shader dot-reveal) e `3d-globe` ficam pendentes até (1).
+
+Recomendação: opção 3 agora, (1) como trilha futura. Deps `three`/`@react-three/*` **removidas** do `package.json` na reversão. `NPM_DEP_MAP` em `registry-meta.mjs` mantém as entradas `three`/`@react-three/fiber`/`@react-three/drei` (inócuas — só lookup, nenhum componente importa).
+
+<details><summary>Spec original do batch 12 (se/quando destravar)</summary>
 
 - **Dep:** `pnpm add three @react-three/fiber` (drei NÃO — só este componente, sem drei).
 - **O que é:** grade de "dots" que se revelam com shader GLSL (ruído + reveal por tempo), cor(es) configuráveis, sobre `<Canvas>` do R3F. `props`: `animationSpeed?`, `opacities?`, `colors?: number[][]`, `dotSize?`, `containerClassName?`, `showGradient?`.
 - **Decisão 0:** novo — efeito de shader, nada parecido em `cn/`.
 - **Adaptações:** shader GLSL inline (`u_colors`, `u_opacities`, `u_total_size`, `u_dot_size`) = **exceção documentada** (é o efeito, não superfície de UI — cor entra como `number[][]` RGB 0–1 por prop, default → tripla de `--ks-*` resolvida via helper `oklchToRgb`/valor fixo com comentário). `<Canvas>` do R3F já é client — garantir `ssr:false` via `dynamic` se a origem não isolar. `showGradient` overlay `bg-gradient-to-t from-gray-950` → `from-canvas`. `DotMatrix`/`Shader`/`ShaderMaterial` subcomponentes — manter estrutura.
 - **Wire:** grupo `backgrounds`. e2e: 2 padrão + assert do `<canvas>` presente (não dá pra assertar pixel de shader).
-- **Risco:** alto. GLSL + R3F + SSR. Testar isolado. Provável precisar `@ts-expect-error` em `extend({ ... })` do R3F (tipos de material custom).
+- **Risco:** alto. GLSL + R3F + SSR. Testar isolado.
 
-### Batch 13 — `3d-globe` (grupo `display`)
+</details>
 
-- **Dep:** `pnpm add @react-three/drei` (three + fiber já vieram no batch 12).
+<details><summary>Spec original do batch 13 (mesmo bloqueio R3F acima)</summary>
+
+- **Dep:** `pnpm add three @react-three/fiber @react-three/drei`.
 - **O que é:** globo 3D (three + `ThreeGlobe` via drei/loader) com arcs animados entre coordenadas, pontos, auto-rotate, config de cor de globo/atmosfera/arco. `props`: `globeConfig`, `data: {startLat,startLng,endLat,endLng,arcAlt,color,order}[]`. ~400 linhas.
 - **Decisão 0:** novo — não colide com `world-map` (2D pontilhado) nem `globe` (se `globe` != `3d-globe`, checar; provável alias).
 - **Adaptações:** cores do `globeConfig` (`globeColor` `#1d072e`, `atmosphereColor` `#ffffff`, `polygonColor` `rgba(255,255,255,0.7)`, `ambientLight` `#38bdf8`, `directionalLeftLight` etc.) → defaults com `var(--ks-*)` resolvidos p/ hex no mount (three não lê CSS var) OU documentar como "config de cena 3D, cor livre". `pointLight`/`ambientLight` cores → idem. Auto-rotate + `Autorotate` — manter. `<Canvas>` client-only via `dynamic ssr:false`. `hexPolygonsData` (mapa de países) vem de um JSON embutido na origem — manter. `WebGLRendererConfig` — manter.
 - **Wire:** grupo `display`. e2e: 2 padrão + `<canvas>` presente.
-- **Risco:** alto. Maior arquivo, three + drei + globe.gl-style loader, JSON de países pesado. Pode precisar `next.config` tweak pra `.json`/worker do three.
+- **Risco:** alto. Maior arquivo, three + drei + globe.gl-style loader, JSON de países pesado.
+
+</details>
 
 ---
 
-## Ordem de execução
+## Status de execução
 
-1. Batch 10 `world-map` (baixo risco, valida o fluxo de `pnpm add`)
-2. Batch 11 `sparkles` (médio — **confirmar com usuário: manter `particle-field` + `sparkles` os dois?**)
-3. Batch 12 `canvas-reveal-effect` (alto — primeiro three/R3F, valida SSR)
-4. Batch 13 `3d-globe` (alto — depende do 12 pra three/fiber já instalados)
-
-Cada batch = 1 commit + push. Changelog: 1 entrada `aceternity-batch-NN` por batch.
+| Batch | Componente             | Estado                                                                                                                      |
+| ----- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 10    | `world-map`            | ✅ feito — commit `a9d1e6a`, changelog `aceternity-batch-10`. Dep `dotted-map`.                                             |
+| 11    | `sparkles`             | ✅ feito — commit `f5248bd`, changelog `aceternity-batch-11`. Deps `@tsparticles/react@3` + engine + slim (v4 mudou a API). |
+| 12    | `canvas-reveal-effect` | ⛔ bloqueado — R3F v8 ↔ React 18.3.1 (`ReactCurrentOwner`). Revertido. Ver bloco acima.                                    |
+| 13    | `3d-globe`             | ⛔ bloqueado — mesmo motivo. Não iniciado.                                                                                  |
 
 ## Pendências de decisão do usuário
 
