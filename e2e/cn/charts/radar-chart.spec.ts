@@ -23,13 +23,12 @@ test.describe("RadarChart", () => {
     expect(errors.filter((e) => !e.includes("favicon"))).toHaveLength(0);
   });
 
-  test("SVG acessível com aria-label das séries e 2 polígonos de dados", async ({ page }) => {
-    const frame = page.locator("text=Radar Chart — multi-series spider chart").locator("..");
-    const svg = frame.locator("svg[role='img']");
-    await expect(svg).toHaveAttribute("aria-label", /Hero A, Hero B/);
-    // 2 séries * 2 polygons cada (fill + stroke) = 4, mais os polígonos de grid (levels=4)
-    const seriesPolygons = svg.locator("g polygon");
-    await expect(seriesPolygons).toHaveCount(4);
+  test("acessível via role=img com aria-label descrevendo as séries", async ({ page }) => {
+    // ECharts (SVGRenderer): o role=img + aria-label ficam no <div> container do
+    // EChartsContainer, não num <svg> hand-rolled; o <svg> gerado é filho sem role.
+    const chart = page.getByRole("img", { name: /Radar chart: Hero A, Hero B/ });
+    await expect(chart.first()).toBeVisible();
+    await expect(chart.first().locator("svg")).toBeVisible();
   });
 
   test("legenda mostra os labels das séries", async ({ page }) => {
