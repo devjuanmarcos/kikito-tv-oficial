@@ -182,6 +182,10 @@ function CollisionMechanism({
   );
 }
 
+// flash da colisão — 1.5s, timing de origem (Aceternity) 1:1; acima do teto de
+// --ks-motion-* (0.5s), é efeito ambiente disparado por evento, não interação.
+const FLASH = { duration: 1.5, ease: "easeOut" } as const;
+
 function Explosion(props: React.HTMLAttributes<HTMLDivElement>) {
   const spans = Array.from({ length: 20 }, (_, index) => ({
     id: index,
@@ -195,7 +199,7 @@ function Explosion(props: React.HTMLAttributes<HTMLDivElement>) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
+        transition={FLASH}
         className="absolute -inset-x-10 top-0 m-auto h-2 w-10 rounded-full bg-gradient-to-r from-transparent via-patina to-transparent blur-sm"
       />
       {spans.map((span) => (
