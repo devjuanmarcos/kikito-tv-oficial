@@ -112,9 +112,15 @@ Recomendação: opção 3 agora, (1) como trilha futura. Deps `three`/`@react-th
    - Dirs dos componentes ficam 100% normais → `registry:build` os varre igual; consumidor do `npx kikitocn add` recebe a fonte real.
    - **Padrão reutilizável** pra toda a "leva de componentes 3D" futura — passos em `src/components/r3f/README.md`.
 
-## Pendências de decisão do usuário
+## Estado (2026-09-10)
 
-- **Merge `chore/react-19` → `main`:** o trabalho de 12–13 vive nessa branch (precisa do React 19). Está verde (tsc 2 passes, lint, `next build`). Recomendação: mergear.
-- **Blocos:** sem fonte acessível (100% Pro). Confirmar: descartar, ou virar frente de design original?
-- **`sparkles` vs `particle-field`:** manter os dois (API tsparticles declarativa × motor próprio) ou só um?
-- **Textura do `3d-globe`:** default vem de `unpkg.com/three-globe/example/img/*`. OK pra showcase; consumidor pode passar `config.textureUrl` próprio.
+`chore/react-19` mergeada em `main` (fast-forward) e **pushada** — `origin/main` @ `fa13634` (React 19.3 + batch 12–13 + infra de isolamento R3F). Deploy Vercel disparado.
+
+## Pendências
+
+- **e2e dos 2 novos nunca rodou** — portas 3000 **e** 3001 ocupadas por outros projetos Next do usuário (Agora Vai / KEENER); `playwright.config` fixa 3000 com `reuseExistingServer`. Specs prontos (`e2e/cn/backgrounds/canvas-reveal-effect.spec.ts`, `e2e/cn/display/3d-globe.spec.ts`). Rodar quando liberar a 3000 (`npx kill-port 3000`). Verificação visual na 3005 já feita (canvas + globo renderizam, 0 erro de console).
+- **`sparkles` vs `particle-field`:** decisão do usuário — manter os dois (API tsparticles declarativa × motor 2D próprio) ou consolidar.
+- **Blocos/seções Aceternity** (hero, footer, pricing, cta, bento, sidebar, signup-form): 100% Pro/401, sem fonte acessível. Fora do escopo de _port_. Vira frente de **design original** do Kikito CN se o time quiser.
+- **`github-globe`:** Pro/401 — fora.
+- **Peers React 19 defasados:** `kbar` (peer `^18`), `react-speech-kit` (`^16.8`) — funcionam na prática, só warning de peer. Baixa prioridade.
+- **Textura do `3d-globe`:** default vem de `unpkg.com/three-globe/example/img/*`. OK pra showcase; consumidor passa `config.textureUrl` próprio.
