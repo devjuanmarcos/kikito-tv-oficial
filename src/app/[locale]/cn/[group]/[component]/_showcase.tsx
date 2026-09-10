@@ -381,6 +381,7 @@ import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
+import { WorldMap } from "@/components/ui/cn/world-map";
 
 interface ShowcaseProps {
   group: string;
@@ -3970,6 +3971,26 @@ function WobbleCardDemo() {
         <p className="text-body-title font-bold text-patina-fg">Kikito CN</p>
         <p className="mt-2 text-body-callout text-patina-fg/80">Cards com elasticidade pra hero e marketing.</p>
       </WobbleCard>
+    </Frame>
+  );
+}
+
+function WorldMapDemo() {
+  return (
+    <Frame label="World Map — arcos animados entre coordenadas" noPad>
+      <div className="mx-auto max-w-3xl p-(--spacing-lg)">
+        <WorldMap
+          dots={[
+            {
+              start: { lat: -23.55, lng: -46.63, label: "São Paulo" },
+              end: { lat: 40.71, lng: -74.0, label: "Nova York" },
+            },
+            { start: { lat: -23.55, lng: -46.63 }, end: { lat: 51.51, lng: -0.13, label: "Londres" } },
+            { start: { lat: -23.55, lng: -46.63 }, end: { lat: 35.68, lng: 139.69, label: "Tóquio" } },
+            { start: { lat: 51.51, lng: -0.13 }, end: { lat: -33.87, lng: 151.21, label: "Sydney" } },
+          ]}
+        />
+      </div>
     </Frame>
   );
 }
@@ -9998,6 +10019,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/comet-card": CometCardDemo,
   "display/card-3d": Card3DDemo,
   "display/wobble-card": WobbleCardDemo,
+  "display/world-map": WorldMapDemo,
   "display/evervault-card": EvervaultCardDemo,
   "display/pin-container": PinContainerDemo,
   "display/draggable-card": DraggableCardDemo,

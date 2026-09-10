@@ -1,0 +1,43 @@
+{
+  "name": "world-map",
+  "version": "1.1.0",
+  "title": "World Map",
+  "type": "registry:component",
+  "description": "Dotted world map with animated arcs between coordinates and pulsing endpoints.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "dotted-map",
+    "motion",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/world-map",
+  "files": [
+    {
+      "path": "components/ui/cn/world-map/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/world-map/index.ts",
+      "content": "export { WorldMap } from \"./WorldMap\";\nexport type { WorldMapDot, WorldMapProps } from \"./world-map.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/world-map/world-map.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/world-map/world-map.types.ts",
+      "content": "export interface WorldMapDot {\n  start: { lat: number; lng: number; label?: string };\n  end: { lat: number; lng: number; label?: string };\n}\n\nexport interface WorldMapProps {\n  /** Pares origem→destino; cada par vira um arco animado + pontos pulsantes. */\n  dots?: WorldMapDot[];\n  /** Cor do arco e dos pontos. @default \"var(--ks-info)\" */\n  lineColor?: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/world-map/WorldMap.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/world-map/WorldMap.tsx",
+      "content": "\"use client\";\n/**\n * WorldMap — mapa-múndi pontilhado (SVG gerado pelo `dotted-map`) com arcos\n * animados entre pares de coordenadas e pontos pulsantes nas pontas.\n * Adaptado da Aceternity UI, origem `world-map` (ver\n * `docs/component-import/aceternity-heavy/PLAN.md`). Componente novo, grupo\n * \"display\" — nenhum componente CN desenha mapa (o `globe`/`3d-globe` são\n * globo 3D, coisa diferente).\n *\n * Adaptações:\n * - `useTheme` de `next-themes` — mantido (já é dep do projeto, usado em\n *   `cn-header`/`cn-theme-toggle`).\n * - Container `bg-white dark:bg-black` → `bg-canvas`; `rounded-lg` →\n *   `rounded-(--radius-lg)`.\n * - `lineColor` default `#0ea5e9` → `var(--ks-info)` (entra em `<stop>` e\n *   `<circle fill>`, que resolvem CSS var).\n * - `map.getSVG({ backgroundColor: black/white })` → `\"transparent\"` (o\n *   mapa passa a compor sobre `bg-canvas`).\n * - `new DottedMap(...)` e `getSVG(...)` movidos pra `useMemo` (a origem\n *   recriava a cada render).\n * - Arco `motion.path` `duration: 1` → const `ARC_DRAW` (acima do teto de\n *   `--ks-motion-*`, é revelação deliberada, timing de origem 1:1).\n * - EXCEÇÃO documentada: `color` do `dotted-map` (`#FFFFFF40`/`#00000040`\n *   por tema) fica hex literal — é embutido num SVG data-URI gerado em\n *   string, não alcança CSS var (mesma classe do `fillStyle` de canvas\n *   2D). São os neutros de contorno por tema, equivalem a `--ks-rule`.\n * - `<img>` do data-URI: `next/image` não serve data-URI de SVG dinâmico —\n *   `eslint-disable` documentado.\n */\nimport DottedMap from \"dotted-map\";\nimport { motion } from \"motion/react\";\nimport { useTheme } from \"next-themes\";\nimport { useMemo } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { WorldMapProps } from \"./world-map.types\";\n\n// revelação do arco — 1s, timing de origem (Aceternity) 1:1; acima do teto de\n// --ks-motion-* (0.5s), é desenho deliberado ponta a ponta, não micro-interação.\nconst ARC_DRAW = { duration: 1, ease: \"easeOut\" } as const;\n\nconst projectPoint = (lat: number, lng: number) => ({\n  x: (lng + 180) * (800 / 360),\n  y: (90 - lat) * (400 / 180),\n});\n\nconst createCurvedPath = (start: { x: number; y: number }, end: { x: number; y: number }) => {\n  const midX = (start.x + end.x) / 2;\n  const midY = Math.min(start.y, end.y) - 50;\n  return `M ${start.x} ${start.y} Q ${midX} ${midY} ${end.x} ${end.y}`;\n};\n\nexport function WorldMap({ dots = [], lineColor = \"var(--ks-info)\", className }: WorldMapProps) {\n  const { resolvedTheme } = useTheme();\n  const isDark = resolvedTheme === \"dark\";\n\n  const svgMap = useMemo(() => {\n    const map = new DottedMap({ height: 100, grid: \"diagonal\" });\n    return map.getSVG({\n      radius: 0.22,\n      // exceção: cor embutida em SVG data-URI gerado em string, não alcança CSS var;\n      // neutros de contorno por tema, equivalem a --ks-rule\n      color: isDark ? \"#FFFFFF40\" : \"#00000040\",\n      shape: \"circle\",\n      backgroundColor: \"transparent\",\n    });\n  }, [isDark]);\n\n  return (\n    <div className={cn(\"relative aspect-[2/1] w-full rounded-(--radius-lg) bg-canvas font-sans\", className)}>\n      {/* eslint-disable-next-line @next/next/no-img-element -- data-URI de SVG dinâmico, next/image não serve */}\n      <img\n        src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}\n        className=\"pointer-events-none h-full w-full [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)] select-none\"\n        alt=\"Mapa-múndi pontilhado\"\n        height=\"495\"\n        width=\"1056\"\n        draggable={false}\n      />\n      <svg viewBox=\"0 0 800 400\" className=\"pointer-events-none absolute inset-0 h-full w-full select-none\">\n        {dots.map((dot, i) => {\n          const startPoint = projectPoint(dot.start.lat, dot.start.lng);\n          const endPoint = projectPoint(dot.end.lat, dot.end.lng);\n          return (\n            <motion.path\n              key={`arc-${i}`}\n              d={createCurvedPath(startPoint, endPoint)}\n              fill=\"none\"\n              stroke=\"url(#ks-worldmap-arc)\"\n              strokeWidth=\"1\"\n              initial={{ pathLength: 0 }}\n              animate={{ pathLength: 1 }}\n              transition={{ ...ARC_DRAW, delay: 0.5 * i }}\n            />\n          );\n        })}\n\n        <defs>\n          <linearGradient id=\"ks-worldmap-arc\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n            {/* fade pras pontas — stopOpacity 0, a cor em si é irrelevante */}\n            <stop offset=\"0%\" stopColor=\"white\" stopOpacity=\"0\" />\n            <stop offset=\"5%\" stopColor={lineColor} stopOpacity=\"1\" />\n            <stop offset=\"95%\" stopColor={lineColor} stopOpacity=\"1\" />\n            <stop offset=\"100%\" stopColor=\"white\" stopOpacity=\"0\" />\n          </linearGradient>\n        </defs>\n\n        {dots.map((dot, i) => {\n          const s = projectPoint(dot.start.lat, dot.start.lng);\n          const e = projectPoint(dot.end.lat, dot.end.lng);\n          return (\n            <g key={`points-${i}`}>\n              {[s, e].map((p, j) => (\n                <g key={j}>\n                  <circle cx={p.x} cy={p.y} r=\"2\" fill={lineColor} />\n                  <circle cx={p.x} cy={p.y} r=\"2\" fill={lineColor} opacity=\"0.5\">\n                    <animate attributeName=\"r\" from=\"2\" to=\"8\" dur=\"1.5s\" begin=\"0s\" repeatCount=\"indefinite\" />\n                    <animate attributeName=\"opacity\" from=\"0.5\" to=\"0\" dur=\"1.5s\" begin=\"0s\" repeatCount=\"indefinite\" />\n                  </circle>\n                </g>\n              ))}\n            </g>\n          );\n        })}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

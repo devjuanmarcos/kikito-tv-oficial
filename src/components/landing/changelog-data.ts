@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-10",
+    date: "2026-09-09",
+    category: "novo",
+    title: "World Map — mapa-múndi com arcos animados",
+    body: "Mapa-múndi pontilhado com arcos que se desenham entre coordenadas e pontos que pulsam nas pontas. Bom para mostrar conexões, rotas ou presença global.",
+    href: "/pt/cn/display/world-map",
+  },
+  {
     id: "aceternity-batch-09",
     date: "2026-09-08",
     category: "novo",

@@ -104,6 +104,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "date-fns": "^4.1.0",
+    "dotted-map": "^3.1.0",
     "echarts": "^6.1.0",
     "embla-carousel": "^8.1.6",
     "embla-carousel-react": "^8.1.6",

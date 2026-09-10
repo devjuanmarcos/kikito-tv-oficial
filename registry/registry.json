@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-09T02:01:17.674Z",
+  "generatedAt": "2026-09-10T01:42:00.256Z",
   "items": [
     {
       "name": "utils",
@@ -143,7 +143,9 @@
       "dependencies": [
         "motion"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "motion"
+      ]
     },
     {
       "name": "animated-tooltip",
@@ -170,6 +172,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -566,6 +569,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -734,6 +738,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -762,6 +767,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1015,6 +1021,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1304,6 +1311,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1359,6 +1367,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1529,6 +1538,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1726,6 +1736,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1916,6 +1927,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1931,6 +1943,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -1945,7 +1958,9 @@
       "dependencies": [
         "motion"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "motion"
+      ]
     },
     {
       "name": "light-beam",
@@ -2087,6 +2102,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -2270,6 +2286,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -2298,6 +2315,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -2591,6 +2609,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -2606,6 +2625,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -3369,6 +3389,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -3648,6 +3669,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -3718,6 +3740,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -4036,6 +4059,23 @@
       "registryDependencies": [
         "label",
         "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "world-map",
+      "version": "1.1.0",
+      "title": "World Map",
+      "type": "registry:component",
+      "description": "Dotted world map with animated arcs between coordinates and pulsing endpoints.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "dotted-map",
+        "motion",
+        "next-themes"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     }

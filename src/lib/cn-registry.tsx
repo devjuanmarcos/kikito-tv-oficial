@@ -3007,6 +3007,31 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "world-map",
+    title: "World Map",
+    group: "display",
+    description:
+      "Dotted world map (dotted-map SVG) with animated arcs between lat/long pairs and pulsing endpoint dots — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/world-map/WorldMap.tsx",
+    peerDeps: ["@/lib/utils", "motion", "dotted-map", "next-themes"],
+    keywords: ["world map", "dotted map", "arcs", "connections", "aceternity"],
+    props: [
+      {
+        name: "dots",
+        type: "{ start: {lat,lng,label?}, end: {lat,lng,label?} }[]",
+        default: "[]",
+        description: "Pares origem→destino; cada um vira um arco animado + pontos pulsantes",
+      },
+      {
+        name: "lineColor",
+        type: "string",
+        default: "'var(--ks-info)'",
+        description: "Cor do arco e dos pontos",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras no container" },
+    ],
+  },
+  {
     name: "evervault-card",
     title: "Evervault Card",
     group: "display",
