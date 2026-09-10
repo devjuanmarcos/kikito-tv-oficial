@@ -315,6 +315,7 @@ import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { Slider } from "@/components/ui/cn/slider/Slider";
 import { SortableList } from "@/components/ui/cn/sortable-list/SortableList";
+import { SparklesCore } from "@/components/ui/cn/sparkles";
 import { Sparkline } from "@/components/ui/cn/sparkline/Sparkline";
 import { Spinner } from "@/components/ui/cn/spinner/Spinner";
 import { SplitButton } from "@/components/ui/cn/split-button/SplitButton";
@@ -2336,6 +2337,23 @@ function StarsBackgroundDemo() {
     <Frame label="Campo de estrelas cintilantes em canvas" noPad>
       <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
         <StarsBackground />
+      </div>
+    </Frame>
+  );
+}
+
+function SparklesDemo() {
+  return (
+    <Frame label="Sparkles — campo de partículas do tsparticles (clique adiciona mais)" noPad>
+      <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+        <SparklesCore
+          background="transparent"
+          minSize={0.4}
+          maxSize={1.2}
+          particleDensity={800}
+          className="absolute inset-0 h-full w-full"
+        />
+        <p className="relative z-10 text-heading-04 font-bold text-foreground">Kikito CN</p>
       </div>
     </Frame>
   );
@@ -9854,6 +9872,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/dark-gradient-background": DarkGradientBackgroundDemo,
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,
+  "backgrounds/sparkles": SparklesDemo,
   "backgrounds/stars-background": StarsBackgroundDemo,
   "backgrounds/shooting-stars": ShootingStarsDemo,
   "backgrounds/background-boxes": BackgroundBoxesDemo,

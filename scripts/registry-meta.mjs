@@ -1093,6 +1093,12 @@ export const COMPONENT_META = {
     description: "Streaking meteor animation, container-relative.",
     status: "live",
   },
+  sparkles: {
+    title: "Sparkles",
+    group: "backgrounds",
+    description: "Configurable twinkling particle field driven by tsparticles.",
+    status: "live",
+  },
   "background-boxes": {
     title: "Background Boxes",
     group: "backgrounds",

@@ -6210,6 +6210,31 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "sparkles",
+    title: "Sparkles",
+    group: "backgrounds",
+    description:
+      "Configurable twinkling particle field driven by the tsparticles engine (density, twinkle speed, size, color) — adapted from Aceternity UI.",
+    filePath: "src/components/ui/cn/sparkles/Sparkles.tsx",
+    peerDeps: ["@/lib/utils", "motion", "@tsparticles/react", "@tsparticles/engine", "@tsparticles/slim"],
+    keywords: ["sparkles", "tsparticles", "particle field", "twinkle", "aceternity"],
+    props: [
+      { name: "id", type: "string", description: "Id do container (default: gerado)" },
+      { name: "background", type: "string", default: "'transparent'", description: "Cor de fundo do campo" },
+      { name: "minSize", type: "number", default: "1", description: "Tamanho mínimo da partícula (px)" },
+      { name: "maxSize", type: "number", default: "3", description: "Tamanho máximo da partícula (px)" },
+      { name: "speed", type: "number", default: "4", description: "Velocidade do twinkle (animação de opacidade)" },
+      {
+        name: "particleColor",
+        type: "string",
+        default: "'var(--ks-foreground)'",
+        description: "Cor da partícula (resolvida em runtime)",
+      },
+      { name: "particleDensity", type: "number", default: "120", description: "Quantidade de partículas" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
     name: "background-boxes",
     title: "Background Boxes",
     group: "backgrounds",

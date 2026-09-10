@@ -33,6 +33,14 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "aceternity-batch-11",
+    date: "2026-09-09",
+    category: "novo",
+    title: "Sparkles — campo de partículas configurável",
+    body: "Campo de partículas cintilantes movido pelo motor tsparticles: dá para ajustar densidade, velocidade do brilho, tamanho e cor. Clicar adiciona mais partículas.",
+    href: "/pt/cn/backgrounds/sparkles",
+  },
+  {
     id: "aceternity-batch-10",
     date: "2026-09-09",
     category: "novo",

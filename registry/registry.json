@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-10T01:42:00.256Z",
+  "generatedAt": "2026-09-10T01:51:09.371Z",
   "items": [
     {
       "name": "utils",
@@ -3169,6 +3169,24 @@
       "group": "layout",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "version": "1.1.0",
+      "title": "Sparkles",
+      "type": "registry:component",
+      "description": "Configurable twinkling particle field driven by tsparticles.",
+      "group": "backgrounds",
+      "status": "live",
+      "dependencies": [
+        "@tsparticles/engine",
+        "@tsparticles/react",
+        "@tsparticles/slim",
+        "motion"
+      ],
       "registryDependencies": [
         "utils"
       ]
