@@ -1,0 +1,23 @@
+{
+  "name": "format",
+  "version": "1.1.0",
+  "title": "Format helpers",
+  "type": "registry:lib",
+  "description": "formatTitle() (kebab -> Title Case) and formatDate().",
+  "group": "internal",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/internal/format",
+  "files": [
+    {
+      "path": "lib/format.ts",
+      "type": "registry:lib",
+      "target": "lib/format.ts",
+      "content": "/**\n * kebab/slug → \"Title Case\" (`\"user-card\"` → `\"User Card\"`).\n * Adaptado de cuicui.day (`utils/format-string`) — MIT.\n */\nexport function formatTitle(text: string): string {\n  return text\n    .split(\"-\")\n    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))\n    .join(\" \");\n}\n\nexport function formatDate(date: Date | string | number | undefined, opts: Intl.DateTimeFormatOptions = {}) {\n  if (!date) return \"\";\n\n  try {\n    return new Intl.DateTimeFormat(\"en-US\", {\n      month: opts.month ?? \"long\",\n      day: opts.day ?? \"numeric\",\n      year: opts.year ?? \"numeric\",\n      ...opts,\n    }).format(new Date(date));\n  } catch (_err) {\n    return \"\";\n  }\n}\n"
+    }
+  ]
+}

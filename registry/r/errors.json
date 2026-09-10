@@ -1,0 +1,23 @@
+{
+  "name": "errors",
+  "version": "1.1.0",
+  "title": "Normalized error",
+  "type": "registry:lib",
+  "description": "createError() / NormalizedError with statusCode/statusMessage, h3-style.",
+  "group": "internal",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/internal/errors",
+  "files": [
+    {
+      "path": "lib/errors.ts",
+      "type": "registry:lib",
+      "target": "lib/errors.ts",
+      "content": "/**\n * Erro normalizado com `statusCode`/`statusMessage`, no estilo do `createError`\n * do Nuxt/h3. Adaptado de cuicui.day (`utils/create-error`) — MIT.\n */\n\nexport interface CreateErrorOptions {\n  statusCode?: number;\n  statusMessage?: string;\n  message?: string;\n  fatal?: boolean;\n  data?: unknown;\n  cause?: unknown;\n  stack?: string;\n}\n\nexport type CreateErrorInput = string | (CreateErrorOptions & Record<string, unknown>);\n\n/** `Error` com metadados de status HTTP. */\nexport class NormalizedError extends Error {\n  statusCode: number;\n  statusMessage?: string;\n  fatal?: boolean;\n  data?: unknown;\n\n  constructor(opts: CreateErrorOptions) {\n    super(opts.message || \"An unexpected error occurred\");\n    Object.setPrototypeOf(this, new.target.prototype);\n    this.name = \"NormalizedError\";\n    this.statusCode = opts.statusCode ?? 500;\n    this.statusMessage = opts.statusMessage;\n    this.fatal = opts.fatal;\n    this.data = opts.data;\n    if (opts.cause !== undefined) this.cause = opts.cause;\n\n    if (opts.stack) {\n      this.stack = opts.stack;\n    } else if (Error.captureStackTrace) {\n      Error.captureStackTrace(this, this.constructor);\n    }\n  }\n}\n\nconst defaultErrors = {\n  BAD_REQUEST: { statusCode: 400, statusMessage: \"Bad Request\" },\n  UNAUTHORIZED: { statusCode: 401, statusMessage: \"Unauthorized\" },\n  FORBIDDEN: { statusCode: 403, statusMessage: \"Forbidden\" },\n  NOT_FOUND: { statusCode: 404, statusMessage: \"Not Found\" },\n  INTERNAL_ERROR: { statusCode: 500, statusMessage: \"Internal Server Error\" },\n} satisfies Record<string, CreateErrorOptions>;\n\ntype DefaultErrorKey = keyof typeof defaultErrors;\n\n/**\n * Cria um `NormalizedError`. Aceita uma chave conhecida (`\"NOT_FOUND\"`), uma\n * mensagem livre, ou um objeto de opções. `overrides` só se aplica quando o\n * primeiro argumento é uma string.\n */\nexport function createError(\n  input: DefaultErrorKey | string | CreateErrorOptions,\n  overrides?: CreateErrorOptions\n): NormalizedError {\n  if (typeof input === \"string\") {\n    if (input in defaultErrors) {\n      return new NormalizedError({\n        ...defaultErrors[input as DefaultErrorKey],\n        ...overrides,\n      });\n    }\n    return new NormalizedError({\n      ...overrides,\n      message: input,\n      statusCode: overrides?.statusCode ?? 500,\n    });\n  }\n  return new NormalizedError(input);\n}\n"
+    }
+  ]
+}

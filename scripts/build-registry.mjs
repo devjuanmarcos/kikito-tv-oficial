@@ -51,6 +51,9 @@ function sharedLibDep(mod) {
   if (mod === "@/lib/utils") return "utils";
   if (mod === "@/lib/motion" || mod.startsWith("@/lib/motion/")) return "motion";
   if (mod === "@/lib/echarts" || mod.startsWith("@/lib/echarts/")) return "echarts";
+  if (mod === "@/lib/async") return "async";
+  if (mod === "@/lib/errors") return "errors";
+  if (mod === "@/lib/format") return "format";
   return null;
 }
 
@@ -215,7 +218,9 @@ function main() {
   if (syncErrors.length > 0) {
     console.error(`✖ ${syncErrors.length} problema(s) de sincronia entre cn-registry.tsx e registry-meta.mjs:\n`);
     syncErrors.forEach((e) => console.error(" ", e));
-    console.error("\nCorrija registry-meta.mjs (ou cn-registry.tsx, se ele que estiver errado) antes de rodar o build.");
+    console.error(
+      "\nCorrija registry-meta.mjs (ou cn-registry.tsx, se ele que estiver errado) antes de rodar o build."
+    );
     process.exit(1);
   }
 
@@ -254,6 +259,21 @@ function main() {
       description: "Shared ECharts lifecycle, token bridge, responsive rendering and accessibility infrastructure.",
       sourceDir: path.join(LIB_DIR, "echarts"),
     }),
+    buildLib("async", {
+      title: "Async helpers",
+      description: "sleep(ms) and catchError(promise) — Go-style [error, data] tuple.",
+      sourceFile: path.join(LIB_DIR, "async.ts"),
+    }),
+    buildLib("errors", {
+      title: "Normalized error",
+      description: "createError() / NormalizedError with statusCode/statusMessage, h3-style.",
+      sourceFile: path.join(LIB_DIR, "errors.ts"),
+    }),
+    buildLib("format", {
+      title: "Format helpers",
+      description: "formatTitle() (kebab -> Title Case) and formatDate().",
+      sourceFile: path.join(LIB_DIR, "format.ts"),
+    }),
   ];
   for (const lib of libs) {
     fs.writeFileSync(path.join(OUT_DIR, "r", `${lib.name}.json`), JSON.stringify(lib, null, 2), "utf-8");
@@ -275,12 +295,22 @@ function main() {
   for (const name of entries) {
     // skip non-dirs and special files
     const full = path.join(CN_DIR, name);
-    if (!fs.statSync(full).isDirectory()) { skipped++; continue; }
-    if (SKIP_COMPONENTS.has(name)) { console.log(`  skip  ${name}`); skipped++; continue; }
+    if (!fs.statSync(full).isDirectory()) {
+      skipped++;
+      continue;
+    }
+    if (SKIP_COMPONENTS.has(name)) {
+      console.log(`  skip  ${name}`);
+      skipped++;
+      continue;
+    }
 
     try {
       const comp = buildComponent(name);
-      if (!comp) { skipped++; continue; }
+      if (!comp) {
+        skipped++;
+        continue;
+      }
 
       // Write per-component JSON (with inline content)
       const outFile = path.join(OUT_DIR, "r", `${name}.json`);
@@ -299,7 +329,9 @@ function main() {
         registryDependencies: comp.registryDependencies,
       });
 
-      console.log(`  built ${name} (deps: [${comp.dependencies.join(", ")}], registryDeps: [${comp.registryDependencies.join(", ")}])`);
+      console.log(
+        `  built ${name} (deps: [${comp.dependencies.join(", ")}], registryDeps: [${comp.registryDependencies.join(", ")}])`
+      );
       built++;
     } catch (err) {
       console.error(`  ERROR ${name}:`, err.message);

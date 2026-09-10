@@ -1,0 +1,23 @@
+{
+  "name": "async",
+  "version": "1.1.0",
+  "title": "Async helpers",
+  "type": "registry:lib",
+  "description": "sleep(ms) and catchError(promise) — Go-style [error, data] tuple.",
+  "group": "internal",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/internal/async",
+  "files": [
+    {
+      "path": "lib/async.ts",
+      "type": "registry:lib",
+      "target": "lib/async.ts",
+      "content": "/**\n * Helpers assíncronos. Adaptado de cuicui.day (`utils/sleep`, `utils/catch-error`) — MIT.\n */\n\n/** Pausa a execução por `ms` milissegundos (aceita `500` ou `\"500ms\"`). */\nexport function sleep(ms: number | `${number}ms`): Promise<void> {\n  const duration = typeof ms === \"string\" ? Number.parseInt(ms, 10) : ms;\n  return new Promise((resolve) => setTimeout(resolve, duration));\n}\n\n/**\n * Resolve uma promise num tuple `[erro, dado]` no estilo Go, pra dispensar\n * `try/catch`. Em caso de sucesso: `[undefined, dado]`. Em caso de erro: `[erro]`.\n */\nexport async function catchError<T>(promise: Promise<T>): Promise<[undefined, T] | [Error]> {\n  try {\n    const data = await promise;\n    return [undefined, data];\n  } catch (error) {\n    return [error instanceof Error ? error : new Error(String(error))];\n  }\n}\n"
+    }
+  ]
+}

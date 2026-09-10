@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-10T17:55:56.721Z",
+  "generatedAt": "2026-09-10T21:35:32.057Z",
   "items": [
     {
       "name": "utils",
@@ -41,6 +41,39 @@
       "dependencies": [
         "echarts"
       ],
+      "registryDependencies": []
+    },
+    {
+      "name": "async",
+      "version": "1.1.0",
+      "title": "Async helpers",
+      "type": "registry:lib",
+      "description": "sleep(ms) and catchError(promise) — Go-style [error, data] tuple.",
+      "group": "internal",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "errors",
+      "version": "1.1.0",
+      "title": "Normalized error",
+      "type": "registry:lib",
+      "description": "createError() / NormalizedError with statusCode/statusMessage, h3-style.",
+      "group": "internal",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "format",
+      "version": "1.1.0",
+      "title": "Format helpers",
+      "type": "registry:lib",
+      "description": "formatTitle() (kebab -> Title Case) and formatDate().",
+      "group": "internal",
+      "status": "live",
+      "dependencies": [],
       "registryDependencies": []
     },
     {
