@@ -37,7 +37,7 @@ Testados e todos retornam 401: `hero-section-1`, `hero-sections`, `hero-sections
 
 ## Batches
 
-Ordem por risco crescente. Mesmo fluxo dos batches 01–09: extrair → Decisão 0 → adaptar tokens/motion (motion via `@/lib/motion`, cor via `--ks-*`, canvas/GLSL = exceção documentada) → `pnpm add` → wire (cn-registry + registry-meta + \_showcase + e2e) → verificar (tsc, eslint, playwright chromium 1-worker servidor limpo :3000) → changelog → commit → push.
+Ordem por risco crescente. Mesmo fluxo dos batches 01–09: extrair → Decisão 0 → adaptar tokens/motion (motion via `@/lib/motion`, cor via `--ks-*`, canvas/GLSL = exceção documentada) → `pnpm add` → wire (cn-registry + registry-meta + \_showcase + e2e) → verificar (tsc, eslint, playwright chromium 1-worker servidor limpo :3000) → changelog (**1 entrada POR COMPONENTE**, `id` = slug, `href` = `/pt/cn/<group>/<slug>` — nunca agrupar; ver CLAUDE.md) → commit → push.
 
 ### Batch 10 — `world-map` (grupo `backgrounds` ou `display`)
 

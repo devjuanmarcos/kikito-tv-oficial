@@ -213,7 +213,9 @@ Use `/validate-component <grupo>/<nome>` pra rodar os 9 gates completos (estrutu
 
 O site tem uma tela pública de novidades (`/[locale]/novidades`, componente `src/components/landing/ChangelogFeed.tsx`), com timeline animada (scroll-reveal + stagger), filtro por categoria e agrupamento automático por mês. Link no header (`SiteHeader.tsx`) e no footer (`SiteFooter.tsx`, seção Comunidade) e no header do `/cn` (`cn-header.tsx`) — os 3 apontam pra essa mesma rota.
 
-**Regra não-negociável:** toda entrega visível pro usuário — componente novo, categoria nova no `cn/`, página nova, melhoria real, correção notável — ganha **1 entrada em `src/components/landing/changelog-data.ts` no mesmo commit** que entrega a mudança. Não é changelog técnico: não listar refactor interno, fix de teste, ajuste de lint, mudança de infra que o usuário final não percebe.
+**Regra não-negociável 1:** toda entrega visível pro usuário — componente novo, categoria nova no `cn/`, página nova, melhoria real, correção notável — ganha **1 entrada em `src/components/landing/changelog-data.ts` no mesmo commit** que entrega a mudança. Não é changelog técnico: não listar refactor interno, fix de teste, ajuste de lint, mudança de infra que o usuário final não percebe.
+
+**Regra não-negociável 2 — uma entrada por componente:** cada componente é **uma entrada própria**, com `id` = slug do componente e `href` = `/pt/cn/<group>/<slug>` da própria página dele. **Nunca agrupar** vários componentes numa entrada só ("6 componentes novos inspirados em X", "leva 3D"). Motivo: o usuário clica no título, é levado pra um único componente e não fica sabendo quais são os outros. Um commit que entrega 8 componentes → **8 entradas** com a mesma `date`. Uma leva grande vira muitas linhas no `changelog-data.ts` — é o comportamento esperado, não um problema. Quando o commit também cria uma **categoria nova**, cabe 1 entrada extra ("Nova categoria: X") com `href` pra rota da categoria (`/pt/cn/<group>`), **além** das entradas por componente.
 
 ### Como adicionar uma entrada
 
@@ -221,12 +223,13 @@ Editar o array `CHANGELOG` em `changelog-data.ts`, inserindo a entrada nova **no
 
 ```ts
 {
-  id: "slug-unico-kebab-case",
+  id: "slug-do-componente", // = slug do componente; único; vira #âncora
   date: "AAAA-MM-DD", // data real, formato ISO
   category: "novo" | "melhoria" | "correcao",
   title: "Título curto, uma frase",
   body: "1-2 frases explicando o que mudou e por que importa pro usuário — não a implementação.",
-  href: "/pt/cn/<group>/<nome>", // opcional: link pra página do recurso, se existir
+  href: "/pt/cn/<group>/<slug>", // página do PRÓPRIO componente. Confira que a chave
+  // "<group>/<slug>" existe no mapa de demos em _showcase.tsx antes de commitar.
 }
 ```
 
