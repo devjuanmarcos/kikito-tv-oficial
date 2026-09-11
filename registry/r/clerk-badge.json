@@ -1,0 +1,39 @@
+{
+  "name": "clerk-badge",
+  "version": "1.1.0",
+  "title": "Clerk Badge",
+  "type": "registry:component",
+  "description": "Compact badge with a dashed-line frame on all 4 sides, for Beta/preview labels — absorbed by Badge.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/clerk-badge",
+  "files": [
+    {
+      "path": "components/ui/cn/clerk-badge/clerk-badge.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/clerk-badge/clerk-badge.types.ts",
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\n\nexport interface ClerkBadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** Texto do badge. @default \"Beta\" */\n  children?: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/clerk-badge/ClerkBadge.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/clerk-badge/ClerkBadge.tsx",
+      "content": "/**\n * ClerkBadge — badge compacto com moldura tracejada nos 4 lados (inspirado\n * na documentação da Clerk), pra marcar um recurso como \"Beta\"/preview.\n * Variante de `badge` — mesma família, tratamento visual bem diferente\n * (moldura de linhas em vez de preenchimento/dot). Adaptado de cuicui.day\n * (common-ui/badges/clerk-badge), MIT.\n *\n * Adaptações:\n * - `bg-blue-50 dark:bg-blue-950` / `text-blue-500` / `text-blue-200\n *   dark:text-blue-900` (moldura) → `bg-info-soft` / `text-info` /\n *   `text-info/30` — família `info` é a mais próxima do azul original\n *   (rótulo informativo, não é erro/sucesso/aviso).\n * - `text-[0.625rem]/[0.875rem]` cru → mantido como exceção documentada:\n *   abaixo do mínimo da escala de tipografia (`.body-caption` = 0.75rem),\n *   mas é genuinamente um micro-label (badge inline \"Beta\"), não conteúdo\n *   primário.\n * - `inset-x-[-0.1875rem]`/`px-[0.1875rem]` (3px) → mantido: não bate exato\n *   com nenhum step da escala de spacing (2px/4px mais próximos), mas o\n *   offset de 3px é o que alinha a moldura tracejada com o texto; alterar\n *   pra 2px ou 4px desalinha visivelmente as linhas.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ClerkBadgeProps } from \"./clerk-badge.types\";\n\nfunction DashedLine({ orientation, className }: { orientation: \"horizontal\" | \"vertical\"; className?: string }) {\n  return (\n    <svg\n      aria-hidden=\"true\"\n      className={className}\n      height={orientation === \"horizontal\" ? \"1\" : \"100%\"}\n      width={orientation === \"horizontal\" ? \"100%\" : \"1\"}\n      stroke=\"currentColor\"\n      strokeDasharray=\"3.3 1\"\n    >\n      {orientation === \"horizontal\" ? (\n        <line x1=\"0\" x2=\"100%\" y1=\"0.5\" y2=\"0.5\" />\n      ) : (\n        <line x1=\"0.5\" x2=\"0.5\" y1=\"0\" y2=\"100%\" />\n      )}\n    </svg>\n  );\n}\n\nexport function ClerkBadge({ children = \"Beta\", className, ...props }: ClerkBadgeProps) {\n  return (\n    <span\n      className={cn(\n        \"relative bg-info-soft px-[0.1875rem] font-medium text-info\",\n        // below scale minimum: micro-label genuíno (badge \"Beta\"), ver comentário no topo do arquivo\n        \"text-[0.625rem] leading-[0.875rem]\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      <DashedLine\n        orientation=\"horizontal\"\n        className=\"-top-px absolute inset-x-[-0.1875rem] block transform-gpu text-info/30\"\n      />\n      <DashedLine\n        orientation=\"horizontal\"\n        className=\"-bottom-px absolute inset-x-[-0.1875rem] block transform-gpu text-info/30\"\n      />\n      <DashedLine\n        orientation=\"vertical\"\n        className=\"-left-px absolute inset-y-[-0.1875rem] block transform-gpu text-info/30\"\n      />\n      <DashedLine\n        orientation=\"vertical\"\n        className=\"-right-px absolute inset-y-[-0.1875rem] block transform-gpu text-info/30\"\n      />\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/clerk-badge/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/clerk-badge/index.ts",
+      "content": "export { ClerkBadge } from \"./ClerkBadge\";\nexport type { ClerkBadgeProps } from \"./clerk-badge.types\";\n"
+    }
+  ]
+}

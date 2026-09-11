@@ -1,0 +1,39 @@
+{
+  "name": "modern-simple-quote",
+  "version": "1.1.0",
+  "title": "Modern Simple Quote",
+  "type": "registry:component",
+  "description": "Card-style quote with flanking quote glyphs and a left accent border — absorbed by Quote Block.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modern-simple-quote",
+  "files": [
+    {
+      "path": "components/ui/cn/modern-simple-quote/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-simple-quote/index.ts",
+      "content": "export { ModernSimpleQuote } from \"./ModernSimpleQuote\";\nexport type { ModernSimpleQuoteProps } from \"./modern-simple-quote.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modern-simple-quote/modern-simple-quote.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-simple-quote/modern-simple-quote.types.ts",
+      "content": "import type { CSSProperties } from \"react\";\n\nexport interface ModernSimpleQuoteProps {\n  /** Texto da citação. */\n  quote: string;\n  /** Nome do autor, alinhado à direita abaixo da citação. */\n  author?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modern-simple-quote/ModernSimpleQuote.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modern-simple-quote/ModernSimpleQuote.tsx",
+      "content": "/**\n * ModernSimpleQuote — citação compacta em formato \"cartão\": ícones de\n * aspas flanqueando o texto, fundo tintado, borda de destaque à esquerda e\n * autoria alinhada à direita. Variante de `quote-block` (mesma família:\n * blockquote estilizado com autoria), tratamento mais denso/cartão do que\n * as 4 variantes já existentes lá (`default`/`bordered`/`filled`/\n * `minimal`). Adaptado de cuicui.day\n * (common-ui/blockquotes/modern-simple-quote), MIT.\n *\n * Adaptações:\n * - `border-amber-500/70` / `bg-amber-500/15` / `text-amber-700\n *   dark:text-amber-400` → `border-warning`, `bg-warning-soft`,\n *   `text-warning-soft-fg` — família `warning` é a mais próxima do amber\n *   original (tom de \"destaque/atenção\").\n * - `rounded-xl` nativo (12px) → `rounded-(--radius-md)` (10px, mesmo\n *   token usado pelas variantes `default`/`filled` de `QuoteBlock.tsx`).\n * - `border-l-4` (4px) → `border-l-(length:--border-width-heavy)` (match\n *   exato do token).\n * - `text-sm` → `.body-callout`; `text-sm` da autoria → `.body-caption`.\n * - `QuoteIcon` (lucide) → SVG próprio inline, mesmo path/técnica\n *   (`fill=currentColor`, decorativo) já usada em `QuoteBlock.tsx`.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModernSimpleQuoteProps } from \"./modern-simple-quote.types\";\n\nfunction QuoteGlyph({ className }: { className?: string }) {\n  return (\n    <svg viewBox=\"0 0 32 28\" fill=\"currentColor\" aria-hidden=\"true\" className={className}>\n      <path d=\"M0 28V17.143Q0 12 2.571 7.429T10.286 0L12.571 2.857Q9.143 4.857 7.143 8.214T5.143 14.857H10.857V28H0ZM18.286 28V17.143Q18.286 12 20.857 7.429T28.571 0L30.857 2.857Q27.429 4.857 25.429 8.214T23.429 14.857H29.143V28H18.286Z\" />\n    </svg>\n  );\n}\n\nexport function ModernSimpleQuote({ quote, author, className, style }: ModernSimpleQuoteProps) {\n  return (\n    <blockquote\n      style={style}\n      className={cn(\n        \"rounded-(--radius-md) border-l-(length:--border-width-heavy) border-warning bg-warning-soft px-(--spacing-lg) py-(--spacing-sm) text-warning-soft-fg\",\n        className\n      )}\n    >\n      <p className=\"body-callout m-0 inline italic\">\n        <QuoteGlyph className=\"mr-1 -translate-y-1 inline size-3 fill-current\" />\n        {quote}\n        <QuoteGlyph className=\"ml-1 translate-y-1 inline size-3 fill-current\" />\n      </p>\n      {author && (\n        <p className=\"body-caption mt-(--spacing-xs) text-end font-semibold italic tracking-tight\">{author}</p>\n      )}\n    </blockquote>\n  );\n}\n"
+    }
+  ]
+}

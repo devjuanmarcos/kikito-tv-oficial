@@ -1,0 +1,39 @@
+{
+  "name": "modern-simple-badges",
+  "version": "1.1.0",
+  "title": "Modern Simple Badges",
+  "type": "registry:component",
+  "description": "Minimal single-color tinted badge with no border or icon — absorbed by Badge.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modern-simple-badges",
+  "files": [
+    {
+      "path": "components/ui/cn/modern-simple-badges/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-simple-badges/index.ts",
+      "content": "export { ModernSimpleBadges } from \"./ModernSimpleBadges\";\nexport type { ModernSimpleBadgeColor, ModernSimpleBadgesProps } from \"./modern-simple-badges.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modern-simple-badges/modern-simple-badges.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-simple-badges/modern-simple-badges.types.ts",
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\n\nexport type ModernSimpleBadgeColor =\n  | \"primary\"\n  | \"secondary\"\n  | \"violet\"\n  | \"rose\"\n  | \"danger\"\n  | \"success\"\n  | \"warning\"\n  | \"info\"\n  | \"neutral\";\n\nexport interface ModernSimpleBadgesProps extends HTMLAttributes<HTMLSpanElement> {\n  /** Família de cor semântica. @default \"primary\" */\n  color?: ModernSimpleBadgeColor;\n  children: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modern-simple-badges/ModernSimpleBadges.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modern-simple-badges/ModernSimpleBadges.tsx",
+      "content": "/**\n * ModernSimpleBadges — badge minimalista (fundo tintado translúcido, sem\n * borda/ícone/dot), uma cor por instância. Variante de `badge` — a mais\n * enxuta da família, útil quando o `Badge` completo (7 props) é overkill.\n * Adaptado de cuicui.day (common-ui/badges/modern-simple-badges — variantes\n * `amber`/`red` do original generalizadas pras 9 famílias de accent do\n * design system), MIT.\n *\n * Adaptações:\n * - `bg-amber-500/15 text-amber-500` / `bg-red-500/15 text-red-500` (2\n *   cores fixas, 1 componente por cor) → prop `color` cobrindo as 9\n *   famílias de token já existentes (`primary`…`neutral`), 1 componente só.\n * - `rounded-md` nativo (6px) → `rounded-(--radius-sm)` (mesmo valor,\n *   token).\n * - `px-2 py-0.5` → `px-(--spacing-sm) py-(--spacing-3xs)` (2px/8px batem\n *   exato com os tokens de spacing).\n * - `text-sm` → `.body-callout` (mesmo 0.875rem).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModernSimpleBadgeColor, ModernSimpleBadgesProps } from \"./modern-simple-badges.types\";\n\nconst COLOR_CLS: Record<ModernSimpleBadgeColor, string> = {\n  primary: \"bg-patina/15 text-patina\",\n  secondary: \"bg-kinpaku/15 text-kinpaku\",\n  violet: \"bg-violet/15 text-violet\",\n  rose: \"bg-rose/15 text-rose\",\n  danger: \"bg-danger/15 text-danger\",\n  success: \"bg-success/15 text-success\",\n  warning: \"bg-warning/15 text-warning\",\n  info: \"bg-info/15 text-info\",\n  neutral: \"bg-neutral/15 text-neutral\",\n};\n\nexport function ModernSimpleBadges({ color = \"primary\", children, className, ...props }: ModernSimpleBadgesProps) {\n  return (\n    <span\n      className={cn(\n        \"inline body-callout rounded-(--radius-sm) px-(--spacing-sm) py-(--spacing-3xs)\",\n        COLOR_CLS[color],\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

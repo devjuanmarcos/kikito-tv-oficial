@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T15:27:57.629Z",
+  "generatedAt": "2026-09-11T19:52:26.842Z",
   "items": [
     {
       "name": "utils",
@@ -147,6 +147,21 @@
       "dependencies": [],
       "registryDependencies": [
         "timeline"
+      ]
+    },
+    {
+      "name": "advanced-badges",
+      "version": "1.1.0",
+      "title": "Advanced Badges",
+      "type": "registry:component",
+      "description": "Badge with a color × size × rounded × border variant matrix — absorbed by Badge.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -830,6 +845,19 @@
       ]
     },
     {
+      "name": "clerk-badge",
+      "version": "1.1.0",
+      "title": "Clerk Badge",
+      "type": "registry:component",
+      "description": "Compact badge with a dashed-line frame on all 4 sides, for Beta/preview labels — absorbed by Badge.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "code-block",
       "version": "1.1.0",
       "title": "Code Block",
@@ -1353,6 +1381,19 @@
       ]
     },
     {
+      "name": "dual-action-button",
+      "version": "1.1.0",
+      "title": "Dual Action Button",
+      "type": "registry:component",
+      "description": "Pill with a stateful save action and a secondary link, joined — absorbed by Button Group.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "dynamic-island-notification",
       "version": "1.1.0",
       "title": "Dynamic Island Notification",
@@ -1713,6 +1754,20 @@
       "dependencies": [],
       "registryDependencies": [
         "progress"
+      ]
+    },
+    {
+      "name": "github-stars-button",
+      "version": "1.1.0",
+      "title": "Github Stars Button",
+      "type": "registry:component",
+      "description": "Button showing a repository's live GitHub star count, with loading and fallback states.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "animated-number",
+        "utils"
       ]
     },
     {
@@ -2597,6 +2652,32 @@
       "type": "registry:component",
       "description": "Glassmorphism alert bar with backdrop blur, badge pill and dismiss — absorbed by Alert.",
       "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-simple-badges",
+      "version": "1.1.0",
+      "title": "Modern Simple Badges",
+      "type": "registry:component",
+      "description": "Minimal single-color tinted badge with no border or icon — absorbed by Badge.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-simple-quote",
+      "version": "1.1.0",
+      "title": "Modern Simple Quote",
+      "type": "registry:component",
+      "description": "Card-style quote with flanking quote glyphs and a left accent border — absorbed by Quote Block.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -3494,6 +3575,21 @@
       ],
       "registryDependencies": [
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "shiny-rotating-border-button",
+      "version": "1.1.0",
+      "title": "Shiny Rotating Border Button",
+      "type": "registry:component",
+      "description": "Button with an orbiting blurred glow and an animated rainbow text gradient — absorbed by Moving Border.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },

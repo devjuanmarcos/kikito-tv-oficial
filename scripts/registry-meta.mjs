@@ -290,6 +290,24 @@ export const COMPONENT_META = {
     description: "Status and label badges with variants and intents.",
     status: "live",
   },
+  "advanced-badges": {
+    title: "Advanced Badges",
+    group: "inputs",
+    description: "Badge with a color × size × rounded × border variant matrix — absorbed by Badge.",
+    status: "live",
+  },
+  "clerk-badge": {
+    title: "Clerk Badge",
+    group: "inputs",
+    description: "Compact badge with a dashed-line frame on all 4 sides, for Beta/preview labels — absorbed by Badge.",
+    status: "live",
+  },
+  "modern-simple-badges": {
+    title: "Modern Simple Badges",
+    group: "inputs",
+    description: "Minimal single-color tinted badge with no border or icon — absorbed by Badge.",
+    status: "live",
+  },
   "bento-grid": {
     title: "Bento Grid",
     group: "layout",
@@ -561,6 +579,12 @@ export const COMPONENT_META = {
     title: "Quote Block",
     group: "display",
     description: "Styled blockquote with attribution.",
+    status: "live",
+  },
+  "modern-simple-quote": {
+    title: "Modern Simple Quote",
+    group: "display",
+    description: "Card-style quote with flanking quote glyphs and a left accent border — absorbed by Quote Block.",
     status: "live",
   },
   "receipt-card": {
@@ -1157,6 +1181,25 @@ export const COMPONENT_META = {
     title: "Button Group",
     group: "inputs",
     description: "Grouped button set sharing borders.",
+    status: "live",
+  },
+  "dual-action-button": {
+    title: "Dual Action Button",
+    group: "inputs",
+    description: "Pill with a stateful save action and a secondary link, joined — absorbed by Button Group.",
+    status: "live",
+  },
+  "shiny-rotating-border-button": {
+    title: "Shiny Rotating Border Button",
+    group: "inputs",
+    description:
+      "Button with an orbiting blurred glow and an animated rainbow text gradient — absorbed by Moving Border.",
+    status: "live",
+  },
+  "github-stars-button": {
+    title: "Github Stars Button",
+    group: "inputs",
+    description: "Button showing a repository's live GitHub star count, with loading and fallback states.",
     status: "live",
   },
   "before-effect-button": {

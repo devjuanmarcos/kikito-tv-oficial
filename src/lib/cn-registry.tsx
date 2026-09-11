@@ -1425,6 +1425,10 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     // pra esses 3 (nenhuma menção a "tag"/"status"/"ping" no arquivo). Os 3 são standalone,
     // cada um com sua própria escala de intent/size, zero import de Badge. O `absorbs`
     // antigo escondia os 3, reais e funcionais, da sidebar via getVisibleComponents().
+    // advanced-badges/clerk-badge/modern-simple-badges (cuicui-common-02) SÃO listados aqui
+    // (link de descoberta), mas também são entradas próprias no registry — mesmo padrão do
+    // `absorbs` do Button.
+    absorbs: ["advanced-badges", "clerk-badge", "modern-simple-badges"],
     keywords: ["dot", "dismiss", "glow", "animated", "status", "pop-in"],
     props: [
       {
@@ -1488,6 +1492,60 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         description:
           "Status assíncrono: glow ambiente pulsante + ícone com pop-in (spring) + rótulo revelado letra-por-letra (children precisa ser string pro stagger). Origem: badge-07/08/09.tsx do shadcndashboard.",
       },
+    ],
+  },
+  {
+    name: "advanced-badges",
+    title: "Advanced Badges",
+    group: "inputs",
+    description: "Badge with a color × size × rounded × border variant matrix, built with class-variance-authority.",
+    filePath: "src/components/ui/cn/advanced-badges/AdvancedBadges.tsx",
+    peerDeps: ["@/lib/utils", "class-variance-authority"],
+    keywords: ["advanced badge", "badge matrix", "cva", "cuicui"],
+    props: [
+      {
+        name: "color",
+        type: "'primary' | 'secondary' | 'violet' | 'rose' | 'danger' | 'success' | 'warning' | 'info' | 'neutral'",
+        default: "'neutral'",
+        description: "Família de cor semântica",
+      },
+      { name: "size", type: "'sm' | 'md' | 'lg' | 'icon'", default: "'md'", description: "Tamanho do badge" },
+      { name: "rounded", type: "'sm' | 'md' | 'lg' | 'full'", default: "'md'", description: "Raio da borda" },
+      { name: "border", type: "boolean", default: "false", description: "Exibe contorno colorido" },
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do badge" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "clerk-badge",
+    title: "Clerk Badge",
+    group: "inputs",
+    description: "Compact badge with a dashed-line frame on all 4 sides, for Beta/preview labels.",
+    filePath: "src/components/ui/cn/clerk-badge/ClerkBadge.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["clerk badge", "beta badge", "dashed frame", "cuicui"],
+    props: [
+      { name: "children", type: "React.ReactNode", default: "'Beta'", description: "Texto do badge" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "modern-simple-badges",
+    title: "Modern Simple Badges",
+    group: "inputs",
+    description: "Minimal single-color tinted badge with no border or icon.",
+    filePath: "src/components/ui/cn/modern-simple-badges/ModernSimpleBadges.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["simple badge", "minimal badge", "cuicui"],
+    props: [
+      {
+        name: "color",
+        type: "'primary' | 'secondary' | 'violet' | 'rose' | 'danger' | 'success' | 'warning' | 'info' | 'neutral'",
+        default: "'primary'",
+        description: "Família de cor semântica",
+      },
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do badge" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
   {
@@ -10040,6 +10098,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "inputs",
     description: "Horizontal or vertical set of buttons with optional attached (joined) styling.",
     filePath: "src/components/ui/cn/button-group/ButtonGroup.tsx",
+    absorbs: ["dual-action-button"],
     props: [
       { name: "children", type: "React.ReactNode", required: true, description: "Botões filhos" },
       {
@@ -10050,6 +10109,34 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       },
       { name: "attached", type: "boolean", default: "true", description: "Unir bordas entre botões adjacentes" },
       { name: "aria-label", type: "string", description: "Nome acessível do grupo (role=group)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "dual-action-button",
+    title: "Dual Action Button",
+    group: "inputs",
+    description: "Pill with a stateful save action (idle/saving/saved) and a joined secondary link, no dropdown.",
+    filePath: "src/components/ui/cn/dual-action-button/DualActionButton.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["dual action", "save button", "join actions", "cuicui"],
+    props: [
+      { name: "saveLabel", type: "string", default: "'Save'", description: "Texto do botão primário em idle" },
+      { name: "savingLabel", type: "string", default: "'Saving'", description: "Texto enquanto onSave está pendente" },
+      { name: "savedLabel", type: "string", default: "'Saved'", description: "Texto após onSave resolver" },
+      {
+        name: "onSave",
+        type: "() => Promise<void> | void",
+        description: "Ação assíncrona; resolve → 'saved' (clicar de novo volta pra idle)",
+      },
+      { name: "secondaryLabel", type: "string", default: "'Explore site'", description: "Texto da ação secundária" },
+      { name: "secondaryHref", type: "string", default: "'#'", description: "Destino da ação secundária" },
+      {
+        name: "onSecondaryClick",
+        type: "(e: React.MouseEvent<HTMLAnchorElement>) => void",
+        description: "Handler extra do link",
+      },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
@@ -10611,6 +10698,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       "Button with a single light dot travelling around the border via getPointAtLength — adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/moving-border/MovingBorder.tsx",
     peerDeps: ["@/lib/utils", "motion"],
+    absorbs: ["shiny-rotating-border-button"],
     keywords: ["moving border", "border animation", "traveling light", "botão animado", "aceternity"],
     props: [
       { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do botão" },
@@ -10625,6 +10713,44 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "containerClassName", type: "string", description: "Classe no elemento externo" },
       { name: "borderClassName", type: "string", description: "Classe no ponto de luz" },
       { name: "className", type: "string", description: "Classe no corpo do botão" },
+    ],
+  },
+  {
+    name: "shiny-rotating-border-button",
+    title: "Shiny Rotating Border Button",
+    group: "inputs",
+    description: "Button with a blurred glow orbiting the border and an animated rainbow text gradient.",
+    filePath: "src/components/ui/cn/shiny-rotating-border-button/ShinyRotatingBorderButton.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["shiny border", "rotating border", "rainbow gradient", "botão animado", "cuicui"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Conteúdo do botão" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "github-stars-button",
+    title: "Github Stars Button",
+    group: "inputs",
+    description: "Button showing a repository's live GitHub star count (client-side fetch), with fallback.",
+    filePath: "src/components/ui/cn/github-stars-button/GithubStarsButton.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["github stars", "star count", "repo badge", "cuicui"],
+    props: [
+      {
+        name: "repo",
+        type: "string",
+        default: "'damien-schneider/cuicui'",
+        description: '"owner/repo" consultado na API pública do GitHub',
+      },
+      { name: "href", type: "string", default: "`https://github.com/${repo}`", description: "Destino do link" },
+      { name: "children", type: "React.ReactNode", description: "Rótulo opcional ao lado do contador" },
+      {
+        name: "fallbackStars",
+        type: "number",
+        description: "Valor inicial/fallback se o fetch falhar; sem ele, erro mostra '—'",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
   {
@@ -11432,6 +11558,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "display",
     description: "Styled blockquote with variant options, author attribution and avatar.",
     filePath: "src/components/ui/cn/quote-block/QuoteBlock.tsx",
+    absorbs: ["modern-simple-quote"],
     props: [
       { name: "children", type: "React.ReactNode", required: true, description: "Texto da citação" },
       {
@@ -11444,6 +11571,21 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "role", type: "string", description: "Cargo ou descrição do autor" },
       { name: "avatar", type: "string", description: "URL do avatar" },
       { name: "avatarFallback", type: "string", description: "Iniciais para o fallback" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "modern-simple-quote",
+    title: "Modern Simple Quote",
+    group: "display",
+    description: "Card-style quote with flanking quote glyphs, tinted background and a left accent border.",
+    filePath: "src/components/ui/cn/modern-simple-quote/ModernSimpleQuote.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["simple quote", "blockquote", "card quote", "cuicui"],
+    props: [
+      { name: "quote", type: "string", required: true, description: "Texto da citação" },
+      { name: "author", type: "string", description: "Nome do autor, alinhado à direita" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],

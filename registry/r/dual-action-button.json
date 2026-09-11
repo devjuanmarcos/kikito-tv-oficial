@@ -1,0 +1,39 @@
+{
+  "name": "dual-action-button",
+  "version": "1.1.0",
+  "title": "Dual Action Button",
+  "type": "registry:component",
+  "description": "Pill with a stateful save action and a secondary link, joined — absorbed by Button Group.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/dual-action-button",
+  "files": [
+    {
+      "path": "components/ui/cn/dual-action-button/dual-action-button.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dual-action-button/dual-action-button.types.ts",
+      "content": "import type { CSSProperties, MouseEventHandler } from \"react\";\n\nexport type DualActionButtonSaveState = \"idle\" | \"saving\" | \"saved\";\n\nexport interface DualActionButtonProps {\n  /** Texto do botão de ação primária em estado idle. @default \"Save\" */\n  saveLabel?: string;\n  /** Texto exibido enquanto `onSave` está pendente. @default \"Saving\" */\n  savingLabel?: string;\n  /** Texto exibido após `onSave` resolver. @default \"Saved\" */\n  savedLabel?: string;\n  /** Ação assíncrona da primeira parte do par; resolve → estado \"saved\" (clicar de novo volta pra idle). */\n  onSave?: () => Promise<void> | void;\n  /** Texto da ação secundária (link real, sempre visível). @default \"Explore site\" */\n  secondaryLabel?: string;\n  /** Destino da ação secundária. @default \"#\" */\n  secondaryHref?: string;\n  /** Handler extra ao clicar na ação secundária (além da navegação). */\n  onSecondaryClick?: MouseEventHandler<HTMLAnchorElement>;\n  /** Nome acessível do par (role=group implícito no wrapper). */\n  \"aria-label\"?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dual-action-button/DualActionButton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/dual-action-button/DualActionButton.tsx",
+      "content": "\"use client\";\n/**\n * DualActionButton — par de ações unidas num pill: ação primária com\n * estado assíncrono (idle → saving → saved) e ação secundária sempre\n * visível (link real, não dropdown) — por isso absorvido por\n * `button-group` (par de ações lado a lado, \"attached\"), não por\n * `split-button` (ação principal + menu dropdown de opções). Adaptado de\n * cuicui.day (common-ui/buttons/dual-action-button), MIT.\n *\n * Adaptações:\n * - `bg-neutral-100 dark:bg-neutral-900` / `border-neutral-400/40` /\n *   `text-neutral-600 dark:text-neutral-400` → `bg-raised`, `border-rule`,\n *   `text-muted`/`text-foreground` (tokens de superfície/texto).\n * - `setTimeout(2000)` simulado do exemplo original → `onSave` assíncrono\n *   real, controlado pelo consumidor (resolve → \"saved\"; clicar de novo\n *   quando \"saved\" volta pra \"idle\", igual ao comportamento original).\n * - Larguras fixas em `w-20`/`w-12`/`w-24` (three breakpoints hardcoded) →\n *   sem largura fixa; o layout flex com ícone+texto já estabiliza o\n *   tamanho sem números mágicos de px.\n * - `text-sm` cru + `size-4` nos ícones → `.body-callout` + `w-4 h-4`\n *   (mesma escala usada por `Button`/`Badge`).\n * - `rounded-full` / divisor `border-r/border-l` → pill único com\n *   `border-rule` + divisor central `bg-rule` (mesma técnica de\n *   `SplitButton.tsx`).\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { DualActionButtonProps, DualActionButtonSaveState } from \"./dual-action-button.types\";\n\nconst BookmarkIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n    className=\"w-4 h-4 shrink-0\"\n  >\n    <path d=\"M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />\n  </svg>\n);\n\nconst CheckIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2.5\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n    className=\"w-4 h-4 shrink-0\"\n  >\n    <path d=\"M20 6L9 17l-5-5\" />\n  </svg>\n);\n\nconst SpinnerIcon = () => (\n  <span\n    aria-hidden=\"true\"\n    className=\"w-4 h-4 shrink-0 rounded-full border-(length:--border-width-thin) border-current border-t-transparent animate-spin motion-reduce:animate-none\"\n  />\n);\n\nconst ExternalLinkIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n    className=\"w-4 h-4 shrink-0\"\n  >\n    <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />\n    <path d=\"M15 3h6v6\" />\n    <path d=\"M10 14L21 3\" />\n  </svg>\n);\n\nexport function DualActionButton({\n  saveLabel = \"Save\",\n  savingLabel = \"Saving\",\n  savedLabel = \"Saved\",\n  onSave,\n  secondaryLabel = \"Explore site\",\n  secondaryHref = \"#\",\n  onSecondaryClick,\n  \"aria-label\": ariaLabel = \"Save and explore\",\n  className,\n  style,\n}: DualActionButtonProps) {\n  const [state, setState] = useState<DualActionButtonSaveState>(\"idle\");\n\n  const handleSave = async () => {\n    if (state === \"saving\") return;\n    if (state === \"saved\") {\n      setState(\"idle\");\n      return;\n    }\n    setState(\"saving\");\n    try {\n      await onSave?.();\n    } finally {\n      setState(\"saved\");\n    }\n  };\n\n  return (\n    <div\n      role=\"group\"\n      aria-label={ariaLabel}\n      style={style}\n      className={cn(\n        \"inline-flex items-stretch rounded-full border-(length:--border-width-hairline) border-rule bg-raised text-muted\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        onClick={handleSave}\n        disabled={state === \"saving\"}\n        className=\"inline-flex items-center justify-center gap-1.5 rounded-l-full px-(--spacing-lg) py-(--spacing-xs) body-callout transition-colors hover:bg-graphite hover:text-foreground disabled:pointer-events-none\"\n      >\n        {state === \"idle\" && (\n          <>\n            <BookmarkIcon />\n            {saveLabel}\n          </>\n        )}\n        {state === \"saving\" && (\n          <>\n            <SpinnerIcon />\n            {savingLabel}\n          </>\n        )}\n        {state === \"saved\" && (\n          <>\n            <CheckIcon />\n            {savedLabel}\n          </>\n        )}\n      </button>\n\n      <span aria-hidden=\"true\" className=\"w-(--border-width-hairline) bg-rule\" />\n\n      <a\n        href={secondaryHref}\n        onClick={onSecondaryClick}\n        rel=\"noopener noreferrer\"\n        className=\"inline-flex items-center justify-center gap-1.5 rounded-r-full px-(--spacing-lg) py-(--spacing-xs) body-callout transition-colors hover:bg-graphite hover:text-foreground\"\n      >\n        {secondaryLabel}\n        <ExternalLinkIcon />\n      </a>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dual-action-button/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dual-action-button/index.ts",
+      "content": "export { DualActionButton } from \"./DualActionButton\";\nexport type { DualActionButtonProps, DualActionButtonSaveState } from \"./dual-action-button.types\";\n"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ import { Accordion } from "@/components/ui/cn/accordion/Accordion";
 import { AccordionGroup } from "@/components/ui/cn/accordion-group/AccordionGroup";
 import { ActionMenu } from "@/components/ui/cn/action-menu/ActionMenu";
 import { ActivityFeed } from "@/components/ui/cn/activity-feed/ActivityFeed";
+import { AdvancedBadges } from "@/components/ui/cn/advanced-badges/AdvancedBadges";
 import { AdvancedCodeBlock } from "@/components/ui/cn/advanced-code-block/AdvancedCodeBlock";
 import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
@@ -83,6 +84,7 @@ import { ChatBubble } from "@/components/ui/cn/chat-bubble/ChatBubble";
 import { Checkbox } from "@/components/ui/cn/checkbox/Checkbox";
 import { Checklist } from "@/components/ui/cn/checklist/Checklist";
 import { ChipGroup } from "@/components/ui/cn/chip-group/ChipGroup";
+import { ClerkBadge } from "@/components/ui/cn/clerk-badge/ClerkBadge";
 import { CodeBlock } from "@/components/ui/cn/code-block";
 import { CodeCard } from "@/components/ui/cn/code-card/CodeCard";
 import { CodeDiff } from "@/components/ui/cn/code-diff/CodeDiff";
@@ -121,6 +123,7 @@ import { Draggable } from "@/components/ui/cn/draggable/Draggable";
 import { DraggableCardBody, DraggableCardContainer } from "@/components/ui/cn/draggable-card";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
+import { DualActionButton } from "@/components/ui/cn/dual-action-button/DualActionButton";
 import { DynamicIslandNotification } from "@/components/ui/cn/dynamic-island-notification/DynamicIslandNotification";
 import { ElasticSlider } from "@/components/ui/cn/elastic-slider/ElasticSlider";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
@@ -154,6 +157,7 @@ import {
 import { FormField } from "@/components/ui/cn/form-field/FormField";
 import { FunnelChart } from "@/components/ui/cn/funnel-chart/FunnelChart";
 import { Gauge } from "@/components/ui/cn/gauge/Gauge";
+import { GithubStarsButton } from "@/components/ui/cn/github-stars-button/GithubStarsButton";
 import { GlareCard } from "@/components/ui/cn/glare-card";
 import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
@@ -240,6 +244,8 @@ import { Modern3dKbd } from "@/components/ui/cn/modern-3d-kbd/Modern3dKbd";
 import { ModernAnimatedButton } from "@/components/ui/cn/modern-animated-button/ModernAnimatedButton";
 import { ModernDetailedKbd } from "@/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd";
 import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
+import { ModernSimpleBadges } from "@/components/ui/cn/modern-simple-badges/ModernSimpleBadges";
+import { ModernSimpleQuote } from "@/components/ui/cn/modern-simple-quote/ModernSimpleQuote";
 import { ModulInspiredToc } from "@/components/ui/cn/modul-inspired-toc/ModulInspiredToc";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
 import { MovingBorderButton } from "@/components/ui/cn/moving-border";
@@ -315,6 +321,7 @@ import { SegmentedControl } from "@/components/ui/cn/segmented-control/Segmented
 import { Select } from "@/components/ui/cn/select/Select";
 import { Separator } from "@/components/ui/cn/separator/Separator";
 import { SettingsPanel } from "@/components/ui/cn/settings-panel/SettingsPanel";
+import { ShinyRotatingBorderButton } from "@/components/ui/cn/shiny-rotating-border-button/ShinyRotatingBorderButton";
 import { ShootingStars } from "@/components/ui/cn/shooting-stars";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
 import { SidePanel } from "@/components/ui/cn/side-panel/SidePanel";
@@ -4606,6 +4613,17 @@ function QuoteBlockDemo() {
   );
 }
 
+function ModernSimpleQuoteDemo() {
+  return (
+    <Frame label="Modern Simple Quote — aspas flanqueando o texto, borda de destaque à esquerda" align="start">
+      <ModernSimpleQuote
+        quote="I have not failed. I've just found 10,000 ways that won't work."
+        author="Thomas A. Edison"
+      />
+    </Frame>
+  );
+}
+
 function MiniMapDemo() {
   const sections = [
     { id: "mm-s1", label: "Introdução" },
@@ -6161,6 +6179,63 @@ function BadgeDemo() {
   );
 }
 
+function AdvancedBadgesDemo() {
+  return (
+    <div className="flex flex-col gap-6">
+      <ShowcaseSection title="Sem contorno">
+        <Frame label="color × rounded=lg">
+          <div className="flex flex-wrap gap-3">
+            {(
+              ["primary", "secondary", "violet", "rose", "danger", "success", "warning", "info", "neutral"] as const
+            ).map((c) => (
+              <AdvancedBadges key={c} color={c} rounded="lg">
+                {c}
+              </AdvancedBadges>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Com contorno, rounded=full">
+        <Frame label="border × rounded=full">
+          <div className="flex flex-wrap gap-3">
+            {(
+              ["primary", "secondary", "violet", "rose", "danger", "success", "warning", "info", "neutral"] as const
+            ).map((c) => (
+              <AdvancedBadges key={c} color={c} rounded="full" border>
+                {c}
+              </AdvancedBadges>
+            ))}
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function ClerkBadgeDemo() {
+  return (
+    <Frame label="Clerk Badge — moldura tracejada nos 4 lados">
+      <ClerkBadge />
+    </Frame>
+  );
+}
+
+function ModernSimpleBadgesDemo() {
+  return (
+    <Frame label="Modern Simple Badges — fundo tintado translúcido por cor">
+      <div className="flex flex-wrap gap-2">
+        {(["primary", "secondary", "violet", "rose", "danger", "success", "warning", "info", "neutral"] as const).map(
+          (c) => (
+            <ModernSimpleBadges key={c} color={c}>
+              {c} badge
+            </ModernSimpleBadges>
+          )
+        )}
+      </div>
+    </Frame>
+  );
+}
+
 function ButtonDemo() {
   const PlusIcon = () => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -6525,6 +6600,17 @@ function ButtonGroupDemo() {
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function DualActionButtonDemo() {
+  return (
+    <Frame label="Dual Action Button — salvar (assíncrono) + explorar site (link)">
+      <DualActionButton
+        onSave={() => new Promise((resolve) => setTimeout(resolve, 1200))}
+        secondaryHref="https://kikito.tv"
+      />
+    </Frame>
   );
 }
 
@@ -7202,6 +7288,22 @@ function MovingBorderDemo() {
   return (
     <Frame label="Moving Border — o ponto de luz percorre a borda">
       <MovingBorderButton className="text-body-callout">Kikito CN</MovingBorderButton>
+    </Frame>
+  );
+}
+
+function ShinyRotatingBorderButtonDemo() {
+  return (
+    <Frame label="Shiny Rotating Border Button — glow orbitando + texto com gradiente animado">
+      <ShinyRotatingBorderButton>✨ This button is shiny</ShinyRotatingBorderButton>
+    </Frame>
+  );
+}
+
+function GithubStarsButtonDemo() {
+  return (
+    <Frame label="Github Stars Button — busca a contagem real de stars na API pública do GitHub">
+      <GithubStarsButton repo="damien-schneider/cuicui">Star on GitHub</GithubStarsButton>
     </Frame>
   );
 }
@@ -11250,11 +11352,16 @@ const DEMOS: Record<string, React.ComponentType> = {
   "tokens/typography": TypographyTokens,
   "inputs/button": ButtonDemo,
   "inputs/button-group": ButtonGroupDemo,
+  "inputs/dual-action-button": DualActionButtonDemo,
   "inputs/before-effect-button": BeforeEffectButtonDemo,
   "inputs/call-to-action-button": CallToActionButtonDemo,
   "inputs/growing-button": GrowingButtonDemo,
   "inputs/modern-animated-button": ModernAnimatedButtonDemo,
   "inputs/badge": BadgeDemo,
+  "inputs/advanced-badges": AdvancedBadgesDemo,
+  "inputs/clerk-badge": ClerkBadgeDemo,
+  "inputs/modern-simple-badges": ModernSimpleBadgesDemo,
+  "inputs/github-stars-button": GithubStarsButtonDemo,
   "inputs/input": InputDemo,
   "inputs/label": LabelDemo,
   "inputs/native-select": NativeSelectDemo,
@@ -11414,6 +11521,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "overlays/command-bar": CommandBarDemo,
   "overlays/quick-actions": QuickActionsDemo,
   "display/quote-block": QuoteBlockDemo,
+  "display/modern-simple-quote": ModernSimpleQuoteDemo,
   "display/particle-field": ParticleFieldDemo,
   "display/theme-selector": ThemeSelectorDemo,
   "display/pill-switch-theme": PillSwitchThemeDemo,
@@ -11505,6 +11613,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/feature-list": FeatureListDemo,
   "layout/floating-bar": FloatingBarDemo,
   "inputs/moving-border": MovingBorderDemo,
+  "inputs/shiny-rotating-border-button": ShinyRotatingBorderButtonDemo,
   "inputs/hover-border-gradient": HoverBorderGradientDemo,
   "layout/floating-navbar": FloatingNavbarDemo,
   "layout/navbar-menu": NavbarMenuDemo,

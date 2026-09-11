@@ -51,6 +51,63 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-common-02: github-stars + variantes de split-button/moving-border/badge/quote-block ──
+  {
+    id: "github-stars-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Github Stars Button — contador de stars em tempo real",
+    body: "Botão que busca a contagem de stars de qualquer repositório GitHub (prop `repo` configurável), com estado de carregamento e fallback gracioso se a API falhar.",
+    href: "/pt/cn/inputs/github-stars-button",
+  },
+  {
+    id: "dual-action-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Dual Action Button — par de ações unidas num pill",
+    body: "Botão de salvar com estado assíncrono (idle/saving/saved) unido a um link secundário sempre visível, num único pill — sem dropdown.",
+    href: "/pt/cn/inputs/dual-action-button",
+  },
+  {
+    id: "shiny-rotating-border-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Shiny Rotating Border Button — glow orbitando a borda",
+    body: "Botão com um blob desfocado orbitando a borda em loop e o texto ganhando um gradiente animado — variante do conceito de 'luz percorrendo a borda' do Moving Border.",
+    href: "/pt/cn/inputs/shiny-rotating-border-button",
+  },
+  {
+    id: "advanced-badges",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Advanced Badges — matriz de variantes cor × tamanho × raio",
+    body: "Badge com controle independente de cor, tamanho, raio da borda e contorno, pra composições mais elaboradas que o Badge padrão.",
+    href: "/pt/cn/inputs/advanced-badges",
+  },
+  {
+    id: "clerk-badge",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Clerk Badge — moldura tracejada pra rótulos Beta",
+    body: "Badge compacto com uma moldura de linhas tracejadas nos 4 lados, inspirado na documentação da Clerk, pra marcar recursos em preview.",
+    href: "/pt/cn/inputs/clerk-badge",
+  },
+  {
+    id: "modern-simple-badges",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Simple Badges — badge minimalista tintado",
+    body: "Badge de fundo translúcido numa única cor, sem borda nem ícone, pras 9 famílias de accent do design system — pra quando o Badge completo é demais.",
+    href: "/pt/cn/inputs/modern-simple-badges",
+  },
+  {
+    id: "modern-simple-quote",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Simple Quote — citação em formato cartão",
+    body: "Citação compacta com aspas flanqueando o texto, fundo tintado e borda de destaque à esquerda — variante mais densa do Quote Block.",
+    href: "/pt/cn/display/modern-simple-quote",
+  },
   // ── 2026-09-11 — 4 variantes de button (before-effect/call-to-action/growing/modern-animated) ──
   {
     id: "before-effect-button",

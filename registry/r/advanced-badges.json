@@ -1,0 +1,41 @@
+{
+  "name": "advanced-badges",
+  "version": "1.1.0",
+  "title": "Advanced Badges",
+  "type": "registry:component",
+  "description": "Badge with a color × size × rounded × border variant matrix — absorbed by Badge.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/advanced-badges",
+  "files": [
+    {
+      "path": "components/ui/cn/advanced-badges/advanced-badges.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/advanced-badges/advanced-badges.types.ts",
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\n\nexport type AdvancedBadgesColor =\n  | \"primary\"\n  | \"secondary\"\n  | \"violet\"\n  | \"rose\"\n  | \"danger\"\n  | \"success\"\n  | \"warning\"\n  | \"info\"\n  | \"neutral\";\nexport type AdvancedBadgesSize = \"sm\" | \"md\" | \"lg\" | \"icon\";\nexport type AdvancedBadgesRounded = \"sm\" | \"md\" | \"lg\" | \"full\";\n\nexport interface AdvancedBadgesProps extends HTMLAttributes<HTMLDivElement> {\n  /** Família de cor semântica. @default \"neutral\" */\n  color?: AdvancedBadgesColor;\n  /** Tamanho do badge (\"icon\" = quadrado, pra badge só com ícone). @default \"md\" */\n  size?: AdvancedBadgesSize;\n  /** Raio da borda. @default \"md\" */\n  rounded?: AdvancedBadgesRounded;\n  /** Exibe contorno colorido. @default false */\n  border?: boolean;\n  children: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/advanced-badges/AdvancedBadges.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/advanced-badges/AdvancedBadges.tsx",
+      "content": "/**\n * AdvancedBadges — badge com matriz de variantes (cor × tamanho × raio ×\n * contorno) via `cva`, pra composições mais elaboradas do que o `Badge`\n * base (ex.: badge quadrado só-ícone, contorno independente do\n * preenchimento). Variante de `badge` — mesma família, matriz de props\n * mais explícita. Adaptado de cuicui.day\n * (common-ui/badges/advanced-badges), MIT.\n *\n * Adaptações:\n * - `badgeColorVariants` cru (`text-green-600 bg-green-400/10\n *   dark:text-green-400 border-green-200/80` etc., 7 cores Tailwind fixas)\n *   → 9 famílias de tokens semânticos (`bg-<cor>-soft text-<cor>-soft-fg\n *   border-<cor>/40`), mesmo padrão de composição já usado por\n *   `Badge.tsx`.\n * - `rounded-xs/md/lg/full` nativos → `rounded-(--radius-*)` tokens.\n * - `dark:bg-neutral-800 dark:border-neutral-700` fixos no cva base →\n *   removidos (os tokens de cor já resolvem por tema sozinhos).\n */\nimport { cva } from \"class-variance-authority\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type {\n  AdvancedBadgesColor,\n  AdvancedBadgesProps,\n  AdvancedBadgesRounded,\n  AdvancedBadgesSize,\n} from \"./advanced-badges.types\";\n\nconst COLOR_CLS: Record<AdvancedBadgesColor, string> = {\n  primary: \"bg-patina-soft text-patina-soft-fg border-patina/40\",\n  secondary: \"bg-kinpaku-soft text-kinpaku-soft-fg border-kinpaku/40\",\n  violet: \"bg-violet-soft text-violet-soft-fg border-violet/40\",\n  rose: \"bg-rose-soft text-rose-soft-fg border-rose/40\",\n  danger: \"bg-danger-soft text-danger-soft-fg border-danger/40\",\n  success: \"bg-success-soft text-success-soft-fg border-success/40\",\n  warning: \"bg-warning-soft text-warning-soft-fg border-warning/40\",\n  info: \"bg-info-soft text-info-soft-fg border-info/40\",\n  neutral: \"bg-graphite text-foreground border-rule\",\n};\n\nconst SIZE_CLS: Record<AdvancedBadgesSize, string> = {\n  sm: \"h-6 px-(--spacing-sm)\",\n  md: \"h-7 px-(--spacing-md)\",\n  lg: \"h-8 px-(--spacing-lg)\",\n  icon: \"size-9\",\n};\n\nconst ROUNDED_CLS: Record<AdvancedBadgesRounded, string> = {\n  sm: \"rounded-(--radius-xs)\",\n  md: \"rounded-(--radius-sm)\",\n  lg: \"rounded-(--radius-md)\",\n  full: \"rounded-full\",\n};\n\nconst advancedBadgesVariants = cva(\n  \"inline-flex items-center justify-center gap-1 body-callout font-medium whitespace-nowrap transition-colors\",\n  {\n    variants: {\n      color: COLOR_CLS,\n      size: SIZE_CLS,\n      rounded: ROUNDED_CLS,\n      border: {\n        true: \"border-(length:--border-width-hairline)\",\n        false: \"\",\n      },\n    },\n    defaultVariants: {\n      color: \"neutral\",\n      size: \"md\",\n      rounded: \"md\",\n      border: false,\n    },\n  }\n);\n\nexport function AdvancedBadges({ color, size, rounded, border, children, className, ...props }: AdvancedBadgesProps) {\n  return (\n    <div className={cn(advancedBadgesVariants({ color, size, rounded, border }), className)} {...props}>\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/advanced-badges/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/advanced-badges/index.ts",
+      "content": "export { AdvancedBadges } from \"./AdvancedBadges\";\nexport type {\n  AdvancedBadgesColor,\n  AdvancedBadgesProps,\n  AdvancedBadgesRounded,\n  AdvancedBadgesSize,\n} from \"./advanced-badges.types\";\n"
+    }
+  ]
+}
