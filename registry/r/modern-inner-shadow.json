@@ -1,0 +1,39 @@
+{
+  "name": "modern-inner-shadow",
+  "version": "1.1.0",
+  "title": "Modern Inner Shadow",
+  "type": "registry:component",
+  "description": "Plain card with a light-catching inner shadow, no glass/blur — absorbed by Card.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modern-inner-shadow",
+  "files": [
+    {
+      "path": "components/ui/cn/modern-inner-shadow/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-inner-shadow/index.ts",
+      "content": "export { ModernInnerShadowCard } from \"./ModernInnerShadowCard\";\nexport type { ModernInnerShadowCardProps } from \"./modern-inner-shadow.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modern-inner-shadow/modern-inner-shadow.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-inner-shadow/modern-inner-shadow.types.ts",
+      "content": "import type { CSSProperties, ReactNode } from \"react\";\n\nexport interface ModernInnerShadowCardProps {\n  /** Título abaixo da área de conteúdo. @default \"Damn good card\" */\n  title?: string;\n  /** Descrição abaixo do título. */\n  description?: string;\n  /** Conteúdo/placeholder na área superior do card. */\n  placeholder?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modern-inner-shadow/ModernInnerShadowCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modern-inner-shadow/ModernInnerShadowCard.tsx",
+      "content": "/**\n * ModernInnerShadowCard — card simples com contorno sutil e um inner-shadow\n * que lê como \"luz pegando a borda\" (efeito mais visível no dark mode).\n * Sem glass/blur nenhum — por isso vira variante de `card` (plain container),\n * não de `glass-card`. Adaptado de cuicui.day\n * (common-ui/cards/modern-inner-shadow), MIT.\n *\n * Adaptações:\n * - `rounded-2xl` → `rounded-(--radius-lg)`.\n * - `border-neutral-500/10 dark:border-white/10` → `border-rule`.\n * - `bg-gray-50 dark:bg-neutral-800/80` → `bg-raised` (token de superfície,\n *   já reage ao tema sozinho).\n * - Inner-shadow original só existia no dark mode (`dark:shadow-[...\n *   rgba(248,248,248,0.06)_inset]`). Trocado por `color-mix(in srgb, white\n *   6%, transparent)` sempre ativo: sobre `bg-raised` claro (light mode) o\n *   brilho branco a 6% soma quase nada (visualmente neutro), preservando o\n *   comportamento original de \"só percebido no escuro\" sem duplicar regra\n *   por tema. Exceção documentada: precisa ser literal-branco pra funcionar\n *   como reflexo de luz, mesma categoria já usada pelo glare do\n *   `TiltCardImpl` em `Card.tsx`.\n * - Título `text-xl` → `.body-title`; corpo `text-sm` → `.body-callout`.\n * - `text-gray-600 dark:text-gray-300` → `text-foreground`; `text-gray-400`\n *   → `text-muted`; placeholder `text-neutral-500/20` → `text-faint/25`.\n * - `p-6` → `p-(--spacing-xl)` (1.5rem, match exato); `mb-2` →\n *   `mb-(--spacing-sm)` (0.5rem, match exato).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModernInnerShadowCardProps } from \"./modern-inner-shadow.types\";\n\nexport function ModernInnerShadowCard({\n  title = \"Damn good card\",\n  description = \"This card is better in dark mode. It has a nice inner shadow and a nice border. It's a good modern card.\",\n  placeholder = \"To replace with some content\",\n  className,\n  style,\n}: ModernInnerShadowCardProps) {\n  return (\n    <div\n      className={cn(\n        \"group max-w-sm rounded-(--radius-lg) border border-rule bg-raised p-(--spacing-xl)\",\n        \"transform-gpu transition-transform hover:scale-[1.01]\",\n        className\n      )}\n      style={{\n        boxShadow: \"inset 2px 4px 16px 0 color-mix(in srgb, white 6%, transparent)\",\n        ...style,\n      }}\n    >\n      <div className=\"h-40 translate-y-12 -rotate-6 text-center text-body-title font-bold tracking-tighter text-faint/25\">\n        {placeholder}\n      </div>\n      <h6 className=\"mb-(--spacing-sm) origin-left transform-gpu text-body-title font-semibold tracking-tighter text-foreground transition-all group-hover:scale-90\">\n        {title}\n      </h6>\n      <p className=\"text-body-callout tracking-tight text-muted\">{description}</p>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

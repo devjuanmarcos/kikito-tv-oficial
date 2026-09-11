@@ -1,0 +1,41 @@
+{
+  "name": "testimony-card",
+  "version": "1.1.0",
+  "title": "Testimony Card",
+  "type": "registry:component",
+  "description": "Single-quote testimonial card that reorders on hover — absorbed by User Card.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/testimony-card",
+  "files": [
+    {
+      "path": "components/ui/cn/testimony-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/testimony-card/index.ts",
+      "content": "export { TestimonyCard } from \"./TestimonyCard\";\nexport type { TestimonyCardProps } from \"./testimony-card.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/testimony-card/testimony-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/testimony-card/testimony-card.types.ts",
+      "content": "export interface TestimonyCardProps {\n  /** URL do avatar do autor. */\n  avatar: string;\n  /** Nome do autor. */\n  name: string;\n  /** Cargo/posição do autor. */\n  position: string;\n  /** Texto da citação. */\n  message: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/testimony-card/TestimonyCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/testimony-card/TestimonyCard.tsx",
+      "content": "\"use client\";\n/**\n * TestimonyCard — card de depoimento único (avatar + nome + cargo + citação)\n * que troca a ordem dos blocos (mensagem sobe) no hover via `layout` do\n * motion. Sem carrossel — por isso vira variante de `user-card` (perfil +\n * conteúdo do usuário), não de `animated-testimonials` (especificamente o\n * carrossel com pilha de fotos rotativa). Adaptado de cuicui.day\n * (common-ui/cards/testimony-card), MIT.\n *\n * Adaptações:\n * - `bg-neutral-100 dark:bg-neutral-800` (card) → `bg-raised`;\n *   `bg-neutral-50 dark:bg-neutral-700` (bolha de mensagem) → `bg-base`.\n * - `border-neutral-400/20 border-dashed` → `border-rule border-dashed`.\n * - `rounded-xl` (card) → `rounded-(--radius-lg)`; `rounded-md` (bolha) e\n *   `rounded-lg` (avatar) → `rounded-(--radius-base)` (8px, sem classe\n *   direta pro token `base`, ver CLAUDE.md).\n * - `text-neutral-900 dark:text-neutral-200` / `text-neutral-700\n *   dark:text-neutral-300` → `text-foreground`; `text-neutral-500\n *   dark:text-neutral-400` → `text-faint`.\n * - `text-sm`/`text-xs` → `.body-callout`/`.body-caption` (match exato).\n * - `duration-200` mantido como classe nativa — bate exato com\n *   `--ks-motion-standard` (200ms).\n * - `cn` de `@/cuicui/utils/cn` → `@/lib/utils`; `<img>` com `alt`\n *   (`eslint-disable` documentado, mesmo padrão do `AnimatedTestimonials`).\n */\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { TestimonyCardProps } from \"./testimony-card.types\";\n\nfunction TestimonyUserInfo({ avatar, name, position }: Pick<TestimonyCardProps, \"avatar\" | \"name\" | \"position\">) {\n  return (\n    <div className=\"flex items-center gap-(--spacing-sm)\">\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img src={avatar} alt={name} className=\"h-10 w-10 rounded-(--radius-base) object-cover\" />\n      <div className=\"flex flex-col\">\n        <h6 className=\"text-body-callout font-semibold text-foreground\">{name}</h6>\n        <p className=\"text-body-caption text-faint\">{position}</p>\n      </div>\n    </div>\n  );\n}\n\nfunction TestimonyMessage({ message }: { message: string }) {\n  return (\n    <div className=\"flex flex-col gap-(--spacing-2xs) rounded-(--radius-base) border border-dashed border-rule bg-base p-(--spacing-md)\">\n      <p className=\"text-body-callout leading-5 text-foreground\">{message}</p>\n    </div>\n  );\n}\n\nexport function TestimonyCard({ avatar, name, position, message, className }: TestimonyCardProps) {\n  const [hovered, setHovered] = useState(false);\n\n  return (\n    <div\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      className={cn(\n        \"flex w-full cursor-pointer gap-(--spacing-sm) rounded-(--radius-lg) bg-raised p-(--spacing-sm) transition-transform duration-200 ease-out hover:scale-[1.02] sm:max-w-sm\",\n        hovered ? \"flex-col-reverse\" : \"flex-col\",\n        className\n      )}\n    >\n      <motion.div layout>\n        <TestimonyUserInfo avatar={avatar} name={name} position={position} />\n      </motion.div>\n      <motion.div layout>\n        <TestimonyMessage message={message} />\n      </motion.div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

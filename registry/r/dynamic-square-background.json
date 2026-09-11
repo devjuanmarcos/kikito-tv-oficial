@@ -1,0 +1,39 @@
+{
+  "name": "dynamic-square-background",
+  "version": "1.1.0",
+  "title": "Dynamic Square Background",
+  "type": "registry:component",
+  "description": "Feature-announcement card with an animated tile-fade background — absorbed by Card.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/dynamic-square-background",
+  "files": [
+    {
+      "path": "components/ui/cn/dynamic-square-background/dynamic-square-background.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-square-background/dynamic-square-background.types.ts",
+      "content": "export interface DynamicSquareBackgroundProps {\n  /** Título do card. */\n  title: string;\n  /** Rótulo curto ao lado do título (ex: \"NEW\"). */\n  tag: string;\n  /** Descrição abaixo do título. */\n  description: string;\n  /** Texto do botão de call-to-action. */\n  buttonText: string;\n  /** Href do botão. */\n  buttonHref: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-square-background/DynamicSquareBackground.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/dynamic-square-background/DynamicSquareBackground.tsx",
+      "content": "/**\n * DynamicSquareBackground — card de anúncio de feature/produto com fundo\n * animado de tiles (fade in/out escalonado) atrás do conteúdo. Variante de\n * `Card` (mesma família dos effects glass/glow/tilt/spotlight/gradient-border\n * já absorvidos por ele) — mas o padrão é decorativo e estático (grid de\n * tiles), não reativo à posição do mouse, então ganha componente próprio em\n * vez de mais um `effect=` interno do Card. Adaptado de cuicui.day\n * (common-ui/cards/dynamic-square-background), MIT.\n *\n * Adaptações:\n * - `border-neutral-400/20` → `border-rule`; `rounded-xl` → `rounded-(--radius-lg)`.\n * - Título `text-neutral-900 dark:text-neutral-100 text-xl` → `text-foreground\n *   .body-title` (1.25rem, match exato).\n * - Tag: `text-xs` → `.body-caption`; `border-neutral-900 dark:border-neutral-400`\n *   → `border-rule`; `rounded-xs` → `rounded-(--radius-xs)`.\n * - Descrição `text-neutral-500 dark:text-neutral-400` → `text-muted`.\n * - `<Link>` do next/link → `<a>` simples: o pacote publicado via\n *   `npx kikitocn add` não deve acoplar Next.js como peerDep quando um link\n *   nativo resolve igual (mesmo padrão já usado no `href` do `Card.tsx`).\n * - Botão: `border-neutral-500/15 bg-neutral-200/20 text-neutral-600\n *   dark:bg-neutral-500/20 dark:text-neutral-300` → `border-rule bg-raised/60\n *   text-foreground`, mantendo `backdrop-blur-md` (vidro real sobre o fundo\n *   animado — blur não tem token na tabela de cores/spacing). `rounded-lg`\n *   → `rounded-(--radius-base)` (8px, sem classe direta, ver CLAUDE.md).\n * - Tiles: `bg-sky-600/10 dark:bg-sky-400/15` → `bg-patina/10` (token único,\n *   já reage ao tema sozinho); linhas de grade `border-neutral-500/20` →\n *   `border-rule/60`.\n * - `px-8 py-4 gap-8` → `px-(--spacing-2xl) py-(--spacing-lg) gap-(--spacing-2xl)`.\n * - Delay do fade de cada tile: original usava `Math.random()` direto no\n *   render (bug de hydration mismatch client/server — mesma classe de\n *   problema documentada em `AnimatedTestimonials.tsx`). Trocado por uma\n *   fórmula determinística a partir do índice do tile.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { DynamicSquareBackgroundProps } from \"./dynamic-square-background.types\";\n\nconst TILE_ROWS = 20;\nconst TILE_COLUMNS = 22;\nconst TILE_ANIMATION_DURATION = 14; // segundos\nconst TILE_DELAY_BUCKETS = 37; // primo próximo de rows*columns pra distribuir os delays sem padrão visível\n\nfunction DecorativeTilesBackground() {\n  return (\n    <div aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 z-10 flex select-none flex-wrap\">\n      {Array.from({ length: TILE_ROWS }).map((_, rowIndex) => (\n        <div key={`ks-dsb-row-${rowIndex}`} className=\"flex h-4 w-full border-b border-dashed border-rule/60\">\n          {Array.from({ length: TILE_COLUMNS }).map((_, colIndex) => {\n            const bucket = (rowIndex * TILE_COLUMNS + colIndex) % TILE_DELAY_BUCKETS;\n            const delay = (bucket / TILE_DELAY_BUCKETS) * TILE_ANIMATION_DURATION;\n            return (\n              <div\n                key={`ks-dsb-tile-${rowIndex}-${colIndex}`}\n                className=\"relative h-4 w-[15px] border-r border-dashed border-rule/60\"\n              >\n                <div\n                  className=\"h-4 w-[15px] bg-patina/10\"\n                  style={{\n                    opacity: 0,\n                    animationName: \"ks-dynamic-square-tiles\",\n                    animationIterationCount: \"infinite\",\n                    animationTimingFunction: \"ease\",\n                    animationDelay: `${delay}s`,\n                    animationDuration: `${TILE_ANIMATION_DURATION}s`,\n                  }}\n                />\n              </div>\n            );\n          })}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport function DynamicSquareBackground({\n  title,\n  tag,\n  description,\n  buttonText,\n  buttonHref,\n  className,\n}: DynamicSquareBackgroundProps) {\n  return (\n    <>\n      <style>{`\n        @keyframes ks-dynamic-square-tiles {\n          0%, 40%, 80% { opacity: 0; }\n          20%, 60% { opacity: 1; }\n        }\n      `}</style>\n      <div\n        className={cn(\n          \"relative flex w-80 flex-col gap-(--spacing-2xl) overflow-hidden rounded-(--radius-lg) border border-rule px-(--spacing-2xl) py-(--spacing-lg)\",\n          className\n        )}\n      >\n        <DecorativeTilesBackground />\n        <div className=\"z-20\">\n          <div>\n            <h3 className=\"inline text-body-title font-semibold text-foreground\">{title}</h3>\n            <span className=\"ml-2 inline-block rounded-(--radius-xs) border border-rule px-(--spacing-3xs) align-top text-body-caption font-medium uppercase tracking-tight text-faint\">\n              {tag}\n            </span>\n          </div>\n          <p className=\"mt-(--spacing-3xs) text-body-callout text-muted\">{description}</p>\n        </div>\n        <a\n          className=\"z-20 inline-flex h-12 w-full items-center justify-center rounded-(--radius-base) border border-rule bg-raised/60 text-body-callout font-medium text-foreground backdrop-blur-md transition-colors hover:bg-raised\"\n          href={buttonHref}\n        >\n          {buttonText}\n        </a>\n      </div>\n    </>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-square-background/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-square-background/index.ts",
+      "content": "export { DynamicSquareBackground } from \"./DynamicSquareBackground\";\nexport type { DynamicSquareBackgroundProps } from \"./dynamic-square-background.types\";\n"
+    }
+  ]
+}

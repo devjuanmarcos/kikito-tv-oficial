@@ -84,6 +84,7 @@ import { ChatBubble } from "@/components/ui/cn/chat-bubble/ChatBubble";
 import { Checkbox } from "@/components/ui/cn/checkbox/Checkbox";
 import { Checklist } from "@/components/ui/cn/checklist/Checklist";
 import { ChipGroup } from "@/components/ui/cn/chip-group/ChipGroup";
+import { ClassicPulseSkeleton } from "@/components/ui/cn/classic-pulse/ClassicPulseSkeleton";
 import { ClerkBadge } from "@/components/ui/cn/clerk-badge/ClerkBadge";
 import { CodeBlock } from "@/components/ui/cn/code-block";
 import { CodeCard } from "@/components/ui/cn/code-card/CodeCard";
@@ -125,6 +126,7 @@ import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
 import { DualActionButton } from "@/components/ui/cn/dual-action-button/DualActionButton";
 import { DynamicIslandNotification } from "@/components/ui/cn/dynamic-island-notification/DynamicIslandNotification";
+import { DynamicSquareBackground } from "@/components/ui/cn/dynamic-square-background/DynamicSquareBackground";
 import { ElasticSlider } from "@/components/ui/cn/elastic-slider/ElasticSlider";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
 import { EncryptedText } from "@/components/ui/cn/encrypted-text";
@@ -174,6 +176,7 @@ import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
 import { HeroParallax } from "@/components/ui/cn/hero-parallax";
 import { HoverBorderGradient } from "@/components/ui/cn/hover-border-gradient";
 import { HoverCard } from "@/components/ui/cn/hover-card/HoverCard";
+import { HoverEffectCard } from "@/components/ui/cn/hover-effect-card/HoverEffectCard";
 import { IconBox } from "@/components/ui/cn/icon-box/IconBox";
 import { ImageCompare } from "@/components/ui/cn/image-compare/ImageCompare";
 import { ImageCropper } from "@/components/ui/cn/image-cropper/ImageCropper";
@@ -244,6 +247,7 @@ import { Modern3dKbd } from "@/components/ui/cn/modern-3d-kbd/Modern3dKbd";
 import { ModernAnimatedButton } from "@/components/ui/cn/modern-animated-button/ModernAnimatedButton";
 import { ModernDetailedKbd } from "@/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd";
 import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
+import { ModernInnerShadowCard } from "@/components/ui/cn/modern-inner-shadow/ModernInnerShadowCard";
 import { ModernSimpleBadges } from "@/components/ui/cn/modern-simple-badges/ModernSimpleBadges";
 import { ModernSimpleQuote } from "@/components/ui/cn/modern-simple-quote/ModernSimpleQuote";
 import { ModulInspiredToc } from "@/components/ui/cn/modul-inspired-toc/ModulInspiredToc";
@@ -260,6 +264,7 @@ import { NoiseBackground } from "@/components/ui/cn/noise-background";
 import { NoteCard } from "@/components/ui/cn/note-card/NoteCard";
 import { NoticeBar } from "@/components/ui/cn/notice-bar/NoticeBar";
 import { NotificationBell } from "@/components/ui/cn/notification-bell/NotificationBell";
+import { NotificationCard } from "@/components/ui/cn/notification-card/NotificationCard";
 import { NumberInput } from "@/components/ui/cn/number-input/NumberInput";
 import { NumberPad } from "@/components/ui/cn/number-pad/NumberPad";
 import { OnboardingTour } from "@/components/ui/cn/onboarding-tour/OnboardingTour";
@@ -321,6 +326,7 @@ import { SegmentedControl } from "@/components/ui/cn/segmented-control/Segmented
 import { Select } from "@/components/ui/cn/select/Select";
 import { Separator } from "@/components/ui/cn/separator/Separator";
 import { SettingsPanel } from "@/components/ui/cn/settings-panel/SettingsPanel";
+import { SkeletonShinyGradient } from "@/components/ui/cn/shiny-gradient/SkeletonShinyGradient";
 import { ShinyRotatingBorderButton } from "@/components/ui/cn/shiny-rotating-border-button/ShinyRotatingBorderButton";
 import { ShootingStars } from "@/components/ui/cn/shooting-stars";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
@@ -357,6 +363,7 @@ import { SortableList } from "@/components/ui/cn/sortable-list/SortableList";
 import { SparklesCore } from "@/components/ui/cn/sparkles";
 import { Sparkline } from "@/components/ui/cn/sparkline/Sparkline";
 import { Spinner } from "@/components/ui/cn/spinner/Spinner";
+import { SpinnerLoader } from "@/components/ui/cn/spinner-loader/SpinnerLoader";
 import { SplitButton } from "@/components/ui/cn/split-button/SplitButton";
 import { Spotlight } from "@/components/ui/cn/spotlight/Spotlight";
 import { SpotlightNew } from "@/components/ui/cn/spotlight-new";
@@ -384,6 +391,7 @@ import { TagCloud } from "@/components/ui/cn/tag-cloud/TagCloud";
 import { TagInput } from "@/components/ui/cn/tag-input/TagInput";
 import { TerminalBlock } from "@/components/ui/cn/terminal-block/TerminalBlock";
 import { TerminalTypewriter } from "@/components/ui/cn/terminal-typewriter";
+import { TestimonyCard } from "@/components/ui/cn/testimony-card/TestimonyCard";
 import { TextEditor } from "@/components/ui/cn/text-editor/TextEditor";
 import type { TextEffectType } from "@/components/ui/cn/text-effect/text-effect.types";
 import { TextEffect } from "@/components/ui/cn/text-effect/TextEffect";
@@ -397,6 +405,7 @@ import { Textarea } from "@/components/ui/cn/textarea/Textarea";
 import { ThemeSelector } from "@/components/ui/cn/theme-selector/ThemeSelector";
 import { ThemeSwitcher } from "@/components/ui/cn/theme-switcher/ThemeSwitcher";
 import { ThreeDMarquee } from "@/components/ui/cn/three-d-marquee";
+import { ThreeDotSimpleLoader } from "@/components/ui/cn/three-dot-simple-loader/ThreeDotSimpleLoader";
 import { TiltCard } from "@/components/ui/cn/tilt-card/TiltCard";
 import { TimePicker } from "@/components/ui/cn/time-picker/TimePicker";
 import { Timeline } from "@/components/ui/cn/timeline/Timeline";
@@ -2611,6 +2620,19 @@ function CardHoverEffectDemo() {
   return (
     <Frame label="Grid de links com destaque que morfa entre os cards no hover">
       <CardHoverEffect items={items} />
+    </Frame>
+  );
+}
+
+function HoverEffectCardDemo() {
+  return (
+    <Frame label="Tilt 3D 100% CSS, segue a posição do mouse dentro do card">
+      <HoverEffectCard containerClassName="w-64 h-40" className="rounded-(--radius-lg) bg-raised border border-rule">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1">
+          <span className="text-heading-05">🃏</span>
+          <p className="text-body-callout font-semibold text-foreground">Move o mouse</p>
+        </div>
+      </HoverEffectCard>
     </Frame>
   );
 }
@@ -5220,6 +5242,48 @@ function UserCardDemo() {
             { label: "Stars", value: "1.2K" },
           ]}
         />
+      </div>
+    </Frame>
+  );
+}
+
+function TestimonyCardDemo() {
+  return (
+    <Frame label="Card de depoimento único — hover troca a ordem (mensagem sobe)">
+      <TestimonyCard
+        avatar="https://i.pravatar.cc/80?img=32"
+        name="Marina Costa"
+        position="Head of Design, Kikito"
+        message="O design system deixou nosso time 3x mais rápido pra entregar telas novas sem perder consistência."
+      />
+    </Frame>
+  );
+}
+
+function NotificationCardDemo() {
+  const BellIcon = () => (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5"
+    >
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+    </svg>
+  );
+  return (
+    <Frame label="Card persistente de notificação — item de feed/lista">
+      <div className="flex flex-col gap-3">
+        <NotificationCard title="Novo comentário" icon={<BellIcon />} unread>
+          Marina comentou no componente Card Hover Effect.
+        </NotificationCard>
+        <NotificationCard title="Deploy concluído" intent="success" date={new Date(Date.now() - 3600_000)}>
+          A build de produção foi publicada com sucesso.
+        </NotificationCard>
       </div>
     </Frame>
   );
@@ -9021,6 +9085,28 @@ function CardDemo() {
   );
 }
 
+function DynamicSquareBackgroundDemo() {
+  return (
+    <Frame label="Card de anúncio de feature com fundo animado de tiles">
+      <DynamicSquareBackground
+        title="New Feature"
+        tag="Beta"
+        description="Animated tile background behind the content — great for feature announcements."
+        buttonText="Learn more"
+        buttonHref="#"
+      />
+    </Frame>
+  );
+}
+
+function ModernInnerShadowCardDemo() {
+  return (
+    <Frame label="Card simples com inner shadow (mais visível no dark mode)">
+      <ModernInnerShadowCard className="w-full max-w-sm" />
+    </Frame>
+  );
+}
+
 function CodeBlockDemo() {
   const exampleCode = `import { Button } from "@/components/ui/cn/button/Button";
 
@@ -9757,6 +9843,29 @@ function SpinnerDemo() {
   );
 }
 
+function SpinnerLoaderDemo() {
+  return (
+    <Frame label="Anel giratório simples — tamanho e intent configuráveis">
+      <div className="flex items-end gap-6">
+        <SpinnerLoader size={28} intent="primary" />
+        <SpinnerLoader size={40} intent="secondary" />
+        <SpinnerLoader size={40} intent="neutral" />
+      </div>
+    </Frame>
+  );
+}
+
+function ThreeDotSimpleLoaderDemo() {
+  return (
+    <Frame label="3 dots saltando em sequência escalonada">
+      <div className="flex items-end gap-6">
+        <ThreeDotSimpleLoader size={20} intent="primary" />
+        <ThreeDotSimpleLoader size={28} intent="secondary" />
+      </div>
+    </Frame>
+  );
+}
+
 function SkeletonDemo() {
   return (
     <div className="flex flex-col">
@@ -9783,6 +9892,25 @@ function SkeletonDemo() {
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function ClassicPulseSkeletonDemo() {
+  return (
+    <Frame label="Preset avatar + linhas de texto, composto em cima do Skeleton" align="start">
+      <ClassicPulseSkeleton />
+    </Frame>
+  );
+}
+
+function SkeletonShinyGradientDemo() {
+  return (
+    <Frame label="Varredura de brilho horizontal/vertical" align="start">
+      <div className="flex flex-col gap-4 w-full max-w-xs">
+        <SkeletonShinyGradient orientation="horizontal" className="h-4 w-full" />
+        <SkeletonShinyGradient orientation="vertical" className="h-24 w-24" />
+      </div>
+    </Frame>
   );
 }
 
@@ -11402,6 +11530,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/keyboard": KeyboardDemo,
   "display/terminal-typewriter": TerminalTypewriterDemo,
   "display/card-hover-effect": CardHoverEffectDemo,
+  "display/hover-effect-card": HoverEffectCardDemo,
   "display/focus-cards": FocusCardsDemo,
   "display/animated-tooltip": AnimatedTooltipDemo,
   "display/following-pointer": FollowingPointerDemo,
@@ -11410,6 +11539,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/parallax-scroll": ParallaxScrollDemo,
   "display/hero-parallax": HeroParallaxDemo,
   "display/animated-testimonials": AnimatedTestimonialsDemo,
+  "display/testimony-card": TestimonyCardDemo,
+  "display/notification-card": NotificationCardDemo,
   "overlays/tooltip-card": TooltipCardDemo,
   "inputs/gooey-input": GooeyInputDemo,
   "inputs/placeholders-and-vanish-input": PlaceholdersAndVanishInputDemo,
@@ -11558,6 +11689,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "feedback/simple-alert": SimpleAlertDemo,
   "display/callout": CalloutDemo,
   "display/card": CardDemo,
+  "display/dynamic-square-background": DynamicSquareBackgroundDemo,
+  "display/modern-inner-shadow": ModernInnerShadowCardDemo,
   "display/code-block": CodeBlockDemo,
   "display/advanced-code-block": AdvancedCodeBlockDemo,
   "display/code-card": CodeCardDemo,
@@ -11575,7 +11708,11 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/collapsible": CollapsibleDemo,
   "feedback/progress": ProgressDemo,
   "feedback/spinner": SpinnerDemo,
+  "feedback/spinner-loader": SpinnerLoaderDemo,
+  "feedback/three-dot-simple-loader": ThreeDotSimpleLoaderDemo,
   "feedback/skeleton": SkeletonDemo,
+  "feedback/classic-pulse": ClassicPulseSkeletonDemo,
+  "feedback/shiny-gradient": SkeletonShinyGradientDemo,
   "overlays/modal": ModalDemo,
   "overlays/link-preview": LinkPreviewDemo,
   "overlays/expandable-card": ExpandableCardListDemo,

@@ -1,0 +1,39 @@
+{
+  "name": "shiny-gradient",
+  "version": "1.1.0",
+  "title": "Shiny Gradient Skeleton",
+  "type": "registry:component",
+  "description": "Skeleton block with a horizontal/vertical shimmer sweep — absorbed by Skeleton.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/shiny-gradient",
+  "files": [
+    {
+      "path": "components/ui/cn/shiny-gradient/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/shiny-gradient/index.ts",
+      "content": "export { SkeletonShinyGradient } from \"./SkeletonShinyGradient\";\nexport type { SkeletonShinyGradientProps } from \"./shiny-gradient.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/shiny-gradient/shiny-gradient.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/shiny-gradient/shiny-gradient.types.ts",
+      "content": "import type { HTMLAttributes } from \"react\";\n\nexport interface SkeletonShinyGradientProps extends HTMLAttributes<HTMLDivElement> {\n  /** Direção da varredura do brilho. @default \"horizontal\" */\n  orientation?: \"horizontal\" | \"vertical\";\n}\n"
+    },
+    {
+      "path": "components/ui/cn/shiny-gradient/SkeletonShinyGradient.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/shiny-gradient/SkeletonShinyGradient.tsx",
+      "content": "/**\n * SkeletonShinyGradient — bloco de skeleton com uma varredura de brilho\n * (shimmer) cruzando na horizontal ou vertical, por cima da superfície\n * `bg-graphite` já usada pelo `Skeleton`. Variante de `skeleton`. Adaptado\n * de cuicui.day (common-ui/skeletons/shiny-gradient), MIT.\n *\n * Adaptações:\n * - `before:via-white/50` (light) / `dark:before:via-rose-100/10` (dark) →\n *   cor única `color-mix(in srgb, white 35%, transparent)`: o brilho precisa\n *   ser sempre mais claro que a superfície por trás, independente do tema —\n *   mesma categoria de exceção já usada pelo glare do `TiltCardImpl` em\n *   `Card.tsx`. Simplifica pra 1 gradiente em vez de 2 regras por tema.\n * - `cn` de `@/cuicui/utils/cn` → `@/lib/utils`.\n * - Superfície de base agora é `bg-graphite` (mesmo token do `Skeleton`),\n *   em vez de depender só das classes passadas via `className`.\n * - Keyframe `shine` → `ks-shine` (nome prefixado pra não colidir com\n *   outro `@keyframes shine` na mesma página).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { SkeletonShinyGradientProps } from \"./shiny-gradient.types\";\n\nexport function SkeletonShinyGradient({\n  orientation = \"horizontal\",\n  className,\n  children,\n  ...props\n}: SkeletonShinyGradientProps) {\n  const isHorizontal = orientation === \"horizontal\";\n\n  return (\n    <>\n      <style>\n        {`\n          .ks-shimmer::before {\n            animation: ks-shine 1.5s infinite ease-out;\n          }\n          @keyframes ks-shine {\n            0% {\n              transform: ${isHorizontal ? \"translate3d(-100%, 0, 0)\" : \"translate3d(0, -100%, 0)\"};\n            }\n            100% {\n              transform: ${isHorizontal ? \"translate3d(100%, 0, 0)\" : \"translate3d(0, 100%, 0)\"};\n            }\n          }\n        `}\n      </style>\n      <div\n        className={cn(\n          \"ks-shimmer relative isolate overflow-hidden rounded-(--radius-sm) bg-graphite\",\n          \"before:absolute before:inset-0 before:from-transparent before:to-transparent\",\n          // no token equivalent: brilho precisa ser literal-branco (mais claro que\n          // qualquer superfície do tema), mesma exceção do glare em Card.tsx\n          \"before:via-[color-mix(in_srgb,white_35%,transparent)]\",\n          isHorizontal ? \"before:bg-linear-to-r\" : \"before:bg-linear-to-b\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    </>\n  );\n}\n"
+    }
+  ]
+}

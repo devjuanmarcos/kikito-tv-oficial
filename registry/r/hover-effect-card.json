@@ -1,0 +1,39 @@
+{
+  "name": "hover-effect-card",
+  "version": "1.1.0",
+  "title": "Hover Effect Card",
+  "type": "registry:component",
+  "description": "CSS-only 3D tilt card that rotates toward the cursor — absorbed by Card Hover Effect.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/hover-effect-card",
+  "files": [
+    {
+      "path": "components/ui/cn/hover-effect-card/hover-effect-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/hover-effect-card/hover-effect-card.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport interface HoverEffectCardProps {\n  /** Colunas da grade de rastreamento do hover. @default 5 */\n  columns?: number;\n  /** Linhas da grade de rastreamento do hover. @default 5 */\n  rows?: number;\n  /** Rotação X máxima em graus. @default 10 */\n  maxXRotation?: number;\n  /** Rotação Y máxima em graus. @default 10 */\n  maxYRotation?: number;\n  children?: ReactNode;\n  /** Classes do wrapper interno que efetivamente gira (o card em si). */\n  className?: string;\n  /** Classes do container externo (fora da grade de rastreamento). */\n  containerClassName?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/hover-effect-card/HoverEffectCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/hover-effect-card/HoverEffectCard.tsx",
+      "content": "\"use client\";\n/**\n * HoverEffectCard — card que gira em 3D (rotateX/rotateY) conforme a posição\n * do mouse dentro dele, via CSS puro (grade invisível de trackers + seletor\n * `:hover ~`), sem JS de mousemove. Variante de `card-hover-effect`\n * (mesmo grupo conceitual \"efeito de hover em card\"), embora o mecanismo\n * seja outro: `CardHoverEffect` é um destaque que MIGRA entre irmãos de um\n * grid (`layoutId` do motion); este aqui é um tilt 3D de um único card,\n * 100% CSS. Adaptado de cuicui.day (common-ui/cards/hover-effect-card), MIT\n * (badge original \"no-js\" — mecanismo mantido, só a técnica de id único\n * mudou, ver abaixo).\n *\n * Adaptações:\n * - `id=\"cuicui-card\"` fixo → `useId()`: o original quebra com múltiplas\n *   instâncias na mesma página (todos os cards reagiriam ao hover de\n *   qualquer um deles, já que ids duplicados só o primeiro é válido em CSS\n *   selector matching real, mas o comportamento fica indefinido). Cada\n *   instância agora gera seu próprio id e suas próprias regras `:hover ~`.\n * - `transition-all duration-150` → `transition-[transform] duration-150`\n *   (só a propriedade que de fato anima); 150ms bate exato com\n *   `--ks-motion-fast`.\n * - `cn` de `@/cuicui/utils/cn` → `@/lib/utils`.\n */\nimport { useId } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { HoverEffectCardProps } from \"./hover-effect-card.types\";\n\nfunction getTilt(row: number, col: number, rows: number, columns: number, maxX: number, maxY: number) {\n  const xRotation = maxX - (row / (rows - 1)) * 2 * maxX;\n  const yRotation = -maxY + (col / (columns - 1)) * 2 * maxY;\n  return `rotateX(${xRotation.toFixed(2)}deg) rotateY(${yRotation.toFixed(2)}deg)`;\n}\n\nexport function HoverEffectCard({\n  columns = 5,\n  rows = 5,\n  maxXRotation = 10,\n  maxYRotation = 10,\n  children,\n  className,\n  containerClassName,\n}: HoverEffectCardProps) {\n  const rawId = useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const cardId = `ks-hec-${rawId}`;\n\n  const gridTemplateAreas = Array.from(\n    { length: rows },\n    (_, rowIndex) =>\n      `\"${Array.from({ length: columns }, (_, colIndex) => `tr-${rowIndex * columns + colIndex + 1}`).join(\" \")}\"`\n  ).join(\" \");\n\n  const hoverRules = Array.from({ length: rows * columns }, (_, i) => {\n    const row = Math.floor(i / columns);\n    const col = i % columns;\n    return `.${cardId}-tr-${i + 1}:hover ~ #${cardId} { transform: ${getTilt(row, col, rows, columns, maxXRotation, maxYRotation)}; }`;\n  }).join(\"\\n\");\n\n  return (\n    <div className={cn(\"relative\", containerClassName)}>\n      <style>{hoverRules}</style>\n      <div\n        aria-hidden=\"true\"\n        className=\"group absolute inset-0 z-10 grid gap-0\"\n        style={{\n          perspective: \"1000px\",\n          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,\n          gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,\n          gridTemplateAreas,\n        }}\n      >\n        {Array.from({ length: columns * rows }, (_, i) => (\n          <div\n            key={`${cardId}-tr-${i + 1}`}\n            aria-hidden=\"true\"\n            className={`${cardId}-tr-${i + 1} absolute inset-0 z-50 select-none`}\n            style={{ gridArea: `tr-${i + 1}` }}\n          />\n        ))}\n        <div\n          id={cardId}\n          className={cn(\"group absolute inset-0 z-20 transition-[transform] duration-150 ease-in-out\", className)}\n        >\n          {children}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/hover-effect-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/hover-effect-card/index.ts",
+      "content": "export { HoverEffectCard } from \"./HoverEffectCard\";\nexport type { HoverEffectCardProps } from \"./hover-effect-card.types\";\n"
+    }
+  ]
+}

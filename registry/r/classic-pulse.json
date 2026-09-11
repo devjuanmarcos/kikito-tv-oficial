@@ -1,0 +1,40 @@
+{
+  "name": "classic-pulse",
+  "version": "1.1.0",
+  "title": "Classic Pulse Skeleton",
+  "type": "registry:component",
+  "description": "Avatar + text-lines loading preset built on Skeleton — absorbed by Skeleton.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "skeleton",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/classic-pulse",
+  "files": [
+    {
+      "path": "components/ui/cn/classic-pulse/classic-pulse.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/classic-pulse/classic-pulse.types.ts",
+      "content": "export interface ClassicPulseSkeletonProps {\n  /** Diâmetro do avatar circular em px. @default 48 */\n  avatarSize?: number;\n  /** Larguras (px) de cada linha de texto simulada. @default [250, 200] */\n  lines?: number[];\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/classic-pulse/ClassicPulseSkeleton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/classic-pulse/ClassicPulseSkeleton.tsx",
+      "content": "/**\n * ClassicPulseSkeleton — preset \"avatar circular + N linhas de texto\" pra\n * loading state de perfil/lista, composto em cima do próprio `Skeleton`\n * (que já tem `animate-pulse` embutido — daí \"classic pulse\"). Variante de\n * `skeleton`: não é um primitivo novo, é uma composição pronta do primitivo\n * existente. Adaptado de cuicui.day\n * (common-ui/skeletons/classic-pulse), MIT.\n *\n * Adaptações:\n * - Skeleton próprio (`bg-neutral-500/30 rounded-xl`) → reaproveita\n *   `<Skeleton shape=\"circle|rounded\" />` do Kikito CN em vez de duplicar a\n *   implementação (mesmo token `bg-graphite` + pulse, zero código repetido).\n * - `space-x-4` / `space-y-2` → `gap-(--spacing-md)` / `gap-(--spacing-sm)`.\n */\nimport { Skeleton } from \"@/components/ui/cn/skeleton/Skeleton\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { ClassicPulseSkeletonProps } from \"./classic-pulse.types\";\n\nexport function ClassicPulseSkeleton({ avatarSize = 48, lines = [250, 200], className }: ClassicPulseSkeletonProps) {\n  return (\n    <div className={cn(\"flex items-center gap-(--spacing-md)\", className)}>\n      <Skeleton width={avatarSize} height={avatarSize} shape=\"circle\" />\n      <div className=\"flex flex-col gap-(--spacing-sm)\">\n        {lines.map((width, i) => (\n          // biome/eslint: índice é estável aqui — `lines` é uma lista de larguras\n          // fixas passada como prop, não reordenada/filtrada em runtime.\n          // eslint-disable-next-line react/no-array-index-key\n          <Skeleton key={i} width={width} height={16} shape=\"rounded\" />\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/classic-pulse/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/classic-pulse/index.ts",
+      "content": "export { ClassicPulseSkeleton } from \"./ClassicPulseSkeleton\";\nexport type { ClassicPulseSkeletonProps } from \"./classic-pulse.types\";\n"
+    }
+  ]
+}

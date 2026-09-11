@@ -474,6 +474,18 @@ export const COMPONENT_META = {
     description: "Card with animated glow/spotlight effect.",
     status: "live",
   },
+  "dynamic-square-background": {
+    title: "Dynamic Square Background",
+    group: "display",
+    description: "Feature-announcement card with an animated tile-fade background — absorbed by Card.",
+    status: "live",
+  },
+  "modern-inner-shadow": {
+    title: "Modern Inner Shadow",
+    group: "display",
+    description: "Plain card with a light-catching inner shadow, no glass/blur — absorbed by Card.",
+    status: "live",
+  },
   "gradient-border": {
     title: "Gradient Border",
     group: "display",
@@ -715,6 +727,12 @@ export const COMPONENT_META = {
     title: "User Card",
     group: "display",
     description: "User profile card with avatar and info.",
+    status: "live",
+  },
+  "testimony-card": {
+    title: "Testimony Card",
+    group: "display",
+    description: "Single-quote testimonial card that reorders on hover — absorbed by User Card.",
     status: "live",
   },
   "video-card": {
@@ -1075,6 +1093,12 @@ export const COMPONENT_META = {
     description: "Notification bell with badge count.",
     status: "live",
   },
+  "notification-card": {
+    title: "Notification Card",
+    group: "display",
+    description: "Persistent notification card with icon, title, timestamp and message.",
+    status: "live",
+  },
   "multi-step-loader": {
     title: "Multi Step Loader",
     group: "feedback",
@@ -1101,7 +1125,31 @@ export const COMPONENT_META = {
     description: "Content loading placeholder skeleton.",
     status: "live",
   },
+  "classic-pulse": {
+    title: "Classic Pulse Skeleton",
+    group: "feedback",
+    description: "Avatar + text-lines loading preset built on Skeleton — absorbed by Skeleton.",
+    status: "live",
+  },
+  "shiny-gradient": {
+    title: "Shiny Gradient Skeleton",
+    group: "feedback",
+    description: "Skeleton block with a horizontal/vertical shimmer sweep — absorbed by Skeleton.",
+    status: "live",
+  },
   spinner: { title: "Spinner", group: "feedback", description: "Loading spinner with sizes.", status: "live" },
+  "spinner-loader": {
+    title: "Spinner Loader",
+    group: "feedback",
+    description: "Simple circular border-spin loader with size and intent — absorbed by Spinner.",
+    status: "live",
+  },
+  "three-dot-simple-loader": {
+    title: "Three Dot Simple Loader",
+    group: "feedback",
+    description: "Three dots bouncing in a staggered sequence — absorbed by Spinner.",
+    status: "live",
+  },
 
   // ── Layout ──────────────────────────────────────────────────────────
   "aspect-ratio": {
@@ -1410,6 +1458,12 @@ export const COMPONENT_META = {
     title: "Card Hover Effect",
     group: "display",
     description: "Link card grid with morphing hover highlight.",
+    status: "live",
+  },
+  "hover-effect-card": {
+    title: "Hover Effect Card",
+    group: "display",
+    description: "CSS-only 3D tilt card that rotates toward the cursor — absorbed by Card Hover Effect.",
     status: "live",
   },
   "focus-cards": {

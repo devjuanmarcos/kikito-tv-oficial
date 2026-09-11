@@ -1,0 +1,39 @@
+{
+  "name": "notification-card",
+  "version": "1.1.0",
+  "title": "Notification Card",
+  "type": "registry:component",
+  "description": "Persistent notification card with icon, title, timestamp and message.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/notification-card",
+  "files": [
+    {
+      "path": "components/ui/cn/notification-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/notification-card/index.ts",
+      "content": "export { NotificationCard } from \"./NotificationCard\";\nexport type { NotificationCardIntent, NotificationCardProps } from \"./notification-card.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/notification-card/notification-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/notification-card/notification-card.types.ts",
+      "content": "import type { MouseEventHandler, ReactNode } from \"react\";\n\nexport type NotificationCardIntent = \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"neutral\";\n\nexport interface NotificationCardProps {\n  /** Título da notificação. */\n  title: string;\n  /** Mensagem/corpo. */\n  children: ReactNode;\n  /** Data/hora exibida como timestamp. @default new Date() */\n  date?: Date;\n  /** Ícone exibido no slot à esquerda. */\n  icon?: ReactNode;\n  /** Cor semântica do slot de ícone. @default \"primary\" */\n  intent?: NotificationCardIntent;\n  /** Mostra o indicador de não-lida (dot). @default false */\n  unread?: boolean;\n  onClick?: MouseEventHandler<HTMLDivElement>;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/notification-card/NotificationCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/notification-card/NotificationCard.tsx",
+      "content": "/**\n * NotificationCard — card persistente estilo notificação (ícone + título +\n * timestamp + mensagem), pensado pra um feed/lista de notificações\n * renderizado inline no layout. Distinto do `Toast` (efêmero, empilhado no\n * canto da tela e auto-dispensado) e do `NotificationBell` (badge de\n * contagem sobre um ícone de sino) — este é um item de conteúdo, não um\n * mecanismo de exibição temporária. Componente novo (grupo `display`).\n * Adaptado de cuicui.day (common-ui/cards/notification-card), MIT.\n *\n * Adaptações:\n * - `bg-neutral-100 dark:bg-neutral-800` → `bg-raised`; `border-transparent\n *   hover:border-neutral-500/20` → `border-rule hover:border-patina`.\n * - `rounded-2xl` → `rounded-(--radius-lg)`; ícone `rounded-[10px]` →\n *   `rounded-(--radius-md)` (10px, match exato).\n * - Ícone: `bg-linear-to-br from-neutral-500/20 to-neutral-500/10` (gradiente\n *   cinza fixo) → slot com intent configurável (`bg-patina-soft\n *   text-patina-soft-fg` etc.), reaproveitando a família soft já usada em\n *   `Badge`/`UserCard`.\n * - `text-neutral-700 dark:text-neutral-300` → `text-foreground`;\n *   `text-neutral-400 dark:text-neutral-500` → `text-faint`.\n * - Título `text-[16px]` → `.body-paragraph` (1rem, mais próximo de 16px na\n *   escala); mensagem `text-xs` → `.body-caption`. Timestamp `text-[10px]`\n *   mantido abaixo da escala — micro-label de suporte, nunca conteúdo\n *   primário (exceção documentada no ponto de uso).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { NotificationCardIntent, NotificationCardProps } from \"./notification-card.types\";\n\nconst INTENT_ICON_CLS: Record<NotificationCardIntent, string> = {\n  primary: \"bg-patina-soft text-patina-soft-fg\",\n  secondary: \"bg-kinpaku-soft text-kinpaku-soft-fg\",\n  success: \"bg-success-soft text-success-soft-fg\",\n  warning: \"bg-warning-soft text-warning-soft-fg\",\n  danger: \"bg-danger-soft text-danger-soft-fg\",\n  neutral: \"bg-graphite text-faint\",\n};\n\nfunction formatTime(date: Date) {\n  return date.toLocaleTimeString(undefined, { hour: \"2-digit\", minute: \"2-digit\" });\n}\n\nexport function NotificationCard({\n  date = new Date(),\n  title,\n  icon,\n  intent = \"primary\",\n  unread = false,\n  onClick,\n  className,\n  children,\n}: NotificationCardProps) {\n  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {\n    if (!onClick) return;\n    if (e.key === \"Enter\" || e.key === \" \") {\n      e.preventDefault();\n      onClick(e as unknown as React.MouseEvent<HTMLDivElement>);\n    }\n  }\n\n  return (\n    <div\n      onClick={onClick}\n      onKeyDown={handleKeyDown}\n      role={onClick ? \"button\" : undefined}\n      tabIndex={onClick ? 0 : undefined}\n      className={cn(\n        \"relative flex h-20 w-full max-w-72 items-center gap-(--spacing-md) rounded-(--radius-lg) border border-rule bg-raised px-(--spacing-md) transition-[transform,border-color] duration-150 ease-in-out\",\n        onClick && \"cursor-pointer hover:scale-[1.02] hover:border-patina\",\n        className\n      )}\n    >\n      {unread && <span aria-hidden=\"true\" className=\"absolute right-3 top-3 h-2 w-2 rounded-full bg-patina\" />}\n      <div\n        className={cn(\n          \"grid h-[50px] w-[50px] shrink-0 place-items-center rounded-(--radius-md)\",\n          INTENT_ICON_CLS[intent]\n        )}\n      >\n        {icon}\n      </div>\n      <div className=\"min-w-0 flex-1 text-foreground\">\n        <div className=\"flex items-center justify-between gap-(--spacing-sm)\">\n          <p className=\"truncate text-body-paragraph font-bold\">{title}</p>\n          {/* below scale minimum: micro-label de suporte (timestamp), nunca conteúdo primário */}\n          <span className=\"shrink-0 text-[0.625rem] text-faint\">{formatTime(date)}</span>\n        </div>\n        <p className=\"line-clamp-2 text-body-caption font-light text-muted\">{children}</p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

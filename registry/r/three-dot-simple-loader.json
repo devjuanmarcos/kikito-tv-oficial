@@ -1,0 +1,39 @@
+{
+  "name": "three-dot-simple-loader",
+  "version": "1.1.0",
+  "title": "Three Dot Simple Loader",
+  "type": "registry:component",
+  "description": "Three dots bouncing in a staggered sequence — absorbed by Spinner.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/three-dot-simple-loader",
+  "files": [
+    {
+      "path": "components/ui/cn/three-dot-simple-loader/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/three-dot-simple-loader/index.ts",
+      "content": "export { ThreeDotSimpleLoader } from \"./ThreeDotSimpleLoader\";\nexport type { ThreeDotSimpleLoaderIntent, ThreeDotSimpleLoaderProps } from \"./three-dot-simple-loader.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/three-dot-simple-loader/three-dot-simple-loader.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/three-dot-simple-loader/three-dot-simple-loader.types.ts",
+      "content": "export type ThreeDotSimpleLoaderIntent = \"primary\" | \"secondary\" | \"neutral\";\n\nexport interface ThreeDotSimpleLoaderProps {\n  /** Diâmetro de cada dot em px. @default 28 */\n  size?: number;\n  /** Família de cor semântica. @default \"primary\" */\n  intent?: ThreeDotSimpleLoaderIntent;\n  /** Rótulo acessível (texto lido por leitor de tela). @default \"Loading...\" */\n  label?: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/three-dot-simple-loader/ThreeDotSimpleLoader.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/three-dot-simple-loader/ThreeDotSimpleLoader.tsx",
+      "content": "/**\n * ThreeDotSimpleLoader — 3 dots que saltam em sequência escalonada\n * (`animate-bounce` nativo + delay por índice). Variante de `spinner`\n * (mesma família de \"indicador de carregamento\" do `variant=\"bounce-dots\"`\n * já existente lá, exposto aqui como loader isolado, espelhando a API do\n * cuicui original). Adaptado de cuicui.day\n * (common-ui/loaders/three-dot-simple-loader), MIT.\n *\n * Adaptações:\n * - `bg-neutral-900 dark:invert` (truque de inverter cor) → classes de\n *   intent semânticas (`bg-patina` etc.), corretas nos dois temas sem\n *   `invert`.\n * - `size-7` (28px) → prop `size` numérica, default 28.\n * - `space-x-2` → `gap-(--spacing-sm)`.\n * - Delays (`-0.3s`/`-0.15s`/`0s`) mantidos como números diretos — são um\n *   offset de stagger por índice, não uma duração/easing da tabela de\n *   tokens de motion (mesmo padrão já usado em `bounceDotsTransition` no\n *   `Spinner.tsx`).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ThreeDotSimpleLoaderIntent, ThreeDotSimpleLoaderProps } from \"./three-dot-simple-loader.types\";\n\nconst INTENT_BG_CLS: Record<ThreeDotSimpleLoaderIntent, string> = {\n  primary: \"bg-patina\",\n  secondary: \"bg-kinpaku\",\n  neutral: \"bg-faint\",\n};\n\nconst DOT_DELAYS = [\"-0.3s\", \"-0.15s\", \"0s\"];\n\nexport function ThreeDotSimpleLoader({\n  size = 28,\n  intent = \"primary\",\n  label = \"Loading...\",\n  className,\n}: ThreeDotSimpleLoaderProps) {\n  return (\n    <div className={cn(\"flex items-center gap-(--spacing-sm)\", className)} role=\"status\" aria-label={label}>\n      <span className=\"sr-only\">{label}</span>\n      {DOT_DELAYS.map((delay) => (\n        <span\n          key={delay}\n          aria-hidden=\"true\"\n          className={cn(\"animate-bounce rounded-full\", INTENT_BG_CLS[intent])}\n          style={{ width: size, height: size, animationDelay: delay }}\n        />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

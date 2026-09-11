@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T19:52:26.842Z",
+  "generatedAt": "2026-09-11T20:13:03.432Z",
   "items": [
     {
       "name": "utils",
@@ -845,6 +845,20 @@
       ]
     },
     {
+      "name": "classic-pulse",
+      "version": "1.1.0",
+      "title": "Classic Pulse Skeleton",
+      "type": "registry:component",
+      "description": "Avatar + text-lines loading preset built on Skeleton — absorbed by Skeleton.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "skeleton",
+        "utils"
+      ]
+    },
+    {
       "name": "clerk-badge",
       "version": "1.1.0",
       "title": "Clerk Badge",
@@ -1407,6 +1421,19 @@
       ],
       "registryDependencies": [
         "use-measure",
+        "utils"
+      ]
+    },
+    {
+      "name": "dynamic-square-background",
+      "version": "1.1.0",
+      "title": "Dynamic Square Background",
+      "type": "registry:component",
+      "description": "Feature-announcement card with an animated tile-fade background — absorbed by Card.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -1998,6 +2025,19 @@
       "dependencies": [],
       "registryDependencies": [
         "tooltip"
+      ]
+    },
+    {
+      "name": "hover-effect-card",
+      "version": "1.1.0",
+      "title": "Hover Effect Card",
+      "type": "registry:component",
+      "description": "CSS-only 3D tilt card that rotates toward the cursor — absorbed by Card Hover Effect.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -2659,6 +2699,19 @@
       ]
     },
     {
+      "name": "modern-inner-shadow",
+      "version": "1.1.0",
+      "title": "Modern Inner Shadow",
+      "type": "registry:component",
+      "description": "Plain card with a light-catching inner shadow, no glass/blur — absorbed by Card.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "modern-simple-badges",
       "version": "1.1.0",
       "title": "Modern Simple Badges",
@@ -2883,6 +2936,19 @@
       "dependencies": [],
       "registryDependencies": [
         "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "notification-card",
+      "version": "1.1.0",
+      "title": "Notification Card",
+      "type": "registry:component",
+      "description": "Persistent notification card with icon, title, timestamp and message.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -3579,6 +3645,19 @@
       ]
     },
     {
+      "name": "shiny-gradient",
+      "version": "1.1.0",
+      "title": "Shiny Gradient Skeleton",
+      "type": "registry:component",
+      "description": "Skeleton block with a horizontal/vertical shimmer sweep — absorbed by Skeleton.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "shiny-rotating-border-button",
       "version": "1.1.0",
       "title": "Shiny Rotating Border Button",
@@ -3783,6 +3862,19 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "spinner-loader",
+      "version": "1.1.0",
+      "title": "Spinner Loader",
+      "type": "registry:component",
+      "description": "Simple circular border-spin loader with size and intent — absorbed by Spinner.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
       "registryDependencies": [
         "utils"
       ]
@@ -4168,6 +4260,21 @@
       ]
     },
     {
+      "name": "testimony-card",
+      "version": "1.1.0",
+      "title": "Testimony Card",
+      "type": "registry:component",
+      "description": "Single-quote testimonial card that reorders on hover — absorbed by User Card.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "text-editor",
       "version": "1.1.0",
       "title": "Text Editor",
@@ -4344,6 +4451,19 @@
       ],
       "registryDependencies": [
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "three-dot-simple-loader",
+      "version": "1.1.0",
+      "title": "Three Dot Simple Loader",
+      "type": "registry:component",
+      "description": "Three dots bouncing in a staggered sequence — absorbed by Spinner.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },

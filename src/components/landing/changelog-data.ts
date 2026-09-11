@@ -51,6 +51,79 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-common-03: 9 itens de cards/skeletons/loaders ──
+  {
+    id: "notification-card",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Notification Card — item de feed de notificações",
+    body: "Card persistente com ícone, título, timestamp e mensagem, pensado pra listas/feeds de notificação — distinto do Toast (efêmero) e do Notification Bell (badge de contagem).",
+    href: "/pt/cn/display/notification-card",
+  },
+  {
+    id: "dynamic-square-background",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Dynamic Square Background — card de anúncio com fundo animado",
+    body: "Card de feature/produto com um grid de tiles fazendo fade in/out atrás do conteúdo, pra chamar atenção em anúncios e banners de novidade.",
+    href: "/pt/cn/display/dynamic-square-background",
+  },
+  {
+    id: "modern-inner-shadow",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Inner Shadow — card simples com brilho na borda",
+    body: "Card sem glass/blur, com um inner-shadow sutil que lê como luz pegando a borda — efeito mais perceptível no dark mode.",
+    href: "/pt/cn/display/modern-inner-shadow",
+  },
+  {
+    id: "hover-effect-card",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Hover Effect Card — tilt 3D 100% CSS",
+    body: "Card que gira em 3D acompanhando a posição do cursor, via CSS puro (grade invisível de trackers), sem nenhum JS de mousemove.",
+    href: "/pt/cn/display/hover-effect-card",
+  },
+  {
+    id: "testimony-card",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Testimony Card — depoimento único com hover animado",
+    body: "Card de citação (avatar, nome, cargo e mensagem) que troca a ordem dos blocos ao passar o mouse, pra depoimentos avulsos fora de um carrossel.",
+    href: "/pt/cn/display/testimony-card",
+  },
+  {
+    id: "classic-pulse",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Classic Pulse Skeleton — preset de loading avatar + texto",
+    body: "Combinação pronta de avatar circular e linhas de texto em loading state, composta em cima do Skeleton — pra perfis e itens de lista.",
+    href: "/pt/cn/feedback/classic-pulse",
+  },
+  {
+    id: "shiny-gradient",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Shiny Gradient Skeleton — brilho varrendo o bloco",
+    body: "Skeleton com uma varredura de brilho cruzando na horizontal ou vertical, alternativa mais chamativa ao pulse clássico.",
+    href: "/pt/cn/feedback/shiny-gradient",
+  },
+  {
+    id: "spinner-loader",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Spinner Loader — anel giratório simples",
+    body: "Loader circular minimalista com tamanho e cor configuráveis, pra quando um Spinner completo é overkill.",
+    href: "/pt/cn/feedback/spinner-loader",
+  },
+  {
+    id: "three-dot-simple-loader",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Three Dot Simple Loader — 3 pontos saltando",
+    body: "Loader de 3 dots pulando em sequência escalonada, opção mais leve e direta que as variantes de dots do Spinner.",
+    href: "/pt/cn/feedback/three-dot-simple-loader",
+  },
   // ── 2026-09-11 — cuicui-common-02: github-stars + variantes de split-button/moving-border/badge/quote-block ──
   {
     id: "github-stars-button",

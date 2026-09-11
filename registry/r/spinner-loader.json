@@ -1,0 +1,39 @@
+{
+  "name": "spinner-loader",
+  "version": "1.1.0",
+  "title": "Spinner Loader",
+  "type": "registry:component",
+  "description": "Simple circular border-spin loader with size and intent — absorbed by Spinner.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/spinner-loader",
+  "files": [
+    {
+      "path": "components/ui/cn/spinner-loader/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/spinner-loader/index.ts",
+      "content": "export { SpinnerLoader } from \"./SpinnerLoader\";\nexport type { SpinnerLoaderIntent, SpinnerLoaderProps } from \"./spinner-loader.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/spinner-loader/spinner-loader.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/spinner-loader/spinner-loader.types.ts",
+      "content": "export type SpinnerLoaderIntent = \"primary\" | \"secondary\" | \"neutral\";\n\nexport interface SpinnerLoaderProps {\n  /** Diâmetro em px. @default 40 */\n  size?: number;\n  /** Família de cor semântica. @default \"primary\" */\n  intent?: SpinnerLoaderIntent;\n  /** Rótulo acessível (texto lido por leitor de tela). @default \"Loading...\" */\n  label?: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/spinner-loader/SpinnerLoader.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/spinner-loader/SpinnerLoader.tsx",
+      "content": "/**\n * SpinnerLoader — anel giratório simples (border-spin), tamanho e cor\n * configuráveis. Variante de `spinner` (mesmo mecanismo do `variant=\"ring\"`\n * já existente lá, mas como componente isolado — cuicui expõe isso como\n * loader próprio, não como variante de um componente maior). Adaptado de\n * cuicui.day (common-ui/loaders/spinner-loader), MIT.\n *\n * Adaptações:\n * - `border-4 border-neutral-700 border-t-transparent dark:invert` (truque\n *   de inverter cor via `dark:invert`) → `border-(length:--border-width-heavy)`\n *   (4px, match exato) + classes de intent semânticas (`border-patina` etc.),\n *   já corretas nos dois temas sem precisar de `invert`.\n * - `size-10` (40px) → prop `size` numérica, default 40.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { SpinnerLoaderIntent, SpinnerLoaderProps } from \"./spinner-loader.types\";\n\nconst INTENT_CLS: Record<SpinnerLoaderIntent, string> = {\n  primary: \"border-patina border-t-transparent\",\n  secondary: \"border-kinpaku border-t-transparent\",\n  neutral: \"border-faint border-t-transparent\",\n};\n\nexport function SpinnerLoader({ size = 40, intent = \"primary\", label = \"Loading...\", className }: SpinnerLoaderProps) {\n  return (\n    <div className={cn(\"inline-flex items-center justify-center\", className)} role=\"status\" aria-label={label}>\n      <span\n        aria-hidden=\"true\"\n        className={cn(\"animate-spin rounded-full border-(length:--border-width-heavy)\", INTENT_CLS[intent])}\n        style={{ width: size, height: size }}\n      />\n      <span className=\"sr-only\">{label}</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
