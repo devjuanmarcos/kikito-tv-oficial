@@ -5726,6 +5726,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "layout",
     description: "Animate children into view on scroll with fade, slide or zoom, once or repeat.",
     filePath: "src/components/ui/cn/scroll-reveal/ScrollReveal.tsx",
+    absorbs: ["slide-in-on-scroll", "blur-appear"],
     peerDeps: ["@/lib/utils"],
     props: [
       {
@@ -5764,6 +5765,34 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         default: "true",
         description: "Anima apenas uma vez ao entrar na viewport",
       },
+    ],
+  },
+  {
+    name: "slide-in-on-scroll",
+    title: "Slide In On Scroll",
+    group: "layout",
+    description:
+      "Slide/fade entrance linked to native CSS scroll-driven animation (animation-timeline: view()), not one-shot — adapted from cuicui.day. Absorbed by Scroll Reveal.",
+    filePath: "src/components/ui/cn/slide-in-on-scroll/SlideInOnScroll.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["scroll-driven animation", "animation-timeline", "view timeline", "cuicui", "reveal no scroll"],
+    props: [
+      { name: "children", type: "ReactNode", required: true, description: "Conteúdo a animar" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "blur-appear",
+    title: "Blur Appear",
+    group: "display",
+    description:
+      "Blur, fade and slide entrance that fires on mount (not scroll-triggered) — adapted from cuicui.day. Absorbed by Scroll Reveal.",
+    filePath: "src/components/ui/cn/blur-appear/BlurAppear.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["blur appear", "mount transition", "AnimatePresence", "cuicui", "reveal"],
+    props: [
+      { name: "children", type: "ReactNode", required: true, description: "Conteúdo animado" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
   {
@@ -7175,6 +7204,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "backgrounds",
     description: "Card with 3 drifting radial gradients under a static noise texture — adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/noise-background/NoiseBackground.tsx",
+    absorbs: ["animated-noise"],
     peerDeps: ["@/lib/utils", "motion"],
     keywords: ["ruído", "noise", "grão", "aceternity", "background decorativo"],
     props: [
@@ -7191,6 +7221,60 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "animating", type: "boolean", default: "true", description: "Liga/desliga a animação de drift" },
       { name: "className", type: "string", description: "Classes do conteúdo" },
       { name: "containerClassName", type: "string", description: "Classes do container externo" },
+    ],
+  },
+  {
+    name: "animated-noise",
+    title: "Animated Noise",
+    group: "backgrounds",
+    description:
+      "Self-contained noise texture (SVG feTurbulence data URI) that shifts in discrete steps — adapted from cuicui.day. Absorbed by Noise Background.",
+    filePath: "src/components/ui/cn/animated-noise/AnimatedNoise.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["ruído", "noise", "grão", "cuicui", "background decorativo", "overlay"],
+    props: [
+      { name: "opacity", type: "number", default: "0.15", description: "Opacidade da textura" },
+      { name: "backgroundSize", type: "string", default: "'400px'", description: "background-size do tile SVG" },
+      {
+        name: "animated",
+        type: "boolean",
+        default: "true",
+        description: "Liga o deslocamento em steps; false = ruído parado",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "border-trail",
+    title: "Border Trail",
+    group: "display",
+    description:
+      "A light trail continuously chasing an element's border via CSS offset-path — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/border-trail/BorderTrail.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["borda animada", "trail", "cometa", "cuicui", "efeito decorativo"],
+    props: [
+      { name: "size", type: "number", default: "60", description: "Tamanho do cometa (px)" },
+      { name: "className", type: "string", description: "Classes do cometa (cor/blur)" },
+      { name: "transition", type: "Transition", description: "Sobrescreve a transição padrão (loop infinito de 5s)" },
+      { name: "delay", type: "number", description: "Delay (s) antes do primeiro ciclo" },
+      { name: "onAnimationComplete", type: "() => void", description: "Disparado a cada ciclo completo" },
+    ],
+  },
+  {
+    name: "bottom-blur-out",
+    title: "Bottom Blur Out",
+    group: "display",
+    description:
+      "Progressive blur scrim stacked in layers to fade out overflowing content at a container's bottom edge — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/bottom-blur-out/BottomBlurOut.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["blur scrim", "fade out", "gradient blur", "cuicui", "overlay de container"],
+    props: [
+      { name: "height", type: "string", default: "'7%'", description: "Altura do scrim" },
+      { name: "layers", type: "number", default: "5", description: "Camadas de blur progressivo" },
+      { name: "maxBlurPx", type: "number", default: "32", description: "Blur máximo (px) da camada mais forte" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
   {
@@ -7418,6 +7502,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description:
       "Hides the real cursor inside an area and draws a custom pointer with a name bubble following the mouse — adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/following-pointer/FollowingPointer.tsx",
+    absorbs: ["follow-cursor", "dynamic-cards"],
     peerDeps: ["@/lib/utils", "motion"],
     keywords: ["cursor customizado", "pointer", "aceternity", "hover interativo"],
     props: [
@@ -7430,6 +7515,71 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         description: "Texto exibido na bolha ao lado do cursor",
       },
     ],
+  },
+  {
+    name: "follow-cursor",
+    title: "Follow Cursor",
+    group: "display",
+    description:
+      "A simple ring that follows the mouse inside an area, with or without hiding the real cursor — adapted from cuicui.day. Absorbed by Following Pointer.",
+    filePath: "src/components/ui/cn/follow-cursor/FollowCursor.tsx",
+    peerDeps: ["@/hooks/cn/use-mouse", "@/lib/utils"],
+    keywords: ["follow cursor", "cursor customizado", "anel", "cuicui", "hover interativo"],
+    props: [
+      { name: "children", type: "ReactNode", description: "Conteúdo dentro da área rastreada" },
+      { name: "hideCursor", type: "boolean", default: "false", description: "Esconde o cursor real (cursor: none)" },
+      { name: "size", type: "number", default: "24", description: "Diâmetro do anel (px)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "dynamic-cards",
+    title: "Dynamic Cards",
+    group: "display",
+    description:
+      "Card with a gradient reveal or a border spotlight that tracks the cursor inside it — adapted from cuicui.day. Absorbed by Following Pointer.",
+    filePath: "src/components/ui/cn/dynamic-cards/DynamicCards.tsx",
+    peerDeps: ["@/hooks/cn/use-mouse", "@/lib/utils"],
+    keywords: ["dynamic cards", "spotlight card", "gradient card", "cuicui", "hover interativo"],
+    props: [
+      { name: "variant", type: "'gradient' | 'spotlight'", default: "'gradient'", description: "Mecanismo do efeito" },
+      { name: "title", type: "string", required: true, description: "Título do card" },
+      { name: "description", type: "string", description: "Texto descritivo" },
+      {
+        name: "withArrow",
+        type: "boolean",
+        default: "false",
+        description: "Ícone de seta no hover (variante gradient)",
+      },
+      { name: "circleSize", type: "number", default: "400", description: "Diâmetro (px) da mancha de gradiente" },
+      { name: "spotlightSize", type: "number", default: "350", description: "Diâmetro (px) do spotlight na borda" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "children", type: "ReactNode", description: "Conteúdo da área central (variante gradient)" },
+    ],
+  },
+  {
+    name: "trailing-images",
+    title: "Trailing Images",
+    group: "display",
+    description: "Images that trail behind the cursor as it moves across the container — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/trailing-images/TrailingImages.tsx",
+    peerDeps: ["@/hooks/cn/use-mouse", "@/lib/utils", "motion"],
+    keywords: ["trailing images", "rastro de imagens", "cursor trail", "cuicui", "efeito decorativo"],
+    props: [
+      { name: "images", type: "string[]", required: true, description: "URLs das imagens exibidas no rastro" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "wavy-line",
+    title: "Wavy Line",
+    group: "display",
+    description:
+      "A thin horizontal line that ripples following the cursor while hovering, and eases back to rest — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/wavy-line/WavyLine.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["wavy line", "linha ondulada", "svg path animado", "cuicui", "efeito decorativo"],
+    props: [{ name: "className", type: "string", description: "Classes CSS extras" }],
   },
   {
     name: "lens",

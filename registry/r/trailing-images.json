@@ -1,0 +1,42 @@
+{
+  "name": "trailing-images",
+  "version": "1.1.0",
+  "title": "Trailing Images",
+  "type": "registry:component",
+  "description": "Images that trail behind the cursor as it moves across the container.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "use-mouse",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/trailing-images",
+  "files": [
+    {
+      "path": "components/ui/cn/trailing-images/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/trailing-images/index.ts",
+      "content": "export { TrailingImages } from \"./TrailingImages\";\nexport type { TrailingImagesProps } from \"./trailing-images.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/trailing-images/trailing-images.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/trailing-images/trailing-images.types.ts",
+      "content": "import type { ComponentProps } from \"react\";\n\nexport interface TrailingImagesProps extends ComponentProps<\"div\"> {\n  /** URLs das imagens que aparecem no rastro (repete em loop se o mouse andar mais que `images.length`). */\n  images: string[];\n}\n"
+    },
+    {
+      "path": "components/ui/cn/trailing-images/TrailingImages.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/trailing-images/TrailingImages.tsx",
+      "content": "\"use client\";\n/**\n * TrailingImages — imagens que aparecem em rastro seguindo o cursor dentro\n * do container, cada uma entrando na posição anterior e \"voando\" até a\n * posição atual antes de encolher e sumir. Adaptado de cuicui.day\n * (`other/creative-effects/trailing-images`), MIT. Componente novo, grupo\n * \"display\".\n *\n * Adaptações:\n * - Tracking de mouse local (`onMouseMove` manual na origem) → hook\n *   compartilhado `useMouse` (`@/hooks/cn/use-mouse`, já portado nesta\n *   base), conforme convenção do plano de import: qualquer componente que\n *   precise de posição do mouse reaproveita o hook em vez de reimplementar.\n * - `AnimatedImageRef`/`forwardRef`+`useImperativeHandle` mantidos como na\n *   origem — é o mecanismo real (cada \"slot\" de imagem expõe `show()` pro\n *   pai disparar a animação imperativamente via `motion`'s `useAnimation`,\n *   evitar refazer sob re-render), mesmo padrão de uso de `forwardRef` já\n *   presente em `Button`/`Input`/`Sidebar` nesta base.\n * - Texto de instrução \"Move your mouse...\" → `text-body-callout\n *   text-muted` (tokens), hardcoded `text-sm text-foreground` removido.\n * - `className` no wrapper de imagem \"trail element\" mantido: dimensões\n *   fixas (`h-56 w-44`) são o tamanho do \"cartão\" de imagem em si, não\n *   spacing estrutural — não migra pra token de spacing (mesma lógica de\n *   \"escala própria de componente\" do CLAUDE.md).\n */\nimport { motion, useAnimation } from \"motion/react\";\nimport { type ComponentProps, createRef, forwardRef, useEffect, useImperativeHandle, useRef } from \"react\";\n\nimport { useMouse } from \"@/hooks/cn/use-mouse\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { TrailingImagesProps } from \"./trailing-images.types\";\n\ninterface AnimatedImageRef {\n  show: (args: { x: number; y: number; zIndex: number; newX: number; newY: number }) => void;\n  isActive: () => boolean;\n}\n\nconst AnimatedImage = forwardRef<AnimatedImageRef, { src: string }>(({ src }, ref) => {\n  const controls = useAnimation();\n  const isRunning = useRef(false);\n  const imgRef = useRef<HTMLImageElement>(null);\n\n  useImperativeHandle(ref, () => ({\n    isActive: () => isRunning.current,\n    show: async ({ x, y, zIndex, newX, newY }) => {\n      const rect = imgRef.current?.getBoundingClientRect();\n      if (!rect) return;\n\n      const center = (posX: number, posY: number) =>\n        `translate(${posX - rect.width / 2}px, ${posY - rect.height / 2}px)`;\n\n      controls.stop();\n      controls.set({\n        opacity: isRunning.current ? 1 : 0.75,\n        zIndex,\n        transform: `${center(x, y)} scale(1)`,\n        transition: { ease: \"circOut\" },\n      });\n\n      isRunning.current = true;\n\n      await controls.start({\n        opacity: 1,\n        transform: `${center(newX, newY)} scale(1)`,\n        transition: { duration: 0.9, ease: \"circOut\" },\n      });\n\n      await Promise.all([\n        controls.start({\n          transition: { duration: 1, ease: \"easeInOut\" },\n          transform: `${center(newX, newY)} scale(0.1)`,\n        }),\n        controls.start({ opacity: 0, transition: { duration: 1.1, ease: \"easeOut\" } }),\n      ]);\n\n      isRunning.current = false;\n    },\n  }));\n\n  return (\n    <motion.img\n      ref={imgRef}\n      initial={{ opacity: 0, scale: 1 }}\n      animate={controls}\n      src={src}\n      alt=\"rastro\"\n      className=\"absolute h-56 w-44 rounded-(--radius-md) object-cover\"\n    />\n  );\n});\nAnimatedImage.displayName = \"AnimatedImage\";\n\nexport function TrailingImages({ images, className, ...props }: TrailingImagesProps) {\n  // Máximo de 20 slots reaproveitados em rotação, pra não recriar refs indefinidamente.\n  const trailsRef = useRef(Array.from({ length: Math.max(20, images.length) }, () => createRef<AnimatedImageRef>()));\n  const lastPosition = useRef({ x: 0, y: 0 });\n  const cachedPosition = useRef({ x: 0, y: 0 });\n  const imageIndex = useRef(0);\n  const zIndex = useRef(1);\n\n  const [mouse, parentRef] = useMouse();\n\n  useEffect(() => {\n    if (mouse.elementX === null || mouse.elementY === null) return;\n\n    const activeCount = trailsRef.current.filter((r) => r.current?.isActive()).length;\n    if (activeCount === 0) zIndex.current = 1;\n\n    const distance = Math.hypot(mouse.elementX - lastPosition.current.x, mouse.elementY - lastPosition.current.y);\n    const threshold = 50;\n\n    const newCachePosition = {\n      x: lerp(cachedPosition.current.x || mouse.elementX, mouse.elementX, 0.1),\n      y: lerp(cachedPosition.current.y || mouse.elementY, mouse.elementY, 0.1),\n    };\n    cachedPosition.current = newCachePosition;\n\n    if (distance > threshold) {\n      imageIndex.current = (imageIndex.current + 1) % trailsRef.current.length;\n      zIndex.current += 1;\n      lastPosition.current = { x: mouse.elementX, y: mouse.elementY };\n      trailsRef.current[imageIndex.current]?.current?.show({\n        x: newCachePosition.x,\n        y: newCachePosition.y,\n        zIndex: zIndex.current,\n        newX: mouse.elementX,\n        newY: mouse.elementY,\n      });\n    }\n  }, [mouse.elementX, mouse.elementY]);\n\n  return (\n    <div ref={parentRef} className={cn(\"relative flex overflow-hidden\", className)} {...props}>\n      {trailsRef.current.map((ref, index) => (\n        <AnimatedImage key={`ks-trailing-image-${index}`} ref={ref} src={images[index % images.length] ?? \"\"} />\n      ))}\n      <div className=\"flex w-full flex-1 items-center justify-center p-(--spacing-xl) text-center\">\n        <p className=\"max-w-sm text-body-callout text-muted\">Mova o mouse sobre esta área pra ver o efeito</p>\n      </div>\n    </div>\n  );\n}\n\nfunction lerp(a: number, b: number, n: number) {\n  return (1 - n) * a + n * b;\n}\n"
+    }
+  ]
+}

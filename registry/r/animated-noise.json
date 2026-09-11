@@ -1,0 +1,39 @@
+{
+  "name": "animated-noise",
+  "version": "1.1.0",
+  "title": "Animated Noise",
+  "type": "registry:component",
+  "description": "Self-contained noise texture that shifts in discrete steps — absorbed by Noise Background.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/animated-noise",
+  "files": [
+    {
+      "path": "components/ui/cn/animated-noise/animated-noise.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/animated-noise/animated-noise.types.ts",
+      "content": "export interface AnimatedNoiseProps {\n  /** Opacidade da textura de ruído. @default 0.15 */\n  opacity?: number;\n  /** `background-size` do tile SVG (controla o \"grão\" percebido). @default \"400px\" */\n  backgroundSize?: string;\n  /** Liga o deslocamento em steps do ruído; `false` = ruído estático (parado). @default true */\n  animated?: boolean;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/animated-noise/AnimatedNoise.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/animated-noise/AnimatedNoise.tsx",
+      "content": "\"use client\";\n/**\n * AnimatedNoise — camada de ruído absoluta (`inset-0`) que se desloca em steps\n * discretos, criando um \"grão\" tremido tipo filme antigo. Adaptado de cuicui.day\n * (`other/creative-effects/animated-noise`), MIT.\n *\n * Absorvido por `noise-background` (grupo \"backgrounds\") — mesma ideia de textura\n * SVG `feTurbulence` embutida como data URI (self-contained, sem asset externo),\n * mas ali o ruído é uma camada ESTÁTICA por trás de gradientes que se movem; aqui\n * é o ruído em SI que se desloca via `@keyframes` (`steps(10)`), efeito\n * suficientemente diferente pra virar componente avulso em vez de mais uma prop\n * em `NoiseBackground`. Uso: overlay decorativo sobre qualquer elemento\n * `position: relative`.\n *\n * Adaptações:\n * - Recipe SVG (feTurbulence + feSpecularLighting) já era self-contained na\n *   origem (data URI, zero rede) — mantido como está.\n * - `<style>` global com `@keyframes noise` — mesmo padrão já usado em\n *   `dynamic-square-background`/`flip-card`/etc. nesta base pra CSS que o\n *   Tailwind não expressa (keyframes com múltiplos `translate` arbitrários).\n *   Nome da keyframe e do data URI são idempotentes entre instâncias (mesmo\n *   conteúdo sempre), então múltiplas instâncias na mesma página não colidem.\n * - `animated` (novo prop, não existia na origem) fixa a última posição do\n *   keyframe (`animation-play-state: paused`) — cobre o caso \"ruído estático\"\n *   do arquivo irmão `static-noise.tsx` da origem sem precisar de um segundo\n *   componente.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { AnimatedNoiseProps } from \"./animated-noise.types\";\n\nconst NOISE_SVG_URL =\n  \"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' viewBox='0 0 700 700' width='700' height='700'%3e%3ctitle%3enoise%3c/title%3e%3cdefs%3e%3cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3e%3cfeTurbulence type='fractalNoise' baseFrequency='0.2' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3e%3cfeSpecularLighting surfaceScale='5' specularConstant='0.8' specularExponent='20' lighting-color='white' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3e%3cfeDistantLight azimuth='3' elevation='96'/%3e%3c/feSpecularLighting%3e%3cfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3e%3c/filter%3e%3c/defs%3e%3crect width='700' height='700' fill='black'/%3e%3crect width='700' height='700' fill='white' filter='url(%23nnnoise-filter)'/%3e%3c/svg%3e\";\n\nconst NOISE_KEYFRAMES = `\n@keyframes ks-animated-noise {\n  0%, 100% { transform: translate(0, 0); }\n  10%, 20% { transform: translate(10px, -20px); }\n  21%, 30% { transform: translate(-15px, 25px); }\n  31%, 40% { transform: translate(20px, -30px); }\n  41%, 50% { transform: translate(-25px, 35px); }\n  51%, 60% { transform: translate(30px, -40px); }\n  61%, 70% { transform: translate(-35px, 45px); }\n  71%, 80% { transform: translate(40px, -50px); }\n  81%, 90% { transform: translate(-45px, 55px); }\n  91%, 99% { transform: translate(50px, -60px); }\n}\n`;\n\nexport function AnimatedNoise({\n  opacity = 0.15,\n  backgroundSize = \"400px\",\n  animated = true,\n  className,\n}: AnimatedNoiseProps) {\n  return (\n    <>\n      <style>{NOISE_KEYFRAMES}</style>\n      <div\n        aria-hidden=\"true\"\n        className={cn(\"pointer-events-none absolute inset-0 z-40 select-none\", className)}\n        style={{\n          backgroundImage: `url(\"${NOISE_SVG_URL}\")`,\n          backgroundRepeat: \"repeat\",\n          backgroundSize,\n          opacity,\n          animation: animated ? \"ks-animated-noise 0.8s steps(10) infinite\" : undefined,\n        }}\n      />\n    </>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/animated-noise/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/animated-noise/index.ts",
+      "content": "export { AnimatedNoise } from \"./AnimatedNoise\";\nexport type { AnimatedNoiseProps } from \"./animated-noise.types\";\n"
+    }
+  ]
+}

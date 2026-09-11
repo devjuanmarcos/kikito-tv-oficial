@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T20:54:44.674Z",
+  "generatedAt": "2026-09-11T21:09:58.838Z",
   "items": [
     {
       "name": "utils",
@@ -213,6 +213,19 @@
       "type": "registry:component",
       "description": "List with staggered entrance animations.",
       "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "animated-noise",
+      "version": "1.1.0",
+      "title": "Animated Noise",
+      "type": "registry:component",
+      "description": "Self-contained noise texture that shifts in discrete steps — absorbed by Noise Background.",
+      "group": "backgrounds",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -583,6 +596,50 @@
       "type": "registry:component",
       "description": "Responsive CSS grid for feature showcases.",
       "group": "layout",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "blur-appear",
+      "version": "1.1.0",
+      "title": "Blur Appear",
+      "type": "registry:component",
+      "description": "Blur, fade and slide entrance triggered on mount — absorbed by Scroll Reveal.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "border-trail",
+      "version": "1.1.0",
+      "title": "Border Trail",
+      "type": "registry:component",
+      "description": "A light trail continuously chasing an element's border via CSS offset-path.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "bottom-blur-out",
+      "version": "1.1.0",
+      "title": "Bottom Blur Out",
+      "type": "registry:component",
+      "description": "Progressive blur scrim overlay to fade out overflowing content at a container's bottom edge.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -1426,6 +1483,22 @@
       ]
     },
     {
+      "name": "dynamic-cards",
+      "version": "1.1.0",
+      "title": "Dynamic Cards",
+      "type": "registry:component",
+      "description": "Card with a gradient or spotlight highlight that tracks the cursor — absorbed by Following Pointer.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "use-mouse",
+        "utils"
+      ]
+    },
+    {
       "name": "dynamic-island-notification",
       "version": "1.1.0",
       "title": "Dynamic Island Notification",
@@ -1725,6 +1798,20 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "follow-cursor",
+      "version": "1.1.0",
+      "title": "Follow Cursor",
+      "type": "registry:component",
+      "description": "Simple ring that follows the mouse, with or without hiding the real cursor — absorbed by Following Pointer.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-mouse",
         "utils"
       ]
     },
@@ -3895,6 +3982,19 @@
       ]
     },
     {
+      "name": "slide-in-on-scroll",
+      "version": "1.1.0",
+      "title": "Slide In On Scroll",
+      "type": "registry:component",
+      "description": "Scroll-linked slide/fade using native CSS animation-timeline — absorbed by Scroll Reveal.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "slider",
       "version": "1.1.0",
       "title": "Slider",
@@ -4687,6 +4787,22 @@
       ]
     },
     {
+      "name": "trailing-images",
+      "version": "1.1.0",
+      "title": "Trailing Images",
+      "type": "registry:component",
+      "description": "Images that trail behind the cursor as it moves across the container.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "use-mouse",
+        "utils"
+      ]
+    },
+    {
       "name": "tree-table",
       "version": "1.1.0",
       "title": "Tree Table",
@@ -4855,6 +4971,19 @@
       "dependencies": [
         "simplex-noise"
       ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "wavy-line",
+      "version": "1.1.0",
+      "title": "Wavy Line",
+      "type": "registry:component",
+      "description": "A thin horizontal line that ripples under the cursor and eases back to rest.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
       "registryDependencies": [
         "utils"
       ]

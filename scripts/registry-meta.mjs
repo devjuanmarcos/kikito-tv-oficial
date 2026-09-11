@@ -1265,6 +1265,18 @@ export const COMPONENT_META = {
     description: "Animate children on scroll into view.",
     status: "live",
   },
+  "slide-in-on-scroll": {
+    title: "Slide In On Scroll",
+    group: "layout",
+    description: "Scroll-linked slide/fade using native CSS animation-timeline — absorbed by Scroll Reveal.",
+    status: "live",
+  },
+  "blur-appear": {
+    title: "Blur Appear",
+    group: "display",
+    description: "Blur, fade and slide entrance triggered on mount — absorbed by Scroll Reveal.",
+    status: "live",
+  },
   separator: { title: "Separator", group: "layout", description: "Horizontal or vertical divider.", status: "live" },
   "step-form": {
     title: "Step Form",
@@ -1485,6 +1497,36 @@ export const COMPONENT_META = {
     description: "Card with floating gradients under a noise texture.",
     status: "live",
   },
+  "animated-noise": {
+    title: "Animated Noise",
+    group: "backgrounds",
+    description: "Self-contained noise texture that shifts in discrete steps — absorbed by Noise Background.",
+    status: "live",
+  },
+  "border-trail": {
+    title: "Border Trail",
+    group: "display",
+    description: "A light trail continuously chasing an element's border via CSS offset-path.",
+    status: "live",
+  },
+  "bottom-blur-out": {
+    title: "Bottom Blur Out",
+    group: "display",
+    description: "Progressive blur scrim overlay to fade out overflowing content at a container's bottom edge.",
+    status: "live",
+  },
+  "trailing-images": {
+    title: "Trailing Images",
+    group: "display",
+    description: "Images that trail behind the cursor as it moves across the container.",
+    status: "live",
+  },
+  "wavy-line": {
+    title: "Wavy Line",
+    group: "display",
+    description: "A thin horizontal line that ripples under the cursor and eases back to rest.",
+    status: "live",
+  },
   "dotted-glow-background": {
     title: "Dotted Glow Background",
     group: "backgrounds",
@@ -1549,6 +1591,19 @@ export const COMPONENT_META = {
     title: "Following Pointer",
     group: "display",
     description: "Custom cursor with name bubble following the mouse.",
+    status: "live",
+  },
+  "follow-cursor": {
+    title: "Follow Cursor",
+    group: "display",
+    description:
+      "Simple ring that follows the mouse, with or without hiding the real cursor — absorbed by Following Pointer.",
+    status: "live",
+  },
+  "dynamic-cards": {
+    title: "Dynamic Cards",
+    group: "display",
+    description: "Card with a gradient or spotlight highlight that tracks the cursor — absorbed by Following Pointer.",
     status: "live",
   },
   lens: {

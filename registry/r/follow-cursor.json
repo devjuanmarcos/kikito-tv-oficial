@@ -1,0 +1,40 @@
+{
+  "name": "follow-cursor",
+  "version": "1.1.0",
+  "title": "Follow Cursor",
+  "type": "registry:component",
+  "description": "Simple ring that follows the mouse, with or without hiding the real cursor — absorbed by Following Pointer.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-mouse",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/follow-cursor",
+  "files": [
+    {
+      "path": "components/ui/cn/follow-cursor/follow-cursor.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/follow-cursor/follow-cursor.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport interface FollowCursorProps {\n  children?: ReactNode;\n  /** Esconde o cursor real do sistema dentro da área (`cursor: none`). @default false */\n  hideCursor?: boolean;\n  /** Diâmetro do anel (px). @default 24 */\n  size?: number;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/follow-cursor/FollowCursor.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/follow-cursor/FollowCursor.tsx",
+      "content": "\"use client\";\n/**\n * FollowCursor — anel simples que segue o mouse dentro de uma área, com a\n * opção de esconder o cursor real (`hideCursor`) ou deixá-lo visível junto\n * do anel. Adaptado de cuicui.day (`other/cursors/follow-cursor`, variantes\n * `replace-cursor`/`with-cursor` fundidas num único `hideCursor` boolean),\n * MIT.\n *\n * Absorvido por `following-pointer` (grupo \"display\") — mesma família\n * \"substituto/complemento de cursor dentro de uma área\", só que bem mais\n * simples (um anel via `transform: translate3d`, sem seta/bolha de nome,\n * sem `motion`). Mantido como componente próprio em vez de mais uma prop em\n * `FollowingPointer` porque o mecanismo de posicionamento é diferente:\n * `FollowingPointer` usa `MotionValue` + `AnimatePresence`; aqui é 1 style\n * imperativo, sem framer, propositalmente mais leve.\n *\n * Adaptações:\n * - Tracking de mouse local → hook compartilhado `@/hooks/cn/use-mouse`.\n * - `border-neutral-500/20 bg-neutral-500/15` → `border-rule bg-muted/15`\n *   (token de texto usado como cor de preenchimento translúcida, já que não\n *   existe token \"neutral surface\" dedicado a esse cinza sutil — mesmo\n *   raciocínio de opacidade usado em vários overlays desta base).\n */\nimport { useMouse } from \"@/hooks/cn/use-mouse\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { FollowCursorProps } from \"./follow-cursor.types\";\n\nexport function FollowCursor({ children, hideCursor = false, size = 24, className }: FollowCursorProps) {\n  const [mouse, parentRef] = useMouse();\n\n  return (\n    <div\n      ref={parentRef}\n      className={cn(\"relative h-full w-full overflow-hidden\", hideCursor && \"cursor-none\", className)}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute rounded-(--radius-pill) border border-rule bg-muted/15\"\n        style={{\n          width: size,\n          height: size,\n          top: -size / 8,\n          left: -size / 8,\n          transform: `translate3d(${mouse.elementX ?? 0}px, ${mouse.elementY ?? 0}px, 0)`,\n        }}\n      />\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/follow-cursor/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/follow-cursor/index.ts",
+      "content": "export { FollowCursor } from \"./FollowCursor\";\nexport type { FollowCursorProps } from \"./follow-cursor.types\";\n"
+    }
+  ]
+}

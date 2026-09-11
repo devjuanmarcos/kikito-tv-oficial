@@ -1,0 +1,42 @@
+{
+  "name": "dynamic-cards",
+  "version": "1.1.0",
+  "title": "Dynamic Cards",
+  "type": "registry:component",
+  "description": "Card with a gradient or spotlight highlight that tracks the cursor — absorbed by Following Pointer.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "use-mouse",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/dynamic-cards",
+  "files": [
+    {
+      "path": "components/ui/cn/dynamic-cards/dynamic-cards.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-cards/dynamic-cards.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type DynamicCardVariant = \"gradient\" | \"spotlight\";\n\nexport interface DynamicCardsProps {\n  /** \"gradient\" = mancha de gradiente revelada sob máscara circular; \"spotlight\" = anel de luz na borda. @default \"gradient\" */\n  variant?: DynamicCardVariant;\n  title: string;\n  description?: string;\n  /** Ícone de seta no canto, aparece no hover (só variante \"gradient\"). @default false */\n  withArrow?: boolean;\n  /** Diâmetro (px) da mancha de gradiente (variante \"gradient\"). @default 400 */\n  circleSize?: number;\n  /** Diâmetro (px) do spotlight na borda (variante \"spotlight\"). @default 350 */\n  spotlightSize?: number;\n  className?: string;\n  children?: ReactNode;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-cards/DynamicCards.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/dynamic-cards/DynamicCards.tsx",
+      "content": "\"use client\";\n/**\n * DynamicCards — card com um efeito de luz que rastreia a posição do mouse\n * dentro dele. Duas variantes (o `route` original da cuicui.day tinha 2\n * arquivos-fonte reais nessa pasta, dobrados aqui num só `variant` prop em\n * vez de 2 componentes CN separados — mesma rota cuicui, um slug):\n * - \"gradient\": mancha de gradiente colorido revelada só sob uma máscara\n *   circular que segue o cursor, cresce no hover (`card-mouse-highlighting-\n *   border.tsx` + `gradient-card.tsx` da origem, fundidos).\n * - \"spotlight\": anel de luz radial na borda do card, seguindo o cursor.\n *\n * Absorvido por `following-pointer` (grupo \"display\") — mesma família\n * \"cursor rastreado dentro de uma área\" da rota `cursors/` da cuicui.day,\n * embora o mecanismo seja diferente (aqui é posição de gradiente/máscara\n * via CSS var, não um cursor customizado substituindo o real).\n *\n * Adaptações:\n * - Tracking de mouse local (`useMouse` interno da cuicui.day) → hook\n *   compartilhado `@/hooks/cn/use-mouse`, já portado nesta base.\n * - `bg-white/10`, `bg-neutral-100(/80)/800/900(/80)`, `text-neutral-\n *   700/800/300/400/600` → `bg-raised`, `bg-base`, `bg-graphite`,\n *   `text-foreground`/`text-muted`.\n * - Gradiente da variante \"gradient\" era hex livre\n *   (`#3BC4F2,#7A69F9,#F26378,#F5833F`) → cadeia dos 4 accent tokens da\n *   marca (`--ks-patina/kinpaku/violet/rose`), mesma categoria de \"arte\n *   generativa configurável\" já documentada em `NoiseBackground`/\n *   `FollowingPointer` (cor não pode ser classe Tailwind pq é usada dentro\n *   de `style=` com `maskImage` calculado em runtime).\n * - Spotlight da variante \"spotlight\": `#d4d4d4` (cinza livre) → `var(--ks-\n *   text)` (raw var por trás de `text-foreground`) misturado com\n *   `color-mix()` a 20% de opacidade dentro do `radial-gradient` (mantém\n *   contraste em light/dark automaticamente, ao contrário do hex fixo\n *   original).\n * - `rounded-(--radius)` com `--radius: 1rem` custom da origem →\n *   `rounded-(--radius-2xl)` direto (token da escala, sem reinventar var\n *   local).\n */\nimport { ArrowUpRightIcon } from \"lucide-react\";\nimport type { CSSProperties } from \"react\";\n\nimport { useMouse } from \"@/hooks/cn/use-mouse\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { DynamicCardsProps } from \"./dynamic-cards.types\";\n\nexport function DynamicCards({\n  variant = \"gradient\",\n  title,\n  description,\n  withArrow = false,\n  circleSize = 400,\n  spotlightSize = 350,\n  className,\n  children,\n}: DynamicCardsProps) {\n  const [mouse, parentRef] = useMouse();\n\n  if (variant === \"spotlight\") {\n    return (\n      <div\n        ref={parentRef}\n        className={cn(\n          \"group relative transform-gpu overflow-hidden rounded-(--radius-2xl) bg-raised p-(--spacing-sm)\",\n          className\n        )}\n        style={\n          {\n            \"--ks-dc-x\": `${mouse.elementX ?? 0}px`,\n            \"--ks-dc-y\": `${mouse.elementY ?? 0}px`,\n          } as CSSProperties\n        }\n      >\n        <div\n          className=\"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n          style={{\n            background: `radial-gradient(${spotlightSize}px circle at var(--ks-dc-x) var(--ks-dc-y), color-mix(in oklch, var(--ks-text) 20%, transparent), transparent)`,\n          }}\n        />\n        <div className=\"absolute inset-px rounded-[calc(var(--radius-2xl)-1px)] bg-base\" />\n        <div className=\"relative h-40 rounded-[calc(var(--radius-2xl)-4px)] bg-graphite\" />\n        <div className=\"relative px-(--spacing-lg) pt-(--spacing-lg) pb-(--spacing-sm)\">\n          <h3 className=\"body-title-bold text-foreground\">{title}</h3>\n          <p className=\"mt-(--spacing-2xs) body-paragraph text-muted\">{description}</p>\n        </div>\n      </div>\n    );\n  }\n\n  return (\n    <div\n      ref={parentRef}\n      className={cn(\n        \"group relative transform-gpu overflow-hidden rounded-(--radius-2xl) bg-raised p-(--spacing-sm) transition-transform hover:scale-[1.01] active:scale-90\",\n        className\n      )}\n    >\n      {withArrow && (\n        <ArrowUpRightIcon className=\"absolute top-(--spacing-sm) right-(--spacing-sm) z-10 size-5 translate-y-4 text-muted opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100\" />\n      )}\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          \"-translate-x-1/2 -translate-y-1/2 absolute transform-gpu rounded-(--radius-pill) transition-transform duration-500 group-hover:scale-[3]\",\n          mouse.elementX === null || mouse.elementY === null ? \"opacity-0\" : \"opacity-100\"\n        )}\n        style={{\n          maskImage: `radial-gradient(${circleSize / 2}px circle at center, white, transparent)`,\n          width: circleSize,\n          height: circleSize,\n          left: mouse.elementX ?? 0,\n          top: mouse.elementY ?? 0,\n          background: \"linear-gradient(135deg, var(--ks-patina), var(--ks-kinpaku), var(--ks-violet), var(--ks-rose))\",\n        }}\n      />\n      <div className=\"absolute inset-px rounded-[19px] bg-base/80\" />\n      {children && (\n        <div className=\"relative grid h-40 place-content-center overflow-hidden rounded-[15px] border border-rule bg-base/70\">\n          {children}\n        </div>\n      )}\n      <div className=\"relative px-(--spacing-lg) pt-(--spacing-lg) pb-(--spacing-sm)\">\n        <h3 className=\"body-title-bold text-foreground\">{title}</h3>\n        {description && <p className=\"mt-(--spacing-2xs) body-paragraph text-muted\">{description}</p>}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-cards/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-cards/index.ts",
+      "content": "export { DynamicCards } from \"./DynamicCards\";\nexport type { DynamicCardsProps, DynamicCardVariant } from \"./dynamic-cards.types\";\n"
+    }
+  ]
+}

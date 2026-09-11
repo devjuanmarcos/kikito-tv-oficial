@@ -51,6 +51,79 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-other-03: 9 itens de creative-effects/cursores/transitions ──
+  {
+    id: "animated-noise",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Animated Noise — ruído que treme em steps",
+    body: "Textura de ruído self-contained (sem imagem externa) que se desloca em passos discretos, tipo grão de filme antigo — encaixa como overlay em cima de qualquer fundo. Absorvido por Noise Background.",
+    href: "/pt/cn/backgrounds/animated-noise",
+  },
+  {
+    id: "slide-in-on-scroll",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Slide In On Scroll — animação ligada ao progresso do scroll",
+    body: "Desliza e esmaece o conteúdo usando animação nativa do CSS (animation-timeline: view()), acompanhando o scroll de verdade em vez de disparar uma vez só — absorvido por Scroll Reveal.",
+    href: "/pt/cn/layout/slide-in-on-scroll",
+  },
+  {
+    id: "border-trail",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Border Trail — luz correndo pela borda",
+    body: "Um cometa de luz percorre continuamente a borda de qualquer container via offset-path do CSS, sem SVG customizado — encaixa em cima de qualquer card ou botão.",
+    href: "/pt/cn/display/border-trail",
+  },
+  {
+    id: "bottom-blur-out",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Bottom Blur Out — esmaece conteúdo na base do container",
+    body: "Scrim de blur progressivo em camadas pra desfocar suavemente conteúdo que transborda por baixo — listas longas, carrosséis, texto truncado — sem um corte abrupto.",
+    href: "/pt/cn/display/bottom-blur-out",
+  },
+  {
+    id: "trailing-images",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Trailing Images — imagens em rastro seguindo o cursor",
+    body: "Cada movimento do mouse solta uma imagem que voa até a posição atual e encolhe até sumir, criando um rastro contínuo — efeito clássico de portfólio/showreel.",
+    href: "/pt/cn/display/trailing-images",
+  },
+  {
+    id: "wavy-line",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Wavy Line — linha que ondula sob o cursor",
+    body: "Linha fininha que se curva ao vivo conforme o mouse passa por cima e relaxa de volta ao repouso — divisor de seção com um toque de interatividade.",
+    href: "/pt/cn/display/wavy-line",
+  },
+  {
+    id: "dynamic-cards",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Dynamic Cards — gradiente e spotlight seguindo o cursor",
+    body: "Card com um efeito de luz que rastreia a posição do mouse: mancha de gradiente sob máscara circular ou anel de spotlight na borda — absorvido por Following Pointer.",
+    href: "/pt/cn/display/dynamic-cards",
+  },
+  {
+    id: "follow-cursor",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Follow Cursor — anel simples seguindo o mouse",
+    body: "Versão leve de cursor customizado: um anel que acompanha o mouse dentro de uma área, com a opção de esconder o cursor real — absorvido por Following Pointer.",
+    href: "/pt/cn/display/follow-cursor",
+  },
+  {
+    id: "blur-appear",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Blur Appear — entrada com blur ao montar",
+    body: "Wrapper de transição que faz qualquer conteúdo aparecer com blur, fade e um leve deslocamento — dispara ao montar (não precisa de scroll), ótimo dentro de alternâncias condicionais.",
+    href: "/pt/cn/display/blur-appear",
+  },
   // ── 2026-09-11 — cuicui-other-02: 4 efeitos de texto/fonte (scramble-hover, word-list-swap, glow-text, variable-font-cursor) ──
   {
     id: "variable-font-cursor",

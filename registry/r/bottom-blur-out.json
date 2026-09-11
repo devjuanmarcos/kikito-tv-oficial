@@ -1,0 +1,39 @@
+{
+  "name": "bottom-blur-out",
+  "version": "1.1.0",
+  "title": "Bottom Blur Out",
+  "type": "registry:component",
+  "description": "Progressive blur scrim overlay to fade out overflowing content at a container's bottom edge.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/bottom-blur-out",
+  "files": [
+    {
+      "path": "components/ui/cn/bottom-blur-out/bottom-blur-out.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/bottom-blur-out/bottom-blur-out.types.ts",
+      "content": "export interface BottomBlurOutProps {\n  /** Altura do scrim (qualquer unidade CSS). @default \"7%\" */\n  height?: string;\n  /** Quantas camadas de blur progressivo empilhar (mais = transição mais suave). @default 5 */\n  layers?: number;\n  /** Blur máximo (px) da camada mais forte (dobra a cada camada, começando em 1px). @default 32 */\n  maxBlurPx?: number;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/bottom-blur-out/BottomBlurOut.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/bottom-blur-out/BottomBlurOut.tsx",
+      "content": "\"use client\";\n/**\n * BottomBlurOut — scrim de blur progressivo na borda inferior de um\n * container, pra \"esmaecer\" conteúdo que transborda (lista longa, carrossel,\n * texto truncado) sem cortar tudo de uma vez num blur único. Empilha N\n * camadas de `backdrop-filter: blur()` crescente, cada uma mascarada numa\n * faixa horizontal diferente via `mask-image` — resultado é um gradiente de\n * nitidez → borrado contínuo, mais suave que 1 blur uniforme. Adaptado de\n * cuicui.day (`other/creative-effects/bottom-blur-out`), MIT. Componente\n * novo, grupo \"display\" (decisão CLAUDE.md/PLAN.md: overlay utilitário pra\n * usar em cima de QUALQUER container, não arte decorativa de seção — por\n * isso \"display\", não \"backgrounds\").\n *\n * Adaptações:\n * - Origem era `fixed` (assume viewport inteira, uso único por página) →\n *   `absolute inset-x-0 bottom-0` (o pai precisa de `position: relative`),\n *   pra funcionar como overlay reutilizável em qualquer card/container, não\n *   só na página inteira.\n * - Contagem de camadas e altura do scrim eram hardcoded (5 camadas, `h-[7%]`,\n *   percentuais de máscara fixos) → `layers`/`height`/`maxBlurPx` viram\n *   props; máscaras geradas em runtime a partir de `layers` (mesma fórmula\n *   da origem, generalizada pra N).\n * - `<style>` global com seletor `.gradient-blur` (colidiria se 2 instâncias\n *   renderizassem juntas) → classe escopada por `useId()`, cada instância\n *   gera seu próprio nome de classe.\n * - `WebkitBackdropFilter` mantido (Safari ainda exige o prefixo pra\n *   `backdrop-filter` em alguns casos) — comentário porque é exceção\n *   deliberada, não esquecida.\n */\nimport { useId } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { BottomBlurOutProps } from \"./bottom-blur-out.types\";\n\nexport function BottomBlurOut({ height = \"7%\", layers = 5, maxBlurPx = 32, className }: BottomBlurOutProps) {\n  const rawId = useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const scopeClass = `ks-bbo-${rawId}`;\n\n  // Cada camada cobre uma faixa vertical do scrim (0% no topo/nítido -> 100% na base/borrado);\n  // fórmula generalizada da origem cuicui.day (que tinha 5 camadas fixas em 12.5% cada).\n  const step = 100 / (layers + 1);\n  const maskFor = (index: number) => {\n    const start = step * index;\n    const midA = step * (index + 1);\n    const midB = step * (index + 2);\n    const end = step * (index + 3);\n    return `linear-gradient(180deg, transparent ${start}%, #000 ${midA}%, #000 ${midB}%, transparent ${Math.min(end, 100)}%)`;\n  };\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(scopeClass, \"pointer-events-none absolute inset-x-0 bottom-0 z-10\", className)}\n      style={{ height }}\n    >\n      <style>{`\n        .${scopeClass}::before { content: \"\"; position: absolute; inset: 0; z-index: 1; -webkit-backdrop-filter: blur(0.5px); backdrop-filter: blur(0.5px); mask-image: ${maskFor(-1)}; -webkit-mask-image: ${maskFor(-1)}; }\n        .${scopeClass}::after { content: \"\"; position: absolute; inset: 0; -webkit-backdrop-filter: blur(${maxBlurPx}px); backdrop-filter: blur(${maxBlurPx}px); mask-image: ${maskFor(layers - 2)}; -webkit-mask-image: ${maskFor(layers - 2)}; }\n      `}</style>\n      {Array.from({ length: layers }).map((_, index) => (\n        <div\n          key={`${scopeClass}-layer-${index}`}\n          className=\"absolute inset-0\"\n          style={{\n            zIndex: index + 2,\n            // biome-friendly: blur dobra por camada (1px, 2px, 4px, ...), tampado em maxBlurPx.\n            backdropFilter: `blur(${Math.min(2 ** index, maxBlurPx)}px)`,\n            WebkitBackdropFilter: `blur(${Math.min(2 ** index, maxBlurPx)}px)`,\n            maskImage: maskFor(index - 1),\n            WebkitMaskImage: maskFor(index - 1),\n          }}\n        />\n      ))}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/bottom-blur-out/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/bottom-blur-out/index.ts",
+      "content": "export { BottomBlurOut } from \"./BottomBlurOut\";\nexport type { BottomBlurOutProps } from \"./bottom-blur-out.types\";\n"
+    }
+  ]
+}

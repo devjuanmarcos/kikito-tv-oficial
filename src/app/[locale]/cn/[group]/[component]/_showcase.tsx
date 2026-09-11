@@ -10,7 +10,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { useScroll, useTransform } from "motion/react";
+import { AnimatePresence, useScroll, useTransform } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -27,6 +27,7 @@ import { AdvancedCodeBlock } from "@/components/ui/cn/advanced-code-block/Advanc
 import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
+import { AnimatedNoise } from "@/components/ui/cn/animated-noise";
 import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumber";
 import { AnimatedTestimonials } from "@/components/ui/cn/animated-testimonials";
 import { AnimatedTooltip } from "@/components/ui/cn/animated-tooltip";
@@ -62,6 +63,9 @@ import { BarChart } from "@/components/ui/cn/bar-chart/BarChart";
 import { BatteryIndicator } from "@/components/ui/cn/battery-indicator/BatteryIndicator";
 import { BeforeEffectButton } from "@/components/ui/cn/before-effect-button/BeforeEffectButton";
 import { BentoGrid } from "@/components/ui/cn/bento-grid/BentoGrid";
+import { BlurAppear } from "@/components/ui/cn/blur-appear";
+import { BorderTrail } from "@/components/ui/cn/border-trail";
+import { BottomBlurOut } from "@/components/ui/cn/bottom-blur-out";
 import { Breadcrumb } from "@/components/ui/cn/breadcrumb/Breadcrumb";
 import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/cn/bubble";
 import { Button } from "@/components/ui/cn/button/Button";
@@ -126,6 +130,7 @@ import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
 import { DroppableFile } from "@/components/ui/cn/droppable-file/DroppableFile";
 import { DualActionButton } from "@/components/ui/cn/dual-action-button/DualActionButton";
+import { DynamicCards } from "@/components/ui/cn/dynamic-cards";
 import { DynamicIslandNotification } from "@/components/ui/cn/dynamic-island-notification/DynamicIslandNotification";
 import { DynamicSquareBackground } from "@/components/ui/cn/dynamic-square-background/DynamicSquareBackground";
 import { ElasticSlider } from "@/components/ui/cn/elastic-slider/ElasticSlider";
@@ -147,6 +152,7 @@ import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/Floa
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
 import { FloatingNav } from "@/components/ui/cn/floating-navbar";
 import { FocusCards } from "@/components/ui/cn/focus-cards";
+import { FollowCursor } from "@/components/ui/cn/follow-cursor";
 import { FollowingPointer } from "@/components/ui/cn/following-pointer";
 import {
   Form as RhfForm,
@@ -363,6 +369,7 @@ import { SimpleModernSlider } from "@/components/ui/cn/simple-modern-slider/Simp
 import { SimpleWithCta } from "@/components/ui/cn/simple-with-cta/SimpleWithCta";
 import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
+import { SlideInOnScroll } from "@/components/ui/cn/slide-in-on-scroll";
 import { Slider } from "@/components/ui/cn/slider/Slider";
 import { SortableList } from "@/components/ui/cn/sortable-list/SortableList";
 // Componentes 3D (R3F): importados pelo shim de fronteira, nunca de @/components/ui/cn/* direto.
@@ -424,6 +431,7 @@ import { ColorsTokens } from "@/components/ui/cn/tokens/ColorsTokens";
 import { TypographyTokens } from "@/components/ui/cn/tokens/TypographyTokens";
 import { Tooltip } from "@/components/ui/cn/tooltip/Tooltip";
 import { TooltipCard } from "@/components/ui/cn/tooltip-card";
+import { TrailingImages } from "@/components/ui/cn/trailing-images";
 import { TreeTable } from "@/components/ui/cn/tree-table/TreeTable";
 import { TreeView } from "@/components/ui/cn/tree-view/TreeView";
 import { Typewriter } from "@/components/ui/cn/typewriter/Typewriter";
@@ -436,6 +444,7 @@ import { VirtualList } from "@/components/ui/cn/virtual-list/VirtualList";
 import { Vortex } from "@/components/ui/cn/vortex";
 import { WarpBackground } from "@/components/ui/cn/warp-background/WarpBackground";
 import { WavyBackground } from "@/components/ui/cn/wavy-background";
+import { WavyLine } from "@/components/ui/cn/wavy-line";
 import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
@@ -2482,6 +2491,16 @@ function NoiseBackgroundDemo() {
   );
 }
 
+function AnimatedNoiseDemo() {
+  return (
+    <Frame label="Animated Noise — ruído que se desloca em steps sobre qualquer fundo" noPad>
+      <div className="relative h-40 w-full overflow-hidden rounded-(--radius-lg) bg-graphite">
+        <AnimatedNoise opacity={0.25} />
+      </div>
+    </Frame>
+  );
+}
+
 function DottedGlowBackgroundDemo() {
   return (
     <Frame label="Pontos que brilham e apagam organicamente" noPad>
@@ -2762,6 +2781,73 @@ function FollowingPointerDemo() {
 
 const DEMO_IMG = (fill: string, w = 400, h = 300) =>
   `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='${w}' height='${h}' fill='%23${fill}'/%3E%3C/svg%3E`;
+
+function FollowCursorDemo() {
+  return (
+    <Frame label="Follow Cursor — anel simples seguindo o mouse" noPad>
+      <FollowCursor hideCursor>
+        <div className="flex h-40 w-full items-center justify-center rounded-(--radius-lg) bg-graphite">
+          <p className="text-body-callout text-muted">Mova o mouse por aqui</p>
+        </div>
+      </FollowCursor>
+    </Frame>
+  );
+}
+
+function DynamicCardsDemo() {
+  return (
+    <Frame label="Dynamic Cards — gradiente ou spotlight seguindo o cursor" noPad>
+      <div className="flex flex-wrap gap-4 p-4">
+        <DynamicCards variant="gradient" title="Gradient" description="Mancha de cor sob máscara circular" />
+        <DynamicCards variant="spotlight" title="Spotlight" description="Anel de luz na borda" />
+      </div>
+    </Frame>
+  );
+}
+
+function BorderTrailDemo() {
+  return (
+    <Frame label="Border Trail — cometa de luz correndo pela borda">
+      <div className="relative h-32 w-56 rounded-(--radius-lg) border border-rule bg-raised">
+        <BorderTrail size={80} className="bg-patina blur-[2px]" />
+      </div>
+    </Frame>
+  );
+}
+
+function BottomBlurOutDemo() {
+  return (
+    <Frame label="Bottom Blur Out — scrim de blur progressivo na base do container" noPad>
+      <div className="relative h-48 w-full overflow-hidden rounded-(--radius-lg) bg-raised p-4">
+        <div className="flex flex-col gap-2 text-body-callout text-muted">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <p key={`bbo-line-${i}`}>Linha de conteúdo {i + 1}</p>
+          ))}
+        </div>
+        <BottomBlurOut height="50%" />
+      </div>
+    </Frame>
+  );
+}
+
+function TrailingImagesDemo() {
+  const images = [DEMO_IMG("6b8f71"), DEMO_IMG("7c6bf2"), DEMO_IMG("f27c8f"), DEMO_IMG("f2b46b")];
+  return (
+    <Frame label="Trailing Images — imagens seguem o cursor em rastro" noPad>
+      <TrailingImages images={images} className="h-56 w-full rounded-(--radius-lg) bg-graphite" />
+    </Frame>
+  );
+}
+
+function WavyLineDemo() {
+  return (
+    <Frame label="Wavy Line — passe o mouse sobre a faixa da linha">
+      <div className="w-full px-8 py-16">
+        <WavyLine />
+      </div>
+    </Frame>
+  );
+}
 
 function LensDemo() {
   return (
@@ -4104,6 +4190,46 @@ function ScrollRevealDemo() {
         </div>
         <Button variant="outline" intent="neutral" size="sm" onClick={() => setTick((t) => t + 1)}>
           Repetir animação
+        </Button>
+      </div>
+    </Frame>
+  );
+}
+
+function SlideInOnScrollDemo() {
+  return (
+    <Frame label="Slide In On Scroll — ligado ao progresso real do scroll (animation-timeline: view())" noPad>
+      <div className="h-40 w-full overflow-y-auto rounded-(--radius-lg) border border-rule bg-canvas p-4">
+        <div className="flex h-64 flex-col items-center justify-end gap-3 text-body-caption text-faint">
+          <p>Role pra cima dentro deste quadro ↑</p>
+        </div>
+        <SlideInOnScroll className="mb-2">
+          <div className="flex h-16 items-center justify-center rounded-(--radius-md) bg-raised border border-rule text-body-callout text-muted">
+            Desliza ao entrar no viewport
+          </div>
+        </SlideInOnScroll>
+        <div className="h-40" />
+      </div>
+    </Frame>
+  );
+}
+
+function BlurAppearDemo() {
+  const [show, setShow] = useState(true);
+  return (
+    <Frame label="Blur Appear — transição de entrada ao montar (não é disparada por scroll)">
+      <div className="flex flex-col items-center gap-4">
+        <AnimatePresence mode="wait">
+          {show && (
+            <BlurAppear key="blur-appear-demo">
+              <div className="flex h-20 w-32 items-center justify-center rounded-(--radius-md) border border-rule bg-raised text-body-caption font-medium text-muted">
+                Kikito CN
+              </div>
+            </BlurAppear>
+          )}
+        </AnimatePresence>
+        <Button variant="outline" intent="neutral" size="sm" onClick={() => setShow((s) => !s)}>
+          {show ? "Esconder" : "Mostrar"}
         </Button>
       </div>
     </Frame>
@@ -11615,6 +11741,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/background-beams-with-collision": BackgroundBeamsWithCollisionDemo,
   "backgrounds/background-ripple-effect": BackgroundRippleEffectDemo,
   "backgrounds/noise-background": NoiseBackgroundDemo,
+  "backgrounds/animated-noise": AnimatedNoiseDemo,
   "backgrounds/dotted-glow-background": DottedGlowBackgroundDemo,
   "backgrounds/light-beam": LightBeamDemo,
   "display/glowing-stars-card": GlowingStarsCardDemo,
@@ -11680,6 +11807,12 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/focus-cards": FocusCardsDemo,
   "display/animated-tooltip": AnimatedTooltipDemo,
   "display/following-pointer": FollowingPointerDemo,
+  "display/follow-cursor": FollowCursorDemo,
+  "display/dynamic-cards": DynamicCardsDemo,
+  "display/border-trail": BorderTrailDemo,
+  "display/bottom-blur-out": BottomBlurOutDemo,
+  "display/trailing-images": TrailingImagesDemo,
+  "display/wavy-line": WavyLineDemo,
   "display/lens": LensDemo,
   "display/sticky-scroll": StickyScrollDemo,
   "display/parallax-scroll": ParallaxScrollDemo,
@@ -11768,6 +11901,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/side-panel": SidePanelDemo,
   "layout/sidebar": SidebarDemo,
   "layout/scroll-reveal": ScrollRevealDemo,
+  "layout/slide-in-on-scroll": SlideInOnScrollDemo,
+  "display/blur-appear": BlurAppearDemo,
   "layout/mini-map": MiniMapDemo,
   "display/text-gradient": TextGradientDemo,
   "display/text-shine": TextShineDemo,

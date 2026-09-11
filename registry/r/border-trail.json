@@ -1,0 +1,41 @@
+{
+  "name": "border-trail",
+  "version": "1.1.0",
+  "title": "Border Trail",
+  "type": "registry:component",
+  "description": "A light trail continuously chasing an element's border via CSS offset-path.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/border-trail",
+  "files": [
+    {
+      "path": "components/ui/cn/border-trail/border-trail.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/border-trail/border-trail.types.ts",
+      "content": "import type { Transition } from \"motion/react\";\nimport type { CSSProperties } from \"react\";\n\nexport interface BorderTrailProps {\n  /** Classes do \"cometa\" que percorre a borda (cor/tamanho/blur). */\n  className?: string;\n  /** Tamanho do cometa em px. @default 60 */\n  size?: number;\n  /** Sobrescreve a transição padrão (loop infinito linear de 5s). */\n  transition?: Transition;\n  /** Delay (s) antes do primeiro ciclo. */\n  delay?: number;\n  onAnimationComplete?: () => void;\n  style?: CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/border-trail/BorderTrail.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/border-trail/BorderTrail.tsx",
+      "content": "\"use client\";\n/**\n * BorderTrail — \"cometa\" de luz que percorre continuamente a borda do\n * elemento pai via `offsetPath`/`offsetDistance` do CSS, mascarado pra só\n * aparecer sobre a faixa da borda (`mask-composite: intersect` entre um\n * retângulo cheio e um \"buraco\" do miolo). Adaptado de cuicui.day\n * (`other/creative-effects/border-trail`), MIT. Componente novo, grupo\n * \"display\" — nenhum componente CN existente faz esse mecanismo (difere de\n * `moving-border`, que desenha um `<rect>` SVG próprio com\n * `getPointAtLength`; aqui é 100% CSS `offset-path` sobre a borda do próprio\n * pai via `rounded-[inherit]`, plugado em cima de qualquer container).\n *\n * Adaptações:\n * - `bg-zinc-500` (cor fixa do cometa) → `bg-patina` como default, override\n *   via `className` (mesmo padrão de outros \"cometas\"/glows configuráveis).\n * - Transição de loop infinito (`repeat: Infinity, duration: 5, ease:\n *   \"linear\"`) NÃO está em `@/lib/motion` (que só cobre até 500ms — ver\n *   `MOTION_DURATION.slower`) nem faz sentido como preset genérico (duração\n *   arbitrária de \"cometa correndo\"). Documentado como const de módulo\n *   dedicada, mesmo padrão do `duration = 3000` default de\n *   `MovingBorder.tsx` — não é número mágico solto dentro do JSX.\n */\nimport { motion, type Transition } from \"motion/react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { BorderTrailProps } from \"./border-trail.types\";\n\n// Loop infinito e linear, deliberado (o cometa nunca para) — duração de 5s colhida\n// da origem cuicui.day, fora da escala de `MOTION_DURATION` (que topa em 500ms).\nconst DEFAULT_TRAIL_TRANSITION: Transition = {\n  repeat: Number.POSITIVE_INFINITY,\n  duration: 5,\n  ease: \"linear\",\n};\n\nexport function BorderTrail({ className, size = 60, transition, delay, onAnimationComplete, style }: BorderTrailProps) {\n  return (\n    <div className=\"pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)]\">\n      <motion.div\n        className={cn(\"absolute aspect-square bg-patina\", className)}\n        style={{\n          width: size,\n          offsetPath: `rect(0 auto auto 0 round ${size}px)`,\n          ...style,\n        }}\n        animate={{ offsetDistance: [\"0%\", \"100%\"] }}\n        transition={{ ...(transition ?? DEFAULT_TRAIL_TRANSITION), delay }}\n        onAnimationComplete={onAnimationComplete}\n      />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/border-trail/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/border-trail/index.ts",
+      "content": "export { BorderTrail } from \"./BorderTrail\";\nexport type { BorderTrailProps } from \"./border-trail.types\";\n"
+    }
+  ]
+}

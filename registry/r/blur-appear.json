@@ -1,0 +1,42 @@
+{
+  "name": "blur-appear",
+  "version": "1.1.0",
+  "title": "Blur Appear",
+  "type": "registry:component",
+  "description": "Blur, fade and slide entrance triggered on mount — absorbed by Scroll Reveal.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/blur-appear",
+  "files": [
+    {
+      "path": "components/ui/cn/blur-appear/blur-appear.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/blur-appear/blur-appear.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport interface BlurAppearProps {\n  children: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/blur-appear/BlurAppear.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/blur-appear/BlurAppear.tsx",
+      "content": "\"use client\";\n/**\n * BlurAppear — wrapper que faz `children` entrar com blur+fade+leve slide\n * vertical ao MONTAR (não ao rolar pra dentro da viewport — dispara sempre\n * que o componente é montado/desmontado, útil dentro de `AnimatePresence`\n * pra alternância de conteúdo condicional). Adaptado de cuicui.day\n * (`other/transition-wrappers/blur-appear`), MIT.\n *\n * Absorvido por `scroll-reveal` (grupo \"layout\") em vez de `text-effect`:\n * embora o gatilho seja diferente (mount vs. viewport), os dois formam a\n * mesma família \"wrapper de reveal/entrada pra qualquer `children`\" — e\n * `text-effect` é um dispatcher fino só pra efeitos de TEXTO (seu próprio\n * arquivo documenta explicitamente \"NAO usar absorbs aqui\", já que nenhum\n * dos componentes de texto que ele despacha delega pra ele). Empurrar\n * `blur-appear` — que anima um `children` arbitrário, não texto — pra dentro\n * dessa exceção quebraria a convenção já estabelecida. Ver\n * `docs/component-import/cuicui/PLAN.md` (leva `cuicui-other-03`).\n *\n * Adaptações:\n * - `transition={{ duration: 0.7, type: \"ease\" }}` (0.7s não existe na\n *   escala de `@/lib/motion`, que topa em `MOTION_DURATION.slower` = 500ms,\n *   e `type: \"ease\"` nem é uma chave válida de `Transition` do motion —\n *   bug latente na origem) → const de módulo documentada combinando\n *   `MOTION_DURATION.slower` + `MOTION_EASE.decelerate` (entrada\n *   desacelerando até parar, mesmo raciocínio de `transitionEnter` em\n *   `@/lib/motion/transitions.ts`, só que no teto da escala em vez do\n *   padrão, pra preservar a sensação \"mais lenta e deliberada\" da origem\n *   sem inventar um degrau novo de duração — mesmo precedente de\n *   `transitionSquish`).\n * - Deslocamento vertical `-20` (px cru) → `MOTION_DISTANCE.md` (16px,\n *   token de distância de entrada/saída).\n */\nimport { motion } from \"motion/react\";\n\nimport { MOTION_DISTANCE, MOTION_DURATION, MOTION_EASE } from \"@/lib/motion\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { BlurAppearProps } from \"./blur-appear.types\";\n\nconst BLUR_APPEAR_TRANSITION = { duration: MOTION_DURATION.slower, ease: MOTION_EASE.decelerate };\n\nexport function BlurAppear({ children, className }: BlurAppearProps) {\n  return (\n    <motion.div\n      className={cn(className)}\n      initial={{ opacity: 0, filter: \"blur(10px)\", y: -MOTION_DISTANCE.md }}\n      animate={{ opacity: 1, filter: \"blur(0px)\", y: 0 }}\n      exit={{ opacity: 0, filter: \"blur(20px)\", y: -MOTION_DISTANCE.md }}\n      transition={BLUR_APPEAR_TRANSITION}\n    >\n      {children}\n    </motion.div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/blur-appear/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/blur-appear/index.ts",
+      "content": "export { BlurAppear } from \"./BlurAppear\";\nexport type { BlurAppearProps } from \"./blur-appear.types\";\n"
+    }
+  ]
+}

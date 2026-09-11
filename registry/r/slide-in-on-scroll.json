@@ -1,0 +1,39 @@
+{
+  "name": "slide-in-on-scroll",
+  "version": "1.1.0",
+  "title": "Slide In On Scroll",
+  "type": "registry:component",
+  "description": "Scroll-linked slide/fade using native CSS animation-timeline — absorbed by Scroll Reveal.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/slide-in-on-scroll",
+  "files": [
+    {
+      "path": "components/ui/cn/slide-in-on-scroll/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/slide-in-on-scroll/index.ts",
+      "content": "export { SlideInOnScroll } from \"./SlideInOnScroll\";\nexport type { SlideInOnScrollProps } from \"./slide-in-on-scroll.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/slide-in-on-scroll/slide-in-on-scroll.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/slide-in-on-scroll/slide-in-on-scroll.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport interface SlideInOnScrollProps {\n  children: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/slide-in-on-scroll/SlideInOnScroll.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/slide-in-on-scroll/SlideInOnScroll.tsx",
+      "content": "\"use client\";\n/**\n * SlideInOnScroll — desliza e esmaece `children` pra dentro enquanto o\n * elemento atravessa o viewport, usando `animation-timeline: view()` nativo\n * do CSS (scroll-driven animation contínua, ligada à posição de scroll de\n * verdade) em vez de disparar uma vez via `IntersectionObserver`. Adaptado\n * de cuicui.day (`other/transition-wrappers/slide-in-on-scroll`), MIT.\n *\n * Absorvido por `scroll-reveal` (grupo \"layout\") — mesma família \"revela\n * conteúdo ao rolar\", mas técnica deliberadamente diferente: `ScrollReveal`\n * é `IntersectionObserver` + transição CSS de duração fixa, dispara uma vez\n * (ou toda entrada/saída se `once=false`); este componente é\n * `animation-timeline: view()`, a animação fica LIGADA ao progresso do\n * scroll (anima pra frente E pra trás conforme o usuário rola, sem JS\n * nenhum em runtime). Suporte de browser ainda é parcial (Chrome/Edge;\n * fallback abaixo).\n *\n * Adaptações:\n * - Seletor de classe global `.card` fixo na origem (colidiria se 2\n *   instâncias renderizassem juntas, e é um nome genérico demais pra virar\n *   classe global de verdade) → classe escopada por `useId()`, cada\n *   instância injeta seu próprio `@keyframes`/regra.\n * - `@supports (animation-timeline: view())` mantido da origem — browsers\n *   sem suporte (Safari/Firefox no momento desta leva) simplesmente\n *   ignoram a regra e o conteúdo renderiza estático, sem quebrar nada\n *   (comportamento de \"progressive enhancement\", documentado aqui porque\n *   não há `fallback` de JS pra scroll-driven animation nativa).\n * - `prefers-reduced-motion` já é coberto pelo reset global existente em\n *   `kikitocn-tokens.css` pra `@keyframes`/`transition-*` (ver seção\n *   \"Animação\" do CLAUDE.md) — nenhum tratamento extra necessário aqui.\n */\nimport { useId } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SlideInOnScrollProps } from \"./slide-in-on-scroll.types\";\n\nexport function SlideInOnScroll({ children, className }: SlideInOnScrollProps) {\n  const rawId = useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const scopeClass = `ks-slide-in-scroll-${rawId}`;\n  const keyframeName = `ks-slide-in-scroll-kf-${rawId}`;\n\n  return (\n    <>\n      <style>{`\n        @keyframes ${keyframeName} {\n          from {\n            opacity: 0;\n            box-shadow: none;\n            transform: scale(0.8) translateY(15vh);\n          }\n        }\n        @media (prefers-reduced-motion: no-preference) {\n          @supports (animation-timeline: view()) {\n            .${scopeClass} {\n              animation: ${keyframeName} both;\n              animation-timeline: view();\n              animation-range: contain 0% contain 50%;\n            }\n          }\n        }\n      `}</style>\n      <div className={cn(scopeClass, className)}>{children}</div>\n    </>\n  );\n}\n"
+    }
+  ]
+}
