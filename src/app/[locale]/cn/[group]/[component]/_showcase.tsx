@@ -254,6 +254,7 @@ import { ModernSimpleBadges } from "@/components/ui/cn/modern-simple-badges/Mode
 import { ModernSimpleQuote } from "@/components/ui/cn/modern-simple-quote/ModernSimpleQuote";
 import { ModulInspiredToc } from "@/components/ui/cn/modul-inspired-toc/ModulInspiredToc";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
+import { MovingBands } from "@/components/ui/cn/moving-bands";
 import { MovingBorderButton } from "@/components/ui/cn/moving-border";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
 import { MultiSelect } from "@/components/ui/cn/multi-select/MultiSelect";
@@ -2615,6 +2616,16 @@ function ShootingStarsDemo() {
   );
 }
 
+function MovingBandsDemo() {
+  return (
+    <Frame label="Moving Bands — faixas diagonais em deslocamento contínuo" noPad>
+      <div className="relative h-64 w-full overflow-hidden rounded-(--radius-lg) bg-graphite-2">
+        <MovingBands />
+      </div>
+    </Frame>
+  );
+}
+
 function KeyboardDemo() {
   return (
     <Frame label="Teclado virtual — clique ou digite no teclado físico" align="start" noPad>
@@ -4460,7 +4471,7 @@ function GridPatternDemo() {
   return (
     <Frame label="Grid Pattern — SVG repeating background decoration">
       <div className="flex flex-wrap gap-4 justify-center">
-        {(["dots", "grid", "cross", "lines"] as const).map((type) => (
+        {(["dots", "grid", "cross", "lines", "dashed"] as const).map((type) => (
           <GridPattern
             key={type}
             type={type}
@@ -11540,6 +11551,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "backgrounds/canvas-reveal-effect": CanvasRevealEffectDemo,
   "backgrounds/stars-background": StarsBackgroundDemo,
   "backgrounds/shooting-stars": ShootingStarsDemo,
+  "backgrounds/moving-bands": MovingBandsDemo,
   "backgrounds/background-boxes": BackgroundBoxesDemo,
   "backgrounds/background-beams": BackgroundBeamsDemo,
   "backgrounds/aurora-background": AuroraBackgroundDemo,

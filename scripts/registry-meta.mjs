@@ -501,7 +501,7 @@ export const COMPONENT_META = {
   "grid-pattern": {
     title: "Grid Pattern",
     group: "display",
-    description: "SVG dot or line grid background pattern.",
+    description: "SVG dot, line, cross, grid or dashed background pattern.",
     status: "live",
   },
   "headless-table": {
@@ -1345,6 +1345,12 @@ export const COMPONENT_META = {
     title: "Shooting Stars",
     group: "backgrounds",
     description: "Streaking meteor animation, container-relative.",
+    status: "live",
+  },
+  "moving-bands": {
+    title: "Moving Bands",
+    group: "backgrounds",
+    description: "Diagonal striped gradient bands animating in a continuous loop.",
     status: "live",
   },
   sparkles: {

@@ -4651,11 +4651,20 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     // NÃO absorve particle-field de fato — implementações totalmente separadas (SVG data-URI
     // estático vs. canvas com física de partículas via requestAnimationFrame). `type` do
     // GridPattern nunca teve variante "particles" de verdade (buildPattern só resolve
-    // 'dots'|'lines'|'cross'|'grid'). O `absorbs` antigo escondia o particle-field, real e
-    // funcional, da sidebar via getVisibleComponents(). Ver ParticleField.tsx.
+    // 'dots'|'lines'|'cross'|'grid'|'dashed'). O `absorbs` antigo escondia o particle-field, real
+    // e funcional, da sidebar via getVisibleComponents(). Ver ParticleField.tsx.
+    // cuicui-other-01: `type: 'dashed'` adicionado (cobre patterns/dashed-pattern). dots-pattern
+    // e lines-pattern da mesma leva já eram cobertos por 'dots'/'lines' — mesmo conceito visual,
+    // técnica de implementação diferente (SVG <pattern> inline vs. data-URI), não port novo.
+    // flickering-pattern (canvas animado) ficou de fora pela mesma razão do particle-field acima.
     keywords: ["background", "pattern", "decorative"],
     props: [
-      { name: "type", type: "'dots' | 'lines' | 'cross' | 'grid'", default: "'dots'", description: "Estilo do padrão" },
+      {
+        name: "type",
+        type: "'dots' | 'lines' | 'cross' | 'grid' | 'dashed'",
+        default: "'dots'",
+        description: "Estilo do padrão",
+      },
       { name: "size", type: "number", default: "24", description: "Espaçamento do padrão (px)" },
       { name: "color", type: "string", default: "'currentColor'", description: "Cor das linhas/pontos" },
       { name: "opacity", type: "number", default: "0.15", description: "Opacidade do padrão" },
@@ -6649,6 +6658,21 @@ export const CN_REGISTRY: CnComponentMeta[] = [
           "Quantas estrelas simultâneas (>1 = efeito 'chuva de meteoros', absorve o componente meteors da Aceternity UI)",
       },
       { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "moving-bands",
+    title: "Moving Bands",
+    group: "backgrounds",
+    description: "Diagonal striped gradient bands that shift continuously — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/moving-bands/MovingBands.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["faixas diagonais", "moving bands", "cuicui", "background decorativo", "listras animadas"],
+    props: [
+      { name: "size", type: "number", default: "20", description: "Tamanho do bloco do padrão diagonal (px)" },
+      { name: "color", type: "string", default: "'var(--ks-patina)'", description: "Cor-base das faixas" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {

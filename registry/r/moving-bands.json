@@ -1,0 +1,39 @@
+{
+  "name": "moving-bands",
+  "version": "1.1.0",
+  "title": "Moving Bands",
+  "type": "registry:component",
+  "description": "Diagonal striped gradient bands animating in a continuous loop.",
+  "group": "backgrounds",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/moving-bands",
+  "files": [
+    {
+      "path": "components/ui/cn/moving-bands/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/moving-bands/index.ts",
+      "content": "export { MovingBands } from \"./MovingBands\";\nexport type { MovingBandsProps } from \"./moving-bands.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/moving-bands/moving-bands.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/moving-bands/moving-bands.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MovingBandsProps {\n  /** Tamanho do bloco do padrão diagonal (px), controla a escala das faixas */\n  size?: number;\n  /** Cor-base das faixas — aceita token (`var(--ks-patina)`) ou qualquer cor CSS válida */\n  color?: string;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/moving-bands/MovingBands.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/moving-bands/MovingBands.tsx",
+      "content": "/**\n * MovingBands — faixas diagonais em movimento contínuo, camada decorativa\n * `absolute inset-0` pro container do pai (mesmo contrato dos outros\n * componentes do grupo \"backgrounds\": StarsBackground, ShootingStars).\n * Adaptado de cuicui.day (other/patterns/moving-bands), MIT.\n *\n * Diferente em espécie do GridPattern (padrão SVG estático repetido):\n * aqui o gradiente listrado se desloca via `background-position` animado,\n * produzindo um efeito de movimento contínuo — não cabe como `type` a mais\n * do GridPattern (ver comentário no cn-registry.tsx sobre o que foi/não foi\n * absorvido na leva cuicui-other-01).\n *\n * Adaptações:\n * - `rgb(126,126,126,alpha)` hardcoded → `color-mix(in srgb, ${color} X%, transparent)`\n *   sobre o token `--ks-patina` por padrão — mantém o gradiente reativo ao tema\n *   sem cor crua. `color-mix()` é a única forma de variar alpha em runtime sobre\n *   um valor de cor arbitrário (token ou não) sem duplicar a paleta em rgba.\n * - Delay/nome do keyframe prefixado (`ks-moving-bands`) pra não colidir com\n *   outros componentes que também injetam `<style>` local (mesmo padrão já\n *   usado em `DynamicSquareBackground.tsx`).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { MovingBandsProps } from \"./moving-bands.types\";\n\n// Duração de um ciclo completo do deslocamento do gradiente — loop ambiente de\n// fundo, fora da escala de `--ks-motion-*` (essa cobre micro-interações de UI\n// na casa dos 80-500ms, não loops decorativos de segundos). Constante de módulo\n// documentada, mesmo padrão já usado em TILE_ANIMATION_DURATION\n// (DynamicSquareBackground.tsx).\nconst BAND_ANIMATION_DURATION_S = 4;\n\nfunction bandStop(color: string, alphaPercent: number): string {\n  return `color-mix(in srgb, ${color} ${alphaPercent}%, transparent)`;\n}\n\nexport function MovingBands({ size = 20, color = \"var(--ks-patina)\", className, style }: MovingBandsProps) {\n  return (\n    <>\n      <style>{`\n        @keyframes ks-moving-bands {\n          0% { background-position: 0 0; }\n          100% { background-position: ${size}px ${size}px; }\n        }\n      `}</style>\n      <div\n        aria-hidden=\"true\"\n        className={cn(\"pointer-events-none absolute inset-0\", className)}\n        style={{\n          background: `linear-gradient(135deg, ${bandStop(color, 30)} 25%, ${bandStop(color, 10)} 25%, ${bandStop(color, 10)} 50%, ${bandStop(color, 30)} 50%, ${bandStop(color, 30)} 75%, ${bandStop(color, 10)} 75%, ${bandStop(color, 10)} 100%)`,\n          backgroundSize: `${size}px ${size}px`,\n          animationName: \"ks-moving-bands\",\n          animationDuration: `${BAND_ANIMATION_DURATION_S}s`,\n          animationTimingFunction: \"linear\",\n          animationIterationCount: \"infinite\",\n          ...style,\n        }}\n      />\n    </>\n  );\n}\n"
+    }
+  ]
+}

@@ -51,6 +51,23 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-other-01: moving-bands + type "dashed" no Grid Pattern (abre other) ──
+  {
+    id: "moving-bands",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Moving Bands — faixas diagonais em movimento",
+    body: "Camada de fundo com um gradiente listrado na diagonal que desliza em loop contínuo — efeito ambiente pra hero sections e cards de destaque.",
+    href: "/pt/cn/backgrounds/moving-bands",
+  },
+  {
+    id: "grid-pattern-dashed",
+    date: D_2026_09_11,
+    category: "melhoria",
+    title: "Grid Pattern ganhou o estilo tracejado",
+    body: 'Novo type="dashed" no Grid Pattern — linha tracejada como opção de padrão decorativo, ao lado de dots/lines/cross/grid já existentes.',
+    href: "/pt/cn/display/grid-pattern",
+  },
   // ── 2026-09-11 — cuicui-common-04: 5 itens de file-upload/navbar-menu/dock/vertical-nav/navigation-menu (fecha common-ui) ──
   {
     id: "droppable-file",
