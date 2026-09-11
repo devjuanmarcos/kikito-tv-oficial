@@ -51,6 +51,55 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — 6 variantes de application-ui (sliders/theme/stepper/notification) ──
+  {
+    id: "elastic-slider",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Elastic Slider — slider com efeito elástico",
+    body: "Arraste além da borda e o trilho estica com decaimento suave, empurrando o ícone correspondente — nova variante do Slider.",
+    href: "/pt/cn/inputs/elastic-slider",
+  },
+  {
+    id: "simple-modern-slider",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Simple Modern Slider — range nativo minimalista",
+    body: "Um input range nativo restilizado com rótulo de valor flutuante acima do thumb — nova variante do Slider.",
+    href: "/pt/cn/inputs/simple-modern-slider",
+  },
+  {
+    id: "pill-switch-theme",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Pill Switch Theme — pill sol/lua",
+    body: "Um toggle claro/escuro em formato de pílula vertical, com um botão de tema do sistema revelado no hover — nova variante do Theme Selector.",
+    href: "/pt/cn/display/pill-switch-theme",
+  },
+  {
+    id: "theme-switcher",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Theme Switcher — orbe gradiente sol/lua",
+    body: "Um botão com orbe gradiente quente/frio e rótulo Light/Dark com transição de blur — nova variante do Theme Selector.",
+    href: "/pt/cn/display/theme-switcher",
+  },
+  {
+    id: "code-stepper",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Code Stepper — passos estáticos com bloco de código",
+    body: "Uma lista vertical de passos numerados, conectados por um trilho, cada um com um bloco de código — nova variante do Stepper.",
+    href: "/pt/cn/display/code-stepper",
+  },
+  {
+    id: "dynamic-island-notification",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Dynamic Island Notification — notificação expansível",
+    body: "Uma pílula de notificação inspirada no Dynamic Island da Apple, que expande de um sino pulsante pra um cartão com título, mensagem e ação — nova variante do Toast.",
+    href: "/pt/cn/feedback/dynamic-island-notification",
+  },
   // ── 2026-09-11 — 8 variantes de application-ui (color-picker/menus/kbd/search/toc/tree) ──
   {
     id: "arc-color-picker",

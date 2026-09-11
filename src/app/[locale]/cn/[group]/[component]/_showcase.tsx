@@ -83,6 +83,7 @@ import { CodeBlock } from "@/components/ui/cn/code-block";
 import { CodeCard } from "@/components/ui/cn/code-card/CodeCard";
 import { CodeDiff } from "@/components/ui/cn/code-diff/CodeDiff";
 import { CodeSnippet } from "@/components/ui/cn/code-snippet/CodeSnippet";
+import { CodeStepper } from "@/components/ui/cn/code-stepper/CodeStepper";
 import { Collapsible } from "@/components/ui/cn/collapsible/Collapsible";
 import { ColorPicker } from "@/components/ui/cn/color-picker/ColorPicker";
 import { ColourfulText } from "@/components/ui/cn/colourful-text";
@@ -115,6 +116,8 @@ import { Draggable } from "@/components/ui/cn/draggable/Draggable";
 import { DraggableCardBody, DraggableCardContainer } from "@/components/ui/cn/draggable-card";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
+import { DynamicIslandNotification } from "@/components/ui/cn/dynamic-island-notification/DynamicIslandNotification";
+import { ElasticSlider } from "@/components/ui/cn/elastic-slider/ElasticSlider";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
 import { EncryptedText } from "@/components/ui/cn/encrypted-text";
 import { EventCalendar } from "@/components/ui/cn/event-calendar/EventCalendar";
@@ -255,6 +258,7 @@ import { PasswordInput } from "@/components/ui/cn/password-input/PasswordInput";
 import { PasswordStrength } from "@/components/ui/cn/password-strength/PasswordStrength";
 import { PhoneInput } from "@/components/ui/cn/phone-input/PhoneInput";
 import { PieChart } from "@/components/ui/cn/pie-chart/PieChart";
+import { PillSwitchTheme } from "@/components/ui/cn/pill-switch-theme/PillSwitchTheme";
 import type { PinNote } from "@/components/ui/cn/pin-board/pin-board.types";
 import { PinBoard } from "@/components/ui/cn/pin-board/PinBoard";
 import { PinContainer } from "@/components/ui/cn/pin-container";
@@ -328,6 +332,7 @@ import {
 } from "@/components/ui/cn/sidebar";
 import { SignaturePad } from "@/components/ui/cn/signature-pad/SignaturePad";
 import { SimpleAlert } from "@/components/ui/cn/simple-alert/SimpleAlert";
+import { SimpleModernSlider } from "@/components/ui/cn/simple-modern-slider/SimpleModernSlider";
 import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { Slider } from "@/components/ui/cn/slider/Slider";
@@ -375,6 +380,7 @@ import { TextShine } from "@/components/ui/cn/text-shine/TextShine";
 import { TextWave } from "@/components/ui/cn/text-wave/TextWave";
 import { Textarea } from "@/components/ui/cn/textarea/Textarea";
 import { ThemeSelector } from "@/components/ui/cn/theme-selector/ThemeSelector";
+import { ThemeSwitcher } from "@/components/ui/cn/theme-switcher/ThemeSwitcher";
 import { ThreeDMarquee } from "@/components/ui/cn/three-d-marquee";
 import { TiltCard } from "@/components/ui/cn/tilt-card/TiltCard";
 import { TimePicker } from "@/components/ui/cn/time-picker/TimePicker";
@@ -3975,6 +3981,29 @@ function ToastDemo() {
   );
 }
 
+function DynamicIslandNotificationDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Frame label="Dynamic Island Notification — pílula expansível estilo iOS" noPad>
+      <div className="relative h-64 w-full">
+        <DynamicIslandNotification
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Kikito lançou uma nova versão"
+          message="Uma nova versão com várias funcionalidades e correções de bugs. Atualize o app pra aproveitar."
+        />
+        {!open && (
+          <div className="flex h-full items-end justify-center pb-8">
+            <Button onClick={() => setOpen(true)} size="sm">
+              Mostrar notificação
+            </Button>
+          </div>
+        )}
+      </div>
+    </Frame>
+  );
+}
+
 /* ── Batch 6 demos ── */
 
 function ScrollRevealDemo() {
@@ -4650,6 +4679,22 @@ function ThemeSelectorDemo() {
   );
 }
 
+function PillSwitchThemeDemo() {
+  return (
+    <Frame label="Pill Switch Theme — pill sol/lua com opção de sistema no hover">
+      <PillSwitchTheme />
+    </Frame>
+  );
+}
+
+function ThemeSwitcherDemo() {
+  return (
+    <Frame label="Theme Switcher — orbe gradiente com rótulo Light/Dark">
+      <ThemeSwitcher />
+    </Frame>
+  );
+}
+
 function CreditCardDemo() {
   const [showBack, setShowBack] = useState(false);
   return (
@@ -4849,6 +4894,20 @@ function StepperDemo() {
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function CodeStepperDemo() {
+  const steps = [
+    { title: "Passo 1", code: "npx create-react-app my-app" },
+    { title: "Passo 2", code: "cd my-app" },
+    { title: "Passo 3", code: "npm start" },
+    { title: "Passo 4", code: "npm run build" },
+  ];
+  return (
+    <Frame label="Code Stepper — passos estáticos numerados com bloco de código" align="start">
+      <CodeStepper steps={steps} />
+    </Frame>
   );
 }
 
@@ -9822,6 +9881,26 @@ function SliderDemo() {
   );
 }
 
+function ElasticSliderDemo() {
+  const [val, setVal] = useState(50);
+  return (
+    <Frame label="Elastic Slider — arrasta além da borda pra esticar o trilho">
+      <ElasticSlider value={val} onChange={setVal} label="Volume" />
+    </Frame>
+  );
+}
+
+function SimpleModernSliderDemo() {
+  const [val, setVal] = useState(20);
+  return (
+    <Frame label="Simple Modern Slider — range nativo com rótulo flutuante" align="start">
+      <div className="w-full max-w-md">
+        <SimpleModernSlider value={val} onChange={setVal} max={100} />
+      </div>
+    </Frame>
+  );
+}
+
 function RangeSliderDemo() {
   const [range, setRange] = useState<[number, number]>([20, 80]);
   return (
@@ -11168,6 +11247,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/phone-input": PhoneInputDemo,
   "feedback/countdown-timer": CountdownTimerDemo,
   "feedback/toast": ToastDemo,
+  "feedback/dynamic-island-notification": DynamicIslandNotificationDemo,
   "layout/scroll-spy": ScrollSpyDemo,
   "layout/side-panel": SidePanelDemo,
   "layout/sidebar": SidebarDemo,
@@ -11205,11 +11285,14 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/quote-block": QuoteBlockDemo,
   "display/particle-field": ParticleFieldDemo,
   "display/theme-selector": ThemeSelectorDemo,
+  "display/pill-switch-theme": PillSwitchThemeDemo,
+  "display/theme-switcher": ThemeSwitcherDemo,
   "display/credit-card": CreditCardDemo,
   "display/avatar-group": AvatarGroupDemo,
   "display/empty-state": EmptyStateDemo,
   "display/timeline": TimelineDemo,
   "display/stepper": StepperDemo,
+  "display/code-stepper": CodeStepperDemo,
   "data/pagination": PaginationDemo,
   "layout/masonry": MasonryDemo,
   "overlays/rich-tooltip": RichTooltipDemo,
@@ -11259,6 +11342,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "overlays/expandable-card": ExpandableCardListDemo,
   "layout/separator": SeparatorDemo,
   "inputs/slider": SliderDemo,
+  "inputs/elastic-slider": ElasticSliderDemo,
+  "inputs/simple-modern-slider": SimpleModernSliderDemo,
   "inputs/range-slider": RangeSliderDemo,
   "inputs/toggle": ToggleDemo,
   "inputs/toggle-group": ToggleGroupDemo,

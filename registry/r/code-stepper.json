@@ -1,0 +1,39 @@
+{
+  "name": "code-stepper",
+  "version": "1.1.0",
+  "title": "Code Stepper",
+  "type": "registry:component",
+  "description": "Static vertical numbered steps with a code block per step — absorbed by Stepper.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/code-stepper",
+  "files": [
+    {
+      "path": "components/ui/cn/code-stepper/code-stepper.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/code-stepper/code-stepper.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface CodeStepperStep {\n  title: string;\n  code: string;\n}\n\nexport interface CodeStepperProps {\n  steps: CodeStepperStep[];\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/code-stepper/CodeStepper.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/code-stepper/CodeStepper.tsx",
+      "content": "\"use client\";\n/**\n * CodeStepper — lista vertical estática de passos numerados com trilho\n * conectando os círculos e um bloco de código por passo (sem estado\n * ativo/concluído — é sempre \"estático\", ao contrário do `Stepper` base).\n * Adaptado de cuicui.day (application-ui/static-steppers/code), MIT.\n *\n * Adaptações:\n * - `border-neutral-400/20 bg-neutral-100 text-neutral-700 dark:border-neutral-400/10\n *   dark:bg-neutral-800 dark:text-neutral-50` (círculo) -> `border-rule bg-graphite\n *   text-foreground`.\n * - `bg-neutral-200 dark:bg-neutral-700` (trilho vertical) -> `bg-rule`.\n * - `text-neutral-700 dark:text-neutral-50 text-lg font-medium` (título) ->\n *   `text-foreground .body-title font-medium` (1.25rem — mais próximo de\n *   1.125rem/`text-lg` da origem do que `.body-paragraph`, 1rem).\n * - `border-neutral-400/20 bg-neutral-100 dark:border-neutral-400/10\n *   dark:bg-neutral-800 dark:hover:bg-neutral-800/80` (bloco de código) ->\n *   `border-rule bg-graphite hover:bg-graphite-2` (hover adicionado nos dois\n *   temas — a origem só escurecia no hover em dark mode).\n * - `text-neutral-500 dark:text-neutral-300 text-sm` (código) -> `text-muted\n *   .body-callout` (0.875rem — mesmo tamanho de `text-sm`).\n * - `gap-6`(24px)/`my-2`(8px)/`py-3`(12px)/`mb-4`(16px)/`ml-1`(4px)/`p-4`(16px)\n *   batem exato na escala de spacing -> `gap-(--spacing-xl)`/`my-(--spacing-sm)`/\n *   `py-(--spacing-md)`/`mb-(--spacing-lg)`/`ml-(--spacing-2xs)`/`p-(--spacing-lg)`.\n * - `px-5`(20px): sem match exato na escala de spacing (entre lg/16px e xl/24px)\n *   — mantido cru, mesmo padrão de exceção documentado em `Slider.tsx`.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { CodeStepperProps } from \"./code-stepper.types\";\n\nexport function CodeStepper({ steps, className, style }: CodeStepperProps) {\n  return (\n    <div style={style} className={cn(\"w-full max-w-2xl p-(--spacing-lg)\", className)}>\n      {steps.map((step, index) => {\n        const isLast = index === steps.length - 1;\n        return (\n          <div key={step.title} className=\"flex gap-(--spacing-xl)\">\n            <div className=\"flex flex-col items-center\">\n              <p className=\"flex size-8 flex-none select-none items-center justify-center rounded-(--radius-pill) border-(length:--border-width-hairline) border-rule bg-graphite body-callout font-medium text-foreground\">\n                {index + 1}\n              </p>\n              {!isLast && <div className=\"relative my-(--spacing-sm) h-full w-px rounded-(--radius-pill) bg-rule\" />}\n            </div>\n            <div className=\"mb-(--spacing-lg) w-full\">\n              <h6 className=\"mb-(--spacing-lg) ml-(--spacing-2xs) body-title font-medium tracking-tight text-foreground\">\n                {step.title}\n              </h6>\n              {/* px-5 (20px): sem match exato na escala de spacing */}\n              <div className=\"h-fit w-full rounded-(--radius-lg) border-(length:--border-width-hairline) border-rule bg-graphite px-5 py-(--spacing-md) transition-colors duration-[300ms] hover:bg-graphite-2\">\n                <code className=\"whitespace-pre-wrap body-callout text-muted\">{step.code}</code>\n              </div>\n            </div>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/code-stepper/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/code-stepper/index.ts",
+      "content": "export { CodeStepper } from \"./CodeStepper\";\nexport type { CodeStepperProps, CodeStepperStep } from \"./code-stepper.types\";\n"
+    }
+  ]
+}

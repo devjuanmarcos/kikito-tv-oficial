@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T14:39:26.558Z",
+  "generatedAt": "2026-09-11T14:56:10.113Z",
   "items": [
     {
       "name": "utils",
@@ -822,6 +822,19 @@
       ]
     },
     {
+      "name": "code-stepper",
+      "version": "1.1.0",
+      "title": "Code Stepper",
+      "type": "registry:component",
+      "description": "Static vertical numbered steps with a code block per step — absorbed by Stepper.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "collapsible",
       "version": "1.1.0",
       "title": "Collapsible",
@@ -1259,6 +1272,40 @@
       ],
       "registryDependencies": [
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "dynamic-island-notification",
+      "version": "1.1.0",
+      "title": "Dynamic Island Notification",
+      "type": "registry:component",
+      "description": "Expanding pill notification inspired by iOS's Dynamic Island — absorbed by Toast.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "use-measure",
+        "utils"
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "version": "1.1.0",
+      "title": "Elastic Slider",
+      "type": "registry:component",
+      "description": "Volume-style slider that stretches elastically past its edges — absorbed by Slider.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@radix-ui/react-slider"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -2805,6 +2852,22 @@
       ]
     },
     {
+      "name": "pill-switch-theme",
+      "version": "1.1.0",
+      "title": "Pill Switch Theme",
+      "type": "registry:component",
+      "description": "Vertical sun/moon pill toggle with a hover-reveal system option — absorbed by Theme Selector.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "pin-board",
       "version": "1.1.0",
       "title": "Pin Board",
@@ -3391,6 +3454,19 @@
       "type": "registry:component",
       "description": "Compact alert card with icon box, title and description — absorbed by Alert.",
       "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "simple-modern-slider",
+      "version": "1.1.0",
+      "title": "Simple Modern Slider",
+      "type": "registry:component",
+      "description": "Minimal native range input with a floating value label — absorbed by Slider.",
+      "group": "inputs",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -4018,6 +4094,21 @@
       "group": "display",
       "status": "live",
       "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "version": "1.1.0",
+      "title": "Theme Switcher",
+      "type": "registry:component",
+      "description": "Gradient orb toggle with a blur-swap Light/Dark label — absorbed by Theme Selector.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "next-themes"
+      ],
       "registryDependencies": [
         "utils"
       ]

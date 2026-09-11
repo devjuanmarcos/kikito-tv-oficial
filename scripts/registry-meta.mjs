@@ -203,6 +203,18 @@ export const COMPONENT_META = {
     status: "live",
   },
   slider: { title: "Slider", group: "inputs", description: "Single-thumb slider with tooltip.", status: "live" },
+  "elastic-slider": {
+    title: "Elastic Slider",
+    group: "inputs",
+    description: "Volume-style slider that stretches elastically past its edges — absorbed by Slider.",
+    status: "live",
+  },
+  "simple-modern-slider": {
+    title: "Simple Modern Slider",
+    group: "inputs",
+    description: "Minimal native range input with a floating value label — absorbed by Slider.",
+    status: "live",
+  },
   "survey-form": {
     title: "Survey Form",
     group: "inputs",
@@ -778,6 +790,12 @@ export const COMPONENT_META = {
     description: "Toast notification system with context API.",
     status: "live",
   },
+  "dynamic-island-notification": {
+    title: "Dynamic Island Notification",
+    group: "feedback",
+    description: "Expanding pill notification inspired by iOS's Dynamic Island — absorbed by Toast.",
+    status: "live",
+  },
   tooltip: { title: "Tooltip", group: "overlays", description: "Simple hover tooltip.", status: "live" },
 
   // ── Navigation ──────────────────────────────────────────────────────
@@ -883,6 +901,12 @@ export const COMPONENT_META = {
   sidebar: { title: "Sidebar", group: "layout", description: "Composable app-shell sidebar.", status: "live" },
   "sortable-list": { title: "Sortable List", group: "layout", description: "Drag-to-reorder list.", status: "live" },
   stepper: { title: "Stepper", group: "display", description: "Multi-step wizard navigation.", status: "live" },
+  "code-stepper": {
+    title: "Code Stepper",
+    group: "display",
+    description: "Static vertical numbered steps with a code block per step — absorbed by Stepper.",
+    status: "live",
+  },
   "table-of-contents": {
     title: "Table of Contents",
     group: "layout",
@@ -1560,6 +1584,18 @@ export const COMPONENT_META = {
     description: "Light/dark/system theme switcher.",
     status: "live",
   },
+  "pill-switch-theme": {
+    title: "Pill Switch Theme",
+    group: "display",
+    description: "Vertical sun/moon pill toggle with a hover-reveal system option — absorbed by Theme Selector.",
+    status: "live",
+  },
+  "theme-switcher": {
+    title: "Theme Switcher",
+    group: "display",
+    description: "Gradient orb toggle with a blur-swap Light/Dark label — absorbed by Theme Selector.",
+    status: "live",
+  },
 
   // ── Backgrounds ──────────────────────────────────────────────────────
   "dark-gradient-background": {
@@ -1820,4 +1856,5 @@ export const NPM_DEP_MAP = {
   "@tiptap/starter-kit": "@tiptap/starter-kit",
   "@tiptap/core": "@tiptap/core",
   shiki: "shiki",
+  "@radix-ui/react-slider": "@radix-ui/react-slider",
 };

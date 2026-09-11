@@ -1,0 +1,43 @@
+{
+  "name": "dynamic-island-notification",
+  "version": "1.1.0",
+  "title": "Dynamic Island Notification",
+  "type": "registry:component",
+  "description": "Expanding pill notification inspired by iOS's Dynamic Island — absorbed by Toast.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "use-measure",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/dynamic-island-notification",
+  "files": [
+    {
+      "path": "components/ui/cn/dynamic-island-notification/dynamic-island-notification.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-island-notification/dynamic-island-notification.types.ts",
+      "content": "export interface DynamicIslandNotificationProps {\n  /** Controla se a ilha está visível. */\n  open: boolean;\n  /** Chamado quando o usuário fecha a notificação (botão \"Fechar\"). */\n  onClose: () => void;\n  title: string;\n  message: string;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-island-notification/DynamicIslandNotification.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/dynamic-island-notification/DynamicIslandNotification.tsx",
+      "content": "\"use client\";\n/**\n * DynamicIslandNotification — notificação estilo \"Dynamic Island\" da Apple:\n * uma pílula fechada no canto (ícone de sino + indicador pulsante) que\n * expande pra um cartão com título/mensagem/ação ao clicar. Adaptado de\n * cuicui.day (application-ui/notification/dynamic-island-notification), MIT.\n *\n * Adaptações:\n * - `useMeasure` da origem (`@/cuicui/hooks/use-measure`) -> hook já\n *   portado em `@/hooks/cn/use-measure`, mesmo formato de retorno\n *   (`[ref, { width, height }]`).\n * - `dark:bg-neutral-900 bg-neutral-50` -> `bg-raised`; `border-neutral-400/15`\n *   -> `border-rule`; `dark:hover:bg-neutral-800 hover:bg-neutral-100` ->\n *   `hover:bg-graphite`.\n * - `text-neutral-50` (cor base do container) -> `text-foreground`.\n * - `dark:text-neutral-400 text-neutral-600` (ícone) -> `text-muted`;\n *   `dark:hover:text-neutral-300 hover:text-neutral-700` -> `hover:text-foreground`.\n * - `after:bg-amber-500` (ponto pulsante) -> `after:bg-warning`;\n *   `before:border-amber-500` (anel de ping) -> `before:border-warning`\n *   — mapeamento semântico direto (âmbar = warning).\n * - `bg-amber-500 dark:bg-amber-200 ... text-neutral-100 dark:text-neutral-800`\n *   (botão Fechar) -> `bg-warning text-warning-fg` (par semântico já\n *   definido pelo design system).\n * - `rounded-2xl` -> `rounded-(--radius-2xl)` (28px — mais redondo que os\n *   16px da origem, mas o estado fechado (52×52) fica mais perto de um\n *   círculo de verdade, o que serve melhor a metáfora \"Dynamic Island\").\n * - `top-6 right-6`(24px)/`gap-4`(16px)/`p-2`(8px)/`px-2 py-1`(8px/4px) batem\n *   exato na escala de spacing -> tokens correspondentes. Os offsets finos\n *   do ponto/anel pulsante (`top-3 right-4`, `top-2.5 right-3.5`) são\n *   calibração decorativa própria do indicador, não spacing estrutural —\n *   mantidos como estão (parte deles nem bate na escala: passos de 0.5rem).\n * - `transition={{ type: \"spring\", duration: 0.6 }}` não bate com nenhum\n *   preset de `@/lib/motion` (springs daqui são stiffness/damping, não\n *   duration) — preservado 1:1 da origem, fora da escala de interação,\n *   como constante nomeada (`ISLAND_SPRING`).\n * - Posicionamento: `absolute` (a origem assume um contêiner `relative` do\n *   tamanho da viewport/seção) — o consumidor deve envolver num elemento\n *   `relative`, ver demo em `_showcase.tsx`.\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { BellIcon } from \"lucide-react\";\nimport { useState } from \"react\";\n\nimport { useMeasure } from \"@/hooks/cn/use-measure\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { DynamicIslandNotificationProps } from \"./dynamic-island-notification.types\";\n\n// componente é a própria janela expandida — largura de design própria, não um\n// token de spacing genérico\nconst EXPANDED_WIDTH = 360;\n\n// preservado 1:1 da origem, fora da escala de interação (spring com `duration`\n// explícita, maior que o teto de 500ms da escala — dá o peso \"elástico\" certo\n// pra expansão/colapso da ilha)\nconst ISLAND_SPRING = { type: \"spring\" as const, duration: 0.6 };\n\nexport function DynamicIslandNotification({\n  open,\n  onClose,\n  title,\n  message,\n  className,\n}: DynamicIslandNotificationProps) {\n  const [isOpen, setIsOpen] = useState(false);\n  const [ref, { height: viewHeight }] = useMeasure();\n\n  return (\n    <AnimatePresence>\n      {open && (\n        <motion.div\n          exit={{ y: -190, filter: \"blur(8px)\", opacity: 0, scale: 0 }}\n          animate={{\n            height: isOpen ? viewHeight ?? 0 : 52,\n            width: isOpen ? EXPANDED_WIDTH : 52,\n          }}\n          transition={ISLAND_SPRING}\n          className={cn(\n            \"absolute z-50 top-(--spacing-xl) right-(--spacing-xl) overflow-hidden rounded-(--radius-2xl) border-(length:--border-width-hairline) border-rule bg-raised text-foreground shadow-lg\",\n            !isOpen &&\n              \"after:pointer-events-none after:absolute after:top-3 after:right-4 after:size-2 after:rounded-(--radius-pill) after:bg-warning\",\n            !isOpen &&\n              \"before:pointer-events-none before:absolute before:top-2.5 before:right-3.5 before:size-3 before:animate-ping before:rounded-(--radius-pill) before:border-(length:--border-width-hairline) before:border-warning\",\n            !isOpen && \"hover:bg-graphite\",\n            className\n          )}\n        >\n          <AnimatePresence initial={false} mode=\"popLayout\">\n            {!isOpen && (\n              <motion.button\n                key=\"icon-button\"\n                className=\"absolute right-0 top-0 inline-grid size-full transform-gpu place-content-center text-muted transition-colors duration-[300ms] hover:text-foreground\"\n                onClick={() => setIsOpen((prev) => !prev)}\n                type=\"button\"\n                aria-label=\"Abrir notificação\"\n                initial={{ opacity: 0 }}\n                animate={{ opacity: 1 }}\n                exit={{ opacity: 0 }}\n              >\n                <BellIcon className=\"pointer-events-none transform-gpu transition duration-[300ms]\" />\n              </motion.button>\n            )}\n          </AnimatePresence>\n\n          <AnimatePresence mode=\"wait\">\n            {isOpen && (\n              <motion.div\n                key=\"content\"\n                ref={ref}\n                initial={{ opacity: 0, filter: \"blur(4px)\" }}\n                animate={{ opacity: 1, filter: \"blur(0px)\" }}\n                exit={{ opacity: 0, filter: \"blur(4px)\" }}\n                transition={ISLAND_SPRING}\n                className=\"flex flex-col gap-(--spacing-lg) p-(--spacing-sm)\"\n                style={{ width: EXPANDED_WIDTH }}\n              >\n                <div className=\"p-(--spacing-sm)\">\n                  <h6 className=\"body-callout font-medium tracking-tight text-muted\">{title}</h6>\n                  <p className=\"body-paragraph leading-5 text-muted\">{message}</p>\n                </div>\n                <button\n                  className=\"rounded-(--radius-lg) bg-warning px-(--spacing-sm) py-(--spacing-2xs) body-callout font-medium text-warning-fg\"\n                  type=\"button\"\n                  onClick={() => {\n                    setIsOpen(false);\n                    onClose();\n                  }}\n                >\n                  Fechar\n                </button>\n              </motion.div>\n            )}\n          </AnimatePresence>\n        </motion.div>\n      )}\n    </AnimatePresence>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/dynamic-island-notification/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/dynamic-island-notification/index.ts",
+      "content": "export { DynamicIslandNotification } from \"./DynamicIslandNotification\";\nexport type { DynamicIslandNotificationProps } from \"./dynamic-island-notification.types\";\n"
+    }
+  ]
+}

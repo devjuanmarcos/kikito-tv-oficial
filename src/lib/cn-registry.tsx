@@ -6006,6 +6006,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "feedback",
     description: "Portal toast notifications via context hook, 5 intents, 2 variants, configurable placement.",
     filePath: "src/components/ui/cn/toast/Toast.tsx",
+    absorbs: ["dynamic-island-notification"],
     peerDeps: ["@/lib/utils"],
     props: [
       {
@@ -6026,6 +6027,27 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         default: "5",
         description: "Número máximo de toasts simultâneos",
       },
+    ],
+  },
+  {
+    name: "dynamic-island-notification",
+    title: "Dynamic Island Notification",
+    group: "feedback",
+    description: "Expanding pill notification, inspired by iOS's Dynamic Island, with a bell icon and pulse indicator.",
+    filePath: "src/components/ui/cn/dynamic-island-notification/DynamicIslandNotification.tsx",
+    peerDeps: ["@/lib/utils", "@/hooks/cn/use-measure", "motion", "lucide-react"],
+    keywords: ["dynamic island", "ilha", "notification", "expanding", "cuicui"],
+    props: [
+      { name: "open", type: "boolean", required: true, description: "Controla se a ilha está visível" },
+      {
+        name: "onClose",
+        type: "() => void",
+        required: true,
+        description: "Chamado quando o usuário clica em Fechar",
+      },
+      { name: "title", type: "string", required: true, description: "Título exibido no estado expandido" },
+      { name: "message", type: "string", required: true, description: "Mensagem exibida no estado expandido" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
   {
@@ -7649,6 +7671,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "display",
     description: "Color theme picker showing palette swatches with active selection indicator.",
     filePath: "src/components/ui/cn/theme-selector/ThemeSelector.tsx",
+    absorbs: ["pill-switch-theme", "theme-switcher"],
     props: [
       { name: "themes", type: "ThemeOption[]", required: true, description: "Array de opções { id, label, colors }" },
       { name: "value", type: "string", description: "ID do tema selecionado (controlado)" },
@@ -7657,6 +7680,26 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline pro container" },
     ],
+  },
+  {
+    name: "pill-switch-theme",
+    title: "Pill Switch Theme",
+    group: "display",
+    description: "Vertical sun/moon pill toggle for light/dark, with a hover-reveal system option.",
+    filePath: "src/components/ui/cn/pill-switch-theme/PillSwitchTheme.tsx",
+    peerDeps: ["@/lib/utils", "next-themes", "lucide-react"],
+    keywords: ["light dark", "claro escuro", "sun moon", "pill", "cuicui"],
+    props: [{ name: "className", type: "string", description: "Classes CSS extras" }],
+  },
+  {
+    name: "theme-switcher",
+    title: "Theme Switcher",
+    group: "display",
+    description: "Button with a gradient sun/moon orb and a blur-swap Light/Dark label.",
+    filePath: "src/components/ui/cn/theme-switcher/ThemeSwitcher.tsx",
+    peerDeps: ["@/lib/utils", "next-themes"],
+    keywords: ["light dark", "claro escuro", "gradient orb", "cuicui"],
+    props: [{ name: "className", type: "string", description: "Classes CSS extras" }],
   },
   {
     name: "credit-card",
@@ -7812,6 +7855,9 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     // import de Stepper. ProgressSteps já confirmado como irmão standalone na validação do
     // Progress (numbered steps com SIZE_CIRCLE, também sem relação com Stepper). O `absorbs`
     // antigo escondia os dois, reais e funcionais, da sidebar via getVisibleComponents().
+    // code-stepper É um absorbed de verdade (variante nova cuicui-app-03, não um componente
+    // pré-existente independente como os dois acima) — cabe no padrão normal de `absorbs`.
+    absorbs: ["code-stepper"],
     keywords: ["steps", "wizard", "etapas"],
     props: [
       {
@@ -7832,6 +7878,20 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "clickable", type: "boolean", default: "false", description: "Permite navegar clicando nos passos" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "children", type: "React.ReactNode", description: "Conteúdo extra abaixo do stepper" },
+    ],
+  },
+  {
+    name: "code-stepper",
+    title: "Code Stepper",
+    group: "display",
+    description: "Static vertical numbered steps, connected by a rail, with a code block per step.",
+    filePath: "src/components/ui/cn/code-stepper/CodeStepper.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["static steps", "code block", "passos estáticos", "cuicui"],
+    props: [
+      { name: "steps", type: "CodeStepperStep[]", required: true, description: "Array de { title, code }" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -9273,7 +9333,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "inputs",
     description: "Single-value or dual-thumb range input with marks, label, value display and intent colors.",
     filePath: "src/components/ui/cn/slider/Slider.tsx",
-    absorbs: ["range-slider"],
+    absorbs: ["range-slider", "elastic-slider", "simple-modern-slider"],
     keywords: ["range", "dual", "min max", "dois valores", "preview", "hover"],
     variants: [
       {
@@ -9397,6 +9457,48 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         type: "CSSProperties",
         description: "Estilos inline pro container raiz",
       },
+    ],
+  },
+  {
+    name: "elastic-slider",
+    title: "Elastic Slider",
+    group: "inputs",
+    description: "Volume-style slider with an elastic squish/scale effect when dragged past its edges.",
+    filePath: "src/components/ui/cn/elastic-slider/ElasticSlider.tsx",
+    peerDeps: ["@/lib/utils", "@radix-ui/react-slider", "motion", "lucide-react"],
+    keywords: ["elastic", "volume", "overflow", "squish", "cuicui"],
+    props: [
+      { name: "value", type: "number", description: "Valor atual (controlado)" },
+      { name: "defaultValue", type: "number", default: "50", description: "Valor inicial (não-controlado)" },
+      { name: "onChange", type: "(value: number) => void", description: "Callback ao arrastar" },
+      { name: "min", type: "number", default: "0", description: "Valor mínimo" },
+      { name: "max", type: "number", default: "100", description: "Valor máximo" },
+      { name: "step", type: "number", default: "0.01", description: "Incremento por passo" },
+      { name: "label", type: "string", default: "'Value'", description: "Rótulo acessível (aria-label)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "simple-modern-slider",
+    title: "Simple Modern Slider",
+    group: "inputs",
+    description:
+      "Minimal native range input restyled via pseudo-elements, with a floating value label above the thumb.",
+    filePath: "src/components/ui/cn/simple-modern-slider/SimpleModernSlider.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["native range", "minimal", "floating label", "cuicui"],
+    props: [
+      { name: "value", type: "number", description: "Valor atual (controlado)" },
+      { name: "defaultValue", type: "number", default: "0", description: "Valor inicial (não-controlado)" },
+      { name: "onChange", type: "(value: number) => void", description: "Callback ao arrastar" },
+      { name: "min", type: "number", default: "0", description: "Valor mínimo" },
+      { name: "max", type: "number", default: "100", description: "Valor máximo" },
+      { name: "step", type: "number", default: "1", description: "Incremento por passo" },
+      { name: "label", type: "string", default: "'Value'", description: "Rótulo acessível (aria-label)" },
+      { name: "showValue", type: "boolean", default: "true", description: "Exibe o valor atual acima do thumb" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {

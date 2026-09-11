@@ -1,0 +1,39 @@
+{
+  "name": "simple-modern-slider",
+  "version": "1.1.0",
+  "title": "Simple Modern Slider",
+  "type": "registry:component",
+  "description": "Minimal native range input with a floating value label — absorbed by Slider.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/simple-modern-slider",
+  "files": [
+    {
+      "path": "components/ui/cn/simple-modern-slider/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-modern-slider/index.ts",
+      "content": "export { SimpleModernSlider } from \"./SimpleModernSlider\";\nexport type { SimpleModernSliderProps } from \"./simple-modern-slider.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/simple-modern-slider/simple-modern-slider.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-modern-slider/simple-modern-slider.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface SimpleModernSliderProps {\n  /** Valor selecionado (controlado). */\n  value?: number;\n  /** Valor inicial (não-controlado). @default 0 */\n  defaultValue?: number;\n  onChange?: (value: number) => void;\n  min?: number;\n  /** @default 100 */\n  max?: number;\n  step?: number;\n  /** Rótulo acessível (não visível — leitor de tela). */\n  label?: string;\n  /** Exibe o valor atual acima do thumb. @default true */\n  showValue?: boolean;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/simple-modern-slider/SimpleModernSlider.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/simple-modern-slider/SimpleModernSlider.tsx",
+      "content": "\"use client\";\n/**\n * SimpleModernSlider — `<input type=\"range\">` nativo com trilho/thumb\n * restilizados via pseudo-elementos (`::-webkit-slider-*`/`::-moz-range-*`)\n * e um rótulo de valor flutuante que acompanha o thumb. Adaptado de\n * cuicui.day (application-ui/sliders/simple-modern-slider), MIT — funde as\n * duas variantes da origem (`simple-modern-slider` e\n * `simple-modern-slider-with-max`) num único componente com `min`/`max`.\n *\n * Adaptações:\n * - `bg-neutral-200 dark:bg-neutral-800` (trilho) -> `bg-graphite-2`.\n * - `active:bg-neutral-300 dark:active:bg-neutral-700` (trilho ativo) ->\n *   `active:bg-graphite`.\n * - `bg-neutral-600 dark:bg-neutral-200` (thumb) -> `bg-patina`.\n * - `text-neutral-500` (rótulo do valor) -> `text-faint`, `text-xs` ->\n *   `.body-caption` (0.75rem — mesmo tamanho).\n * - `rounded-xl` -> classe direta (o `@theme inline` do projeto já\n *   sobrescreve `rounded-xl` pra 20px — ver CLAUDE.md, seção Radius).\n */\nimport type React from \"react\";\nimport { useId, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SimpleModernSliderProps } from \"./simple-modern-slider.types\";\n\nexport function SimpleModernSlider({\n  value,\n  defaultValue = 0,\n  onChange,\n  min = 0,\n  max = 100,\n  step = 1,\n  label = \"Value\",\n  showValue = true,\n  className,\n  style,\n}: SimpleModernSliderProps) {\n  const uid = useId();\n  const controlled = value !== undefined;\n  const [internal, setInternal] = useState(defaultValue);\n  const current = controlled ? value ?? defaultValue : internal;\n\n  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {\n    const next = Number(e.target.value);\n    if (!controlled) setInternal(next);\n    onChange?.(next);\n  }\n\n  const pct = ((current - min) / (max - min)) * 100;\n\n  return (\n    <div style={style} className={cn(\"px-(--spacing-2xl)\", className)}>\n      <label className=\"sr-only\" htmlFor={uid}>\n        {label}\n      </label>\n      <input\n        id={uid}\n        aria-orientation=\"horizontal\"\n        className={cn(\n          \"w-full cursor-col-resize appearance-none bg-transparent outline-hidden transition-all\",\n          \"focus:outline-hidden active:scale-105 disabled:pointer-events-none disabled:opacity-50\",\n          \"[&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-1 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-patina\",\n          \"[&::-moz-range-track]:h-8 [&::-moz-range-track]:w-full [&::-moz-range-track]:rounded-xl [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-graphite-2 [&::-moz-range-track]:px-(--spacing-sm) [&::-moz-range-track]:transition-all active:[&::-moz-range-track]:bg-graphite\",\n          \"[&::-webkit-slider-runnable-track]:h-8 [&::-webkit-slider-runnable-track]:w-full [&::-webkit-slider-runnable-track]:rounded-xl [&::-webkit-slider-runnable-track]:border-0 [&::-webkit-slider-runnable-track]:bg-graphite-2 [&::-webkit-slider-runnable-track]:px-(--spacing-sm) [&::-webkit-slider-runnable-track]:py-(--spacing-sm) active:[&::-webkit-slider-runnable-track]:bg-graphite\",\n          \"[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-1 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-(--radius-pill) [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-patina\"\n        )}\n        max={max}\n        min={min}\n        step={step}\n        onChange={handleChange}\n        type=\"range\"\n        value={current}\n      />\n      {showValue && (\n        <div className=\"relative\">\n          <p\n            className=\"absolute top-0 rounded-(--radius-pill) body-caption font-medium text-faint tabular-nums\"\n            style={{ left: `calc(${pct}% - 0.5rem)` }}\n          >\n            {current}\n          </p>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

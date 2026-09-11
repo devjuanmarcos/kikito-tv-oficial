@@ -1,0 +1,42 @@
+{
+  "name": "pill-switch-theme",
+  "version": "1.1.0",
+  "title": "Pill Switch Theme",
+  "type": "registry:component",
+  "description": "Vertical sun/moon pill toggle with a hover-reveal system option — absorbed by Theme Selector.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/pill-switch-theme",
+  "files": [
+    {
+      "path": "components/ui/cn/pill-switch-theme/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/pill-switch-theme/index.ts",
+      "content": "export { PillSwitchTheme } from \"./PillSwitchTheme\";\nexport type { PillSwitchThemeProps } from \"./pill-switch-theme.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/pill-switch-theme/pill-switch-theme.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/pill-switch-theme/pill-switch-theme.types.ts",
+      "content": "export interface PillSwitchThemeProps {\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/pill-switch-theme/PillSwitchTheme.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/pill-switch-theme/PillSwitchTheme.tsx",
+      "content": "\"use client\";\n/**\n * PillSwitchTheme — pill vertical com sol/lua que troca claro/escuro num\n * clique, mais um botão \"sistema\" que aparece ao passar o mouse. Adaptado\n * de cuicui.day (application-ui/theme/pill-switch-theme), MIT.\n *\n * Adaptações:\n * - Já usava `next-themes` (`useTheme`) — mesma lib já configurada no\n *   projeto (`src/providers/ThemeProvider.tsx`), sem mudança de comportamento.\n * - `bg-neutral-50 dark:bg-neutral-900` -> `bg-raised`.\n * - `border-neutral-500/20` -> `border-rule`.\n * - `text-neutral-600 dark:text-neutral-300` -> `text-muted`.\n * - `duration-300`/`duration-150` -> `duration-[300ms]`/`duration-[150ms]`\n *   (batem exato com os tokens `--ks-motion-slow`/`--ks-motion-fast` — CSS\n *   puro, não `motion`, então bracket explícito em vez do preset TS, mesmo\n *   padrão já usado em `Slider.tsx`/`ThemeSelector.tsx`).\n */\nimport { MoonIcon, SunIcon, SunMoonIcon } from \"lucide-react\";\nimport { useTheme } from \"next-themes\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { PillSwitchThemeProps } from \"./pill-switch-theme.types\";\n\nexport function PillSwitchTheme({ className }: PillSwitchThemeProps) {\n  const { setTheme, theme, resolvedTheme } = useTheme();\n\n  function handleSwitchTheme() {\n    if (resolvedTheme === \"dark\") setTheme(\"light\");\n    else if (resolvedTheme === \"light\") setTheme(\"dark\");\n  }\n\n  return (\n    <div className={cn(\"group relative\", className)}>\n      <button\n        type=\"button\"\n        onClick={handleSwitchTheme}\n        aria-label=\"Alternar entre claro e escuro\"\n        className={cn(\n          \"peer group relative h-14 w-10 overflow-hidden rounded-(--radius-pill) border-(length:--border-width-hairline) border-rule bg-raised p-(--spacing-sm) transition\",\n          \"hover:scale-110 transform-gpu transition duration-[150ms]\"\n        )}\n      >\n        <SunIcon\n          className={cn(\n            \"absolute left-1/2 top-2 z-50 size-5 -translate-x-1/2 transform-gpu text-muted transition-all duration-[300ms]\",\n            resolvedTheme === \"light\"\n              ? \"translate-y-0 scale-100 opacity-100 group-hover:scale-75 group-hover:opacity-90\"\n              : \"-translate-y-8 scale-90 opacity-50 group-hover:-translate-y-3\"\n          )}\n        />\n        <MoonIcon\n          className={cn(\n            \"absolute bottom-2 left-1/2 z-50 size-5 -translate-x-1/2 transform-gpu text-muted transition-all duration-[300ms]\",\n            resolvedTheme === \"dark\"\n              ? \"translate-y-0 scale-100 opacity-100 group-hover:scale-75 group-hover:opacity-90\"\n              : \"translate-y-8 scale-75 opacity-50 group-hover:translate-y-3\"\n          )}\n        />\n      </button>\n      <button\n        type=\"button\"\n        onClick={() => setTheme(\"system\")}\n        aria-label=\"Usar tema do sistema\"\n        className={cn(\n          \"peer group absolute left-12 top-1/2 size-10 -translate-y-1/2 overflow-hidden rounded-(--radius-pill) border-(length:--border-width-hairline) border-rule bg-raised p-(--spacing-sm) transition\",\n          \"peer-hover:scale-110 transform-gpu transition duration-[300ms] inline-flex items-center justify-center\",\n          \"-translate-x-4 scale-0 opacity-0 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100\"\n        )}\n      >\n        <SunMoonIcon\n          className={cn(\n            \"size-5 transform-gpu text-muted transition-all duration-[300ms]\",\n            theme === \"system\" ? \"scale-100 opacity-100\" : \"scale-75 opacity-50\"\n          )}\n        />\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

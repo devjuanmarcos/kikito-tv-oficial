@@ -1,0 +1,41 @@
+{
+  "name": "theme-switcher",
+  "version": "1.1.0",
+  "title": "Theme Switcher",
+  "type": "registry:component",
+  "description": "Gradient orb toggle with a blur-swap Light/Dark label — absorbed by Theme Selector.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/theme-switcher",
+  "files": [
+    {
+      "path": "components/ui/cn/theme-switcher/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/theme-switcher/index.ts",
+      "content": "export { ThemeSwitcher } from \"./ThemeSwitcher\";\nexport type { ThemeSwitcherProps } from \"./theme-switcher.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/theme-switcher/theme-switcher.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/theme-switcher/theme-switcher.types.ts",
+      "content": "export interface ThemeSwitcherProps {\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/theme-switcher/ThemeSwitcher.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/theme-switcher/ThemeSwitcher.tsx",
+      "content": "\"use client\";\n/**\n * ThemeSwitcher — botão com orbe gradiente (sol quente / lua fria) que\n * revela um \"crescente\" no modo escuro, mais o rótulo \"Light\"/\"Dark\" com\n * blur-swap. Adaptado de cuicui.day\n * (application-ui/theme/theme-switcher/theme-switcher-button), MIT.\n *\n * Adaptações:\n * - Origem usava `useState` local só pra decorar a demo (não trocava tema\n *   de verdade) — trocado por `useTheme` (`next-themes`), já configurado\n *   no projeto (mesma abordagem de `PillSwitchTheme`/`cn-header.tsx`), pra\n *   ser funcional de verdade.\n * - `border-neutral-500/10` -> `border-rule`; `bg-white dark:bg-neutral-800`\n *   -> `bg-raised`; `text-neutral-600 dark:text-neutral-300` -> `text-muted`;\n *   `hover:bg-neutral-100 dark:hover:bg-neutral-700` -> `hover:bg-graphite`.\n * - Gradientes `from-indigo-400 to-sky-200` (lua) e\n *   `from-rose-400 to-amber-300`/`dark:from-rose-600 dark:to-amber-600`\n *   (sol) mantidos literais — são a própria metáfora visual do componente\n *   (frio = lua, quente = sol), não decoração incidental; sem token\n *   semântico equivalente, mesmo racional já usado pros swatches do\n *   `ColorPicker`/`ArcColorPicker`.\n * - Máscara circular que \"recorta\" o crescente (`bg-white dark:bg-neutral-800`\n *   + hover) -> `bg-raised`/`group-hover:bg-graphite` (mesma cor do botão,\n *   pra continuar disfarçando o corte em qualquer tema).\n * - `duration-500` -> `duration-[500ms]` (bate exato com `--ks-motion-slower`).\n * - `duration-1000` (fade do rótulo \"Light\"/\"Dark\") não tem token — é maior\n *   que o teto da escala (`slower` = 500ms). Mantido literal 1000ms,\n *   documentado como acima do teto (mesmo padrão de exceção já usado nas\n *   seções de Radius/Bordas do CLAUDE.md).\n */\nimport { useTheme } from \"next-themes\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { ThemeSwitcherProps } from \"./theme-switcher.types\";\n\nexport function ThemeSwitcher({ className }: ThemeSwitcherProps) {\n  const { resolvedTheme, setTheme } = useTheme();\n  const isDark = resolvedTheme === \"dark\";\n\n  return (\n    <button\n      className={cn(\n        \"group relative inline-flex items-center gap-(--spacing-sm) overflow-hidden rounded-(--radius-md) border-(length:--border-width-hairline) border-rule bg-raised px-(--spacing-sm) py-(--spacing-2xs) font-medium tracking-tight text-muted hover:bg-graphite\",\n        className\n      )}\n      onClick={() => setTheme(isDark ? \"light\" : \"dark\")}\n      type=\"button\"\n      aria-label=\"Alternar entre claro e escuro\"\n    >\n      <span className=\"relative size-6 scale-75 rounded-(--radius-pill) bg-linear-to-tr\">\n        {/* gradiente lua: fria, cores literais — metáfora visual, ver comentário acima */}\n        <span\n          className={cn(\n            \"absolute left-0 top-0 z-10 h-full w-full transform-gpu rounded-(--radius-pill) bg-linear-to-tr from-indigo-400 to-sky-200 transition-colors duration-[500ms]\",\n            isDark ? \"scale-100\" : \"scale-90\"\n          )}\n        />\n        {/* gradiente sol: quente, cores literais — metáfora visual, ver comentário acima */}\n        <span\n          className={cn(\n            \"absolute left-0 top-0 z-10 h-full w-full transform-gpu rounded-(--radius-pill) bg-linear-to-tr from-rose-400 to-amber-300 transition-colors duration-[500ms] dark:from-rose-600 dark:to-amber-600\",\n            !isDark ? \"opacity-100\" : \"opacity-0\"\n          )}\n        />\n        {/* máscara que \"recorta\" o crescente no modo escuro — mesma cor do botão pra disfarçar o corte */}\n        <span\n          className={cn(\n            \"absolute right-0 top-0 z-20 size-4 origin-top-right transform-gpu rounded-(--radius-pill) bg-raised transition-transform duration-[500ms] group-hover:bg-graphite\",\n            isDark ? \"scale-100\" : \"scale-0\"\n          )}\n        />\n      </span>\n      <span className=\"relative h-6 w-12\">\n        <span\n          className={cn(\n            // duration-[1000ms]: acima do teto da escala (slower/500ms) — mantido 1:1 da origem\n            \"absolute left-0 top-0 body-callout transition-all duration-[1000ms]\",\n            !isDark ? \"-translate-y-4 opacity-0 blur-lg\" : \"translate-y-0 opacity-100 blur-none\"\n          )}\n        >\n          Dark\n        </span>\n        <span\n          className={cn(\n            \"absolute left-0 top-0 body-callout transition-all duration-[1000ms]\",\n            isDark ? \"translate-y-4 opacity-0 blur-lg\" : \"translate-y-0 opacity-100 blur-none\"\n          )}\n        >\n          Light\n        </span>\n      </span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}
