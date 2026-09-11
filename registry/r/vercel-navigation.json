@@ -1,0 +1,42 @@
+{
+  "name": "vercel-navigation",
+  "version": "1.1.0",
+  "title": "Vercel Navigation",
+  "type": "registry:component",
+  "description": "Flat tabs with a sliding pill indicator (hover or click trigger) — absorbed by Navigation Menu.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/vercel-navigation",
+  "files": [
+    {
+      "path": "components/ui/cn/vercel-navigation/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/vercel-navigation/index.ts",
+      "content": "export { VercelNavigation } from \"./VercelNavigation\";\nexport type { VercelNavigationItem, VercelNavigationProps, VercelNavigationTrigger } from \"./vercel-navigation.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/vercel-navigation/vercel-navigation.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/vercel-navigation/vercel-navigation.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface VercelNavigationItem {\n  label: string;\n  href?: string;\n}\n\nexport type VercelNavigationTrigger = \"hover\" | \"click\";\n\nexport interface VercelNavigationProps {\n  items: VercelNavigationItem[];\n  /** hover = pílula segue o mouse (não persiste); click = pílula fica no item selecionado */\n  trigger?: VercelNavigationTrigger;\n  /** Índice ativo inicial quando trigger=\"click\" */\n  defaultActiveIndex?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/vercel-navigation/VercelNavigation.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/vercel-navigation/VercelNavigation.tsx",
+      "content": "\"use client\";\n/**\n * VercelNavigation — navegação horizontal com uma \"pílula\" de fundo que\n * desliza entre os itens via `layoutId` compartilhado (mesmo padrão de\n * vercel.com). Adaptado de cuicui.day (`common-ui/navigation/vercel-navigation`)\n * — MIT, unificando as duas variantes da origem (`variant1` hover /\n * `variant2` clique com estado persistente) numa única prop `trigger`.\n *\n * Absorvido por `navigation-menu` (grupo layout): `NavigationMenu.tsx` cobre\n * itens com ícone/badge/submenu em dropdown; este componente cobre o caso\n * mais simples de tabs/links planos com indicador deslizante — sem dropdown,\n * dois modos de disparo.\n *\n * Adaptações:\n * - `text-neutral-500` -> `text-muted`; hover `dark:hover:text-neutral-400`\n *   -> `hover:text-foreground`.\n * - `bg-neutral-200 dark:bg-neutral-800` (pílula) -> `bg-graphite`.\n * - `rounded-xs` (botão) já bate com o token; `rounded-md` (pílula) ->\n *   `rounded-(--radius-base)`.\n * - `text-sm` -> `.body-callout`.\n * - `transition={{ duration: 0.2 }}` (variant1) -> preset `transitionStandard`;\n *   `transition={{ duration: 0.3, ease: \"easeInOut\" }}` (variant2) -> preset\n *   `transitionSlow` (300ms, curva padrão do design system em vez de uma\n *   curva `easeInOut` avulsa).\n * - `layoutId=\"focused-element\"` fixo -> `useId()` namespaced, pra suportar\n *   mais de uma instância na mesma página sem colidir a animação.\n * - `-z-10` na pílula (origem): com `<a>`/`<button>` só em `position: relative`\n *   (sem `z-index` próprio) isso NÃO cria stacking context — o z-index\n *   negativo escapa pro ancestral positionado mais próximo e a pílula some\n *   atrás do fundo opaco do `Frame` do showcase. Achado real ao verificar\n *   visualmente nesta sessão (bug de origem, não introduzido aqui). Corrigido\n *   com a ordem de DOM já usada em `resizable-navbar/ResizableNavbar.tsx`\n *   (`layoutId=\"hovered\"`): pílula ANTES do texto (sem z-index negativo),\n *   label com `relative z-10` por cima.\n */\nimport { AnimatePresence, motion, type Transition } from \"motion/react\";\nimport { useId, useState } from \"react\";\n\nimport { transitionSlow, transitionStandard } from \"@/lib/motion\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { VercelNavigationItem, VercelNavigationProps } from \"./vercel-navigation.types\";\n\nexport function VercelNavigation({\n  items,\n  trigger = \"hover\",\n  defaultActiveIndex,\n  className,\n  style,\n}: VercelNavigationProps) {\n  const layoutId = useId();\n  const [hovered, setHovered] = useState<number | null>(null);\n  const [active, setActive] = useState<number | null>(trigger === \"click\" ? defaultActiveIndex ?? 0 : null);\n\n  const focused = trigger === \"hover\" ? hovered : active;\n  const transition = trigger === \"hover\" ? transitionStandard : transitionSlow;\n\n  return (\n    <nav\n      style={style}\n      className={cn(\"flex flex-col sm:flex-row\", className)}\n      onMouseLeave={trigger === \"hover\" ? () => setHovered(null) : undefined}\n    >\n      {items.map((item, index) => (\n        <VercelNavigationTab\n          key={item.label}\n          item={item}\n          focused={focused === index}\n          layoutId={layoutId}\n          transition={transition}\n          onHover={trigger === \"hover\" ? () => setHovered(index) : undefined}\n          onActivate={trigger === \"click\" ? () => setActive(index) : undefined}\n        />\n      ))}\n    </nav>\n  );\n}\n\nfunction VercelNavigationTab({\n  item,\n  focused,\n  layoutId,\n  transition,\n  onHover,\n  onActivate,\n}: {\n  item: VercelNavigationItem;\n  focused: boolean;\n  layoutId: string;\n  transition: Transition;\n  onHover?: () => void;\n  onActivate?: () => void;\n}) {\n  const className =\n    \"relative inline-flex w-fit whitespace-nowrap rounded-xs px-(--spacing-sm) py-(--spacing-2xs) text-body-callout font-medium text-muted transition-colors hover:text-foreground\";\n  const pill = (\n    <AnimatePresence>\n      {focused && (\n        <motion.div\n          layout\n          layoutId={layoutId}\n          initial={{ opacity: 0, scale: 0.95 }}\n          animate={{ opacity: 1, scale: 1 }}\n          exit={{ opacity: 0, scale: 0.9 }}\n          transition={transition}\n          className=\"absolute inset-0 rounded-(--radius-base) bg-graphite\"\n        />\n      )}\n    </AnimatePresence>\n  );\n\n  if (item.href) {\n    return (\n      <a href={item.href} onMouseEnter={onHover} onClick={onActivate} className={className}>\n        {pill}\n        <span className=\"relative z-10\">{item.label}</span>\n      </a>\n    );\n  }\n\n  return (\n    <button type=\"button\" onMouseEnter={onHover} onClick={onActivate} className={className}>\n      {pill}\n      <span className=\"relative z-10\">{item.label}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

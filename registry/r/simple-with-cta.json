@@ -1,0 +1,39 @@
+{
+  "name": "simple-with-cta",
+  "version": "1.1.0",
+  "title": "Simple With CTA",
+  "type": "registry:component",
+  "description": "Compact pill navbar with a highlighted call-to-action link — absorbed by Navbar Menu.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/simple-with-cta",
+  "files": [
+    {
+      "path": "components/ui/cn/simple-with-cta/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-with-cta/index.ts",
+      "content": "export { SimpleWithCta } from \"./SimpleWithCta\";\nexport type { SimpleWithCtaItem, SimpleWithCtaProps } from \"./simple-with-cta.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/simple-with-cta/simple-with-cta.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-with-cta/simple-with-cta.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface SimpleWithCtaItem {\n  label: string;\n  href: string;\n  /** Destaca o item como ação principal (pílula sólida) */\n  cta?: boolean;\n}\n\nexport interface SimpleWithCtaProps {\n  items: SimpleWithCtaItem[];\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/simple-with-cta/SimpleWithCta.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/simple-with-cta/SimpleWithCta.tsx",
+      "content": "/**\n * SimpleWithCta — navbar compacta em formato de pílula com um item de\n * destaque (CTA). Adaptado de cuicui.day (`common-ui/navbar/simple-with-cta`)\n * — MIT.\n *\n * Absorvido por `navbar-menu` (grupo layout): `NavbarMenu.tsx` já cobre o\n * padrão de mega-menu com hover e painel de mola; este componente cobre o\n * padrão mais simples de barra de links + botão de destaque, sem submenu.\n *\n * Adaptações:\n * - `bg-neutral-100/50 dark:bg-neutral-800/50` -> `bg-raised/80`.\n * - `border-neutral-400/10` -> `border-rule`.\n * - `shadow-xl shadow-black/5` -> `shadow-md` (mesmo nível usado no `Menu` de\n *   `navbar-menu`).\n * - `rounded-2xl` (container) -> `rounded-(--radius-xl)`; `rounded-[14px]`\n *   (link ativo/cta) -> `rounded-(--radius-lg)` (14px, match exato).\n * - Link CTA com gradiente `from-violet-500 to-violet-600` cru -> `bg-patina`\n *   sólido (accent primário — mesmo papel semântico de \"ação principal\").\n * - `text-neutral-800 dark:text-neutral-300` -> `text-foreground`; hover\n *   `before:bg-neutral-500/20` -> `before:bg-graphite`.\n * - `text-sm` -> `.body-callout`.\n */\nimport type { ComponentProps } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SimpleWithCtaItem, SimpleWithCtaProps } from \"./simple-with-cta.types\";\n\nexport function SimpleWithCta({ items, className, style }: SimpleWithCtaProps) {\n  return (\n    <nav\n      style={style}\n      className={cn(\n        \"relative flex w-fit items-center rounded-(--radius-xl) border border-rule bg-raised/80 p-(--spacing-3xs) shadow-md backdrop-blur-md\",\n        className\n      )}\n    >\n      <ul className=\"flex w-fit items-center justify-between gap-(--spacing-sm)\">\n        {items.map((item) => (\n          <li key={item.href}>\n            <SimpleWithCtaLink href={item.href} cta={item.cta}>\n              {item.label}\n            </SimpleWithCtaLink>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  );\n}\n\nfunction SimpleWithCtaLink({\n  children,\n  href,\n  cta,\n  ...props\n}: { cta?: SimpleWithCtaItem[\"cta\"] } & ComponentProps<\"a\">) {\n  return (\n    <a\n      href={href}\n      className={cn(\n        \"relative inline-flex h-11 w-28 items-center justify-center whitespace-nowrap text-body-callout tracking-tight\",\n        cta\n          ? \"rounded-(--radius-lg) bg-patina text-patina-fg shadow-md transition-transform hover:scale-105\"\n          : \"text-foreground before:absolute before:inset-0 before:scale-50 before:rounded-(--radius-lg) before:bg-graphite before:opacity-0 before:transition hover:before:scale-100 hover:before:opacity-100\"\n      )}\n      {...props}\n    >\n      {children}\n    </a>\n  );\n}\n"
+    }
+  ]
+}

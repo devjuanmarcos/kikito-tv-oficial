@@ -2864,6 +2864,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       "Drag-and-drop or button file upload with animated preview list, size limit, multi-file and accept types.",
     filePath: "src/components/ui/cn/file-upload/FileUpload.tsx",
     peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    absorbs: ["droppable-file"],
     props: [
       {
         name: "accept",
@@ -2925,6 +2926,36 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         default: "false",
         description: "Desabilita o upload",
       },
+    ],
+  },
+  {
+    name: "droppable-file",
+    title: "Droppable File",
+    group: "inputs",
+    description: "Dropzone with per-file preview (image thumbnail or generic icon) and a removable animated list.",
+    filePath: "src/components/ui/cn/droppable-file/DroppableFile.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "@/hooks/cn/use-drop-zone", "motion", "lucide-react"],
+    keywords: ["dropzone", "drag and drop", "arraste e solte", "preview", "thumbnail", "cuicui"],
+    props: [
+      {
+        name: "accept",
+        type: "string",
+        default: "'image/*,application/pdf'",
+        description: "Tipos de arquivo aceitos",
+      },
+      {
+        name: "multiple",
+        type: "boolean",
+        default: "true",
+        description: "Permite seleção/drop de múltiplos arquivos",
+      },
+      {
+        name: "onFilesChange",
+        type: "(files: File[]) => void",
+        description: "Callback com a lista atual de arquivos",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -5178,6 +5209,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description: "macOS-style app dock with cosine proximity magnification and click bounce.",
     filePath: "src/components/ui/cn/dock/Dock.tsx",
     peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    absorbs: ["mac-dock"],
     keywords: ["dock", "macos", "taskbar", "app launcher", "magnification", "magnificacao", "barra de apps"],
     props: [
       {
@@ -5190,6 +5222,26 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "onAppClick", type: "(appId: string) => void", description: "Callback ao clicar num app" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "mac-dock",
+    title: "Mac Dock",
+    group: "layout",
+    description:
+      "Simpler app dock: discrete per-icon CSS hover magnification instead of continuous mouse-proximity tracking.",
+    filePath: "src/components/ui/cn/mac-dock/MacDock.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["dock", "macos", "taskbar", "app launcher", "hover", "cuicui"],
+    props: [
+      {
+        name: "apps",
+        type: "MacDockApp[]",
+        required: true,
+        description: "Array de { id, label, icon: ReactNode, href? }",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -11014,6 +11066,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       "Nav bar with a hover-triggered mega-menu; spring-physics panel with a shared layoutId that slides between items. Adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/navbar-menu/NavbarMenu.tsx",
     peerDeps: ["@/lib/utils", "motion"],
+    absorbs: ["simple-with-cta"],
     keywords: ["navbar menu", "mega menu", "hover dropdown", "nav bar", "aceternity"],
     props: [
       {
@@ -11025,6 +11078,25 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "active", type: "string | null", required: true, description: "MenuItem: item ativo atual" },
       { name: "item", type: "string", required: true, description: "MenuItem: rótulo/chave do item" },
       { name: "children", type: "React.ReactNode", description: "Menu: MenuItem[]; MenuItem: conteúdo do painel" },
+    ],
+  },
+  {
+    name: "simple-with-cta",
+    title: "Simple With CTA",
+    group: "layout",
+    description: "Compact pill navbar with links and one highlighted call-to-action item, no dropdown.",
+    filePath: "src/components/ui/cn/simple-with-cta/SimpleWithCta.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["navbar", "pill nav", "cta", "call to action", "cuicui"],
+    props: [
+      {
+        name: "items",
+        type: "SimpleWithCtaItem[]",
+        required: true,
+        description: "Itens { label, href, cta? }",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   // ── floating-label-input
@@ -11456,6 +11528,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description: "Horizontal or vertical nav with nested items, icons and active highlighting.",
     filePath: "src/components/ui/cn/navigation-menu/NavigationMenu.tsx",
     peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    absorbs: ["vercel-navigation"],
     props: [
       {
         name: "items",
@@ -11473,6 +11546,37 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "onNavigate", type: "(href: string) => void", description: "Callback de navegação" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline pro container" },
+    ],
+  },
+  {
+    name: "vercel-navigation",
+    title: "Vercel Navigation",
+    group: "layout",
+    description: "Flat tabs with a sliding pill indicator that follows hover or click, à la vercel.com.",
+    filePath: "src/components/ui/cn/vercel-navigation/VercelNavigation.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    keywords: ["tabs", "pill", "sliding indicator", "vercel", "cuicui"],
+    props: [
+      {
+        name: "items",
+        type: "VercelNavigationItem[]",
+        required: true,
+        description: "Itens { label, href? }",
+      },
+      {
+        name: "trigger",
+        type: "'hover' | 'click'",
+        default: "'hover'",
+        description: "hover: pílula segue o mouse; click: pílula fica no item selecionado",
+      },
+      {
+        name: "defaultActiveIndex",
+        type: "number",
+        default: "0",
+        description: "Índice ativo inicial quando trigger='click'",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   // ── note-card
@@ -12209,6 +12313,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "layout",
     description: "Vertical sidebar navigation with icon support and active item highlighting.",
     filePath: "src/components/ui/cn/vertical-nav/VerticalNav.tsx",
+    absorbs: ["side-menu-smooth-hover"],
     props: [
       {
         name: "items",
@@ -12218,6 +12323,32 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       },
       { name: "activeId", type: "string", description: "ID do item ativo" },
       { name: "onSelect", type: "(id: string) => void", description: "Callback ao selecionar item" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "side-menu-smooth-hover",
+    title: "Side Menu Smooth Hover",
+    group: "layout",
+    description:
+      "Flat sidebar list with asymmetric hover feedback — instant border/background on enter, delayed on leave.",
+    filePath: "src/components/ui/cn/side-menu-smooth-hover/SideMenuSmoothHover.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["sidebar", "hover", "elastic", "asymmetric transition", "cuicui"],
+    props: [
+      {
+        name: "items",
+        type: "SideMenuSmoothHoverItem[]",
+        required: true,
+        description: "Itens { id, label, href?, onSelect? }",
+      },
+      {
+        name: "transitionDelayMs",
+        type: "number",
+        default: "300",
+        description: "Delay (ms) somado à saída do hover — a entrada é sempre instantânea",
+      },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],

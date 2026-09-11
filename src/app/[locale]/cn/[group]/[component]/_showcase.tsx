@@ -124,6 +124,7 @@ import { Draggable } from "@/components/ui/cn/draggable/Draggable";
 import { DraggableCardBody, DraggableCardContainer } from "@/components/ui/cn/draggable-card";
 import { Drawer } from "@/components/ui/cn/drawer/Drawer";
 import { DropdownMenu } from "@/components/ui/cn/dropdown-menu/DropdownMenu";
+import { DroppableFile } from "@/components/ui/cn/droppable-file/DroppableFile";
 import { DualActionButton } from "@/components/ui/cn/dual-action-button/DualActionButton";
 import { DynamicIslandNotification } from "@/components/ui/cn/dynamic-island-notification/DynamicIslandNotification";
 import { DynamicSquareBackground } from "@/components/ui/cn/dynamic-square-background/DynamicSquareBackground";
@@ -213,6 +214,7 @@ import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LinkPreview } from "@/components/ui/cn/link-preview";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
+import { MacDock } from "@/components/ui/cn/mac-dock/MacDock";
 import { MacOsContextMenu } from "@/components/ui/cn/mac-os-context-menu/MacOsContextMenu";
 import { MacOsDropdown } from "@/components/ui/cn/mac-os-dropdown/MacOsDropdown";
 import { MacbookScroll } from "@/components/ui/cn/macbook-scroll";
@@ -330,6 +332,7 @@ import { SkeletonShinyGradient } from "@/components/ui/cn/shiny-gradient/Skeleto
 import { ShinyRotatingBorderButton } from "@/components/ui/cn/shiny-rotating-border-button/ShinyRotatingBorderButton";
 import { ShootingStars } from "@/components/ui/cn/shooting-stars";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
+import { SideMenuSmoothHover } from "@/components/ui/cn/side-menu-smooth-hover/SideMenuSmoothHover";
 import { SidePanel } from "@/components/ui/cn/side-panel/SidePanel";
 import {
   Sidebar,
@@ -354,6 +357,7 @@ import {
 import { SignaturePad } from "@/components/ui/cn/signature-pad/SignaturePad";
 import { SimpleAlert } from "@/components/ui/cn/simple-alert/SimpleAlert";
 import { SimpleModernSlider } from "@/components/ui/cn/simple-modern-slider/SimpleModernSlider";
+import { SimpleWithCta } from "@/components/ui/cn/simple-with-cta/SimpleWithCta";
 import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { Slider } from "@/components/ui/cn/slider/Slider";
@@ -421,6 +425,7 @@ import { TreeTable } from "@/components/ui/cn/tree-table/TreeTable";
 import { TreeView } from "@/components/ui/cn/tree-view/TreeView";
 import { Typewriter } from "@/components/ui/cn/typewriter/Typewriter";
 import { UserCard } from "@/components/ui/cn/user-card/UserCard";
+import { VercelNavigation } from "@/components/ui/cn/vercel-navigation/VercelNavigation";
 import { VerticalNav } from "@/components/ui/cn/vertical-nav/VerticalNav";
 import { VideoCard } from "@/components/ui/cn/video-card/VideoCard";
 import { VirtualList } from "@/components/ui/cn/virtual-list/VirtualList";
@@ -615,6 +620,14 @@ function FileUploadDemo() {
         <FileUpload variant="button" multiple className="w-full" />
       </Frame>
     </div>
+  );
+}
+
+function DroppableFileDemo() {
+  return (
+    <Frame label="Arraste imagens ou PDFs — pré-visualização por item (thumbnail real)" align="start">
+      <DroppableFile onFilesChange={(files) => console.log("files", files)} />
+    </Frame>
   );
 }
 
@@ -960,6 +973,23 @@ function DockDemo() {
     <Frame label="Mova o mouse sobre os ícones — magnificação por proximidade (cosseno, igual ao macOS)" noPad>
       <div className="flex items-end justify-center p-12">
         <Dock apps={apps} openApps={openApps} onAppClick={handleAppClick} />
+      </div>
+    </Frame>
+  );
+}
+
+function MacDockDemo() {
+  const apps = [
+    { id: "finder", label: "Finder", icon: <span className="text-[2rem] leading-none">🗂️</span> },
+    { id: "safari", label: "Safari", icon: <span className="text-[2rem] leading-none">🧭</span> },
+    { id: "mail", label: "Mail", icon: <span className="text-[2rem] leading-none">✉️</span> },
+    { id: "notes", label: "Notes", icon: <span className="text-[2rem] leading-none">📝</span> },
+    { id: "music", label: "Music", icon: <span className="text-[2rem] leading-none">🎵</span> },
+  ];
+  return (
+    <Frame label="Passe o mouse sobre um ícone — magnificação discreta por CSS (sem rastreamento de proximidade)" noPad>
+      <div className="flex items-end justify-center p-12">
+        <MacDock apps={apps} />
       </div>
     </Frame>
   );
@@ -7426,6 +7456,22 @@ function NavbarMenuDemo() {
   );
 }
 
+function SimpleWithCtaDemo() {
+  const items = [
+    { label: "Icons", href: "#" },
+    { label: "App", href: "#" },
+    { label: "Pricing", href: "#" },
+    { label: "Buy Icons", href: "#", cta: true },
+  ];
+  return (
+    <Frame label="Barra de links compacta com item de destaque (CTA), sem submenu" noPad>
+      <div className="flex justify-center p-8">
+        <SimpleWithCta items={items} />
+      </div>
+    </Frame>
+  );
+}
+
 function FloatingMenuDemo() {
   return (
     <div className="flex flex-col">
@@ -7790,6 +7836,22 @@ function VerticalNavDemo() {
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function SideMenuSmoothHoverDemo() {
+  const items = [
+    { id: "tab1", label: "Overview", href: "#" },
+    { id: "tab2", label: "Analytics", href: "#" },
+    { id: "tab3", label: "Reports", href: "#" },
+    { id: "tab4", label: "Settings", href: "#" },
+  ];
+  return (
+    <Frame label="Hover assimétrico — entra instantâneo, sai com delay" align="start">
+      <div className="w-56 border border-rule rounded-(--radius-lg) bg-base p-2">
+        <SideMenuSmoothHover items={items} />
+      </div>
+    </Frame>
   );
 }
 
@@ -8414,6 +8476,30 @@ function NavigationMenuDemo() {
           <div className="w-56 border border-rule rounded-(--radius-lg) bg-base p-2">
             <CnNavigationMenu items={items} orientation="vertical" activeHref="#docs" />
           </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function VercelNavigationDemo() {
+  const items = [
+    { label: "Home", href: "#" },
+    { label: "About", href: "#" },
+    { label: "Contact", href: "#" },
+    { label: "Terms & conditions", href: "#" },
+    { label: "Kikito.dev", href: "#" },
+  ];
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Hover (não persiste)">
+        <Frame label="A pílula segue o mouse">
+          <VercelNavigation items={items} trigger="hover" />
+        </Frame>
+      </ShowcaseSection>
+      <ShowcaseSection title="Click (persiste)">
+        <Frame label="A pílula fica no item selecionado">
+          <VercelNavigation items={items} trigger="click" defaultActiveIndex={0} />
         </Frame>
       </ShowcaseSection>
     </div>
@@ -11505,6 +11591,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/date-picker": DatePickerDemo,
   "inputs/date-range-picker": DateRangePickerDemo,
   "inputs/file-upload": FileUploadDemo,
+  "inputs/droppable-file": DroppableFileDemo,
   "inputs/filter-bar": FilterBarDemo,
   "inputs/multi-select": MultiSelectDemo,
   "inputs/rich-select": RichSelectDemo,
@@ -11575,6 +11662,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/scroll-progress": ScrollProgressDemo,
   "layout/direction": DirectionDemo,
   "layout/dock": DockDemo,
+  "layout/mac-dock": MacDockDemo,
   "layout/draggable": DraggableDemo,
   "layout/image-cropper": ImageCropperDemo,
   "layout/resizable": ResizableDemo,
@@ -11754,6 +11842,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/hover-border-gradient": HoverBorderGradientDemo,
   "layout/floating-navbar": FloatingNavbarDemo,
   "layout/navbar-menu": NavbarMenuDemo,
+  "layout/simple-with-cta": SimpleWithCtaDemo,
   "layout/resizable-navbar": ResizableNavbarDemo,
   "inputs/form": FormDemo,
   "inputs/form-field": FormFieldDemo,
@@ -11761,6 +11850,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/media-player": MediaPlayerDemo,
   "display/metric-card": MetricCardDemo,
   "layout/navigation-menu": NavigationMenuDemo,
+  "layout/vercel-navigation": VercelNavigationDemo,
   "layout/menubar": MenubarDemo,
   "display/note-card": NoteCardDemo,
   "feedback/notice-bar": NoticeBarDemo,
@@ -11782,6 +11872,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/text-editor": TextEditorDemo,
   "display/timeline-progress": TimelineProgressDemo,
   "layout/vertical-nav": VerticalNavDemo,
+  "layout/side-menu-smooth-hover": SideMenuSmoothHoverDemo,
   "display/window-frame": WindowFrameDemo,
   "overlays/action-menu": ActionMenuDemo,
   "display/battery-indicator": BatteryIndicatorDemo,

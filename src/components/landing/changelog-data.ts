@@ -51,6 +51,47 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-common-04: 5 itens de file-upload/navbar-menu/dock/vertical-nav/navigation-menu (fecha common-ui) ──
+  {
+    id: "droppable-file",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Droppable File — dropzone com pré-visualização por arquivo",
+    body: "Área de arraste-e-solte que mostra a miniatura real de cada imagem (ou um ícone genérico pra outros tipos) numa lista removível — complementa o File Upload, que não tem preview por item.",
+    href: "/pt/cn/inputs/droppable-file",
+  },
+  {
+    id: "simple-with-cta",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Simple With CTA — navbar compacta com botão de destaque",
+    body: "Barra de links em formato de pílula com um item de ação principal destacado — versão mais simples que o Navbar Menu pra quando não precisa de mega-menu.",
+    href: "/pt/cn/layout/simple-with-cta",
+  },
+  {
+    id: "mac-dock",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Mac Dock — dock de apps com magnificação por hover",
+    body: "Variante mais leve do Dock: cada ícone aumenta individualmente ao passar o mouse (CSS puro), sem o rastreamento contínuo de proximidade do Dock original.",
+    href: "/pt/cn/layout/mac-dock",
+  },
+  {
+    id: "side-menu-smooth-hover",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Side Menu Smooth Hover — menu lateral com hover elástico",
+    body: "Lista de navegação plana onde o destaque de hover entra na hora mas sai com um delay perceptível — sensação mais suave que o Vertical Nav padrão.",
+    href: "/pt/cn/layout/side-menu-smooth-hover",
+  },
+  {
+    id: "vercel-navigation",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Vercel Navigation — tabs com pílula deslizante",
+    body: "Navegação horizontal com um indicador que desliza entre os itens ao passar o mouse ou clicar, no estilo da vercel.com — complementa o Navigation Menu pra quando não há dropdown.",
+    href: "/pt/cn/layout/vercel-navigation",
+  },
   // ── 2026-09-11 — cuicui-common-03: 9 itens de cards/skeletons/loaders ──
   {
     id: "notification-card",

@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T20:13:03.432Z",
+  "generatedAt": "2026-09-11T20:31:54.522Z",
   "items": [
     {
       "name": "utils",
@@ -1395,6 +1395,24 @@
       ]
     },
     {
+      "name": "droppable-file",
+      "version": "1.1.0",
+      "title": "Droppable File",
+      "type": "registry:component",
+      "description": "Dropzone with per-file preview (image thumbnail or icon) — absorbed by File Upload.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "use-drop-zone",
+        "motion",
+        "utils"
+      ]
+    },
+    {
       "name": "dual-action-button",
       "version": "1.1.0",
       "title": "Dual Action Button",
@@ -2411,6 +2429,19 @@
       "type": "registry:component",
       "description": "Real-time log stream viewer.",
       "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "mac-dock",
+      "version": "1.1.0",
+      "title": "Mac Dock",
+      "type": "registry:component",
+      "description": "Simpler app dock with discrete per-icon CSS hover magnification — absorbed by Dock.",
+      "group": "layout",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -3699,6 +3730,19 @@
       ]
     },
     {
+      "name": "side-menu-smooth-hover",
+      "version": "1.1.0",
+      "title": "Side Menu Smooth Hover",
+      "type": "registry:component",
+      "description": "Flat sidebar list with asymmetric hover feedback (instant in, delayed out) — absorbed by Vertical Nav.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "side-panel",
       "version": "1.1.0",
       "title": "Side Panel",
@@ -3764,6 +3808,19 @@
       "type": "registry:component",
       "description": "Minimal native range input with a floating value label — absorbed by Slider.",
       "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "simple-with-cta",
+      "version": "1.1.0",
+      "title": "Simple With CTA",
+      "type": "registry:component",
+      "description": "Compact pill navbar with a highlighted call-to-action link — absorbed by Navbar Menu.",
+      "group": "layout",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -4639,6 +4696,22 @@
       "registryDependencies": [
         "badge",
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "vercel-navigation",
+      "version": "1.1.0",
+      "title": "Vercel Navigation",
+      "type": "registry:component",
+      "description": "Flat tabs with a sliding pill indicator (hover or click trigger) — absorbed by Navigation Menu.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
         "utils"
       ]
     },

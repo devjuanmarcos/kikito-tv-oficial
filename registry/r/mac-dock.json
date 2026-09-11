@@ -1,0 +1,39 @@
+{
+  "name": "mac-dock",
+  "version": "1.1.0",
+  "title": "Mac Dock",
+  "type": "registry:component",
+  "description": "Simpler app dock with discrete per-icon CSS hover magnification — absorbed by Dock.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/mac-dock",
+  "files": [
+    {
+      "path": "components/ui/cn/mac-dock/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mac-dock/index.ts",
+      "content": "export { MacDock } from \"./MacDock\";\nexport type { MacDockApp, MacDockProps } from \"./mac-dock.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/mac-dock/mac-dock.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mac-dock/mac-dock.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MacDockApp {\n  id: string;\n  label: string;\n  /** Conteúdo do ícone — qualquer ReactNode (svg, emoji, texto). */\n  icon: React.ReactNode;\n  href?: string;\n}\n\nexport interface MacDockProps {\n  apps: MacDockApp[];\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/mac-dock/MacDock.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/mac-dock/MacDock.tsx",
+      "content": "/**\n * MacDock — dock de apps com magnificação discreta via CSS `group-hover`:\n * cada ícone escala individualmente ao passar o mouse, sem interpolação\n * contínua nem influência sobre os vizinhos. Adaptado de cuicui.day\n * (`common-ui/navigation/mac-dock`) — MIT.\n *\n * Absorvido por `dock` (grupo layout) — leitura obrigatória antes de portar:\n * `dock/Dock.tsx` já implementa o algoritmo REAL de magnificação do macOS\n * (curva de cosseno + rastreamento contínuo da posição do mouse via\n * `requestAnimationFrame`, ver comentário no topo daquele arquivo). Portar a\n * origem cuicui 1:1 seria redundante — ela também se chama \"mac dock\" mas na\n * prática só faz `group-hover:scale` por ícone (CSS puro, sem JS de\n * posicionamento, sem influência entre vizinhos). Mantido aqui como variante\n * deliberadamente mais simples: mecanismo diferente (`:hover` CSS discreto\n * por ícone vs. proximidade contínua do mouse), sem custo de RAF loop, pra\n * quando o \"pop\" discreto já é suficiente.\n *\n * Adaptações:\n * - `icon: string` (URL de imagem hotlinked de terceiros) -> `icon: ReactNode`,\n *   mesmo ajuste já feito em `dock/Dock.tsx` — evita depender de imagens\n *   externas e domínios não configurados em `next.config`.\n * - `bg-gray-200/60 dark:bg-gray-800/60` (trilho) -> `bg-float/90`.\n * - `border-gray-200/60 dark:border-gray-600/60` -> `border-rule`.\n * - `bg-white dark:bg-gray-800` (fundo do ícone) -> `bg-raised`.\n * - `rounded-3xl`/`rounded-2xl` -> `rounded-(--radius-2xl)`/`rounded-(--radius-xl)`.\n * - `shadow-2xs` -> `shadow-sm`.\n * - `duration-200` — CSS puro (`transition-*` do Tailwind, não prop do\n *   pacote `motion`), mantido como classe nativa; valor bate com\n *   `--ks-motion-standard` (200ms) por escolha deliberada, não é magic\n *   number arbitrário.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { MacDockApp, MacDockProps } from \"./mac-dock.types\";\n\nexport function MacDock({ apps, className, style }: MacDockProps) {\n  return (\n    <div className={cn(\"relative w-fit\", className)} style={style}>\n      <div className=\"pointer-events-none absolute inset-0 rounded-(--radius-2xl) border border-rule bg-float/90 shadow-sm\" />\n      <div className=\"relative flex items-end gap-(--spacing-sm) px-(--spacing-md) py-(--spacing-sm)\">\n        {apps.map((app) => (\n          <MacDockIcon key={app.id} app={app} />\n        ))}\n      </div>\n    </div>\n  );\n}\n\nfunction MacDockIcon({ app }: { app: MacDockApp }) {\n  const content = (\n    <div className=\"group flex cursor-pointer flex-col items-center gap-(--spacing-3xs)\">\n      <div\n        className={cn(\n          \"flex size-14 items-center justify-center overflow-hidden rounded-(--radius-xl) bg-raised shadow-sm transition-transform duration-200\",\n          \"group-hover:scale-125\"\n        )}\n      >\n        <span className=\"flex size-full items-center justify-center [&>svg]:size-7\">{app.icon}</span>\n      </div>\n      <span className=\"text-body-caption text-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100\">\n        {app.label}\n      </span>\n    </div>\n  );\n\n  if (app.href) {\n    return (\n      <a href={app.href} target=\"_blank\" rel=\"noreferrer\" aria-label={app.label}>\n        {content}\n      </a>\n    );\n  }\n\n  return (\n    <button type=\"button\" aria-label={app.label} className=\"appearance-none border-none bg-transparent p-0\">\n      {content}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

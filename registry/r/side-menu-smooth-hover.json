@@ -1,0 +1,39 @@
+{
+  "name": "side-menu-smooth-hover",
+  "version": "1.1.0",
+  "title": "Side Menu Smooth Hover",
+  "type": "registry:component",
+  "description": "Flat sidebar list with asymmetric hover feedback (instant in, delayed out) — absorbed by Vertical Nav.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/side-menu-smooth-hover",
+  "files": [
+    {
+      "path": "components/ui/cn/side-menu-smooth-hover/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/side-menu-smooth-hover/index.ts",
+      "content": "export { SideMenuSmoothHover } from \"./SideMenuSmoothHover\";\nexport type { SideMenuSmoothHoverItem, SideMenuSmoothHoverProps } from \"./side-menu-smooth-hover.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/side-menu-smooth-hover/side-menu-smooth-hover.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/side-menu-smooth-hover/side-menu-smooth-hover.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface SideMenuSmoothHoverItem {\n  id: string;\n  label: string;\n  href?: string;\n  onSelect?: () => void;\n}\n\nexport interface SideMenuSmoothHoverProps {\n  items: SideMenuSmoothHoverItem[];\n  /** Delay (ms) somado à saída do hover — a entrada é sempre instantânea */\n  transitionDelayMs?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/side-menu-smooth-hover/SideMenuSmoothHover.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/side-menu-smooth-hover/SideMenuSmoothHover.tsx",
+      "content": "\"use client\";\n/**\n * SideMenuSmoothHover — lista de navegação lateral com hover assimétrico: a\n * borda e o fundo aplicam instantaneamente ao entrar o mouse, mas saem com um\n * delay perceptível ao sair — sensação \"elástica\" que o `vertical-nav` padrão\n * (transições simétricas de 80ms) não tem. Adaptado de cuicui.day\n * (`common-ui/navigation/side-menu-smooth-hover`) — MIT.\n *\n * Absorvido por `vertical-nav` (grupo layout): `VerticalNav.tsx` cobre\n * navegação hierárquica com estado ativo/expandido/badge; este componente\n * cobre o caso mais simples de lista plana com esse feedback de hover\n * deliberadamente assimétrico.\n *\n * Adaptações:\n * - `border-neutral-400/30` / `border-neutral-400/0` -> `border-rule` /\n *   `border-transparent`.\n * - `bg-neutral-400/20` -> `bg-graphite`.\n * - `text-sm font-medium` -> `.body-callout font-medium`.\n * - `rounded-lg` -> `rounded-(--radius-md)`.\n * - `transitionDuration` inline calculada a partir de uma prop numérica em ms\n *   já era assim na origem — é CSS `transition-duration` inline dependente de\n *   uma prop do consumidor (`transitionDelayMs`), não um preset fixo do\n *   pacote `motion`; mantido como estava.\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SideMenuSmoothHoverItem, SideMenuSmoothHoverProps } from \"./side-menu-smooth-hover.types\";\n\nconst DEFAULT_TRANSITION_DELAY_MS = 300;\n\nfunction SmoothHoverItem({ item, transitionDelayMs }: { item: SideMenuSmoothHoverItem; transitionDelayMs: number }) {\n  const [isHovered, setIsHovered] = useState(false);\n\n  const containerClassName = cn(\n    \"block w-full cursor-pointer overflow-hidden rounded-(--radius-md) border text-left\",\n    isHovered ? \"scale-[1.02] border-rule\" : \"scale-100 border-transparent\"\n  );\n  const containerStyle = {\n    transitionProperty: \"border-color, transform\",\n    transitionDuration: isHovered ? \"0ms\" : `${transitionDelayMs + 300}ms`,\n  };\n  const labelClassName = cn(\"block px-(--spacing-md) py-(--spacing-xs)\", isHovered && \"bg-graphite\");\n  const labelStyle = {\n    transitionProperty: \"background-color\",\n    transitionDuration: isHovered ? \"0ms\" : `${transitionDelayMs + 300}ms`,\n  };\n\n  const inner = (\n    <span className={labelClassName} style={labelStyle}>\n      <span className=\"text-body-callout font-medium text-foreground\">{item.label}</span>\n    </span>\n  );\n\n  const handlers = {\n    onMouseEnter: () => setIsHovered(true),\n    onMouseLeave: () => setIsHovered(false),\n    onClick: item.onSelect,\n  };\n\n  if (item.href) {\n    return (\n      <a href={item.href} className={containerClassName} style={containerStyle} {...handlers}>\n        {inner}\n      </a>\n    );\n  }\n\n  return (\n    <button type=\"button\" className={containerClassName} style={containerStyle} {...handlers}>\n      {inner}\n    </button>\n  );\n}\n\nexport function SideMenuSmoothHover({\n  items,\n  transitionDelayMs = DEFAULT_TRANSITION_DELAY_MS,\n  className,\n  style,\n}: SideMenuSmoothHoverProps) {\n  return (\n    <nav\n      aria-label=\"Sidebar navigation\"\n      style={style}\n      className={cn(\"flex w-64 flex-col gap-(--spacing-3xs) text-foreground\", className)}\n    >\n      {items.map((item) => (\n        <SmoothHoverItem key={item.id} item={item} transitionDelayMs={transitionDelayMs} />\n      ))}\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

@@ -85,6 +85,12 @@ export const COMPONENT_META = {
     description: "Drag-and-drop file upload with preview and validation.",
     status: "live",
   },
+  "droppable-file": {
+    title: "Droppable File",
+    group: "inputs",
+    description: "Dropzone with per-file preview (image thumbnail or icon) — absorbed by File Upload.",
+    status: "live",
+  },
   "floating-label-input": {
     title: "Floating Label Input",
     group: "inputs",
@@ -909,6 +915,12 @@ export const COMPONENT_META = {
     description: "Nav bar with a hover-triggered spring-physics mega-menu.",
     status: "live",
   },
+  "simple-with-cta": {
+    title: "Simple With CTA",
+    group: "layout",
+    description: "Compact pill navbar with a highlighted call-to-action link — absorbed by Navbar Menu.",
+    status: "live",
+  },
   "floating-menu": {
     title: "Floating Menu",
     group: "overlays",
@@ -925,6 +937,12 @@ export const COMPONENT_META = {
     title: "Navigation Menu",
     group: "layout",
     description: "Horizontal nav with dropdowns.",
+    status: "live",
+  },
+  "vercel-navigation": {
+    title: "Vercel Navigation",
+    group: "layout",
+    description: "Flat tabs with a sliding pill indicator (hover or click trigger) — absorbed by Navigation Menu.",
     status: "live",
   },
   pagination: {
@@ -989,6 +1007,13 @@ export const COMPONENT_META = {
     title: "Vertical Nav",
     group: "layout",
     description: "Sidebar vertical navigation.",
+    status: "live",
+  },
+  "side-menu-smooth-hover": {
+    title: "Side Menu Smooth Hover",
+    group: "layout",
+    description:
+      "Flat sidebar list with asymmetric hover feedback (instant in, delayed out) — absorbed by Vertical Nav.",
     status: "live",
   },
 
@@ -1174,6 +1199,12 @@ export const COMPONENT_META = {
     title: "Dock",
     group: "layout",
     description: "macOS-style app dock with cosine proximity magnification.",
+    status: "live",
+  },
+  "mac-dock": {
+    title: "Mac Dock",
+    group: "layout",
+    description: "Simpler app dock with discrete per-icon CSS hover magnification — absorbed by Dock.",
     status: "live",
   },
   draggable: { title: "Draggable", group: "layout", description: "Drag-and-drop wrapper.", status: "live" },
