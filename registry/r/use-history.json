@@ -1,0 +1,23 @@
+{
+  "name": "use-history",
+  "version": "1.1.0",
+  "title": "useHistory",
+  "type": "registry:hook",
+  "description": "Histórico undo/redo de valores numéricos, com capacidade máxima configurável.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-history",
+  "files": [
+    {
+      "path": "hooks/cn/use-history/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-history/index.ts",
+      "content": "/**\n * Adaptado de cuicui.day (`hooks/use-history`) — MIT.\n * Histórico undo/redo de valores numéricos, com capacidade máxima configurável.\n * Não gerencia o estado em si — devolve o snapshot pra o chamador aplicar (ex.: `setValue(undo())`).\n */\n\nimport { useCallback, useState } from \"react\";\n\nexport interface HistoryEntry {\n  timestamp: number;\n  snapshot: number;\n}\n\nexport interface UseHistoryOptions {\n  capacity?: number;\n}\n\nexport interface UseHistoryReturn {\n  history: HistoryEntry[];\n  addToHistory: (newValue: number) => void;\n  undo: () => number;\n  redo: () => number;\n  canUndo: boolean;\n  canRedo: boolean;\n}\n\nexport function useHistory(value: number, options: UseHistoryOptions = {}): UseHistoryReturn {\n  const [history, setHistory] = useState<HistoryEntry[]>([]);\n  const [currentIndex, setCurrentIndex] = useState(-1);\n\n  const { capacity = 10 } = options;\n\n  const addToHistory = useCallback(\n    (newValue: number) => {\n      setHistory((prev) => {\n        const newHistory = [...prev.slice(0, currentIndex + 1), { timestamp: Date.now(), snapshot: newValue }].slice(\n          -capacity\n        );\n\n        setCurrentIndex(newHistory.length - 1);\n        return newHistory;\n      });\n    },\n    [currentIndex, capacity]\n  );\n\n  const undo = useCallback(() => {\n    if (currentIndex > 0) {\n      setCurrentIndex((i) => i - 1);\n      return history[currentIndex - 1].snapshot;\n    }\n    return value;\n  }, [currentIndex, history, value]);\n\n  const redo = useCallback(() => {\n    if (currentIndex < history.length - 1) {\n      setCurrentIndex((i) => i + 1);\n      return history[currentIndex + 1].snapshot;\n    }\n    return value;\n  }, [currentIndex, history, value]);\n\n  return {\n    history,\n    addToHistory,\n    undo,\n    redo,\n    canUndo: currentIndex > 0,\n    canRedo: currentIndex < history.length - 1,\n  };\n}\n"
+    }
+  ]
+}

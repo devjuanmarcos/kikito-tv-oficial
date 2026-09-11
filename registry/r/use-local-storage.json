@@ -1,0 +1,26 @@
+{
+  "name": "use-local-storage",
+  "version": "1.1.0",
+  "title": "useLocalStorage",
+  "type": "registry:hook",
+  "description": "Estado sincronizado com localStorage, com sincronia entre abas via evento custom.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-event-callback",
+    "use-event-listener"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-local-storage",
+  "files": [
+    {
+      "path": "hooks/cn/use-local-storage/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-local-storage/index.ts",
+      "content": "\"use client\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-local-storage`) — MIT.\n * Estado sincronizado com `localStorage`, com serialização JSON e sincronia entre\n * abas/hooks via evento custom `local-storage`. Original não tinha `\"use client\"`\n * apesar de tocar `window.localStorage` diretamente — adicionado aqui.\n * Imports de `@/cuicui/hooks/*` reescritos pra `@/hooks/cn/*`.\n */\n\nimport { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from \"react\";\n\nimport { useEventCallback } from \"@/hooks/cn/use-event-callback\";\nimport { useEventListener } from \"@/hooks/cn/use-event-listener\";\n\ndeclare global {\n  interface WindowEventMap {\n    \"local-storage\": CustomEvent;\n  }\n}\n\nexport interface UseLocalStorageOptions<T> {\n  serializer?: (value: T) => string;\n  deserializer?: (value: string) => T;\n  initializeWithValue?: boolean;\n}\n\nconst IS_SERVER = typeof window === \"undefined\";\n\nexport function useLocalStorage<T>(\n  key: string,\n  initialValue: T | (() => T),\n  options: UseLocalStorageOptions<T> = {}\n): [T, Dispatch<SetStateAction<T>>, () => void] {\n  const { initializeWithValue = true } = options;\n\n  const serializer = useCallback<(value: T) => string>(\n    (value) => {\n      if (options.serializer) return options.serializer(value);\n      return JSON.stringify(value);\n    },\n    [options]\n  );\n\n  const deserializer = useCallback<(value: string) => T>(\n    (value) => {\n      if (options.deserializer) return options.deserializer(value);\n      // Suporta \"undefined\" como valor\n      if (value === \"undefined\") return undefined as unknown as T;\n\n      const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;\n\n      let parsed: unknown;\n      try {\n        parsed = JSON.parse(value);\n      } catch {\n        return defaultValue; // valor não é JSON válido — devolve o initialValue\n      }\n\n      return parsed as T;\n    },\n    [options, initialValue]\n  );\n\n  const readValue = useCallback((): T => {\n    const initialValueToUse = initialValue instanceof Function ? initialValue() : initialValue;\n\n    if (IS_SERVER) return initialValueToUse;\n\n    try {\n      const raw = window.localStorage.getItem(key);\n      return raw ? deserializer(raw) : initialValueToUse;\n    } catch {\n      return initialValueToUse;\n    }\n  }, [initialValue, key, deserializer]);\n\n  const [storedValue, setStoredValue] = useState(() => {\n    if (initializeWithValue) return readValue();\n    return initialValue instanceof Function ? initialValue() : initialValue;\n  });\n\n  const setValue: Dispatch<SetStateAction<T>> = useEventCallback((value) => {\n    if (IS_SERVER) return;\n\n    try {\n      const newValue = value instanceof Function ? value(readValue()) : value;\n\n      window.localStorage.setItem(key, serializer(newValue));\n      setStoredValue(newValue);\n\n      // Notifica outros hooks `useLocalStorage` na mesma aba (o evento nativo `storage`\n      // só dispara em outros documentos).\n      window.dispatchEvent(new StorageEvent(\"local-storage\", { key }));\n    } catch {\n      // implementação mais robusta trataria o erro (ex.: quota excedida)\n    }\n  });\n\n  const removeValue = useEventCallback(() => {\n    if (IS_SERVER) return;\n\n    const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;\n\n    window.localStorage.removeItem(key);\n    setStoredValue(defaultValue);\n    window.dispatchEvent(new StorageEvent(\"local-storage\", { key }));\n  });\n\n  useEffect(() => {\n    setStoredValue(readValue());\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- só reagir a troca de `key`, igual ao original\n  }, [key]);\n\n  const handleStorageChange = useCallback(\n    (event: StorageEvent | CustomEvent) => {\n      if ((event as StorageEvent).key && (event as StorageEvent).key !== key) return;\n      setStoredValue(readValue());\n    },\n    [key, readValue]\n  );\n\n  // Evento nativo `storage`: só dispara em outros documentos/abas.\n  useEventListener(\"storage\", handleStorageChange);\n  // Evento custom `local-storage`: dispara também no documento atual (ver setValue/removeValue acima).\n  useEventListener(\"local-storage\", handleStorageChange);\n\n  return [storedValue, setValue, removeValue];\n}\n"
+    }
+  ]
+}

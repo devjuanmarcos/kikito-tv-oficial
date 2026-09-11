@@ -1,0 +1,23 @@
+{
+  "name": "use-cookies",
+  "version": "1.1.0",
+  "title": "useCookies",
+  "type": "registry:hook",
+  "description": "Gerencia um cookie como JSON: [valor, set, remove].",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-cookies",
+  "files": [
+    {
+      "path": "hooks/cn/use-cookies/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-cookies/index.ts",
+      "content": "\"use client\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-cookies`) — MIT.\n * Gerencia um cookie único como JSON: `[valor, set, remove]`.\n * Renomeado de `useCookie` (original) pra `useCookies`, seguindo o nome da pasta.\n */\n\nimport { useCallback, useState } from \"react\";\n\nexport interface CookieOptions {\n  days?: number;\n  expires?: Date;\n  maxAge?: number;\n  path?: string;\n  domain?: string;\n  secure?: boolean;\n  sameSite?: \"strict\" | \"lax\" | \"none\";\n}\n\nfunction buildCookieAttributes(options: CookieOptions): string {\n  const parts: string[] = [];\n\n  if (options.expires instanceof Date) {\n    parts.push(`expires=${options.expires.toUTCString()}`);\n  } else if (typeof options.days === \"number\") {\n    const date = new Date();\n    date.setTime(date.getTime() + options.days * 24 * 60 * 60 * 1000);\n    parts.push(`expires=${date.toUTCString()}`);\n  }\n\n  if (typeof options.maxAge === \"number\") {\n    parts.push(`max-age=${options.maxAge}`);\n  }\n\n  parts.push(`path=${options.path ?? \"/\"}`);\n\n  if (options.domain) {\n    parts.push(`domain=${options.domain}`);\n  }\n\n  if (options.secure) {\n    parts.push(\"secure\");\n  }\n\n  if (options.sameSite) {\n    parts.push(`SameSite=${options.sameSite}`);\n  }\n\n  return parts.length > 0 ? `; ${parts.join(\"; \")}` : \"\";\n}\n\nfunction setCookie(name: string, value: string, options: CookieOptions = {}): void {\n  if (typeof document === \"undefined\") return;\n\n  const encodedValue = encodeURIComponent(value);\n  const attributes = buildCookieAttributes(options);\n  document.cookie = `${name}=${encodedValue}${attributes}`;\n}\n\nfunction getCookie(name: string): string | null {\n  if (typeof document === \"undefined\") return null;\n\n  const nameEq = `${name}=`;\n  const cookies = document.cookie ? document.cookie.split(\";\") : [];\n  for (let c of cookies) {\n    c = c.trim();\n    if (c.indexOf(nameEq) === 0) {\n      return decodeURIComponent(c.substring(nameEq.length));\n    }\n  }\n  return null;\n}\n\nfunction deleteCookie(name: string, options: CookieOptions = {}): void {\n  if (typeof document === \"undefined\") return;\n\n  // Mesmo path/domain do cookie original, senão a remoção não bate com o cookie existente.\n  setCookie(name, \"\", { ...options, days: -1 });\n}\n\nexport function useCookies<T = unknown>(\n  cookieName: string,\n  defaultValue?: T,\n  options: CookieOptions = {}\n): [T, (value: T, overrideOptions?: CookieOptions) => void, () => void] {\n  const [cookieValue, setCookieValue] = useState<T>(() => {\n    const rawCookie = getCookie(cookieName);\n    if (rawCookie !== null) {\n      try {\n        return JSON.parse(rawCookie) as T;\n      } catch {\n        return defaultValue as T;\n      }\n    }\n    return defaultValue as T;\n  });\n\n  const updateCookie = useCallback(\n    (value: T, overrideOptions: CookieOptions = {}) => {\n      const mergedOptions = { ...options, ...overrideOptions };\n      const stringifiedValue = JSON.stringify(value);\n      setCookie(cookieName, stringifiedValue, mergedOptions);\n      setCookieValue(value);\n    },\n    [cookieName, options]\n  );\n\n  const removeCookie = useCallback(() => {\n    deleteCookie(cookieName, options);\n    setCookieValue(defaultValue as T);\n  }, [cookieName, defaultValue, options]);\n\n  return [cookieValue, updateCookie, removeCookie];\n}\n"
+    }
+  ]
+}

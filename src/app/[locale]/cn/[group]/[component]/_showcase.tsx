@@ -391,22 +391,34 @@ import { useAutoScroll } from "@/hooks/cn/use-auto-scroll";
 import { useBattery } from "@/hooks/cn/use-battery";
 import { useBluetooth } from "@/hooks/cn/use-bluetooth";
 import { useOnClickOutside } from "@/hooks/cn/use-click-outside";
+import { useCookies } from "@/hooks/cn/use-cookies";
 import { useCopyToClipboard } from "@/hooks/cn/use-copy-to-clipboard";
+import { useCounter } from "@/hooks/cn/use-counter";
 import { useDebounce } from "@/hooks/cn/use-debounce";
 import { useDropZone } from "@/hooks/cn/use-drop-zone";
 import { useEventCallback } from "@/hooks/cn/use-event-callback";
 import { useEventListener } from "@/hooks/cn/use-event-listener";
+import { useFirstVisit } from "@/hooks/cn/use-first-visit";
 import { useGeolocation } from "@/hooks/cn/use-geolocation";
+import { useHistory } from "@/hooks/cn/use-history";
 import { useInView } from "@/hooks/cn/use-in-view";
+import { useInputValue } from "@/hooks/cn/use-input-value";
 import { useIsomorphicLayoutEffect } from "@/hooks/cn/use-isomorphic-layout-effect";
 import { useKeyPress } from "@/hooks/cn/use-key-press";
 import { useKonamiCode } from "@/hooks/cn/use-konami-code";
+import { useLocalStorage } from "@/hooks/cn/use-local-storage";
+import { useLocation } from "@/hooks/cn/use-location";
 import { useMeasure } from "@/hooks/cn/use-measure";
 import { useMemory } from "@/hooks/cn/use-memory";
 import { useMouse } from "@/hooks/cn/use-mouse";
 import { useNetworkStatus } from "@/hooks/cn/use-network-status";
 import { useOnlineStatus } from "@/hooks/cn/use-online-status";
+import { useRerender } from "@/hooks/cn/use-rerender";
+import { useSessionStorage } from "@/hooks/cn/use-session-storage";
 import { useSpeechSynthesis } from "@/hooks/cn/use-speech-synthesis";
+import { useStep } from "@/hooks/cn/use-step";
+import { useStopwatch } from "@/hooks/cn/use-stopwatch";
+import { useThrottle } from "@/hooks/cn/use-throttle";
 import { useVideo } from "@/hooks/cn/use-video";
 import { useWindowScrollPosition } from "@/hooks/cn/use-window-scroll-position";
 import { useWindowSize } from "@/hooks/cn/use-window-size";
@@ -10386,6 +10398,348 @@ function UseAutoScrollDemo() {
   );
 }
 
+function UseCounterDemo() {
+  const [count, { increment, decrement, reset }] = useCounter(0, { min: 0, max: 10 });
+  return (
+    <Frame label="useCounter — min 0, max 10">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={decrement}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          −1
+        </button>
+        <span className="w-8 text-center text-body-title text-foreground">{count}</span>
+        <button
+          type="button"
+          onClick={increment}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          +1
+        </button>
+        <button
+          type="button"
+          onClick={reset}
+          className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+        >
+          reset
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseStepDemo() {
+  const [step, { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep, reset }] = useStep(4);
+  return (
+    <Frame label="useStep — wizard de 4 passos">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          {Array.from({ length: 4 }, (_, i) => i + 1).map((n) => (
+            <span
+              key={n}
+              className="size-2 rounded-(--radius-pill)"
+              style={{ backgroundColor: n <= step ? "var(--ks-patina)" : "var(--ks-rule)" }}
+            />
+          ))}
+        </div>
+        <p className="text-body-callout text-foreground">passo {step} de 4</p>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            disabled={!canGoToPrevStep}
+            onClick={goToPrevStep}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised disabled:opacity-40"
+          >
+            voltar
+          </button>
+          <button
+            type="button"
+            disabled={!canGoToNextStep}
+            onClick={goToNextStep}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised disabled:opacity-40"
+          >
+            avançar
+          </button>
+          <button
+            type="button"
+            onClick={reset}
+            className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+          >
+            reset
+          </button>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function UseStopwatchDemo() {
+  const { current, isPaused, play, pause, reset } = useStopwatch();
+  return (
+    <Frame label="useStopwatch — cronômetro dd:hh:mm:ss">
+      <div className="flex flex-col items-start gap-3">
+        <span className="heading-05 text-foreground">{current}</span>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={isPaused ? play : pause}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            {isPaused ? "iniciar" : "pausar"}
+          </button>
+          <button
+            type="button"
+            onClick={reset}
+            className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+          >
+            reset
+          </button>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function UseThrottleDemo() {
+  const [n, setN] = useState(0);
+  const throttled = useThrottle(n, 1000);
+  return (
+    <Frame label="useThrottle — clique rápido; o valor de baixo atualiza no máximo 1x/s">
+      <div className="flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={() => setN((v) => v + 1)}
+          className="w-fit rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          clicar (n = {n})
+        </button>
+        <p className="text-body-callout text-muted">
+          throttled: <span className="text-patina">{throttled}</span>
+        </p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseCookiesDemo() {
+  const [name, setName, removeName] = useCookies<string>("cn-showcase-name", "");
+  return (
+    <Frame label="useCookies — persiste num cookie de verdade (recarregue a página)">
+      <div className="flex flex-col gap-2">
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Seu nome…"
+          className="rounded-(--radius-sm) border border-rule bg-base px-3 py-2 text-body-paragraph text-foreground"
+        />
+        <div className="flex items-center gap-3">
+          <p className="text-body-callout text-muted">
+            cookie: <span className="text-foreground">{name || "—"}</span>
+          </p>
+          <button
+            type="button"
+            onClick={removeName}
+            className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+          >
+            limpar
+          </button>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function UseLocalStorageDemo() {
+  const [note, setNote, removeNote] = useLocalStorage("cn-showcase-note", "");
+  return (
+    <Frame label="useLocalStorage — sobrevive a reload; abra em outra aba e veja sincronizar">
+      <div className="flex flex-col gap-2">
+        <input
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="Anotação…"
+          className="rounded-(--radius-sm) border border-rule bg-base px-3 py-2 text-body-paragraph text-foreground"
+        />
+        <button
+          type="button"
+          onClick={removeNote}
+          className="w-fit rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+        >
+          limpar
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseSessionStorageDemo() {
+  const [draft, setDraft, removeDraft] = useSessionStorage("cn-showcase-draft", "");
+  return (
+    <Frame label="useSessionStorage — some quando a aba fecha (sobrevive a reload)">
+      <div className="flex flex-col gap-2">
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="Rascunho…"
+          className="rounded-(--radius-sm) border border-rule bg-base px-3 py-2 text-body-paragraph text-foreground"
+        />
+        <button
+          type="button"
+          onClick={removeDraft}
+          className="w-fit rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+        >
+          limpar
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseHistoryDemo() {
+  const [value, setValue] = useState(0);
+  const { addToHistory, undo, redo, canUndo, canRedo } = useHistory(value, { capacity: 10 });
+  const change = (next: number) => {
+    setValue(next);
+    addToHistory(next);
+  };
+  return (
+    <Frame label="useHistory — undo/redo de um contador">
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => change(value - 1)}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          −1
+        </button>
+        <span className="w-8 text-center text-body-title text-foreground">{value}</span>
+        <button
+          type="button"
+          onClick={() => change(value + 1)}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          +1
+        </button>
+        <button
+          type="button"
+          disabled={!canUndo}
+          onClick={() => setValue(undo())}
+          className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground disabled:opacity-40"
+        >
+          desfazer
+        </button>
+        <button
+          type="button"
+          disabled={!canRedo}
+          onClick={() => setValue(redo())}
+          className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground disabled:opacity-40"
+        >
+          refazer
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseLocationDemo() {
+  const location = useLocation();
+  return (
+    <Frame label="useLocation — reage a pushState/replaceState/popstate">
+      <div className="flex flex-col gap-2">
+        <p className="text-body-callout text-muted">
+          pathname: <span className="text-foreground">{location.pathname || "—"}</span>
+        </p>
+        <p className="text-body-callout text-muted">
+          hash: <span className="text-foreground">{location.hash || "—"}</span>
+        </p>
+        <p className="text-body-callout text-muted">
+          trigger: <span className="text-patina">{location.trigger}</span>
+        </p>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => window.history.pushState({}, "", `#demo-${Date.now() % 1000}`)}
+            className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+          >
+            pushState
+          </button>
+          <button
+            type="button"
+            onClick={() => window.history.replaceState({}, "", location.pathname)}
+            className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+          >
+            limpar hash
+          </button>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function UseFirstVisitDemo() {
+  const isFirstVisit = useFirstVisit();
+  return (
+    <Frame label='useFirstVisit — marcado via localStorage("firstVisit"); resete e recarregue pra ver true de novo'>
+      <div className="flex items-center gap-3">
+        <p className="text-body-callout" style={{ color: isFirstVisit ? "var(--ks-success)" : "var(--ks-muted)" }}>
+          {isFirstVisit ? "primeira visita 🎉" : "visita recorrente"}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            window.localStorage.removeItem("firstVisit");
+            window.location.reload();
+          }}
+          className="rounded-(--radius-sm) px-3 py-1 text-body-callout text-muted hover:text-foreground"
+        >
+          resetar e recarregar
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+function UseInputValueDemo() {
+  const { value, onChange } = useInputValue("");
+  return (
+    <Frame label="useInputValue — { value, onChange } prontos pra espalhar num input">
+      <div className="flex flex-col gap-2">
+        <input
+          value={value}
+          onChange={onChange}
+          placeholder="Digite aqui…"
+          className="rounded-(--radius-sm) border border-rule bg-base px-3 py-2 text-body-paragraph text-foreground"
+        />
+        <p className="text-body-callout text-muted">{value.length} caractere(s)</p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseRerenderDemo() {
+  const rerender = useRerender();
+  const renderCount = useRef(0);
+  renderCount.current += 1;
+  return (
+    <Frame label="useRerender — força um re-render sem state próprio">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={rerender}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          forçar re-render
+        </button>
+        <span className="text-body-callout text-muted">
+          render #<span className="text-foreground">{renderCount.current}</span>
+        </span>
+      </div>
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
   "hooks/use-click-outside": UseClickOutsideDemo,
@@ -10411,6 +10765,18 @@ const DEMOS: Record<string, React.ComponentType> = {
   "hooks/use-memory": UseMemoryDemo,
   "hooks/use-video": UseVideoDemo,
   "hooks/use-speech-synthesis": UseSpeechSynthesisDemo,
+  "hooks/use-counter": UseCounterDemo,
+  "hooks/use-step": UseStepDemo,
+  "hooks/use-stopwatch": UseStopwatchDemo,
+  "hooks/use-throttle": UseThrottleDemo,
+  "hooks/use-cookies": UseCookiesDemo,
+  "hooks/use-local-storage": UseLocalStorageDemo,
+  "hooks/use-session-storage": UseSessionStorageDemo,
+  "hooks/use-history": UseHistoryDemo,
+  "hooks/use-location": UseLocationDemo,
+  "hooks/use-first-visit": UseFirstVisitDemo,
+  "hooks/use-input-value": UseInputValueDemo,
+  "hooks/use-rerender": UseRerenderDemo,
   "backgrounds/dark-gradient-background": DarkGradientBackgroundDemo,
   "backgrounds/warp-background": WarpBackgroundDemo,
   "backgrounds/balloon-background": BalloonBackgroundDemo,

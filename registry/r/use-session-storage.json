@@ -1,0 +1,26 @@
+{
+  "name": "use-session-storage",
+  "version": "1.1.0",
+  "title": "useSessionStorage",
+  "type": "registry:hook",
+  "description": "Estado sincronizado com sessionStorage, com sincronia entre hooks via evento custom.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-event-callback",
+    "use-event-listener"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-session-storage",
+  "files": [
+    {
+      "path": "hooks/cn/use-session-storage/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-session-storage/index.ts",
+      "content": "\"use client\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-session-storage`) — MIT.\n * Mesma lógica de `useLocalStorage`, mas persistindo em `sessionStorage`.\n * `console.warn`/`console.error` de diagnóstico do original removidos — os `try/catch`\n * já cobrem o caso de falha silenciosamente, igual ao padrão dos outros hooks CN.\n * Imports de `@/cuicui/hooks/*` reescritos pra `@/hooks/cn/*`.\n */\n\nimport { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from \"react\";\n\nimport { useEventCallback } from \"@/hooks/cn/use-event-callback\";\nimport { useEventListener } from \"@/hooks/cn/use-event-listener\";\n\ndeclare global {\n  interface WindowEventMap {\n    \"session-storage\": CustomEvent;\n  }\n}\n\nexport interface UseSessionStorageOptions<T> {\n  serializer?: (value: T) => string;\n  deserializer?: (value: string) => T;\n  initializeWithValue?: boolean;\n}\n\nconst IS_SERVER = typeof window === \"undefined\";\n\nexport function useSessionStorage<T>(\n  key: string,\n  initialValue: T | (() => T),\n  options: UseSessionStorageOptions<T> = {}\n): [T, Dispatch<SetStateAction<T>>, () => void] {\n  const { initializeWithValue = true } = options;\n\n  const serializer = useCallback<(value: T) => string>(\n    (value) => {\n      if (options.serializer) return options.serializer(value);\n      return JSON.stringify(value);\n    },\n    [options]\n  );\n\n  const deserializer = useCallback<(value: string) => T>(\n    (value) => {\n      if (options.deserializer) return options.deserializer(value);\n      if (value === \"undefined\") return undefined as unknown as T;\n\n      const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;\n\n      let parsed: unknown;\n      try {\n        parsed = JSON.parse(value);\n      } catch {\n        return defaultValue;\n      }\n\n      return parsed as T;\n    },\n    [options, initialValue]\n  );\n\n  const readValue = useCallback((): T => {\n    const initialValueToUse = initialValue instanceof Function ? initialValue() : initialValue;\n\n    if (IS_SERVER) return initialValueToUse;\n\n    try {\n      const raw = window.sessionStorage.getItem(key);\n      return raw ? deserializer(raw) : initialValueToUse;\n    } catch {\n      return initialValueToUse;\n    }\n  }, [initialValue, key, deserializer]);\n\n  const [storedValue, setStoredValue] = useState(() => {\n    if (initializeWithValue) return readValue();\n    return initialValue instanceof Function ? initialValue() : initialValue;\n  });\n\n  const setValue: Dispatch<SetStateAction<T>> = useEventCallback((value) => {\n    if (IS_SERVER) return;\n\n    try {\n      const newValue = value instanceof Function ? value(readValue()) : value;\n\n      window.sessionStorage.setItem(key, serializer(newValue));\n      setStoredValue(newValue);\n      window.dispatchEvent(new StorageEvent(\"session-storage\", { key }));\n    } catch {\n      // implementação mais robusta trataria o erro (ex.: quota excedida)\n    }\n  });\n\n  const removeValue = useEventCallback(() => {\n    if (IS_SERVER) return;\n\n    const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;\n\n    window.sessionStorage.removeItem(key);\n    setStoredValue(defaultValue);\n    window.dispatchEvent(new StorageEvent(\"session-storage\", { key }));\n  });\n\n  useEffect(() => {\n    setStoredValue(readValue());\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- só reagir a troca de `key`, igual ao original\n  }, [key]);\n\n  const handleStorageChange = useCallback(\n    (event: StorageEvent | CustomEvent) => {\n      if ((event as StorageEvent).key && (event as StorageEvent).key !== key) return;\n      setStoredValue(readValue());\n    },\n    [key, readValue]\n  );\n\n  useEventListener(\"storage\", handleStorageChange);\n  useEventListener(\"session-storage\", handleStorageChange);\n\n  return [storedValue, setValue, removeValue];\n}\n"
+    }
+  ]
+}

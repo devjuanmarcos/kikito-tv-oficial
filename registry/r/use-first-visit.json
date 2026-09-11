@@ -1,0 +1,23 @@
+{
+  "name": "use-first-visit",
+  "version": "1.1.0",
+  "title": "useFirstVisit",
+  "type": "registry:hook",
+  "description": "true na primeira visita do usuário (marcado via localStorage), false depois disso.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-first-visit",
+  "files": [
+    {
+      "path": "hooks/cn/use-first-visit/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-first-visit/index.ts",
+      "content": "\"use client\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-first-visit`) — MIT.\n * `true` na primeira vez que o usuário visita (marcado via `localStorage`), `false` depois disso.\n * Adicionado `\"use client\"` (faltava no original) e guarda `typeof window` — o acesso já\n * só rodava dentro de `useEffect`, mas o guard deixa explícito o contrato SSR-safe.\n */\n\nimport { useEffect, useState } from \"react\";\n\nexport function useFirstVisit(): boolean {\n  const [isFirstVisit, setIsFirstVisit] = useState<boolean>(false);\n\n  useEffect(() => {\n    if (typeof window === \"undefined\") return;\n\n    const firstVisit = window.localStorage.getItem(\"firstVisit\");\n\n    if (firstVisit === null) {\n      window.localStorage.setItem(\"firstVisit\", \"false\");\n      setIsFirstVisit(true);\n    }\n  }, []);\n\n  return isFirstVisit;\n}\n"
+    }
+  ]
+}

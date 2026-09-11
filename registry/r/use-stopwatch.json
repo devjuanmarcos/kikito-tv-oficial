@@ -1,0 +1,23 @@
+{
+  "name": "use-stopwatch",
+  "version": "1.1.0",
+  "title": "useStopwatch",
+  "type": "registry:hook",
+  "description": "Cronômetro dd:hh:mm:ss com play/pause/reset e contagem de segundos decorridos.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-stopwatch",
+  "files": [
+    {
+      "path": "hooks/cn/use-stopwatch/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-stopwatch/index.ts",
+      "content": "\"use client\";\n\n/** Adaptado de cuicui.day (`hooks/use-stopwatch`) — MIT. Cronômetro `dd:hh:mm:ss` com play/pause/reset. */\n\nimport { useEffect, useState } from \"react\";\n\nfunction addLeadingZero(digit: number): string {\n  if (digit % 10 === digit) {\n    return `0${digit}`;\n  }\n  return `${digit}`;\n}\n\nexport interface Stopwatch {\n  current: string;\n  isPaused: boolean;\n  isOver: boolean;\n  currentDays: number;\n  currentHours: number;\n  currentMinutes: number;\n  currentSeconds: number;\n  elapsedSeconds: number;\n  pause: () => void;\n  play: () => void;\n  reset: () => void;\n  togglePause: () => void;\n}\n\nexport function useStopwatch(): Stopwatch {\n  const [time, setTime] = useState({\n    days: 0,\n    hours: 0,\n    minutes: 0,\n    seconds: 0,\n  });\n  const [paused, setPaused] = useState(false);\n  const divider = \":\";\n  const [isOver, setIsOver] = useState(false);\n\n  useEffect(() => {\n    if (paused) {\n      return;\n    }\n\n    const interval = setInterval(() => {\n      setTime((prev) => {\n        let d = prev.days;\n        let h = prev.hours;\n        let m = prev.minutes;\n        let s = prev.seconds;\n\n        if (s + 1 >= 60) {\n          s = 0;\n          if (m + 1 >= 60) {\n            m = 0;\n            if (h + 1 >= 24) {\n              h = 0;\n              d++;\n            } else {\n              h++;\n            }\n          } else {\n            m++;\n          }\n        } else {\n          s++;\n        }\n\n        return { days: d, hours: h, minutes: m, seconds: s };\n      });\n    }, 1000);\n\n    return () => clearInterval(interval);\n  }, [paused]);\n\n  return {\n    current: `${addLeadingZero(time.days)}${divider}${addLeadingZero(time.hours)}${divider}${addLeadingZero(\n      time.minutes\n    )}${divider}${addLeadingZero(time.seconds)}`,\n    isPaused: paused,\n    isOver,\n    currentDays: time.days,\n    currentHours: time.hours,\n    currentMinutes: time.minutes,\n    currentSeconds: time.seconds,\n    elapsedSeconds: time.days * 86400 + time.hours * 3600 + time.minutes * 60 + time.seconds,\n    pause: () => setPaused(true),\n    play: () => setPaused(false),\n    reset: () => {\n      setIsOver(false);\n      setTime({ days: 0, hours: 0, minutes: 0, seconds: 0 });\n    },\n    togglePause: () => {\n      setPaused((p) => !p);\n    },\n  };\n}\n"
+    }
+  ]
+}

@@ -1612,6 +1612,66 @@ export const HOOK_META = {
     description: "Mantém uma <ul> grudada no fim enquanto chega conteúdo; solta ao rolar pra cima.",
     status: "live",
   },
+  "use-counter": {
+    title: "useCounter",
+    description: "Contador com min/max opcionais e increment/decrement/set/reset.",
+    status: "live",
+  },
+  "use-step": {
+    title: "useStep",
+    description: "Máquina de passos (1..maxStep) com goToNextStep/goToPrevStep/setStep.",
+    status: "live",
+  },
+  "use-stopwatch": {
+    title: "useStopwatch",
+    description: "Cronômetro dd:hh:mm:ss com play/pause/reset e contagem de segundos decorridos.",
+    status: "live",
+  },
+  "use-throttle": {
+    title: "useThrottle",
+    description: "Devolve um valor throttled — atualiza no máximo 1x a cada `limit` ms.",
+    status: "live",
+  },
+  "use-cookies": {
+    title: "useCookies",
+    description: "Gerencia um cookie como JSON: [valor, set, remove].",
+    status: "live",
+  },
+  "use-local-storage": {
+    title: "useLocalStorage",
+    description: "Estado sincronizado com localStorage, com sincronia entre abas via evento custom.",
+    status: "live",
+  },
+  "use-session-storage": {
+    title: "useSessionStorage",
+    description: "Estado sincronizado com sessionStorage, com sincronia entre hooks via evento custom.",
+    status: "live",
+  },
+  "use-history": {
+    title: "useHistory",
+    description: "Histórico undo/redo de valores numéricos, com capacidade máxima configurável.",
+    status: "live",
+  },
+  "use-location": {
+    title: "useLocation",
+    description: "Estado reativo de window.location/history — reage a popstate, pushState e replaceState.",
+    status: "live",
+  },
+  "use-first-visit": {
+    title: "useFirstVisit",
+    description: "true na primeira visita do usuário (marcado via localStorage), false depois disso.",
+    status: "live",
+  },
+  "use-input-value": {
+    title: "useInputValue",
+    description: "{ value, onChange } prontos pra espalhar num <input> controlado.",
+    status: "live",
+  },
+  "use-rerender": {
+    title: "useRerender",
+    description: "Devolve uma função que força o componente a re-renderizar.",
+    status: "live",
+  },
 };
 
 /** Components to skip (internal/showcase only) */

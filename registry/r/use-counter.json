@@ -1,0 +1,23 @@
+{
+  "name": "use-counter",
+  "version": "1.1.0",
+  "title": "useCounter",
+  "type": "registry:hook",
+  "description": "Contador com min/max opcionais e increment/decrement/set/reset.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-counter",
+  "files": [
+    {
+      "path": "hooks/cn/use-counter/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-counter/index.ts",
+      "content": "/** Adaptado de cuicui.day (`hooks/use-counter`) — MIT. Contador com min/max opcionais e increment/decrement/set/reset. */\n\nimport { useCallback, useState } from \"react\";\n\nexport interface UseCounterOptions {\n  min?: number;\n  max?: number;\n}\n\nexport interface UseCounterActions {\n  increment: () => void;\n  decrement: () => void;\n  set: (nextCount: number) => void;\n  reset: () => void;\n}\n\nexport function useCounter(startingValue = 0, options: UseCounterOptions = {}): [number, UseCounterActions] {\n  const { min, max } = options;\n\n  if (typeof min === \"number\" && startingValue < min) {\n    throw new Error(`Your starting value of ${startingValue} is less than your min of ${min}.`);\n  }\n\n  if (typeof max === \"number\" && startingValue > max) {\n    throw new Error(`Your starting value of ${startingValue} is greater than your max of ${max}.`);\n  }\n\n  const [count, setCount] = useState<number>(startingValue);\n\n  const increment = useCallback(() => {\n    setCount((c) => {\n      const nextCount = c + 1;\n      if (typeof max === \"number\" && nextCount > max) return c;\n      return nextCount;\n    });\n  }, [max]);\n\n  const decrement = useCallback(() => {\n    setCount((c) => {\n      const nextCount = c - 1;\n      if (typeof min === \"number\" && nextCount < min) return c;\n      return nextCount;\n    });\n  }, [min]);\n\n  const set = useCallback(\n    (nextCount: number) => {\n      setCount((c) => {\n        if (typeof max === \"number\" && nextCount > max) return c;\n        if (typeof min === \"number\" && nextCount < min) return c;\n        return nextCount;\n      });\n    },\n    [max, min]\n  );\n\n  const reset = useCallback(() => {\n    setCount(startingValue);\n  }, [startingValue]);\n\n  return [count, { increment, decrement, set, reset }];\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "use-location",
+  "version": "1.1.0",
+  "title": "useLocation",
+  "type": "registry:hook",
+  "description": "Estado reativo de window.location/history — reage a popstate, pushState e replaceState.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-location",
+  "files": [
+    {
+      "path": "hooks/cn/use-location/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-location/index.ts",
+      "content": "\"use client\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-location`) — MIT.\n * Estado reativo de `window.location`/`history` — reage a `popstate` e também a\n * `pushState`/`replaceState` (que o browser não dispara evento nativo nenhum pra eles,\n * por isso o hook faz monkey-patch de `history.pushState`/`replaceState` uma única vez\n * no módulo, pra disparar um `CustomEvent` próprio).\n */\n\nimport { useEffect, useState } from \"react\";\n\nconst isClient = typeof window !== \"undefined\";\n\ntype HistoryMethod = \"pushState\" | \"replaceState\";\n\ndeclare global {\n  interface WindowEventMap {\n    pushstate: CustomEvent<{ state: unknown }>;\n    replacestate: CustomEvent<{ state: unknown }>;\n  }\n}\n\nfunction on(obj: Window, type: keyof WindowEventMap, listener: (event: Event) => void) {\n  obj.addEventListener(type, listener);\n}\n\nfunction off(obj: Window, type: keyof WindowEventMap, listener: (event: Event) => void) {\n  obj.removeEventListener(type, listener);\n}\n\nfunction patchHistoryMethod(method: HistoryMethod) {\n  const original = window.history[method];\n\n  window.history[method] = function (this: History, data: unknown, title: string, url?: string | null) {\n    const result = original.apply(this, [data, title, url]);\n    const event = new CustomEvent<{ state: unknown }>(method.toLowerCase(), {\n      detail: { state: data },\n    });\n    window.dispatchEvent(event);\n    return result;\n  };\n}\n\nif (isClient) {\n  patchHistoryMethod(\"pushState\");\n  patchHistoryMethod(\"replaceState\");\n}\n\nexport interface LocationState {\n  trigger: string;\n  state: unknown;\n  length: number;\n  hash: string;\n  host: string;\n  hostname: string;\n  href: string;\n  origin: string;\n  pathname: string;\n  port: string;\n  protocol: string;\n  search: string;\n}\n\nconst defaultLocationState: LocationState = {\n  trigger: \"load\",\n  state: null,\n  length: 1,\n  hash: \"\",\n  host: \"\",\n  hostname: \"\",\n  href: \"\",\n  origin: \"\",\n  pathname: \"\",\n  port: \"\",\n  protocol: \"\",\n  search: \"\",\n};\n\nfunction buildState(trigger: string): LocationState {\n  if (!isClient) {\n    return defaultLocationState;\n  }\n\n  const { state, length } = window.history;\n  const { hash, host, hostname, href, origin, pathname, port, protocol, search } = window.location;\n\n  return {\n    trigger,\n    state,\n    length,\n    hash,\n    host,\n    hostname,\n    href,\n    origin,\n    pathname,\n    port,\n    protocol,\n    search,\n  };\n}\n\nexport function useLocation(): LocationState {\n  const [locationState, setLocationState] = useState<LocationState>(() => buildState(\"load\"));\n\n  useEffect(() => {\n    if (!isClient) {\n      return;\n    }\n    const onChange = (trigger: string) => {\n      setLocationState(buildState(trigger));\n    };\n\n    const handlePopState = () => onChange(\"popstate\");\n    const handlePushState = () => onChange(\"pushstate\");\n    const handleReplaceState = () => onChange(\"replacestate\");\n\n    on(window, \"popstate\", handlePopState);\n    on(window, \"pushstate\", handlePushState);\n    on(window, \"replacestate\", handleReplaceState);\n\n    return () => {\n      off(window, \"popstate\", handlePopState);\n      off(window, \"pushstate\", handlePushState);\n      off(window, \"replacestate\", handleReplaceState);\n    };\n  }, []);\n\n  return locationState;\n}\n"
+    }
+  ]
+}

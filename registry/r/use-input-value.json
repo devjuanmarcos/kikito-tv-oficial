@@ -1,0 +1,23 @@
+{
+  "name": "use-input-value",
+  "version": "1.1.0",
+  "title": "useInputValue",
+  "type": "registry:hook",
+  "description": "{ value, onChange } prontos pra espalhar num <input> controlado.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-input-value",
+  "files": [
+    {
+      "path": "hooks/cn/use-input-value/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-input-value/index.ts",
+      "content": "\"use client\";\n\n/** Adaptado de cuicui.day (`hooks/use-input-value`) — MIT. `{ value, onChange }` prontos pra espalhar num `<input>` controlado. */\n\nimport { useState, type ChangeEvent } from \"react\";\n\nexport interface UseInputValueReturn {\n  value: string;\n  onChange: (event: ChangeEvent<HTMLInputElement>) => void;\n}\n\nexport function useInputValue(initialValue: string): UseInputValueReturn {\n  const [value, setValue] = useState(initialValue);\n\n  function onChange(event: ChangeEvent<HTMLInputElement>) {\n    setValue(event.currentTarget.value);\n  }\n\n  return { value, onChange };\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "use-rerender",
+  "version": "1.1.0",
+  "title": "useRerender",
+  "type": "registry:hook",
+  "description": "Devolve uma função que força o componente a re-renderizar.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-rerender",
+  "files": [
+    {
+      "path": "hooks/cn/use-rerender/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-rerender/index.ts",
+      "content": "\"use client\";\n\n/** Adaptado de cuicui.day (`hooks/use-rerender`) — MIT. Devolve uma função que força o componente a re-renderizar. */\n\nimport { useReducer } from \"react\";\n\nfunction updateReducer(num: number): number {\n  return (num + 1) % 1_000_000;\n}\n\nexport function useRerender(): () => void {\n  const [, update] = useReducer(updateReducer, 0);\n\n  return update;\n}\n"
+    }
+  ]
+}

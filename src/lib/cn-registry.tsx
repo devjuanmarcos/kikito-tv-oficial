@@ -11966,6 +11966,138 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     keywords: ["auto scroll", "stick to bottom", "chat", "log viewer", "hook"],
     props: [],
   },
+  {
+    name: "use-counter",
+    title: "useCounter",
+    group: "hooks",
+    description:
+      "Contador numérico com `min`/`max` opcionais e ações `increment`/`decrement`/`set`/`reset`. Lança erro se o valor inicial já estiver fora do range.",
+    filePath: "src/hooks/cn/use-counter/index.ts",
+    peerDeps: [],
+    keywords: ["counter", "increment", "decrement", "number", "hook"],
+    props: [],
+  },
+  {
+    name: "use-step",
+    title: "useStep",
+    group: "hooks",
+    description:
+      "Máquina de passos de 1 até `maxStep`, com `goToNextStep`/`goToPrevStep`/`setStep`/`reset` e flags `canGoToNextStep`/`canGoToPrevStep`. Útil pra wizards e onboarding.",
+    filePath: "src/hooks/cn/use-step/index.ts",
+    peerDeps: [],
+    keywords: ["step", "stepper", "wizard", "onboarding", "hook"],
+    props: [],
+  },
+  {
+    name: "use-stopwatch",
+    title: "useStopwatch",
+    group: "hooks",
+    description:
+      "Cronômetro formatado `dd:hh:mm:ss` com `play`/`pause`/`togglePause`/`reset` e total de segundos decorridos.",
+    filePath: "src/hooks/cn/use-stopwatch/index.ts",
+    peerDeps: [],
+    keywords: ["stopwatch", "timer", "chronometer", "elapsed time", "hook"],
+    props: [],
+  },
+  {
+    name: "use-throttle",
+    title: "useThrottle",
+    group: "hooks",
+    description:
+      "Devolve um valor throttled: só atualiza no máximo 1x a cada `limit` ms, mesmo que `value` mude com mais frequência.",
+    filePath: "src/hooks/cn/use-throttle/index.ts",
+    peerDeps: [],
+    keywords: ["throttle", "rate limit", "debounce", "hook"],
+    props: [],
+  },
+  {
+    name: "use-cookies",
+    title: "useCookies",
+    group: "hooks",
+    description:
+      "Gerencia um cookie único serializado como JSON: `[valor, set, remove]`, com opções de `expires`/`maxAge`/`path`/`domain`/`secure`/`sameSite`.",
+    filePath: "src/hooks/cn/use-cookies/index.ts",
+    peerDeps: [],
+    keywords: ["cookie", "document.cookie", "storage", "hook"],
+    props: [],
+  },
+  {
+    name: "use-local-storage",
+    title: "useLocalStorage",
+    group: "hooks",
+    description:
+      "Estado sincronizado com `localStorage` (serialização JSON), com sincronia entre hooks/abas via evento custom `local-storage` e API igual à do `useState`.",
+    filePath: "src/hooks/cn/use-local-storage/index.ts",
+    peerDeps: [],
+    keywords: ["local storage", "persist state", "storage sync", "hook"],
+    props: [],
+  },
+  {
+    name: "use-session-storage",
+    title: "useSessionStorage",
+    group: "hooks",
+    description:
+      "Estado sincronizado com `sessionStorage` (serialização JSON), com sincronia entre hooks via evento custom `session-storage` e API igual à do `useState`.",
+    filePath: "src/hooks/cn/use-session-storage/index.ts",
+    peerDeps: [],
+    keywords: ["session storage", "persist state", "storage sync", "hook"],
+    props: [],
+  },
+  {
+    name: "use-history",
+    title: "useHistory",
+    group: "hooks",
+    description:
+      "Histórico de undo/redo pra valores numéricos, com capacidade máxima configurável (`capacity`, default 10). Devolve o snapshot pro chamador aplicar.",
+    filePath: "src/hooks/cn/use-history/index.ts",
+    peerDeps: [],
+    keywords: ["history", "undo", "redo", "snapshot", "hook"],
+    props: [],
+  },
+  {
+    name: "use-location",
+    title: "useLocation",
+    group: "hooks",
+    description:
+      "Estado reativo de `window.location`/`history` — reage a navegação `popstate` e também a `pushState`/`replaceState` via monkey-patch com `CustomEvent`.",
+    filePath: "src/hooks/cn/use-location/index.ts",
+    peerDeps: [],
+    keywords: ["location", "history", "pathname", "router", "hook"],
+    props: [],
+  },
+  {
+    name: "use-first-visit",
+    title: "useFirstVisit",
+    group: "hooks",
+    description:
+      "`true` só na primeira visita do usuário ao site (marcado via `localStorage`), `false` em todas as visitas seguintes.",
+    filePath: "src/hooks/cn/use-first-visit/index.ts",
+    peerDeps: [],
+    keywords: ["first visit", "onboarding", "local storage", "hook"],
+    props: [],
+  },
+  {
+    name: "use-input-value",
+    title: "useInputValue",
+    group: "hooks",
+    description:
+      "`{ value, onChange }` prontos pra espalhar num `<input>` controlado — atalho pra evitar boilerplate de `useState` + handler.",
+    filePath: "src/hooks/cn/use-input-value/index.ts",
+    peerDeps: [],
+    keywords: ["input", "controlled input", "form", "hook"],
+    props: [],
+  },
+  {
+    name: "use-rerender",
+    title: "useRerender",
+    group: "hooks",
+    description:
+      "Devolve uma função estável que força o componente a re-renderizar, sem precisar de um state dummy manual.",
+    filePath: "src/hooks/cn/use-rerender/index.ts",
+    peerDeps: [],
+    keywords: ["rerender", "force update", "hook"],
+    props: [],
+  },
 ];
 
 export function getComponent(group: string, name: string): CnComponentMeta | undefined {

@@ -1,0 +1,23 @@
+{
+  "name": "use-throttle",
+  "version": "1.1.0",
+  "title": "useThrottle",
+  "type": "registry:hook",
+  "description": "Devolve um valor throttled — atualiza no máximo 1x a cada `limit` ms.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-throttle",
+  "files": [
+    {
+      "path": "hooks/cn/use-throttle/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-throttle/index.ts",
+      "content": "\"use client\";\n\n/** Adaptado de cuicui.day (`hooks/use-throttle`) — MIT. Devolve `value` throttled — atualiza no máximo 1x a cada `limit` ms. */\n\nimport { useEffect, useRef, useState } from \"react\";\n\nexport function useThrottle<T>(value: T, limit: number): T {\n  const [throttledValue, setThrottledValue] = useState<T>(value);\n  const lastRan = useRef<number>(Date.now());\n\n  useEffect(() => {\n    const handler = setTimeout(\n      () => {\n        const now = Date.now();\n        if (now - lastRan.current >= limit) {\n          setThrottledValue(value);\n          lastRan.current = now;\n        }\n      },\n      limit - (Date.now() - lastRan.current)\n    );\n\n    return () => {\n      clearTimeout(handler);\n    };\n  }, [value, limit]);\n\n  return throttledValue;\n}\n"
+    }
+  ]
+}

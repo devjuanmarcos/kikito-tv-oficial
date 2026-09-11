@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T13:27:39.917Z",
+  "generatedAt": "2026-09-11T13:45:55.546Z",
   "items": [
     {
       "name": "utils",
@@ -4210,11 +4210,33 @@
       ]
     },
     {
+      "name": "use-cookies",
+      "version": "1.1.0",
+      "title": "useCookies",
+      "type": "registry:hook",
+      "description": "Gerencia um cookie como JSON: [valor, set, remove].",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "use-copy-to-clipboard",
       "version": "1.1.0",
       "title": "useCopyToClipboard",
       "type": "registry:hook",
       "description": "Copia texto pra área de transferência com flag isCopied que reseta sozinha.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-counter",
+      "version": "1.1.0",
+      "title": "useCounter",
+      "type": "registry:hook",
+      "description": "Contador com min/max opcionais e increment/decrement/set/reset.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],
@@ -4271,6 +4293,17 @@
       ]
     },
     {
+      "name": "use-first-visit",
+      "version": "1.1.0",
+      "title": "useFirstVisit",
+      "type": "registry:hook",
+      "description": "true na primeira visita do usuário (marcado via localStorage), false depois disso.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "use-geolocation",
       "version": "1.1.0",
       "title": "useGeolocation",
@@ -4282,11 +4315,33 @@
       "registryDependencies": []
     },
     {
+      "name": "use-history",
+      "version": "1.1.0",
+      "title": "useHistory",
+      "type": "registry:hook",
+      "description": "Histórico undo/redo de valores numéricos, com capacidade máxima configurável.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "use-in-view",
       "version": "1.1.0",
       "title": "useInView",
       "type": "registry:hook",
       "description": "true quando o elemento entra no viewport (IntersectionObserver), com threshold/rootMargin.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-input-value",
+      "version": "1.1.0",
+      "title": "useInputValue",
+      "type": "registry:hook",
+      "description": "{ value, onChange } prontos pra espalhar num <input> controlado.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],
@@ -4320,6 +4375,31 @@
       "title": "useKonamiCode",
       "type": "registry:hook",
       "description": "Dispara um callback quando uma sequência de teclas é digitada (match por code/key).",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-local-storage",
+      "version": "1.1.0",
+      "title": "useLocalStorage",
+      "type": "registry:hook",
+      "description": "Estado sincronizado com localStorage, com sincronia entre abas via evento custom.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-event-callback",
+        "use-event-listener"
+      ]
+    },
+    {
+      "name": "use-location",
+      "version": "1.1.0",
+      "title": "useLocation",
+      "type": "registry:hook",
+      "description": "Estado reativo de window.location/history — reage a popstate, pushState e replaceState.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],
@@ -4383,11 +4463,69 @@
       "registryDependencies": []
     },
     {
+      "name": "use-rerender",
+      "version": "1.1.0",
+      "title": "useRerender",
+      "type": "registry:hook",
+      "description": "Devolve uma função que força o componente a re-renderizar.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-session-storage",
+      "version": "1.1.0",
+      "title": "useSessionStorage",
+      "type": "registry:hook",
+      "description": "Estado sincronizado com sessionStorage, com sincronia entre hooks via evento custom.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-event-callback",
+        "use-event-listener"
+      ]
+    },
+    {
       "name": "use-speech-synthesis",
       "version": "1.1.0",
       "title": "useSpeechSynthesis",
       "type": "registry:hook",
       "description": "Wrapper da Web Speech API: speak/cancel, vozes disponíveis, flag speaking.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-step",
+      "version": "1.1.0",
+      "title": "useStep",
+      "type": "registry:hook",
+      "description": "Máquina de passos (1..maxStep) com goToNextStep/goToPrevStep/setStep.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-stopwatch",
+      "version": "1.1.0",
+      "title": "useStopwatch",
+      "type": "registry:hook",
+      "description": "Cronômetro dd:hh:mm:ss com play/pause/reset e contagem de segundos decorridos.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-throttle",
+      "version": "1.1.0",
+      "title": "useThrottle",
+      "type": "registry:hook",
+      "description": "Devolve um valor throttled — atualiza no máximo 1x a cada `limit` ms.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],
