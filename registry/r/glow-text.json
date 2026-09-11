@@ -1,0 +1,39 @@
+{
+  "name": "glow-text",
+  "version": "1.1.0",
+  "title": "Glow Text",
+  "type": "registry:component",
+  "description": "Static layered drop-shadow glow around text — absorbed by Text Shine.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/glow-text",
+  "files": [
+    {
+      "path": "components/ui/cn/glow-text/glow-text.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/glow-text/glow-text.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface GlowTextProps {\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/glow-text/GlowText.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/glow-text/GlowText.tsx",
+      "content": "/**\n * GlowText — brilho estático (halo em camadas de `drop-shadow`), sem\n * animação, diferente do sweep animado de `TextShine` (gradiente correndo\n * via `background-position`). Adaptado de cuicui.day\n * (`other/font-effects/glow-text`), MIT. Absorvido por `text-shine` (grupo\n * \"display\") — mesma família \"efeito de luz sobre texto\", mecânica CSS\n * genuinamente diferente (filter estático vs. gradiente animado), então vira\n * variante própria em vez de reescrever `TextShine`.\n *\n * Adaptações:\n * - Cada camada de `drop-shadow` usava uma cor branca literal\n *   (`hsl(0 0% 100% / opacity)`) — halo sempre branco, independente do tema\n *   e da cor do texto. Trocado por `currentColor` em todas as camadas: o\n *   brilho herda a cor do texto (via `className`/token do consumidor, ex.\n *   `text-patina`), então nenhuma cor fica hardcoded e o efeito já nasce\n *   theme-aware. A queda de intensidade entre camadas vem só do blur\n *   crescente (sem variar opacidade, já que `currentColor` não carrega\n *   canal alfa próprio).\n * - `var(--active, 100)` (hook pra intensidade controlada por JS externo,\n *   nunca setado neste arquivo isolado da origem) removido — os 5\n *   `drop-shadow` viram valores fixos, mesmo resultado visual sem a\n *   indireção morta.\n * - `select-none` removido — não há razão pro texto ficar não-selecionável\n *   por padrão; fica a critério do consumidor via `className`.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { GlowTextProps } from \"./glow-text.types\";\n\nconst GLOW_DROP_SHADOWS = [\n  \"drop-shadow(0 0 5px currentColor)\",\n  \"drop-shadow(0 0 10px currentColor)\",\n  \"drop-shadow(0 6px 15px currentColor)\",\n  \"drop-shadow(0 8px 20px currentColor)\",\n  \"drop-shadow(0 10px 30px currentColor)\",\n].join(\" \");\n\nexport function GlowText({ children, className, style }: GlowTextProps) {\n  return (\n    <span className={cn(\"font-medium\", className)} style={{ ...style, filter: GLOW_DROP_SHADOWS }}>\n      {children}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/glow-text/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/glow-text/index.ts",
+      "content": "export { GlowText } from \"./GlowText\";\nexport type { GlowTextProps } from \"./glow-text.types\";\n"
+    }
+  ]
+}

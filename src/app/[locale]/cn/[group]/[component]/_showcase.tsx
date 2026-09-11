@@ -164,6 +164,7 @@ import { GithubStarsButton } from "@/components/ui/cn/github-stars-button/Github
 import { GlareCard } from "@/components/ui/cn/glare-card";
 import { GlassCard } from "@/components/ui/cn/glass-card/GlassCard";
 import { GlowCard } from "@/components/ui/cn/glow-card/GlowCard";
+import { GlowText } from "@/components/ui/cn/glow-text";
 import { GlowingEffect } from "@/components/ui/cn/glowing-effect";
 import { GlowingStarsCard, GlowingStarsDescription, GlowingStarsTitle } from "@/components/ui/cn/glowing-stars-card";
 import { GooeyInput } from "@/components/ui/cn/gooey-input";
@@ -319,6 +320,7 @@ import {
 import { Ribbon } from "@/components/ui/cn/ribbon/Ribbon";
 import { RichSelect } from "@/components/ui/cn/rich-select/RichSelect";
 import { RichTooltip } from "@/components/ui/cn/rich-tooltip/RichTooltip";
+import { ScrambleHover } from "@/components/ui/cn/scramble-hover";
 import { ScrollArea } from "@/components/ui/cn/scroll-area/ScrollArea";
 import { ScrollProgress } from "@/components/ui/cn/scroll-progress/ScrollProgress";
 import { ScrollReveal } from "@/components/ui/cn/scroll-reveal/ScrollReveal";
@@ -426,6 +428,7 @@ import { TreeTable } from "@/components/ui/cn/tree-table/TreeTable";
 import { TreeView } from "@/components/ui/cn/tree-view/TreeView";
 import { Typewriter } from "@/components/ui/cn/typewriter/Typewriter";
 import { UserCard } from "@/components/ui/cn/user-card/UserCard";
+import { VariableFontCursor } from "@/components/ui/cn/variable-font-cursor";
 import { VercelNavigation } from "@/components/ui/cn/vercel-navigation/VercelNavigation";
 import { VerticalNav } from "@/components/ui/cn/vertical-nav/VerticalNav";
 import { VideoCard } from "@/components/ui/cn/video-card/VideoCard";
@@ -437,6 +440,7 @@ import { WebcamPixelGrid } from "@/components/ui/cn/webcam-pixel-grid";
 import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
+import { WordListSwap } from "@/components/ui/cn/word-list-swap";
 import { WorldMap } from "@/components/ui/cn/world-map";
 import { useAutoScroll } from "@/hooks/cn/use-auto-scroll";
 import { useBattery } from "@/hooks/cn/use-battery";
@@ -4151,6 +4155,24 @@ function TextShineDemo() {
   );
 }
 
+function GlowTextDemo() {
+  return (
+    <Frame label="Glow Text — halo estático em camadas de drop-shadow (herda a cor via currentColor)">
+      <GlowText className="text-heading-02 font-extrabold text-patina">Kikito Design</GlowText>
+    </Frame>
+  );
+}
+
+function VariableFontCursorDemo() {
+  return (
+    <Frame label="Variable Font Cursor — peso da fonte reage à proximidade do cursor">
+      <VariableFontCursor className="text-heading-02 text-foreground" radiusPx={80}>
+        Kikito Design System
+      </VariableFontCursor>
+    </Frame>
+  );
+}
+
 function TextWaveDemo() {
   return (
     <Frame label="Text Wave — per-character opacity shimmer, staggered">
@@ -4186,6 +4208,21 @@ function FlipWordsDemo() {
   );
 }
 
+function WordListSwapDemo() {
+  return (
+    <Frame label="Word List Swap — troca vertical estilo odômetro, staggerizada por caractere">
+      <div className="flex items-center gap-2 text-heading-04 font-bold text-foreground">
+        <span>Construa interfaces</span>
+        <WordListSwap
+          words={["rápidas", "acessíveis", "consistentes", "bonitas"]}
+          className="text-patina"
+          staggerDuration={0.03}
+        />
+      </div>
+    </Frame>
+  );
+}
+
 function ColourfulTextDemo() {
   return (
     <Frame label="Colourful Text — per-character colour cycling with jitter">
@@ -4211,6 +4248,16 @@ function EncryptedTextDemo() {
     <Frame label="Encrypted Text — decodifica ao entrar na viewport">
       <span className="font-mono text-heading-05 text-foreground">
         <EncryptedText text="acesso concedido" />
+      </span>
+    </Frame>
+  );
+}
+
+function ScrambleHoverDemo() {
+  return (
+    <Frame label="Scramble Hover — passe o mouse pra decodificar">
+      <span className="font-mono text-heading-05 text-foreground">
+        <ScrambleHover text="passe o mouse aqui" scrambledClassName="text-muted" />
       </span>
     </Frame>
   );
@@ -11724,12 +11771,16 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/mini-map": MiniMapDemo,
   "display/text-gradient": TextGradientDemo,
   "display/text-shine": TextShineDemo,
+  "display/glow-text": GlowTextDemo,
+  "display/variable-font-cursor": VariableFontCursorDemo,
   "display/text-wave": TextWaveDemo,
   "display/text-generate": TextGenerateDemo,
   "display/flip-words": FlipWordsDemo,
+  "display/word-list-swap": WordListSwapDemo,
   "display/colourful-text": ColourfulTextDemo,
   "display/text-hover-effect": TextHoverEffectDemo,
   "display/encrypted-text": EncryptedTextDemo,
+  "display/scramble-hover": ScrambleHoverDemo,
   "display/squiggly-text": SquigglyTextDemo,
   "display/layout-text-flip": LayoutTextFlipDemo,
   "display/text-reveal-card": TextRevealCardDemo,

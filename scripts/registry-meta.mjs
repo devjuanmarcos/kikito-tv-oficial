@@ -710,6 +710,30 @@ export const COMPONENT_META = {
     description: "A word swapping inside a layout-animated box (label or container mode).",
     status: "live",
   },
+  "scramble-hover": {
+    title: "Scramble Hover",
+    group: "display",
+    description: "Scrambled text that decodes on hover and re-scrambles on hover-out — absorbed by Encrypted Text.",
+    status: "live",
+  },
+  "word-list-swap": {
+    title: "Word List Swap",
+    group: "display",
+    description: "Cycles a word list with a vertical odometer-style swap, staggered per character.",
+    status: "live",
+  },
+  "glow-text": {
+    title: "Glow Text",
+    group: "display",
+    description: "Static layered drop-shadow glow around text — absorbed by Text Shine.",
+    status: "live",
+  },
+  "variable-font-cursor": {
+    title: "Variable Font Cursor",
+    group: "display",
+    description: "Per-letter variable font weight that reacts to cursor proximity.",
+    status: "live",
+  },
   "text-reveal-card": {
     title: "Text Reveal Card",
     group: "display",

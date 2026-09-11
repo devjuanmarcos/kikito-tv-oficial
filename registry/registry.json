@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T20:41:21.314Z",
+  "generatedAt": "2026-09-11T20:54:44.674Z",
   "items": [
     {
       "name": "utils",
@@ -1855,6 +1855,19 @@
       ]
     },
     {
+      "name": "glow-text",
+      "version": "1.1.0",
+      "title": "Glow Text",
+      "type": "registry:component",
+      "description": "Static layered drop-shadow glow around text — absorbed by Text Shine.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "glowing-effect",
       "version": "1.1.0",
       "title": "Glowing Effect",
@@ -3552,6 +3565,21 @@
       ]
     },
     {
+      "name": "scramble-hover",
+      "version": "1.1.0",
+      "title": "Scramble Hover",
+      "type": "registry:component",
+      "description": "Scrambled text that decodes on hover and re-scrambles on hover-out — absorbed by Encrypted Text.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "scroll-area",
       "version": "1.1.0",
       "title": "Scroll Area",
@@ -4713,6 +4741,22 @@
       ]
     },
     {
+      "name": "variable-font-cursor",
+      "version": "1.1.0",
+      "title": "Variable Font Cursor",
+      "type": "registry:component",
+      "description": "Per-letter variable font weight that reacts to cursor proximity.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "use-mouse",
+        "utils"
+      ]
+    },
+    {
       "name": "vercel-navigation",
       "version": "1.1.0",
       "title": "Vercel Navigation",
@@ -4868,6 +4912,21 @@
       "registryDependencies": [
         "label",
         "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "word-list-swap",
+      "version": "1.1.0",
+      "title": "Word List Swap",
+      "type": "registry:component",
+      "description": "Cycles a word list with a vertical odometer-style swap, staggered per character.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },

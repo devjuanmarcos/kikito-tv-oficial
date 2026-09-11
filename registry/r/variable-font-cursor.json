@@ -1,0 +1,42 @@
+{
+  "name": "variable-font-cursor",
+  "version": "1.1.0",
+  "title": "Variable Font Cursor",
+  "type": "registry:component",
+  "description": "Per-letter variable font weight that reacts to cursor proximity.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "use-mouse",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/variable-font-cursor",
+  "files": [
+    {
+      "path": "components/ui/cn/variable-font-cursor/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/variable-font-cursor/index.ts",
+      "content": "export { VariableFontCursor } from \"./VariableFontCursor\";\nexport type { VariableFontCursorFalloff, VariableFontCursorProps } from \"./variable-font-cursor.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/variable-font-cursor/variable-font-cursor.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/variable-font-cursor/variable-font-cursor.types.ts",
+      "content": "import type React from \"react\";\n\nexport type VariableFontCursorFalloff = \"linear\" | \"exponential\" | \"gaussian\";\n\nexport interface VariableFontCursorProps {\n  /** Texto renderizado letra a letra. */\n  children: string;\n  className?: string;\n  style?: React.CSSProperties;\n  /** `font-variation-settings` longe do cursor. @default \"'wght' 400\" */\n  fromFontVariationSettings?: string;\n  /** `font-variation-settings` no centro da zona de proximidade. @default \"'wght' 900\" */\n  toFontVariationSettings?: string;\n  /** Raio (px) da zona de proximidade ao redor de cada letra. @default 50 */\n  radiusPx?: number;\n  /** Curva de interpolação entre `from` e `to` conforme a distância. @default \"linear\" */\n  falloff?: VariableFontCursorFalloff;\n  /**\n   * Container cuja área conta pra proximidade do mouse. Por padrão é o\n   * próprio wrapper do texto — passe um ref maior (ex. a seção inteira) pra\n   * reagir ao cursor antes dele tocar as letras.\n   */\n  containerRef?: React.RefObject<HTMLElement | null>;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/variable-font-cursor/VariableFontCursor.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/variable-font-cursor/VariableFontCursor.tsx",
+      "content": "\"use client\";\n/**\n * VariableFontCursor — cada letra interpola seu `font-variation-settings`\n * (ex. peso da fonte variável) conforme a proximidade do cursor, com queda\n * (falloff) linear/exponencial/gaussiana. Adaptado de cuicui.day\n * (`other/font-effects/variable-font-cursor`), MIT. Componente novo, grupo\n * \"display\" — nenhum efeito de texto do CN reage à posição do cursor via\n * eixo de fonte variável.\n *\n * Adaptações:\n * - `useMouse` já existe portado em `@/hooks/cn/use-mouse` (mesmo hook de\n *   origem cuicui.day) — reusado em vez de duplicado.\n * - `containerRef` era prop obrigatória (consumidor tinha que montar o\n *   próprio ref+elemento) → vira opcional, com um `internalRef` no próprio\n *   wrapper como padrão; só precisa de um `containerRef` externo quando a\n *   zona de proximidade deve ser maior que o texto (ex. a seção inteira).\n * - `fromFontVariationSettings`/`toFontVariationSettings` default trocado de\n *   `\"'wght' 400, 'slnt' 0\"` → `\"'wght' 900\"` pra `\"'wght' 400\"` → `\"'wght' 900\"`\n *   (sem eixo `slnt`): a fonte variável do projeto (Geist Sans, via\n *   `geist/font/sans` em `src/app/[locale]/layout.tsx`) expõe eixo de peso\n *   mas não de itálico/slant — manter `slnt` no default faria a letra\n *   simplesmente não reagir a essa parte da configuração.\n * - `radiusZoomingZone` → `radiusPx` (nome mais claro do que é: pixels).\n * - Import já normalizado em `motion/react` na origem — sem mudança.\n */\nimport { motion, useAnimationFrame } from \"motion/react\";\nimport { type RefObject, useMemo, useRef } from \"react\";\n\nimport { useMouse } from \"@/hooks/cn/use-mouse\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { VariableFontCursorFalloff, VariableFontCursorProps } from \"./variable-font-cursor.types\";\n\nfunction calculateDistance(x1: number, y1: number, x2: number, y2: number): number {\n  return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);\n}\n\nfunction calculateFalloff(distance: number, radiusPx: number, falloff: VariableFontCursorFalloff): number {\n  const normalizedDistance = Math.min(Math.max(1 - distance / radiusPx, 0), 1);\n  if (falloff === \"exponential\") return normalizedDistance ** 2;\n  if (falloff === \"gaussian\") return Math.exp(-((distance / (radiusPx / 2)) ** 2) / 2);\n  return normalizedDistance;\n}\n\nexport function VariableFontCursor({\n  children,\n  className,\n  style,\n  fromFontVariationSettings = \"'wght' 400\",\n  toFontVariationSettings = \"'wght' 900\",\n  radiusPx = 50,\n  falloff = \"linear\",\n  containerRef,\n}: VariableFontCursorProps) {\n  const internalRef = useRef<HTMLSpanElement>(null);\n  const effectiveContainerRef = (containerRef ?? internalRef) as RefObject<HTMLElement | null>;\n  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);\n\n  const [mousePosition] = useMouse(effectiveContainerRef);\n\n  const parsedSettings = useMemo(() => {\n    const parseAxes = (settings: string) =>\n      new Map(\n        settings\n          .split(\",\")\n          .map((s) => s.trim())\n          .map((s) => {\n            const [name, value] = s.split(\" \");\n            return [name.replace(/['\"]/g, \"\"), Number.parseFloat(value)] as const;\n          })\n      );\n\n    const fromSettings = parseAxes(fromFontVariationSettings);\n    const toSettings = parseAxes(toFontVariationSettings);\n\n    return Array.from(fromSettings.entries()).map(([axis, fromValue]) => ({\n      axis,\n      fromValue,\n      toValue: toSettings.get(axis) ?? fromValue,\n    }));\n  }, [fromFontVariationSettings, toFontVariationSettings]);\n\n  useAnimationFrame(() => {\n    const container = effectiveContainerRef.current;\n    if (!container) return;\n    const containerRect = container.getBoundingClientRect();\n\n    for (const letterRef of letterRefs.current) {\n      if (!letterRef) continue;\n      if (mousePosition.elementX === null || mousePosition.elementY === null) continue;\n\n      const rect = letterRef.getBoundingClientRect();\n      const letterCenterX = rect.left + rect.width / 2 - containerRect.left;\n      const letterCenterY = rect.top + rect.height / 2 - containerRect.top;\n      const distance = calculateDistance(mousePosition.elementX, mousePosition.elementY, letterCenterX, letterCenterY);\n\n      if (distance >= radiusPx) {\n        if (letterRef.style.fontVariationSettings !== fromFontVariationSettings) {\n          letterRef.style.fontVariationSettings = fromFontVariationSettings;\n        }\n        continue;\n      }\n\n      const falloffValue = calculateFalloff(distance, radiusPx, falloff);\n      letterRef.style.fontVariationSettings = parsedSettings\n        .map(({ axis, fromValue, toValue }) => `'${axis}' ${fromValue + (toValue - fromValue) * falloffValue}`)\n        .join(\", \");\n    }\n  });\n\n  const words = children.split(\" \");\n  let letterIndex = 0;\n\n  return (\n    <span ref={containerRef ? undefined : internalRef} className={cn(\"inline\", className)} style={style}>\n      {words.map((word, wordIndex) => (\n        <span key={`${wordIndex}-${word}`} className=\"inline-block whitespace-nowrap\">\n          {word.split(\"\").map((letter) => {\n            const currentLetterIndex = letterIndex;\n            letterIndex += 1;\n            return (\n              <motion.span\n                key={currentLetterIndex}\n                ref={(el: HTMLSpanElement | null) => {\n                  letterRefs.current[currentLetterIndex] = el;\n                }}\n                className=\"inline-block\"\n                aria-hidden=\"true\"\n                style={{ fontVariationSettings: fromFontVariationSettings }}\n              >\n                {letter}\n              </motion.span>\n            );\n          })}\n          {wordIndex < words.length - 1 && <span className=\"inline-block\">&nbsp;</span>}\n        </span>\n      ))}\n      <span className=\"sr-only\">{children}</span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -4439,6 +4439,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "display",
     description: "Inline text with a static brightness sweep looping across it — CSS-only, no library.",
     filePath: "src/components/ui/cn/text-shine/TextShine.tsx",
+    absorbs: ["glow-text"],
     peerDeps: ["@/lib/utils"],
     keywords: ["shine", "shiny text", "brilho", "sweep"],
     props: [
@@ -4451,6 +4452,60 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         description: "Elemento HTML a renderizar",
       },
       { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "glow-text",
+    title: "Glow Text",
+    group: "display",
+    description:
+      "Static layered drop-shadow glow around text, color inherited via currentColor — adapted from cuicui.day. Absorbed by Text Shine.",
+    filePath: "src/components/ui/cn/glow-text/GlowText.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["glow", "glow text", "halo", "text shadow", "cuicui", "texto animado"],
+    props: [
+      { name: "children", type: "React.ReactNode", required: true, description: "Texto com o brilho aplicado" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "variable-font-cursor",
+    title: "Variable Font Cursor",
+    group: "display",
+    description:
+      "Per-letter variable font weight that interpolates toward the cursor as it gets close, with linear/exponential/gaussian falloff — adapted from cuicui.day.",
+    filePath: "src/components/ui/cn/variable-font-cursor/VariableFontCursor.tsx",
+    peerDeps: ["@/lib/utils", "@/hooks/cn/use-mouse", "motion"],
+    keywords: ["variable font", "font variation settings", "cursor proximity", "wght", "cuicui", "texto animado"],
+    props: [
+      { name: "children", type: "string", required: true, description: "Texto renderizado letra a letra" },
+      {
+        name: "fromFontVariationSettings",
+        type: "string",
+        default: "\"'wght' 400\"",
+        description: "font-variation-settings longe do cursor",
+      },
+      {
+        name: "toFontVariationSettings",
+        type: "string",
+        default: "\"'wght' 900\"",
+        description: "font-variation-settings no centro da zona de proximidade",
+      },
+      { name: "radiusPx", type: "number", default: "50", description: "Raio (px) da zona de proximidade" },
+      {
+        name: "falloff",
+        type: "'linear' | 'exponential' | 'gaussian'",
+        default: "'linear'",
+        description: "Curva de interpolação conforme a distância",
+      },
+      {
+        name: "containerRef",
+        type: "React.RefObject<HTMLElement | null>",
+        description: "Container cuja área conta pra proximidade (default: o próprio wrapper do texto)",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -4500,11 +4555,55 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description:
       "Cycles a word list with spring entry, per-letter blur-in and a blur/scale exit — adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/flip-words/FlipWords.tsx",
+    absorbs: ["word-list-swap"],
     peerDeps: ["@/lib/utils", "motion"],
     keywords: ["flip words", "rotating words", "word cycle", "aceternity", "texto animado"],
     props: [
       { name: "words", type: "string[]", required: true, description: "Palavras que se alternam" },
       { name: "duration", type: "number", default: "3000", description: "ms que cada palavra permanece" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "word-list-swap",
+    title: "Word List Swap",
+    group: "display",
+    description:
+      "Cycles a word list with a vertical odometer-style swap, staggered per character/word/line, with an imperative next/previous/jumpTo/reset ref — adapted from cuicui.day. Absorbed by Flip Words.",
+    filePath: "src/components/ui/cn/word-list-swap/WordListSwap.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["word list swap", "odometer", "word cycle", "rotating words", "cuicui", "texto animado"],
+    props: [
+      { name: "words", type: "string[]", required: true, description: "Palavras/frases que se alternam" },
+      {
+        name: "rotationIntervalMs",
+        type: "number",
+        default: "2000",
+        description: "ms que cada palavra permanece antes de trocar",
+      },
+      { name: "loop", type: "boolean", default: "true", description: "Volta pra primeira ao chegar na última" },
+      { name: "auto", type: "boolean", default: "true", description: "Troca automaticamente por intervalo" },
+      {
+        name: "splitBy",
+        type: "'words' | 'characters' | 'lines'",
+        default: "'characters'",
+        description: "Granularidade da animação de troca",
+      },
+      {
+        name: "staggerDuration",
+        type: "number",
+        default: "0",
+        description: "Segundos entre a entrada de um elemento e o próximo",
+      },
+      {
+        name: "staggerFrom",
+        type: "'first' | 'last' | 'center' | 'random' | number",
+        default: "'first'",
+        description: "De onde o stagger se propaga",
+      },
+      { name: "onNext", type: "(index: number) => void", description: "Disparado após cada troca" },
+      { name: "splitLevelClassName", type: "string", description: "Classe em cada palavra" },
+      { name: "elementLevelClassName", type: "string", description: "Classe em cada caractere/palavra individual" },
       { name: "className", type: "string", description: "Classes CSS extras" },
     ],
   },
@@ -4552,6 +4651,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description:
       "Text that decodes character-by-character while unrevealed characters flip through random glyphs — fires once on view. Adapted from Aceternity UI.",
     filePath: "src/components/ui/cn/encrypted-text/EncryptedText.tsx",
+    absorbs: ["scramble-hover"],
     peerDeps: ["@/lib/utils", "motion"],
     keywords: ["encrypted text", "scramble", "decode", "matrix", "aceternity", "texto animado"],
     props: [
@@ -4562,6 +4662,43 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "encryptedClassName", type: "string", description: "Classe nos caracteres embaralhados" },
       { name: "revealedClassName", type: "string", description: "Classe nos caracteres revelados" },
       { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "scramble-hover",
+    title: "Scramble Hover",
+    group: "display",
+    description:
+      "Scrambled text that decodes on hover and re-scrambles on hover-out, with sequential/direction options — adapted from cuicui.day. Absorbed by Encrypted Text.",
+    filePath: "src/components/ui/cn/scramble-hover/ScrambleHover.tsx",
+    peerDeps: ["@/lib/utils", "motion"],
+    keywords: ["scramble", "scramble hover", "decode", "hover reveal", "cuicui", "texto animado"],
+    props: [
+      { name: "text", type: "string", required: true, description: "Texto exibido/embaralhado" },
+      { name: "scrambleSpeedMs", type: "number", default: "50", description: "ms entre trocas de glifo" },
+      {
+        name: "maxIterations",
+        type: "number",
+        default: "10",
+        description: "Iterações antes de estabilizar (modo não-sequencial)",
+      },
+      { name: "sequential", type: "boolean", default: "false", description: "Revela caractere a caractere" },
+      {
+        name: "revealDirection",
+        type: "'start' | 'end' | 'center'",
+        default: "'start'",
+        description: "Ordem de revelação no modo sequencial",
+      },
+      {
+        name: "useOriginalCharsOnly",
+        type: "boolean",
+        default: "false",
+        description: "Embaralha só com os caracteres já presentes no texto",
+      },
+      { name: "characters", type: "string", description: "Conjunto de caracteres do embaralhamento" },
+      { name: "scrambledClassName", type: "string", description: "Classe nos caracteres ainda embaralhados" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {

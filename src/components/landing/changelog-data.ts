@@ -51,6 +51,39 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — cuicui-other-02: 4 efeitos de texto/fonte (scramble-hover, word-list-swap, glow-text, variable-font-cursor) ──
+  {
+    id: "variable-font-cursor",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Variable Font Cursor — peso da fonte reage ao cursor",
+    body: "Cada letra interpola seu peso de fonte variável conforme a proximidade do mouse, com curva de queda linear, exponencial ou gaussiana — efeito de tipografia cinética sem nenhuma biblioteca externa.",
+    href: "/pt/cn/display/variable-font-cursor",
+  },
+  {
+    id: "glow-text",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Glow Text — halo estático em camadas de sombra",
+    body: "Texto com um brilho ao redor em várias camadas de drop-shadow, herdando a cor do próprio texto — variante estática do brilho do Text Shine, sem a animação de sweep.",
+    href: "/pt/cn/display/glow-text",
+  },
+  {
+    id: "word-list-swap",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Word List Swap — troca de palavras em odômetro",
+    body: "Cicla uma lista de palavras com deslocamento vertical estilo odômetro, staggerizado por caractere, palavra ou linha, com controle programático (próxima/anterior/pular) — variante do Flip Words.",
+    href: "/pt/cn/display/word-list-swap",
+  },
+  {
+    id: "scramble-hover",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Scramble Hover — decodifica ao passar o mouse",
+    body: "Texto embaralhado que revela ao passar o cursor e volta a embaralhar ao sair, com opção de revelação sequencial por direção — variante do Encrypted Text disparada por hover em vez de scroll.",
+    href: "/pt/cn/display/scramble-hover",
+  },
   // ── 2026-09-11 — cuicui-other-01: moving-bands + type "dashed" no Grid Pattern (abre other) ──
   {
     id: "moving-bands",
