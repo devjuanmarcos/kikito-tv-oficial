@@ -1,0 +1,25 @@
+{
+  "name": "use-event-callback",
+  "version": "1.1.0",
+  "title": "useEventCallback",
+  "type": "registry:hook",
+  "description": "Referência estável pra um callback que sempre chama a versão mais recente.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-isomorphic-layout-effect"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-event-callback",
+  "files": [
+    {
+      "path": "hooks/cn/use-event-callback/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-event-callback/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useRef } from \"react\";\n\nimport { useIsomorphicLayoutEffect } from \"@/hooks/cn/use-isomorphic-layout-effect\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-event-callback`) — MIT.\n * Referência estável pra um callback que sempre chama a versão mais recente —\n * sem re-criar a função a cada render.\n */\nexport function useEventCallback<Args extends unknown[], R>(fn: (...args: Args) => R): (...args: Args) => R;\nexport function useEventCallback<Args extends unknown[], R>(\n  fn: ((...args: Args) => R) | undefined\n): ((...args: Args) => R) | undefined;\nexport function useEventCallback<Args extends unknown[], R>(\n  fn: ((...args: Args) => R) | undefined\n): ((...args: Args) => R) | undefined {\n  const ref = useRef<typeof fn>(() => {\n    throw new Error(\"Cannot call an event handler while rendering.\");\n  });\n\n  useIsomorphicLayoutEffect(() => {\n    ref.current = fn;\n  }, [fn]);\n\n  return useCallback((...args: Args) => ref.current?.(...args), []) as (...args: Args) => R;\n}\n"
+    }
+  ]
+}

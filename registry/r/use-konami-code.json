@@ -1,0 +1,23 @@
+{
+  "name": "use-konami-code",
+  "version": "1.1.0",
+  "title": "useKonamiCode",
+  "type": "registry:hook",
+  "description": "Dispara um callback quando uma sequência de teclas é digitada (match por code/key).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-konami-code",
+  "files": [
+    {
+      "path": "hooks/cn/use-konami-code/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-konami-code/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useMemo, useState } from \"react\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-konami-code`) — MIT.\n * Dispara `callback` quando a sequência de teclas `sequence` é digitada.\n * Retorna a sequência parcial atual.\n */\n\ntype MatchMode = \"code\" | \"key\" | \"codeOrKey\";\n\nexport interface UseKonamiCodeOptions {\n  /** \"code\" usa `KeyboardEvent.code`; \"key\" usa `KeyboardEvent.key`; \"codeOrKey\" aceita qualquer um. */\n  matchMode?: MatchMode;\n  /** Ignora maiúsculas/minúsculas (só com matchMode \"key\"/\"codeOrKey\"). */\n  caseInsensitive?: boolean;\n}\n\nexport function useKonamiCode(sequence: string[], callback: () => void, options?: UseKonamiCodeOptions): string[] {\n  const { matchMode = \"code\", caseInsensitive = false } = options || {};\n  const [currentSequence, setCurrentSequence] = useState<string[]>([]);\n\n  const targetSequence = useMemo(() => {\n    if ((matchMode === \"key\" || matchMode === \"codeOrKey\") && caseInsensitive) {\n      return sequence.map((k) => k.toLowerCase());\n    }\n    return sequence;\n  }, [sequence, matchMode, caseInsensitive]);\n\n  const handleKeyDown = useCallback(\n    (event: KeyboardEvent) => {\n      let identifiers: string[] = [];\n      if (matchMode === \"code\") {\n        identifiers = [event.code];\n      } else if (matchMode === \"key\") {\n        identifiers = [caseInsensitive ? event.key.toLowerCase() : event.key];\n      } else {\n        identifiers = [event.code, caseInsensitive ? event.key.toLowerCase() : event.key];\n      }\n\n      setCurrentSequence((prev) => {\n        let updated = [...prev];\n        for (const id of identifiers) {\n          updated = [...updated, id];\n          if (updated.length > targetSequence.length) updated.shift();\n\n          const isMatch = updated.length === targetSequence.length && targetSequence.every((t, i) => t === updated[i]);\n          if (isMatch) {\n            callback();\n            updated = [];\n          }\n        }\n        return updated;\n      });\n    },\n    [matchMode, caseInsensitive, targetSequence, callback]\n  );\n\n  useEffect(() => {\n    window.addEventListener(\"keydown\", handleKeyDown);\n    return () => window.removeEventListener(\"keydown\", handleKeyDown);\n  }, [handleKeyDown]);\n\n  return currentSequence;\n}\n"
+    }
+  ]
+}

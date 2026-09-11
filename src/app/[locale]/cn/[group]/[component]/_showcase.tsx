@@ -12,7 +12,7 @@ import {
 } from "@tanstack/react-table";
 import { useScroll, useTransform } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -387,17 +387,28 @@ import { WindowFrame } from "@/components/ui/cn/window-frame/WindowFrame";
 import { WobbleCard } from "@/components/ui/cn/wobble-card";
 import { WordCounter } from "@/components/ui/cn/word-counter/WordCounter";
 import { WorldMap } from "@/components/ui/cn/world-map";
+import { useAutoScroll } from "@/hooks/cn/use-auto-scroll";
 import { useBattery } from "@/hooks/cn/use-battery";
 import { useBluetooth } from "@/hooks/cn/use-bluetooth";
+import { useOnClickOutside } from "@/hooks/cn/use-click-outside";
 import { useCopyToClipboard } from "@/hooks/cn/use-copy-to-clipboard";
 import { useDebounce } from "@/hooks/cn/use-debounce";
+import { useDropZone } from "@/hooks/cn/use-drop-zone";
+import { useEventCallback } from "@/hooks/cn/use-event-callback";
+import { useEventListener } from "@/hooks/cn/use-event-listener";
 import { useGeolocation } from "@/hooks/cn/use-geolocation";
+import { useInView } from "@/hooks/cn/use-in-view";
 import { useIsomorphicLayoutEffect } from "@/hooks/cn/use-isomorphic-layout-effect";
+import { useKeyPress } from "@/hooks/cn/use-key-press";
+import { useKonamiCode } from "@/hooks/cn/use-konami-code";
+import { useMeasure } from "@/hooks/cn/use-measure";
 import { useMemory } from "@/hooks/cn/use-memory";
+import { useMouse } from "@/hooks/cn/use-mouse";
 import { useNetworkStatus } from "@/hooks/cn/use-network-status";
 import { useOnlineStatus } from "@/hooks/cn/use-online-status";
 import { useSpeechSynthesis } from "@/hooks/cn/use-speech-synthesis";
 import { useVideo } from "@/hooks/cn/use-video";
+import { useWindowScrollPosition } from "@/hooks/cn/use-window-scroll-position";
 import { useWindowSize } from "@/hooks/cn/use-window-size";
 
 interface ShowcaseProps {
@@ -10188,8 +10199,206 @@ function UseSpeechSynthesisDemo() {
   );
 }
 
+// ── Hooks — batch 02 (DOM / eventos) ──────────────────────────────────
+function UseClickOutsideDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(0);
+  useOnClickOutside(ref, () => setCount((c) => c + 1));
+  return (
+    <Frame label="useOnClickOutside — clique fora da caixa">
+      <div className="flex flex-col items-center gap-3">
+        <div
+          ref={ref}
+          className="rounded-(--radius-md) border border-rule bg-raised px-6 py-4 text-body-callout text-foreground"
+        >
+          clique DENTRO — nada acontece
+        </div>
+        <p className="text-body-caption text-faint">cliques fora detectados: {count}</p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseEventListenerDemo() {
+  const [key, setKey] = useState("—");
+  useEventListener("keydown", (e) => setKey((e as KeyboardEvent).key));
+  return (
+    <Frame label="useEventListener — aperte uma tecla (listener no window)">
+      <p className="text-heading-05 text-foreground">
+        última tecla: <span className="text-patina">{key}</span>
+      </p>
+    </Frame>
+  );
+}
+
+function UseEventCallbackDemo() {
+  const [n, setN] = useState(0);
+  // identidade estável: a função nunca muda entre renders, mas lê o `n` atual
+  const inc = useEventCallback(() => setN((v) => v + 1));
+  return (
+    <Frame label="useEventCallback — função com identidade estável que lê o estado atual">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={inc}
+          className="rounded-(--radius-sm) border border-rule px-3 py-1 text-body-callout text-foreground hover:bg-raised"
+        >
+          +1
+        </button>
+        <span className="text-body-callout text-foreground">n = {n}</span>
+      </div>
+    </Frame>
+  );
+}
+
+function UseKeyPressDemo() {
+  const [hits, setHits] = useState(0);
+  useKeyPress({
+    keyPressItems: [{ keys: ["Meta", "KeyK"], event: () => setHits((h) => h + 1) }],
+  });
+  return (
+    <Frame label="useKeyPress — aperte ⌘/Ctrl + K">
+      <p className="text-body-callout text-muted">
+        combinação disparada: <span className="text-foreground">{hits}×</span>
+      </p>
+    </Frame>
+  );
+}
+
+function UseKonamiCodeDemo() {
+  const [unlocked, setUnlocked] = useState(false);
+  const seq = useKonamiCode(["KeyK", "KeyI"], () => setUnlocked(true));
+  return (
+    <Frame label='useKonamiCode — digite "k" e depois "i"'>
+      <div className="flex flex-col gap-1">
+        <p className="text-body-callout text-muted">
+          sequência: <span className="text-foreground">{seq.join(" ") || "—"}</span>
+        </p>
+        <p className="text-body-callout" style={{ color: unlocked ? "var(--ks-success)" : "var(--ks-faint)" }}>
+          {unlocked ? "🎉 desbloqueado" : "bloqueado"}
+        </p>
+      </div>
+    </Frame>
+  );
+}
+
+function UseInViewDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { threshold: 0.5 });
+  return (
+    <Frame label="useInView — role o Frame até a marca aparecer" noPad>
+      <div className="h-64 overflow-y-auto p-(--spacing-lg)">
+        <div className="h-72" />
+        <div
+          ref={ref}
+          className="rounded-(--radius-md) border border-rule px-4 py-6 text-center text-body-callout"
+          style={{ color: inView ? "var(--ks-success)" : "var(--ks-muted)" }}
+        >
+          {inView ? "visível (≥50%)" : "role até aqui…"}
+        </div>
+        <div className="h-72" />
+      </div>
+    </Frame>
+  );
+}
+
+function UseMeasureDemo() {
+  const [ref, { width, height }] = useMeasure();
+  return (
+    <Frame label="useMeasure — arraste o canto pra redimensionar">
+      <div
+        ref={ref}
+        className="min-h-24 min-w-40 resize overflow-auto rounded-(--radius-md) border border-rule bg-raised p-3 text-body-callout text-foreground"
+      >
+        {width != null ? `${Math.round(width)} × ${Math.round(height ?? 0)} px` : "—"}
+      </div>
+    </Frame>
+  );
+}
+
+function UseMouseDemo() {
+  const [state, ref] = useMouse();
+  return (
+    <Frame label="useMouse — mova o mouse sobre a caixa" noPad>
+      <div ref={ref} className="relative h-40 w-full overflow-hidden bg-graphite-2" style={{ cursor: "crosshair" }}>
+        {state.elementX != null && (
+          <div
+            className="absolute size-3 rounded-(--radius-pill) bg-patina"
+            style={{ left: state.elementX - 6, top: (state.elementY ?? 0) - 6 }}
+          />
+        )}
+        <span className="absolute bottom-2 left-2 text-body-caption text-faint">
+          x {state.elementX != null ? Math.round(state.elementX) : "—"} · y{" "}
+          {state.elementY != null ? Math.round(state.elementY) : "—"}
+        </span>
+      </div>
+    </Frame>
+  );
+}
+
+function UseWindowScrollPositionDemo() {
+  const { y } = useWindowScrollPosition({ throttleMs: 50 });
+  return (
+    <Frame label="useWindowScrollPosition — role a página">
+      <p className="text-heading-05 text-foreground">y = {Math.round(y)}px</p>
+    </Frame>
+  );
+}
+
+function UseDropZoneDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { files, isOverDropZone } = useDropZone(ref);
+  return (
+    <Frame label="useDropZone — arraste arquivos pra cá">
+      <div
+        ref={ref}
+        className="flex min-h-28 w-full items-center justify-center rounded-(--radius-md) border-2 border-dashed p-4 text-body-callout"
+        style={{
+          borderColor: isOverDropZone ? "var(--ks-patina)" : "var(--ks-rule)",
+          color: isOverDropZone ? "var(--ks-patina)" : "var(--ks-muted)",
+        }}
+      >
+        {files?.length ? `${files.length} arquivo(s): ${files.map((f) => f.name).join(", ")}` : "solte arquivos aqui"}
+      </div>
+    </Frame>
+  );
+}
+
+function UseAutoScrollDemo() {
+  const [lines, setLines] = useState<string[]>(["linha 1"]);
+  const listRef = useAutoScroll(true, [lines]);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setLines((l) => (l.length > 40 ? l : [...l, `linha ${l.length + 1}`]));
+    }, 700);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <Frame label="useAutoScroll — a lista gruda no fim; role pra cima pra soltar" noPad>
+      <ul ref={listRef} className="h-48 overflow-y-auto p-(--spacing-lg) text-body-callout text-foreground">
+        {lines.map((line) => (
+          <li key={line} className="border-b border-rule py-1 last:border-0">
+            {line}
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
+  "hooks/use-click-outside": UseClickOutsideDemo,
+  "hooks/use-event-listener": UseEventListenerDemo,
+  "hooks/use-event-callback": UseEventCallbackDemo,
+  "hooks/use-key-press": UseKeyPressDemo,
+  "hooks/use-konami-code": UseKonamiCodeDemo,
+  "hooks/use-in-view": UseInViewDemo,
+  "hooks/use-measure": UseMeasureDemo,
+  "hooks/use-mouse": UseMouseDemo,
+  "hooks/use-window-scroll-position": UseWindowScrollPositionDemo,
+  "hooks/use-drop-zone": UseDropZoneDemo,
+  "hooks/use-auto-scroll": UseAutoScrollDemo,
   "hooks/use-copy-to-clipboard": UseCopyToClipboardDemo,
   "hooks/use-debounce": UseDebounceDemo,
   "hooks/use-isomorphic-layout-effect": UseIsomorphicLayoutEffectDemo,

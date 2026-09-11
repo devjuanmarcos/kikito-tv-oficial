@@ -1,0 +1,23 @@
+{
+  "name": "use-window-scroll-position",
+  "version": "1.1.0",
+  "title": "useWindowScrollPosition",
+  "type": "registry:hook",
+  "description": "{ x, y } do scroll da janela, com throttle configurável e SSR-safe.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-window-scroll-position",
+  "files": [
+    {
+      "path": "hooks/cn/use-window-scroll-position/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-window-scroll-position/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-window-scroll-position`) — MIT. `{ x, y }` do scroll da janela, com throttle. */\n\nexport interface ScrollPosition {\n  x: number;\n  y: number;\n}\n\nexport interface UseWindowScrollPositionOptions {\n  throttleMs?: number;\n}\n\nfunction useThrottle(callback: () => void, delay: number) {\n  const lastCall = useRef(0);\n  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);\n\n  return useCallback(() => {\n    const now = Date.now();\n    const remaining = delay - (now - lastCall.current);\n\n    if (remaining <= 0) {\n      if (timeout.current) {\n        clearTimeout(timeout.current);\n        timeout.current = null;\n      }\n      lastCall.current = now;\n      callback();\n    } else if (!timeout.current) {\n      timeout.current = setTimeout(() => {\n        lastCall.current = Date.now();\n        timeout.current = null;\n        callback();\n      }, remaining);\n    }\n  }, [callback, delay]);\n}\n\nexport function useWindowScrollPosition(options: UseWindowScrollPositionOptions = {}): ScrollPosition {\n  const { throttleMs = 100 } = options;\n\n  const [scroll, setScroll] = useState<ScrollPosition>({\n    x: typeof window !== \"undefined\" ? window.scrollX : 0,\n    y: typeof window !== \"undefined\" ? window.scrollY : 0,\n  });\n\n  const update = useCallback(() => {\n    setScroll({ x: window.scrollX, y: window.scrollY });\n  }, []);\n\n  const throttledUpdate = useThrottle(update, throttleMs);\n\n  useEffect(() => {\n    if (typeof window === \"undefined\") return;\n    window.addEventListener(\"scroll\", throttledUpdate);\n    throttledUpdate();\n    return () => window.removeEventListener(\"scroll\", throttledUpdate);\n  }, [throttledUpdate]);\n\n  return scroll;\n}\n"
+    }
+  ]
+}

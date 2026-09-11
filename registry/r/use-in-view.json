@@ -1,0 +1,23 @@
+{
+  "name": "use-in-view",
+  "version": "1.1.0",
+  "title": "useInView",
+  "type": "registry:hook",
+  "description": "true quando o elemento entra no viewport (IntersectionObserver), com threshold/rootMargin.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-in-view",
+  "files": [
+    {
+      "path": "hooks/cn/use-in-view/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-in-view/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type RefObject } from \"react\";\n\n/** Adaptado de cuicui.day (`hooks/use-in-view`) — MIT. `true` quando o elemento entra no viewport (IntersectionObserver). */\n\nexport interface UseInViewOptions {\n  threshold?: number;\n  rootMargin?: string;\n}\n\nexport function useInView(ref: RefObject<HTMLElement | null>, options: UseInViewOptions = {}): boolean {\n  const [isInView, setIsInView] = useState(false);\n\n  useEffect(() => {\n    const node = ref.current;\n    if (!node) return;\n\n    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {\n      threshold: options.threshold ?? 0,\n      rootMargin: options.rootMargin ?? \"0px\",\n    });\n    observer.observe(node);\n    return () => observer.unobserve(node);\n  }, [ref, options.threshold, options.rootMargin]);\n\n  return isInView;\n}\n"
+    }
+  ]
+}

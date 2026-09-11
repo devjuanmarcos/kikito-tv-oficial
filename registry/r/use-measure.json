@@ -1,0 +1,23 @@
+{
+  "name": "use-measure",
+  "version": "1.1.0",
+  "title": "useMeasure",
+  "type": "registry:hook",
+  "description": "Callback-ref + { width, height } do border-box, mantidos por um ResizeObserver.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-measure",
+  "files": [
+    {
+      "path": "hooks/cn/use-measure/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-measure/index.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useRef, useState } from \"react\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-measure`) — MIT.\n * Callback-ref + dimensões do border-box, mantidas em dia por um ResizeObserver.\n * Uso: `const [ref, { width, height }] = useMeasure()`.\n */\n\nexport interface Dimensions {\n  width: number | null;\n  height: number | null;\n}\n\nexport function useMeasure(): [(node: Element | null) => void, Dimensions] {\n  const [dimensions, setDimensions] = useState<Dimensions>({ width: null, height: null });\n  const observerRef = useRef<ResizeObserver | null>(null);\n\n  const customRef = useCallback((node: Element | null) => {\n    observerRef.current?.disconnect();\n    observerRef.current = null;\n\n    if (node) {\n      const observer = new ResizeObserver(([entry]) => {\n        if (entry?.borderBoxSize && entry.borderBoxSize.length > 0) {\n          const { inlineSize: width, blockSize: height } = entry.borderBoxSize[0];\n          setDimensions({ width, height });\n        } else if (entry?.contentRect) {\n          setDimensions({ width: entry.contentRect.width, height: entry.contentRect.height });\n        }\n      });\n      observer.observe(node);\n      observerRef.current = observer;\n    }\n  }, []);\n\n  return [customRef, dimensions];\n}\n"
+    }
+  ]
+}

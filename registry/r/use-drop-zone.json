@@ -1,0 +1,25 @@
+{
+  "name": "use-drop-zone",
+  "version": "1.1.0",
+  "title": "useDropZone",
+  "type": "registry:hook",
+  "description": "Área de drop de arquivos com filtro por tipo, contador de dragenter/leave e onDrop.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-event-listener"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-drop-zone",
+  "files": [
+    {
+      "path": "hooks/cn/use-drop-zone/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-drop-zone/index.ts",
+      "content": "\"use client\";\n\nimport { useRef, useState, type RefObject } from \"react\";\n\nimport { useEventListener } from \"@/hooks/cn/use-event-listener\";\n\n/** Adaptado de cuicui.day (`hooks/use-drop-zone`) — MIT. Área de drop de arquivos com filtro por tipo. */\n\nexport interface UseDropZoneOptions {\n  dataTypes?: string[] | ((types: readonly string[]) => boolean);\n  onDrop?: (files: File[] | null, event: DragEvent) => void;\n  onEnter?: (files: File[] | null, event: DragEvent) => void;\n  onLeave?: (files: File[] | null, event: DragEvent) => void;\n  onOver?: (files: File[] | null, event: DragEvent) => void;\n  multiple?: boolean;\n  preventDefaultForUnhandled?: boolean;\n}\n\nexport interface UseDropZoneReturn {\n  files: File[] | null;\n  isOverDropZone: boolean;\n}\n\nconst SAFARI_RE = /^(?:(?!chrome|android).)*safari/i;\n\nexport function useDropZone(\n  target: RefObject<HTMLElement | null>,\n  options: UseDropZoneOptions | UseDropZoneOptions[\"onDrop\"] = {}\n): UseDropZoneReturn {\n  const [isOverDropZone, setIsOverDropZone] = useState(false);\n  const [files, setFiles] = useState<File[] | null>(null);\n  const counterRef = useRef(0);\n  const isValidRef = useRef(true);\n\n  const opts = typeof options === \"function\" ? { onDrop: options } : options;\n  const multiple = opts.multiple ?? true;\n  const preventDefaultForUnhandled = opts.preventDefaultForUnhandled ?? false;\n\n  const getFiles = (event: DragEvent) => {\n    const list = Array.from(event.dataTransfer?.files ?? []);\n    if (list.length === 0) return null;\n    return multiple ? list : [list[0]];\n  };\n\n  const checkDataTypes = (types: string[]) => {\n    const dataTypes = opts.dataTypes;\n    if (typeof dataTypes === \"function\") return dataTypes(types);\n    if (!dataTypes || dataTypes.length === 0) return true;\n    if (types.length === 0) return false;\n    return types.every((type) => dataTypes.some((allowed) => type.includes(allowed)));\n  };\n\n  const checkValidity = (items: DataTransferItemList) => {\n    const types = Array.from(items ?? []).map((item) => item.type);\n    return checkDataTypes(types) && (multiple || items.length <= 1);\n  };\n\n  const isSafari = () =>\n    typeof navigator !== \"undefined\" && SAFARI_RE.test(navigator.userAgent) && !(\"chrome\" in window);\n\n  const handleDragEvent = (event: DragEvent, eventType: \"enter\" | \"over\" | \"leave\" | \"drop\") => {\n    const items = event.dataTransfer?.items;\n    isValidRef.current = (items && checkValidity(items)) ?? false;\n\n    if (preventDefaultForUnhandled) event.preventDefault();\n\n    if (!(isSafari() || isValidRef.current)) {\n      if (event.dataTransfer) event.dataTransfer.dropEffect = \"none\";\n      return;\n    }\n\n    event.preventDefault();\n    if (event.dataTransfer) event.dataTransfer.dropEffect = \"copy\";\n\n    const currentFiles = getFiles(event);\n\n    switch (eventType) {\n      case \"enter\":\n        counterRef.current += 1;\n        setIsOverDropZone(true);\n        opts.onEnter?.(null, event);\n        break;\n      case \"over\":\n        opts.onOver?.(null, event);\n        break;\n      case \"leave\":\n        counterRef.current -= 1;\n        if (counterRef.current === 0) setIsOverDropZone(false);\n        opts.onLeave?.(null, event);\n        break;\n      case \"drop\":\n        counterRef.current = 0;\n        setIsOverDropZone(false);\n        if (isValidRef.current) {\n          setFiles(currentFiles);\n          opts.onDrop?.(currentFiles, event);\n        }\n        break;\n      default:\n        break;\n    }\n  };\n\n  useEventListener(\"dragenter\", (e) => handleDragEvent(e, \"enter\"), target);\n  useEventListener(\"dragover\", (e) => handleDragEvent(e, \"over\"), target);\n  useEventListener(\"dragleave\", (e) => handleDragEvent(e, \"leave\"), target);\n  useEventListener(\"drop\", (e) => handleDragEvent(e, \"drop\"), target);\n\n  return { files, isOverDropZone };\n}\n"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-10T22:41:04.312Z",
+  "generatedAt": "2026-09-11T13:27:39.917Z",
   "items": [
     {
       "name": "utils",
@@ -4164,6 +4164,17 @@
       ]
     },
     {
+      "name": "use-auto-scroll",
+      "version": "1.1.0",
+      "title": "useAutoScroll",
+      "type": "registry:hook",
+      "description": "Mantém uma <ul> grudada no fim enquanto chega conteúdo; solta ao rolar pra cima.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "use-battery",
       "version": "1.1.0",
       "title": "useBattery",
@@ -4184,6 +4195,19 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "use-click-outside",
+      "version": "1.1.0",
+      "title": "useOnClickOutside",
+      "type": "registry:hook",
+      "description": "Chama um handler quando o clique/toque acontece fora do(s) elemento(s) ref.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-event-listener"
+      ]
     },
     {
       "name": "use-copy-to-clipboard",
@@ -4208,11 +4232,61 @@
       "registryDependencies": []
     },
     {
+      "name": "use-drop-zone",
+      "version": "1.1.0",
+      "title": "useDropZone",
+      "type": "registry:hook",
+      "description": "Área de drop de arquivos com filtro por tipo, contador de dragenter/leave e onDrop.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-event-listener"
+      ]
+    },
+    {
+      "name": "use-event-callback",
+      "version": "1.1.0",
+      "title": "useEventCallback",
+      "type": "registry:hook",
+      "description": "Referência estável pra um callback que sempre chama a versão mais recente.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-isomorphic-layout-effect"
+      ]
+    },
+    {
+      "name": "use-event-listener",
+      "version": "1.1.0",
+      "title": "useEventListener",
+      "type": "registry:hook",
+      "description": "addEventListener tipado (window/document/element/mediaquery) com handler sempre atual.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-isomorphic-layout-effect"
+      ]
+    },
+    {
       "name": "use-geolocation",
       "version": "1.1.0",
       "title": "useGeolocation",
       "type": "registry:hook",
       "description": "Posição atual + watch contínuo (lat/long, precisão, altitude, velocidade).",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-in-view",
+      "version": "1.1.0",
+      "title": "useInView",
+      "type": "registry:hook",
+      "description": "true quando o elemento entra no viewport (IntersectionObserver), com threshold/rootMargin.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],
@@ -4230,6 +4304,39 @@
       "registryDependencies": []
     },
     {
+      "name": "use-key-press",
+      "version": "1.1.0",
+      "title": "useKeyPress",
+      "type": "registry:hook",
+      "description": "Registra combinações de teclas com modificadores; ignora INPUT/TEXTAREA por padrão.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-konami-code",
+      "version": "1.1.0",
+      "title": "useKonamiCode",
+      "type": "registry:hook",
+      "description": "Dispara um callback quando uma sequência de teclas é digitada (match por code/key).",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-measure",
+      "version": "1.1.0",
+      "title": "useMeasure",
+      "type": "registry:hook",
+      "description": "Callback-ref + { width, height } do border-box, mantidos por um ResizeObserver.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "use-memory",
       "version": "1.1.0",
       "title": "useMemory",
@@ -4239,6 +4346,19 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "use-mouse",
+      "version": "1.1.0",
+      "title": "useMouse",
+      "type": "registry:hook",
+      "description": "Posição do mouse na página e relativa a um container (ref devolvido ou containerRef).",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "use-isomorphic-layout-effect"
+      ]
     },
     {
       "name": "use-network-status",
@@ -4279,6 +4399,17 @@
       "title": "useVideo",
       "type": "registry:hook",
       "description": "Controle de um <video ref>: play/pause, volume, seek, mute, fullscreen + estado reativo.",
+      "group": "hooks",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-window-scroll-position",
+      "version": "1.1.0",
+      "title": "useWindowScrollPosition",
+      "type": "registry:hook",
+      "description": "{ x, y } do scroll da janela, com throttle configurável e SSR-safe.",
       "group": "hooks",
       "status": "live",
       "dependencies": [],

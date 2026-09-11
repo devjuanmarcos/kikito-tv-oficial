@@ -1,0 +1,25 @@
+{
+  "name": "use-click-outside",
+  "version": "1.1.0",
+  "title": "useOnClickOutside",
+  "type": "registry:hook",
+  "description": "Chama um handler quando o clique/toque acontece fora do(s) elemento(s) ref.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-event-listener"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-click-outside",
+  "files": [
+    {
+      "path": "hooks/cn/use-click-outside/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-click-outside/index.ts",
+      "content": "\"use client\";\n\nimport type { RefObject } from \"react\";\n\nimport { useEventListener } from \"@/hooks/cn/use-event-listener\";\n\n/** Adaptado de cuicui.day (`hooks/use-click-outside`) — MIT. */\n\ntype EventType = \"mousedown\" | \"mouseup\" | \"touchstart\" | \"touchend\" | \"focusin\" | \"focusout\";\n\n/**\n * Chama `handler` quando um clique/toque acontece FORA do(s) elemento(s) `ref`.\n * Aceita uma ref ou um array de refs.\n */\nexport function useOnClickOutside<T extends HTMLElement = HTMLElement>(\n  ref: RefObject<T | null> | RefObject<T | null>[],\n  handler: (event: MouseEvent | TouchEvent | FocusEvent) => void,\n  eventType: EventType = \"mousedown\",\n  eventListenerOptions: AddEventListenerOptions = {}\n): void {\n  useEventListener(\n    eventType,\n    (event) => {\n      const target = event.target as Node;\n      if (!target?.isConnected) return;\n\n      const isOutside = Array.isArray(ref)\n        ? ref.filter((r) => Boolean(r.current)).every((r) => r.current && !r.current.contains(target))\n        : ref.current && !ref.current.contains(target);\n\n      if (isOutside) handler(event as MouseEvent | TouchEvent | FocusEvent);\n    },\n    undefined,\n    eventListenerOptions\n  );\n}\n"
+    }
+  ]
+}

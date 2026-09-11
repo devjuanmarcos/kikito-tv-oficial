@@ -1,0 +1,23 @@
+{
+  "name": "use-auto-scroll",
+  "version": "1.1.0",
+  "title": "useAutoScroll",
+  "type": "registry:hook",
+  "description": "Mantém uma <ul> grudada no fim enquanto chega conteúdo; solta ao rolar pra cima.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-auto-scroll",
+  "files": [
+    {
+      "path": "hooks/cn/use-auto-scroll/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-auto-scroll/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-auto-scroll`) — MIT.\n * Mantém uma `<ul>` grudada no fim enquanto chega conteúdo novo; solta quando\n * o usuário rola pra cima e re-gruda quando volta pra perto do fim.\n */\nexport function useAutoScroll(enabled: boolean, deps: unknown[]) {\n  const listRef = useRef<HTMLUListElement>(null);\n\n  useEffect(() => {\n    if (enabled && listRef.current) {\n      return attachAutoScroll(listRef.current);\n    }\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- deps é a lista de gatilhos passada pelo consumidor\n  }, [enabled, ...deps]);\n\n  return listRef;\n}\n\nexport function attachAutoScroll(list: HTMLUListElement): () => void {\n  let shouldAutoScroll = true;\n  let touchStartY = 0;\n  let lastScrollTop = 0;\n\n  const checkScrollPosition = () => {\n    const { scrollHeight, clientHeight, scrollTop } = list;\n    const maxScroll = scrollHeight - clientHeight;\n    const threshold = maxScroll / 2;\n\n    if (scrollTop < lastScrollTop) {\n      shouldAutoScroll = false;\n    } else if (maxScroll - scrollTop <= threshold) {\n      shouldAutoScroll = true;\n    }\n    lastScrollTop = scrollTop;\n  };\n\n  const handleWheel = (e: WheelEvent) => {\n    if (e.deltaY < 0) shouldAutoScroll = false;\n    else checkScrollPosition();\n  };\n\n  const handleTouchStart = (e: TouchEvent) => {\n    touchStartY = e.touches[0].clientY;\n  };\n\n  const handleTouchMove = (e: TouchEvent) => {\n    const touchEndY = e.touches[0].clientY;\n    if (touchStartY - touchEndY < 0) shouldAutoScroll = false;\n    else checkScrollPosition();\n    touchStartY = touchEndY;\n  };\n\n  list.addEventListener(\"wheel\", handleWheel);\n  list.addEventListener(\"touchstart\", handleTouchStart);\n  list.addEventListener(\"touchmove\", handleTouchMove);\n\n  const observer = new MutationObserver(() => {\n    if (shouldAutoScroll) list.scrollTo({ top: list.scrollHeight });\n  });\n  observer.observe(list, { childList: true, subtree: true, characterData: true });\n\n  return () => {\n    observer.disconnect();\n    list.removeEventListener(\"wheel\", handleWheel);\n    list.removeEventListener(\"touchstart\", handleTouchStart);\n    list.removeEventListener(\"touchmove\", handleTouchMove);\n  };\n}\n"
+    }
+  ]
+}

@@ -43,6 +43,7 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 };
 
 // Datas das levas — hoisted pra evitar repetir o literal 50+ vezes (sonarjs/no-duplicate-string).
+const D_2026_09_11 = "2026-09-11";
 const D_2026_09_10 = "2026-09-10";
 const D_2026_09_09 = "2026-09-09";
 const D_2026_09_08 = "2026-09-08";
@@ -50,6 +51,95 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — mais hooks (DOM / eventos) ─────────────────────────────
+  {
+    id: "use-click-outside",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useOnClickOutside — clique fora fecha",
+    body: "Chama um handler quando o clique, toque ou foco acontece fora do(s) elemento(s) informado(s). A base de qualquer dropdown, popover ou menu que fecha sozinho.",
+    href: "/pt/cn/hooks/use-click-outside",
+  },
+  {
+    id: "use-event-listener",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useEventListener — addEventListener tipado",
+    body: "Escuta eventos de window, document, um elemento por ref ou até um media query — sempre com o handler mais recente e cleanup automático.",
+    href: "/pt/cn/hooks/use-event-listener",
+  },
+  {
+    id: "use-event-callback",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useEventCallback — callback com identidade estável",
+    body: "Devolve uma função que nunca muda de identidade entre renders, mas sempre executa a versão mais recente do seu callback.",
+    href: "/pt/cn/hooks/use-event-callback",
+  },
+  {
+    id: "use-key-press",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useKeyPress — atalhos de teclado",
+    body: "Registra combinações de teclas (com Ctrl, Meta, Shift, Alt) e dispara um handler por combinação. Ignora campos de texto por padrão.",
+    href: "/pt/cn/hooks/use-key-press",
+  },
+  {
+    id: "use-konami-code",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useKonamiCode — easter egg de sequência de teclas",
+    body: "Dispara um callback quando uma sequência específica de teclas é digitada. Bom pra um easter egg ou um atalho secreto.",
+    href: "/pt/cn/hooks/use-konami-code",
+  },
+  {
+    id: "use-in-view",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useInView — elemento visível na tela",
+    body: "Retorna true quando o elemento entra no viewport, via IntersectionObserver. Base de qualquer scroll-reveal.",
+    href: "/pt/cn/hooks/use-in-view",
+  },
+  {
+    id: "use-measure",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useMeasure — dimensões de um elemento",
+    body: "Um callback-ref que devolve largura e altura do elemento, atualizadas ao vivo por um ResizeObserver.",
+    href: "/pt/cn/hooks/use-measure",
+  },
+  {
+    id: "use-mouse",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useMouse — posição do cursor",
+    body: "Posição do mouse na página e relativa a um container — útil pra efeitos que seguem o cursor.",
+    href: "/pt/cn/hooks/use-mouse",
+  },
+  {
+    id: "use-window-scroll-position",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useWindowScrollPosition — posição do scroll",
+    body: "O x/y do scroll da janela em estado reativo, com throttle configurável — pra parallax e barras de progresso de leitura.",
+    href: "/pt/cn/hooks/use-window-scroll-position",
+  },
+  {
+    id: "use-drop-zone",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useDropZone — arrastar e soltar arquivos",
+    body: "Transforma qualquer elemento numa área de drop de arquivos, com filtro por tipo e callbacks de entrada, saída e solta.",
+    href: "/pt/cn/hooks/use-drop-zone",
+  },
+  {
+    id: "use-auto-scroll",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "useAutoScroll — lista grudada no fim",
+    body: "Mantém uma lista (chat, log) grudada no fim enquanto chega conteúdo novo, e solta quando o usuário rola pra cima pra ler o histórico.",
+    href: "/pt/cn/hooks/use-auto-scroll",
+  },
   // ── 2026-09-10 — categoria Hooks ───────────────────────────────────────
   {
     id: "hooks-category",

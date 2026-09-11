@@ -1,0 +1,25 @@
+{
+  "name": "use-mouse",
+  "version": "1.1.0",
+  "title": "useMouse",
+  "type": "registry:hook",
+  "description": "Posição do mouse na página e relativa a um container (ref devolvido ou containerRef).",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-isomorphic-layout-effect"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-mouse",
+  "files": [
+    {
+      "path": "hooks/cn/use-mouse/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-mouse/index.ts",
+      "content": "\"use client\";\n\nimport { useRef, useState, type RefObject } from \"react\";\n\nimport { useIsomorphicLayoutEffect } from \"@/hooks/cn/use-isomorphic-layout-effect\";\n\n/**\n * Adaptado de cuicui.day (`hooks/use-mouse`) — MIT.\n * Posição do mouse na página e relativa a um container (o próprio ref devolvido,\n * ou um `containerRef` opcional). `useLayoutEffect` → `useIsomorphicLayoutEffect`\n * pra não avisar no SSR.\n */\n\nexport interface MouseState {\n  x: number | null;\n  y: number | null;\n  elementX: number | null;\n  elementY: number | null;\n  elementPositionX: number | null;\n  elementPositionY: number | null;\n}\n\nexport function useMouse(\n  containerRef?: RefObject<HTMLElement | SVGElement | null>\n): [MouseState, RefObject<HTMLDivElement | null>] {\n  const [state, setState] = useState<MouseState>({\n    x: null,\n    y: null,\n    elementX: null,\n    elementY: null,\n    elementPositionX: null,\n    elementPositionY: null,\n  });\n\n  const ref = useRef<HTMLDivElement>(null);\n\n  useIsomorphicLayoutEffect(() => {\n    const handleMouseMove = (event: MouseEvent) => {\n      const next: Partial<MouseState> = { x: event.pageX, y: event.pageY };\n      const el = containerRef?.current ?? ref.current;\n\n      if (el instanceof Element) {\n        const { left, top } = el.getBoundingClientRect();\n        const positionX = left + window.scrollX;\n        const positionY = top + window.scrollY;\n        next.elementX = event.pageX - positionX;\n        next.elementY = event.pageY - positionY;\n        next.elementPositionX = positionX;\n        next.elementPositionY = positionY;\n      }\n\n      setState((s) => ({ ...s, ...next }));\n    };\n\n    document.addEventListener(\"mousemove\", handleMouseMove);\n    return () => document.removeEventListener(\"mousemove\", handleMouseMove);\n  }, [containerRef]);\n\n  return [state, ref];\n}\n"
+    }
+  ]
+}

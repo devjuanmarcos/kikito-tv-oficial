@@ -1,0 +1,25 @@
+{
+  "name": "use-event-listener",
+  "version": "1.1.0",
+  "title": "useEventListener",
+  "type": "registry:hook",
+  "description": "addEventListener tipado (window/document/element/mediaquery) com handler sempre atual.",
+  "group": "hooks",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "use-isomorphic-layout-effect"
+  ],
+  "tailwind": {
+    "requires": []
+  },
+  "docs": "https://cn.kikito.tv/components/use-event-listener",
+  "files": [
+    {
+      "path": "hooks/cn/use-event-listener/index.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-event-listener/index.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type RefObject } from \"react\";\n\nimport { useIsomorphicLayoutEffect } from \"@/hooks/cn/use-isomorphic-layout-effect\";\n\n/** Adaptado de cuicui.day (`hooks/use-event-listener`) — MIT. addEventListener tipado, com handler sempre atual. */\n\n// MediaQueryList\nfunction useEventListener<K extends keyof MediaQueryListEventMap>(\n  eventName: K,\n  handler: (event: MediaQueryListEventMap[K]) => void,\n  element: RefObject<MediaQueryList>,\n  options?: boolean | AddEventListenerOptions\n): void;\n// Window\nfunction useEventListener<K extends keyof WindowEventMap>(\n  eventName: K,\n  handler: (event: WindowEventMap[K]) => void,\n  element?: undefined,\n  options?: boolean | AddEventListenerOptions\n): void;\n// Element\nfunction useEventListener<\n  K extends keyof HTMLElementEventMap & keyof SVGElementEventMap,\n  T extends Element = K extends keyof HTMLElementEventMap ? HTMLDivElement : SVGElement,\n>(\n  eventName: K,\n  handler: ((event: HTMLElementEventMap[K]) => void) | ((event: SVGElementEventMap[K]) => void),\n  element: RefObject<T | null>,\n  options?: boolean | AddEventListenerOptions\n): void;\n// Document\nfunction useEventListener<K extends keyof DocumentEventMap>(\n  eventName: K,\n  handler: (event: DocumentEventMap[K]) => void,\n  element: RefObject<Document>,\n  options?: boolean | AddEventListenerOptions\n): void;\n\nfunction useEventListener<\n  KW extends keyof WindowEventMap,\n  KH extends keyof HTMLElementEventMap & keyof SVGElementEventMap,\n  KM extends keyof MediaQueryListEventMap,\n  T extends HTMLElement | SVGAElement | MediaQueryList = HTMLElement,\n>(\n  eventName: KW | KH | KM,\n  handler: (\n    event: WindowEventMap[KW] | HTMLElementEventMap[KH] | SVGElementEventMap[KH] | MediaQueryListEventMap[KM] | Event\n  ) => void,\n  element?: RefObject<T>,\n  options?: boolean | AddEventListenerOptions\n) {\n  const savedHandler = useRef(handler);\n\n  useIsomorphicLayoutEffect(() => {\n    savedHandler.current = handler;\n  }, [handler]);\n\n  useEffect(() => {\n    const target: T | Window = element?.current ?? window;\n    if (!target?.addEventListener) return;\n\n    const listener: typeof handler = (event) => savedHandler.current(event);\n    target.addEventListener(eventName, listener, options);\n    return () => target.removeEventListener(eventName, listener, options);\n  }, [eventName, element, options]);\n}\n\nexport { useEventListener };\n"
+    }
+  ]
+}

@@ -1557,6 +1557,61 @@ export const HOOK_META = {
     description: "Wrapper da Web Speech API: speak/cancel, vozes disponíveis, flag speaking.",
     status: "live",
   },
+  "use-click-outside": {
+    title: "useOnClickOutside",
+    description: "Chama um handler quando o clique/toque acontece fora do(s) elemento(s) ref.",
+    status: "live",
+  },
+  "use-event-listener": {
+    title: "useEventListener",
+    description: "addEventListener tipado (window/document/element/mediaquery) com handler sempre atual.",
+    status: "live",
+  },
+  "use-event-callback": {
+    title: "useEventCallback",
+    description: "Referência estável pra um callback que sempre chama a versão mais recente.",
+    status: "live",
+  },
+  "use-key-press": {
+    title: "useKeyPress",
+    description: "Registra combinações de teclas com modificadores; ignora INPUT/TEXTAREA por padrão.",
+    status: "live",
+  },
+  "use-konami-code": {
+    title: "useKonamiCode",
+    description: "Dispara um callback quando uma sequência de teclas é digitada (match por code/key).",
+    status: "live",
+  },
+  "use-in-view": {
+    title: "useInView",
+    description: "true quando o elemento entra no viewport (IntersectionObserver), com threshold/rootMargin.",
+    status: "live",
+  },
+  "use-measure": {
+    title: "useMeasure",
+    description: "Callback-ref + { width, height } do border-box, mantidos por um ResizeObserver.",
+    status: "live",
+  },
+  "use-mouse": {
+    title: "useMouse",
+    description: "Posição do mouse na página e relativa a um container (ref devolvido ou containerRef).",
+    status: "live",
+  },
+  "use-window-scroll-position": {
+    title: "useWindowScrollPosition",
+    description: "{ x, y } do scroll da janela, com throttle configurável e SSR-safe.",
+    status: "live",
+  },
+  "use-drop-zone": {
+    title: "useDropZone",
+    description: "Área de drop de arquivos com filtro por tipo, contador de dragenter/leave e onDrop.",
+    status: "live",
+  },
+  "use-auto-scroll": {
+    title: "useAutoScroll",
+    description: "Mantém uma <ul> grudada no fim enquanto chega conteúdo; solta ao rolar pra cima.",
+    status: "live",
+  },
 };
 
 /** Components to skip (internal/showcase only) */

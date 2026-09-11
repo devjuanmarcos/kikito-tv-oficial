@@ -11845,6 +11845,127 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     keywords: ["speech", "text to speech", "tts", "speech synthesis", "voice", "hook"],
     props: [],
   },
+  {
+    name: "use-click-outside",
+    title: "useOnClickOutside",
+    group: "hooks",
+    description:
+      "Chama um handler quando o clique, toque ou foco acontece **fora** do(s) elemento(s) ref. Aceita uma ref ou um array.",
+    filePath: "src/hooks/cn/use-click-outside/index.ts",
+    peerDeps: [],
+    keywords: ["click outside", "dismiss", "dropdown", "popover", "hook"],
+    props: [],
+  },
+  {
+    name: "use-event-listener",
+    title: "useEventListener",
+    group: "hooks",
+    description:
+      "`addEventListener` tipado pra window, document, um elemento por ref ou um MediaQueryList — sempre chamando o handler mais recente, com cleanup automático.",
+    filePath: "src/hooks/cn/use-event-listener/index.ts",
+    peerDeps: [],
+    keywords: ["event listener", "addEventListener", "dom events", "hook"],
+    props: [],
+  },
+  {
+    name: "use-event-callback",
+    title: "useEventCallback",
+    group: "hooks",
+    description:
+      "Devolve uma função com identidade estável que sempre executa a versão mais recente do callback — evita re-render em cadeia por dependência de função.",
+    filePath: "src/hooks/cn/use-event-callback/index.ts",
+    peerDeps: [],
+    keywords: ["event callback", "stable ref", "latest", "hook"],
+    props: [],
+  },
+  {
+    name: "use-key-press",
+    title: "useKeyPress",
+    group: "hooks",
+    description:
+      "Registra combinações de teclas (com Ctrl/Meta/Shift/Alt) e dispara um handler por combinação. Ignora INPUT/TEXTAREA/SELECT por padrão.",
+    filePath: "src/hooks/cn/use-key-press/index.ts",
+    peerDeps: [],
+    keywords: ["keyboard", "shortcut", "hotkey", "key press", "hook"],
+    props: [],
+  },
+  {
+    name: "use-konami-code",
+    title: "useKonamiCode",
+    group: "hooks",
+    description:
+      "Dispara um callback quando uma sequência específica de teclas é digitada; retorna a sequência parcial atual. Match por `code`, `key` ou ambos.",
+    filePath: "src/hooks/cn/use-konami-code/index.ts",
+    peerDeps: [],
+    keywords: ["konami", "easter egg", "key sequence", "cheat code", "hook"],
+    props: [],
+  },
+  {
+    name: "use-in-view",
+    title: "useInView",
+    group: "hooks",
+    description:
+      "`true` quando o elemento da ref entra no viewport, via IntersectionObserver, com `threshold` e `rootMargin` opcionais.",
+    filePath: "src/hooks/cn/use-in-view/index.ts",
+    peerDeps: [],
+    keywords: ["in view", "intersection observer", "visible", "scroll reveal", "hook"],
+    props: [],
+  },
+  {
+    name: "use-measure",
+    title: "useMeasure",
+    group: "hooks",
+    description:
+      "Callback-ref + `{ width, height }` do border-box do elemento, mantidos em dia por um ResizeObserver. Uso: `const [ref, { width }] = useMeasure()`.",
+    filePath: "src/hooks/cn/use-measure/index.ts",
+    peerDeps: [],
+    keywords: ["measure", "resize observer", "dimensions", "size", "hook"],
+    props: [],
+  },
+  {
+    name: "use-mouse",
+    title: "useMouse",
+    group: "hooks",
+    description:
+      "Posição do mouse na página e relativa a um container (o ref devolvido, ou um `containerRef` passado). SSR-safe via `useIsomorphicLayoutEffect`.",
+    filePath: "src/hooks/cn/use-mouse/index.ts",
+    peerDeps: [],
+    keywords: ["mouse", "pointer", "cursor position", "hook"],
+    props: [],
+  },
+  {
+    name: "use-window-scroll-position",
+    title: "useWindowScrollPosition",
+    group: "hooks",
+    description:
+      "`{ x, y }` do scroll da janela em estado reativo, com throttle configurável (`throttleMs`, default 100). Começa em 0 no server.",
+    filePath: "src/hooks/cn/use-window-scroll-position/index.ts",
+    peerDeps: [],
+    keywords: ["scroll position", "window scroll", "throttle", "parallax", "hook"],
+    props: [],
+  },
+  {
+    name: "use-drop-zone",
+    title: "useDropZone",
+    group: "hooks",
+    description:
+      "Transforma um elemento por ref numa área de drop de arquivos: `files`, `isOverDropZone`, filtro por tipo MIME e callbacks `onDrop`/`onEnter`/`onLeave`/`onOver`.",
+    filePath: "src/hooks/cn/use-drop-zone/index.ts",
+    peerDeps: [],
+    keywords: ["drop zone", "file drop", "drag and drop", "upload", "hook"],
+    props: [],
+  },
+  {
+    name: "use-auto-scroll",
+    title: "useAutoScroll",
+    group: "hooks",
+    description:
+      "Mantém uma `<ul>` grudada no fim enquanto chega conteúdo novo (chat, logs); solta quando o usuário rola pra cima e re-gruda perto do fim.",
+    filePath: "src/hooks/cn/use-auto-scroll/index.ts",
+    peerDeps: [],
+    keywords: ["auto scroll", "stick to bottom", "chat", "log viewer", "hook"],
+    props: [],
+  },
 ];
 
 export function getComponent(group: string, name: string): CnComponentMeta | undefined {
