@@ -1,0 +1,39 @@
+{
+  "name": "modern-animated-button",
+  "version": "1.1.0",
+  "title": "Modern Animated Button",
+  "type": "registry:component",
+  "description": "Pill button with a looping conic-gradient light chasing its border — absorbed by Button.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modern-animated-button",
+  "files": [
+    {
+      "path": "components/ui/cn/modern-animated-button/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-animated-button/index.ts",
+      "content": "export { ModernAnimatedButton } from \"./ModernAnimatedButton\";\nexport type { ModernAnimatedButtonProps } from \"./modern-animated-button.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modern-animated-button/modern-animated-button.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-animated-button/modern-animated-button.types.ts",
+      "content": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface ModernAnimatedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Texto principal do botão. @default \"Advanced button\" */\n  children?: ReactNode;\n  /** Texto secundário depois do divisor — omitido/undefined esconde o divisor. @default \"Hover me\" */\n  hint?: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modern-animated-button/ModernAnimatedButton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modern-animated-button/ModernAnimatedButton.tsx",
+      "content": "/**\n * ModernAnimatedButton — pill com uma luz cônica girando em looping infinito\n * ao redor da borda (técnica CSS pura via `@property` + `conic-gradient`\n * animado), estilo Raycast. Adaptado de cuicui.day\n * (common-ui/buttons/modern-animated-button), MIT.\n *\n * Adaptações:\n * - Paleta rosa/vermelha crua da origem (`#eca5a7`, `#782a2b`, `#452324`,\n *   `#120d0e`, `rgba(245,48,107,…)`) -> `--ks-rose` (`oklch(50% 0.22 0)`,\n *   mesma família cromática vermelho-rosada) via `color-mix()`.\n * - `hue-rotate-[190deg] invert dark:hue-rotate-0 dark:invert-0` (hack CSS\n *   pra simular dark mode invertendo a paleta) removido — os tokens já\n *   resolvem por tema sozinhos, sem precisar inverter cor.\n * - `background: conic-gradient(...), #452324` — o `#452324` (cor base atrás\n *   do gradiente) virou `var(--ks-graphite)`; mantido como CSS var (não\n *   classe Tailwind) porque está dentro de um `background` shorthand\n *   combinado com o gradiente animado — Tailwind não alcança esse ponto,\n *   mesma exceção documentada no CLAUDE.md pra `style=`.\n * - Pill interno (`bg-[#120d0e]`) -> `bg-graphite-2` (classe Tailwind normal,\n *   já que é um elemento próprio sem gradiente).\n * - Divisor vertical (`bg-neutral-700/50`) -> `bg-rule`.\n * - `text-sm`/`text-xs` -> `.body-callout`/`.body-caption`.\n * - `@property`/`@keyframes` via `<style>` inline seguem o mesmo padrão já\n *   usado em `TextShine.tsx` (nomes prefixados `ks-mab-` pra não colidir\n *   globalmente com outros componentes).\n * - `px-3 py-1 gap-2` (pill interno) -> spacing tokens estruturais; `h-7` e\n *   `p-px` (espessura da borda-gradiente) mantidos crus — calibração própria\n *   do componente, fora do eixo estrutural genérico.\n * - `rounded-full` -> `rounded-(--radius-pill)`.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModernAnimatedButtonProps } from \"./modern-animated-button.types\";\n\nexport function ModernAnimatedButton({\n  children = \"Advanced button\",\n  hint = \"Hover me\",\n  className,\n  style,\n  ...props\n}: ModernAnimatedButtonProps) {\n  return (\n    <>\n      <style>{`\n        @property --ks-mab-r {\n          syntax: \"<angle>\";\n          inherits: false;\n          initial-value: 0deg;\n        }\n        @property --ks-mab-x {\n          syntax: \"<length>\";\n          inherits: false;\n          initial-value: 20px;\n        }\n        @keyframes ks-mab-rotate {\n          0%       { --ks-mab-r: 0deg; }\n          32.8228% { --ks-mab-r: 0deg; }\n          50%      { --ks-mab-r: 180deg; }\n          82.8228% { --ks-mab-r: 180deg; }\n          100%     { --ks-mab-r: 360deg; }\n        }\n        @keyframes ks-mab-translate {\n          0%       { --ks-mab-x: 20px; }\n          32.8228% { --ks-mab-x: 180px; }\n          50%      { --ks-mab-x: 180px; }\n          82.8228% { --ks-mab-x: 20px; }\n          100%     { --ks-mab-x: 20px; }\n        }\n        .ks-mab {\n          animation: ks-mab-rotate -0.64s linear 3s infinite, ks-mab-translate -0.64s linear 3s infinite;\n        }\n      `}</style>\n      <button\n        type=\"button\"\n        className={cn(\n          \"ks-mab relative transform-gpu cursor-pointer rounded-(--radius-pill) p-px\",\n          \"shadow-[0_0_20px_0_color-mix(in_oklch,var(--ks-rose)_20%,transparent)] transition-all\",\n          \"hover:shadow-[0_0_20px_3px_color-mix(in_oklch,var(--ks-rose)_35%,transparent)]\",\n          className\n        )}\n        style={{\n          // CSS var fallback: background shorthand combina o gradiente animado com a cor\n          // base — Tailwind não alcança dentro desse valor composto (ver comentário acima).\n          background:\n            \"conic-gradient(from calc(var(--ks-mab-r) - 80deg) at var(--ks-mab-x) 15px, transparent 0, color-mix(in oklch, var(--ks-rose) 55%, white) 20%, transparent 25%), var(--ks-graphite)\",\n          ...style,\n        }}\n        {...props}\n      >\n        <span className=\"pointer-events-none flex h-7 flex-nowrap items-center gap-(--spacing-sm) rounded-(--radius-pill) bg-graphite-2 px-(--spacing-md) py-(--spacing-2xs) body-callout font-medium text-rose tracking-tighter\">\n          <span>{children}</span>\n          {hint != null && (\n            <>\n              <span className=\"h-5/6 w-px bg-rule\" />\n              <span className=\"body-caption text-muted\">{hint}</span>\n            </>\n          )}\n        </span>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ]
+}

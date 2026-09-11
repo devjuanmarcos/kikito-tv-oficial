@@ -1,0 +1,41 @@
+{
+  "name": "growing-button",
+  "version": "1.1.0",
+  "title": "Growing Button",
+  "type": "registry:component",
+  "description": "Compact icon button that grows on hover to reveal a label, replacing a tooltip — absorbed by Button.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/growing-button",
+  "files": [
+    {
+      "path": "components/ui/cn/growing-button/growing-button.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/growing-button/growing-button.types.ts",
+      "content": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface GrowingButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Ícone sempre visível, à esquerda. @default <SparklesIcon /> */\n  icon?: ReactNode;\n  /** Texto revelado no hover (largura do botão cresce pra caber). */\n  label: string;\n  /** Exibe o chevron à direita. @default true */\n  chevron?: boolean;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/growing-button/GrowingButton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/growing-button/GrowingButton.tsx",
+      "content": "/**\n * GrowingButton — botão compacto (só ícone) que cresce no hover pra revelar\n * um rótulo, substituindo um tooltip pra ações pouco usadas. Adaptado de\n * cuicui.day (common-ui/buttons/growing-button), MIT.\n *\n * Adaptações:\n * - `text-neutral-400` -> `text-muted`.\n * - `hover:bg-neutral-400/15 active:bg-neutral-400/25` -> `hover:bg-graphite-2\n *   active:bg-graphite` (tokens, sem opacidade crua sobre cinza cru).\n * - `text-sm` (rótulo revelado) -> `.body-callout`.\n * - `rounded-md` (6px) -> `rounded-sm` (`--radius-sm` = 6px, match exato).\n * - `px-2 py-1 gap-1` -> spacing tokens estruturais.\n * - `max-w-20` (origem, rótulo curto \"Feature list\") -> `max-w-32`, folga\n *   maior pra rótulos genéricos; é uma técnica de morph via max-width fixo\n *   (não `auto`), então rótulos muito longos ainda truncam — limitação\n *   herdada da origem, não deste port.\n */\nimport { ChevronDownIcon, SparklesIcon } from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { GrowingButtonProps } from \"./growing-button.types\";\n\nexport function GrowingButton({ icon, label, chevron = true, className, ...props }: GrowingButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      className={cn(\n        \"group flex transform-gpu items-center gap-(--spacing-2xs) rounded-sm px-(--spacing-sm) py-(--spacing-2xs)\",\n        \"text-muted transition-colors hover:bg-graphite-2 active:bg-graphite\",\n        className\n      )}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"size-4 shrink-0\">\n        {icon ?? <SparklesIcon className=\"size-4\" />}\n      </span>\n      <span className=\"w-fit max-w-0 transform-gpu overflow-hidden whitespace-nowrap transition-all duration-500 group-hover:max-w-32\">\n        <span className=\"body-callout inline-block opacity-0 transition-opacity duration-500 group-hover:opacity-100\">\n          {label}\n        </span>\n      </span>\n      {chevron && <ChevronDownIcon aria-hidden=\"true\" className=\"size-4 shrink-0\" />}\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/growing-button/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/growing-button/index.ts",
+      "content": "export { GrowingButton } from \"./GrowingButton\";\nexport type { GrowingButtonProps } from \"./growing-button.types\";\n"
+    }
+  ]
+}

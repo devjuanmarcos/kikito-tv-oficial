@@ -1,0 +1,39 @@
+{
+  "name": "before-effect-button",
+  "version": "1.1.0",
+  "title": "Before Effect Button",
+  "type": "registry:component",
+  "description": "Text button with a soft highlighted pill that fades in behind it on hover — absorbed by Button.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/before-effect-button",
+  "files": [
+    {
+      "path": "components/ui/cn/before-effect-button/before-effect-button.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/before-effect-button/before-effect-button.types.ts",
+      "content": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface BeforeEffectButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  children: ReactNode;\n  className?: string;\n  /** Pseudo-elemento ::before só aparece no hover (true) ou fica sempre visível (false). @default true */\n  hoverOnly?: boolean;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/before-effect-button/BeforeEffectButton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/before-effect-button/BeforeEffectButton.tsx",
+      "content": "/**\n * BeforeEffectButton — pseudo-elemento ::before que aparece atrás do rótulo\n * no hover (ou fica sempre visível), dando a sensação de um \"pill\" realçado.\n * Adaptado de cuicui.day (common-ui/buttons/before-effect-button), MIT.\n *\n * Adaptações:\n * - `text-neutral-600 dark:text-neutral-400` -> `text-muted`; hover/active\n *   escurecem pra `text-foreground` em vez de opacidade crua na mesma cor.\n * - `before:bg-neutral-500/10` (base) / `/30` (hover) / `/20` (active) ->\n *   `before:bg-graphite-2` em três níveis, mesmo token sem cor crua.\n * - `before:border-neutral-500/5 dark:before:border-neutral-600/10` ->\n *   `before:border-rule` (já adapta por tema, sem opacidade extra).\n * - `rounded-md` (6px no Tailwind puro) -> `rounded-sm` (`--radius-sm` = 6px,\n *   match exato).\n * - `px-2 py-1` -> `px-(--spacing-sm) py-(--spacing-2xs)` (spacing estrutural).\n * - `text-sm` (herdado do botão) -> `.body-callout`.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { BeforeEffectButtonProps } from \"./before-effect-button.types\";\n\nexport function BeforeEffectButton({ children, className, hoverOnly = true, ...props }: BeforeEffectButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      className={cn(\n        \"relative body-callout px-(--spacing-sm) py-(--spacing-2xs) text-muted transition-colors\",\n        \"hover:text-foreground active:text-foreground/90\",\n        \"before:absolute before:inset-0 before:-z-10 before:transform-gpu before:rounded-sm before:border before:border-rule\",\n        \"before:bg-graphite-2 before:transition before:duration-200 before:ease-out before:content-['']\",\n        hoverOnly\n          ? \"before:scale-0 before:opacity-0 hover:before:scale-100 hover:before:opacity-100\"\n          : \"before:scale-100 before:opacity-100 hover:before:bg-graphite\",\n        \"active:before:bg-graphite-2/70\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/before-effect-button/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/before-effect-button/index.ts",
+      "content": "export { BeforeEffectButton } from \"./BeforeEffectButton\";\nexport type { BeforeEffectButtonProps } from \"./before-effect-button.types\";\n"
+    }
+  ]
+}

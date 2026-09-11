@@ -1159,6 +1159,30 @@ export const COMPONENT_META = {
     description: "Grouped button set sharing borders.",
     status: "live",
   },
+  "before-effect-button": {
+    title: "Before Effect Button",
+    group: "inputs",
+    description: "Text button with a soft highlighted pill that fades in behind it on hover — absorbed by Button.",
+    status: "live",
+  },
+  "call-to-action-button": {
+    title: "Call To Action Button",
+    group: "inputs",
+    description: "Pill button with badge, message and arrow, for announcing news — absorbed by Button.",
+    status: "live",
+  },
+  "growing-button": {
+    title: "Growing Button",
+    group: "inputs",
+    description: "Compact icon button that grows on hover to reveal a label, replacing a tooltip — absorbed by Button.",
+    status: "live",
+  },
+  "modern-animated-button": {
+    title: "Modern Animated Button",
+    group: "inputs",
+    description: "Pill button with a looping conic-gradient light chasing its border — absorbed by Button.",
+    status: "live",
+  },
   "confetti-button": {
     title: "Confetti Button",
     group: "feedback",

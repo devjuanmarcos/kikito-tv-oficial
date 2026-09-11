@@ -51,6 +51,39 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — 4 variantes de button (before-effect/call-to-action/growing/modern-animated) ──
+  {
+    id: "before-effect-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Before Effect Button — pill realçado atrás do rótulo",
+    body: "Botão de texto com um pseudo-elemento que aparece atrás do rótulo no hover (ou fica sempre visível), pra ações discretas em toolbars e menus.",
+    href: "/pt/cn/inputs/before-effect-button",
+  },
+  {
+    id: "call-to-action-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Call To Action Button — pill de anúncio com badge e seta",
+    body: "Botão em formato pill com badge, mensagem de apoio e seta animada, pronto pra anunciar novidades ou promoções no header.",
+    href: "/pt/cn/inputs/call-to-action-button",
+  },
+  {
+    id: "growing-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Growing Button — ícone que cresce pra revelar o rótulo",
+    body: "Botão compacto (só ícone) que se expande no hover pra mostrar um rótulo, substituindo um tooltip em ações pouco usadas.",
+    href: "/pt/cn/inputs/growing-button",
+  },
+  {
+    id: "modern-animated-button",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Animated Button — luz girando ao redor da borda",
+    body: "Botão em pill com uma luz cônica em looping infinito ao redor da borda, estilo Raycast, feito 100% em CSS.",
+    href: "/pt/cn/inputs/modern-animated-button",
+  },
   // ── 2026-09-11 — 4 componentes novos de application-ui (action-menu/battery/cookie-banner/settings) ──
   {
     id: "action-menu",

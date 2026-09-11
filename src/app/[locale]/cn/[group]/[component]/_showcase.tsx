@@ -59,12 +59,14 @@ import { BalloonBackground } from "@/components/ui/cn/balloon-background/Balloon
 import { Banner } from "@/components/ui/cn/banner/Banner";
 import { BarChart } from "@/components/ui/cn/bar-chart/BarChart";
 import { BatteryIndicator } from "@/components/ui/cn/battery-indicator/BatteryIndicator";
+import { BeforeEffectButton } from "@/components/ui/cn/before-effect-button/BeforeEffectButton";
 import { BentoGrid } from "@/components/ui/cn/bento-grid/BentoGrid";
 import { Breadcrumb } from "@/components/ui/cn/breadcrumb/Breadcrumb";
 import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/cn/bubble";
 import { Button } from "@/components/ui/cn/button/Button";
 import { ButtonGroup } from "@/components/ui/cn/button-group/ButtonGroup";
 import { Calendar } from "@/components/ui/cn/calendar/Calendar";
+import { CallToActionButton } from "@/components/ui/cn/call-to-action-button/CallToActionButton";
 import { Callout } from "@/components/ui/cn/callout/Callout";
 import { Card, CardHeader, CardBody, CardFooter } from "@/components/ui/cn/card/Card";
 import {
@@ -161,6 +163,7 @@ import { GooeyInput } from "@/components/ui/cn/gooey-input";
 import { GoogleGeminiEffect } from "@/components/ui/cn/google-gemini-effect";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
+import { GrowingButton } from "@/components/ui/cn/growing-button/GrowingButton";
 import { GrowingSearch } from "@/components/ui/cn/growing-search/GrowingSearch";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
 import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
@@ -234,6 +237,7 @@ import { MetricCard } from "@/components/ui/cn/metric-card/MetricCard";
 import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
 import { Modern3dKbd } from "@/components/ui/cn/modern-3d-kbd/Modern3dKbd";
+import { ModernAnimatedButton } from "@/components/ui/cn/modern-animated-button/ModernAnimatedButton";
 import { ModernDetailedKbd } from "@/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd";
 import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
 import { ModulInspiredToc } from "@/components/ui/cn/modul-inspired-toc/ModulInspiredToc";
@@ -6447,6 +6451,45 @@ function ButtonDemo() {
 
 /* ── New component demos ── */
 
+function BeforeEffectButtonDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Variants">
+        <Frame label="Hover only (default) — pill aparece só no hover">
+          <BeforeEffectButton>Button</BeforeEffectButton>
+        </Frame>
+        <Frame label="hoverOnly={false} — pill sempre visível, escurece no hover">
+          <BeforeEffectButton hoverOnly={false}>Button</BeforeEffectButton>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function CallToActionButtonDemo() {
+  return (
+    <Frame label="Call to action — badge, mensagem e seta">
+      <CallToActionButton />
+    </Frame>
+  );
+}
+
+function GrowingButtonDemo() {
+  return (
+    <Frame label="Growing button — passe o mouse pra revelar o rótulo" align="start">
+      <GrowingButton label="Feature list" />
+    </Frame>
+  );
+}
+
+function ModernAnimatedButtonDemo() {
+  return (
+    <Frame label="Modern animated button — luz girando ao redor da borda">
+      <ModernAnimatedButton />
+    </Frame>
+  );
+}
+
 function ButtonGroupDemo() {
   return (
     <div className="flex flex-col">
@@ -11207,6 +11250,10 @@ const DEMOS: Record<string, React.ComponentType> = {
   "tokens/typography": TypographyTokens,
   "inputs/button": ButtonDemo,
   "inputs/button-group": ButtonGroupDemo,
+  "inputs/before-effect-button": BeforeEffectButtonDemo,
+  "inputs/call-to-action-button": CallToActionButtonDemo,
+  "inputs/growing-button": GrowingButtonDemo,
+  "inputs/modern-animated-button": ModernAnimatedButtonDemo,
   "inputs/badge": BadgeDemo,
   "inputs/input": InputDemo,
   "inputs/label": LabelDemo,

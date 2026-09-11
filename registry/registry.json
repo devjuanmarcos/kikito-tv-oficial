@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T15:17:06.202Z",
+  "generatedAt": "2026-09-11T15:27:57.629Z",
   "items": [
     {
       "name": "utils",
@@ -549,6 +549,19 @@
       ]
     },
     {
+      "name": "before-effect-button",
+      "version": "1.1.0",
+      "title": "Before Effect Button",
+      "type": "registry:component",
+      "description": "Text button with a soft highlighted pill that fades in behind it on hover — absorbed by Button.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "bento-grid",
       "version": "1.1.0",
       "title": "Bento Grid",
@@ -628,6 +641,21 @@
       "registryDependencies": [
         "utils",
         "date-picker"
+      ]
+    },
+    {
+      "name": "call-to-action-button",
+      "version": "1.1.0",
+      "title": "Call To Action Button",
+      "type": "registry:component",
+      "description": "Pill button with badge, message and arrow, for announcing news — absorbed by Button.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -1814,6 +1842,21 @@
       ]
     },
     {
+      "name": "growing-button",
+      "version": "1.1.0",
+      "title": "Growing Button",
+      "type": "registry:component",
+      "description": "Compact icon button that grows on hover to reveal a label, replacing a tooltip — absorbed by Button.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "growing-search",
       "version": "1.1.0",
       "title": "Growing Search",
@@ -2515,6 +2558,19 @@
       "type": "registry:component",
       "description": "Physical keycap badge with two-layer shadow relief — absorbed by Kbd.",
       "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-animated-button",
+      "version": "1.1.0",
+      "title": "Modern Animated Button",
+      "type": "registry:component",
+      "description": "Pill button with a looping conic-gradient light chasing its border — absorbed by Button.",
+      "group": "inputs",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [

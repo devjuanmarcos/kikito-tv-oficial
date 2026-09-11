@@ -1,0 +1,41 @@
+{
+  "name": "call-to-action-button",
+  "version": "1.1.0",
+  "title": "Call To Action Button",
+  "type": "registry:component",
+  "description": "Pill button with badge, message and arrow, for announcing news — absorbed by Button.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/call-to-action-button",
+  "files": [
+    {
+      "path": "components/ui/cn/call-to-action-button/call-to-action-button.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/call-to-action-button/call-to-action-button.types.ts",
+      "content": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface CallToActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Texto do badge pill à esquerda. @default \"New version\" */\n  badgeLabel?: string;\n  /** Texto de apoio depois do badge. @default \"Check out the new features\" */\n  children?: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/call-to-action-button/CallToActionButton.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/call-to-action-button/CallToActionButton.tsx",
+      "content": "/**\n * CallToActionButton — pill com badge + descrição + seta, pra anunciar\n * novidades (\"New version\"). Adaptado de cuicui.day\n * (common-ui/buttons/call-to-action-button), MIT — inspirado pela Supabase.\n *\n * Adaptações:\n * - Badge (`bg-violet-400/20 text-violet-600 dark:text-violet-300`) ->\n *   `bg-violet-soft text-violet-soft-fg` (mesma família cromática, token).\n * - Glow de fundo (`from-violet-100 to-violet-300 backdrop-blur-md`) ->\n *   camada sólida `bg-violet-soft` com `blur-md` (evita depender de stops de\n *   gradiente sobre token, mesmo efeito visual de glow atrás do pill).\n * - `border-neutral-400/15 hover:border-neutral-400/30` -> `border-rule`\n *   (hover ganha contraste via `hover:bg-graphite` em vez de escurecer a borda).\n * - `bg-neutral-400/5 hover:bg-neutral-400/10` (pill externo) -> `bg-raised\n *   hover:bg-graphite`.\n * - `text-neutral-500 dark:text-neutral-400` (descrição + seta) -> `text-muted`.\n * - `text-sm` -> `.body-callout` (0.875rem, match exato).\n * - `rounded-full` -> `rounded-(--radius-pill)`.\n * - `focus-visible:ring-*` -> `focus-visible:outline-*` (mesmo padrão de foco\n *   já usado em `Button.tsx`).\n * - `p-1 pr-3 gap-2` / badge `px-3 py-1` -> tokens de spacing estrutural.\n */\nimport { ArrowRightIcon } from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { CallToActionButtonProps } from \"./call-to-action-button.types\";\n\nexport function CallToActionButton({\n  badgeLabel = \"New version\",\n  children = \"Check out the new features\",\n  className,\n  ...props\n}: CallToActionButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      className={cn(\n        \"group relative inline-flex flex-row items-center gap-(--spacing-sm) overflow-hidden rounded-(--radius-pill)\",\n        \"border border-rule bg-raised p-(--spacing-2xs) pr-(--spacing-md) body-callout shadow-2xs transition duration-100\",\n        \"hover:bg-graphite focus-visible:outline-2 focus-visible:outline-patina focus-visible:outline-offset-2\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"-z-10 absolute inset-0 rounded-(--radius-pill) bg-violet-soft opacity-70 blur-md transition-opacity group-hover:opacity-100\"\n      />\n      <span className=\"inline-flex items-center rounded-(--radius-pill) bg-violet-soft px-(--spacing-md) py-(--spacing-2xs) body-callout text-violet-soft-fg\">\n        {badgeLabel}\n      </span>\n      <span className=\"text-muted\">{children}</span>\n      <ArrowRightIcon className=\"size-5 text-muted transition-transform duration-100 group-hover:translate-x-1\" />\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/call-to-action-button/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/call-to-action-button/index.ts",
+      "content": "export { CallToActionButton } from \"./CallToActionButton\";\nexport type { CallToActionButtonProps } from \"./call-to-action-button.types\";\n"
+    }
+  ]
+}
