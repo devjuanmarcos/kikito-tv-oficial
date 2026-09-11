@@ -358,6 +358,15 @@ layout** (MIT), adaptado aos tokens — não port 1:1, mas acelera.
       widget reutilizável. `signature/react-signature` ficou de fora — comparado com o
       `signature-pad` já existente, a diferença real (SVG + afinamento de traço via lib
       `@uiw/react-signature`) não justificou puxar uma dependência nova só pra este batch.
-- [ ] `cuicui-common-01..04`
+- [x] `cuicui-common-01..04` — common-ui **fechado** (2026-09-11): `cuicui-common-04` foi
+      o último batch, entregando `droppable-file` (absorvido por `file-upload`),
+      `simple-with-cta` (absorvido por `navbar-menu`), `mac-dock` (absorvido por `dock` —
+      comparado linha a linha com o `Dock.tsx` existente antes de portar; mantido por ser
+      mecanismo genuinamente diferente, magnificação discreta via CSS `:hover` vs. o
+      rastreamento contínuo de proximidade do mouse já existente), `side-menu-smooth-hover`
+      (absorvido por `vertical-nav`) e `vercel-navigation` (absorvido por `navigation-menu`,
+      unificando as duas variantes hover/click da origem numa prop `trigger`).
+      `checkboxes/simple-checkbox` e `inputs/modern-simple-input` confirmados como
+      duplicados do `Checkbox.tsx`/`Input.tsx` existentes — pulados, não portados.
 - [ ] `cuicui-other-01..04`
 - [ ] `marketing-ui` → page-blocks
