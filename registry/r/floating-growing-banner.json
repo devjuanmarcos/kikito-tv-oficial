@@ -1,0 +1,39 @@
+{
+  "name": "floating-growing-banner",
+  "version": "1.1.0",
+  "title": "Floating Growing Banner",
+  "type": "registry:component",
+  "description": "Compact pill that grows into an email capture field on hover/focus — absorbed by Banner.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/floating-growing-banner",
+  "files": [
+    {
+      "path": "components/ui/cn/floating-growing-banner/floating-growing-banner.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/floating-growing-banner/floating-growing-banner.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface FloatingGrowingBannerProps {\n  /** Texto exibido enquanto a pílula está fechada (compacta). */\n  label?: string;\n  /** Label do campo de e-mail quando expandido. */\n  inputLabel?: string;\n  placeholder?: string;\n  /** Chamado com o e-mail digitado ao enviar (Enter ou clique no botão). */\n  onSubmit?: (email: string) => void;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/floating-growing-banner/FloatingGrowingBanner.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/floating-growing-banner/FloatingGrowingBanner.tsx",
+      "content": "\"use client\";\n/**\n * FloatingGrowingBanner — pílula compacta que expande num campo de e-mail\n * ao passar o mouse (ou focar via teclado). Adaptado de cuicui.day\n * (application-ui/banners/floating-growing-banner), MIT.\n *\n * Decisão de destino (item 3 do batch cuicui-app-01): absorvido por `banner`,\n * não por `sticky-banner` — o comportamento é hover-to-grow, não\n * slide-in-on-scroll (não reage a scroll, não tem `position: sticky`).\n *\n * Adaptações:\n * - `fixed inset-x-0 top-0` da origem removido — vira um bloco inline\n *   autocontido; posicionamento fixo no viewport é decisão do consumidor\n *   via `className`, mesmo padrão já usado no `Banner`/`StickyBanner`.\n * - `bg-indigo-600 text-white` -> `bg-patina text-patina-fg` (accent\n *   primário do design system, mesmo papel visual do indigo na origem).\n * - `bg-indigo-200/30` (fundo do input) -> `bg-patina-fg/15` (tint sobre o\n *   próprio texto-em-cima-do-patina, em vez de reintroduzir uma cor fixa).\n * - `border-white/20` / `shadow-[...rgba(248,248,248,0.2)...]`: mantidos\n *   literais — glare/brilho decorativo sobre um fundo sólido, independente\n *   de tema (mesma exceção documentada no CLAUDE.md pra reflexos de luz).\n * - `toast.success(...)` (sonner) removido — dependência externa a menos;\n *   vira callback `onSubmit(email)`, o consumidor decide como tratar.\n * - Adicionado `group-focus-within` ao lado de `group-hover` (a11y — expande\n *   também ao tabular pro campo, não só no hover do mouse).\n * - Duração das transições (700/1000ms, CSS puro `transition-*` do\n *   Tailwind) mantida 1:1 da origem — fora do escopo dos presets de\n *   `@/lib/motion`, que cobrem só a prop `transition` da lib `motion`.\n * - `blur-0` (usado na origem) -> `blur-none`: achado real testando no\n *   navegador — `blur-0`/`group-hover:blur-0` não geram NENHUMA regra CSS\n *   neste Tailwind v4 (a escala de `blur` não tem step \"0\"), então o filtro\n *   ficava travado em `blur-md` mesmo em hover. `blur-none` é o step real\n *   da escala que reseta pra `filter: none`.\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { FloatingGrowingBannerProps } from \"./floating-growing-banner.types\";\n\nconst SendIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d=\"m3 3 3 9-3 9 19-9Z\" />\n    <path d=\"M6 12h16\" />\n  </svg>\n);\n\nexport function FloatingGrowingBanner({\n  label = \"Subscribe to the newsletter\",\n  inputLabel = \"Enter your email\",\n  placeholder = \"email@example.com\",\n  onSubmit,\n  className,\n  style,\n}: FloatingGrowingBannerProps) {\n  const [value, setValue] = useState(\"\");\n\n  function submit() {\n    if (!value) return;\n    onSubmit?.(value);\n    setValue(\"\");\n  }\n\n  return (\n    <div\n      style={style}\n      className={cn(\n        \"group relative flex h-8 w-full max-w-[280px] items-center justify-center overflow-hidden text-nowrap rounded-(--radius-2xl) border border-patina-fg/20 bg-patina text-patina-fg shadow-lg transition-all duration-700 hover:h-12 hover:max-w-[380px] hover:border-patina-fg/30\",\n        // glare decorativo: reflexo de luz precisa ficar branco/literal\n        // independente do tema — sem token equivalente (CLAUDE.md, exceções)\n        \"shadow-[2px_4px_16px_0px_rgba(248,248,248,0.2)_inset]\",\n        className\n      )}\n    >\n      <p className=\"absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-body-callout font-medium tracking-tight opacity-100 blur-none transition-all duration-700 group-hover:-translate-y-12 group-hover:opacity-0 group-hover:blur-md group-focus-within:-translate-y-12 group-focus-within:opacity-0 group-focus-within:blur-md\">\n        {label}\n      </p>\n      <label\n        htmlFor=\"floating-growing-banner-email\"\n        className=\"absolute top-1/2 left-(--spacing-lg) -translate-y-1/2 text-body-caption font-medium tracking-tighter opacity-0 blur-md transition-all duration-1000 group-hover:opacity-100 group-hover:blur-none group-focus-within:opacity-100 group-focus-within:blur-none\"\n      >\n        {inputLabel}\n      </label>\n      <input\n        id=\"floating-growing-banner-email\"\n        type=\"email\"\n        value={value}\n        onChange={(e) => setValue(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === \"Escape\") setValue(\"\");\n          if (e.key === \"Enter\") submit();\n        }}\n        placeholder={placeholder}\n        className={cn(\n          \"absolute top-1/2 right-(--spacing-sm) w-56 -translate-y-1/2 rounded-(--radius-sm) bg-patina-fg/15 px-(--spacing-sm) py-(--spacing-2xs) text-body-callout text-patina-fg tracking-tighter opacity-0 blur-md outline-hidden ring-0 transition-all duration-1000 placeholder:text-patina-fg/60 group-hover:opacity-100 group-hover:blur-none group-focus-within:opacity-100 group-focus-within:blur-none\",\n          value && \"mr-6\"\n        )}\n      />\n      <button\n        type=\"button\"\n        onClick={submit}\n        aria-label=\"Enviar\"\n        className={cn(\n          \"absolute top-1/2 right-(--spacing-xs) -translate-y-1/2 border-none bg-transparent p-0 text-patina-fg transition-all delay-500 duration-1000 hover:scale-110 [&>svg]:h-5 [&>svg]:w-5\",\n          value ? \"opacity-100 blur-none\" : \"opacity-0 blur-md\"\n        )}\n      >\n        <SendIcon />\n      </button>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/floating-growing-banner/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/floating-growing-banner/index.ts",
+      "content": "export { FloatingGrowingBanner } from \"./FloatingGrowingBanner\";\nexport type { FloatingGrowingBannerProps } from \"./floating-growing-banner.types\";\n"
+    }
+  ]
+}

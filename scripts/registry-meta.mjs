@@ -690,6 +690,12 @@ export const COMPONENT_META = {
     status: "live",
   },
   banner: { title: "Banner", group: "feedback", description: "Full-width site announcement banner.", status: "live" },
+  "floating-growing-banner": {
+    title: "Floating Growing Banner",
+    group: "feedback",
+    description: "Compact pill that grows into an email capture field on hover/focus — absorbed by Banner.",
+    status: "live",
+  },
   command: { title: "Command", group: "overlays", description: "Command palette with fuzzy search.", status: "live" },
   "command-bar": {
     title: "Command Bar",
@@ -931,6 +937,18 @@ export const COMPONENT_META = {
 
   // ── Feedback ────────────────────────────────────────────────────────
   alert: { title: "Alert", group: "feedback", description: "Inline alert with variants and dismiss.", status: "live" },
+  "modern-glassy-alert": {
+    title: "Modern Glassy Alert",
+    group: "feedback",
+    description: "Glassmorphism alert bar with backdrop blur, badge pill and dismiss — absorbed by Alert.",
+    status: "live",
+  },
+  "simple-alert": {
+    title: "Simple Alert",
+    group: "feedback",
+    description: "Compact alert card with icon box, title and description — absorbed by Alert.",
+    status: "live",
+  },
   "empty-state": {
     title: "Empty State",
     group: "display",
@@ -1396,6 +1414,30 @@ export const COMPONENT_META = {
     description: "Syntax-highlighted code block with copy.",
     status: "live",
   },
+  "advanced-code-block": {
+    title: "Advanced Code Block",
+    group: "display",
+    description: "Real Shiki syntax highlighting, filename and copy button — absorbed by Code Block.",
+    status: "live",
+  },
+  "code-card": {
+    title: "Code Card",
+    group: "display",
+    description: "Code snippet card with a rotated language label — absorbed by Code Block.",
+    status: "live",
+  },
+  "code-snippet": {
+    title: "Code Snippet",
+    group: "display",
+    description: "Pill-shaped clickable command chip that copies itself — absorbed by Code Block.",
+    status: "live",
+  },
+  "inline-code": {
+    title: "Inline Code",
+    group: "display",
+    description: "Styled inline <code> tag for quoting code within running text — absorbed by Code Block.",
+    status: "live",
+  },
   "code-diff": { title: "Code Diff", group: "data", description: "Side-by-side or inline code diff.", status: "live" },
   kbd: { title: "Kbd", group: "display", description: "Keyboard key display element.", status: "live" },
   "markdown-renderer": {
@@ -1727,4 +1769,5 @@ export const NPM_DEP_MAP = {
   "@tiptap/react": "@tiptap/react",
   "@tiptap/starter-kit": "@tiptap/starter-kit",
   "@tiptap/core": "@tiptap/core",
+  shiki: "shiki",
 };

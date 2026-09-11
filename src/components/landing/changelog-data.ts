@@ -51,6 +51,63 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — 7 variantes de application-ui (alert/banner/code) ──────
+  {
+    id: "modern-glassy-alert",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Glassy Alert — alerta com efeito de vidro",
+    body: "Uma barra de alerta com fundo translúcido e blur, pílula de destaque opcional e botão de fechar — nova variante do Alert.",
+    href: "/pt/cn/feedback/modern-glassy-alert",
+  },
+  {
+    id: "simple-alert",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Simple Alert — alerta compacto",
+    body: "Um cartão de alerta enxuto com ícone em caixa, título e descrição, pronto pra notificações rápidas — nova variante do Alert.",
+    href: "/pt/cn/feedback/simple-alert",
+  },
+  {
+    id: "floating-growing-banner",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Floating Growing Banner — faixa que cresce no hover",
+    body: "Uma pílula compacta que se expande num campo de e-mail ao passar o mouse ou focar via teclado — nova variante do Banner.",
+    href: "/pt/cn/feedback/floating-growing-banner",
+  },
+  {
+    id: "advanced-code-block",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Advanced Code Block — syntax highlighting real",
+    body: "Bloco de código com highlight de sintaxe de verdade via Shiki, nome de arquivo e botão de copiar — nova variante do Code Block.",
+    href: "/pt/cn/display/advanced-code-block",
+  },
+  {
+    id: "code-card",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Code Card — cartão de código com linguagem lateral",
+    body: "Um cartão de snippet com o nome da linguagem rotacionado na lateral e leve deslocamento no hover — nova variante do Code Block.",
+    href: "/pt/cn/display/code-card",
+  },
+  {
+    id: "code-snippet",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Code Snippet — comando copiável em formato de pílula",
+    body: "Um chip clicável que copia o próprio conteúdo pra área de transferência, ideal pra comandos de instalação — nova variante do Code Block.",
+    href: "/pt/cn/display/code-snippet",
+  },
+  {
+    id: "inline-code",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Inline Code — trecho de código em texto corrido",
+    body: "Uma tag <code> estilizada pra citar trechos de código no meio de um parágrafo — nova variante do Code Block.",
+    href: "/pt/cn/display/inline-code",
+  },
   // ── 2026-09-11 — mais hooks (estado / storage) ──────────────────────────
   {
     id: "use-counter",

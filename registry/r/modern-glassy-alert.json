@@ -1,0 +1,39 @@
+{
+  "name": "modern-glassy-alert",
+  "version": "1.1.0",
+  "title": "Modern Glassy Alert",
+  "type": "registry:component",
+  "description": "Glassmorphism alert bar with backdrop blur, badge pill and dismiss — absorbed by Alert.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modern-glassy-alert",
+  "files": [
+    {
+      "path": "components/ui/cn/modern-glassy-alert/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-glassy-alert/index.ts",
+      "content": "export { ModernGlassyAlert } from \"./ModernGlassyAlert\";\nexport type { ModernGlassyAlertProps } from \"./modern-glassy-alert.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modern-glassy-alert/modern-glassy-alert.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modern-glassy-alert/modern-glassy-alert.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface ModernGlassyAlertProps {\n  /** Pílula de destaque opcional mostrada ao lado da mensagem (ex.: \"Novo\"). */\n  badge?: string;\n  /** Conteúdo da mensagem. */\n  children: React.ReactNode;\n  /** Envolve a mensagem num link quando informado. */\n  href?: string;\n  /** Exibe o botão de fechar (×). @default true */\n  dismissible?: boolean;\n  onDismiss?: () => void;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modern-glassy-alert/ModernGlassyAlert.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modern-glassy-alert/ModernGlassyAlert.tsx",
+      "content": "\"use client\";\n/**\n * ModernGlassyAlert — barra de alerta com efeito de vidro (glassmorphism),\n * pílula de destaque opcional e botão de fechar. Adaptado de cuicui.day\n * (application-ui/alert/modern-glassy-alert), MIT.\n *\n * Adaptações:\n * - Posicionamento `fixed inset-x-0 bottom-0` da origem removido — vira um\n *   bloco inline autocontido; quem quiser fixar no viewport (toast-like)\n *   controla isso via `className` do consumidor, mesmo padrão já usado no\n *   `StickyBanner` (fundo/posição não são forçados pelo componente).\n * - `bg-black/25` + `backdrop-blur-md` (hardcoded) -> `bg-raised/85` +\n *   `backdrop-blur-md` (superfície semântica com opacidade, mesmo efeito\n *   visual em qualquer tema, sem cor fixa).\n * - `XIcon` (lucide-react) -> SVG inline `currentColor`, sem nova dependência.\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModernGlassyAlertProps } from \"./modern-glassy-alert.types\";\n\nconst XIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2.5\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\" />\n    <line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\" />\n  </svg>\n);\n\nexport function ModernGlassyAlert({\n  badge,\n  children,\n  href,\n  dismissible = true,\n  onDismiss,\n  className,\n  style,\n}: ModernGlassyAlertProps) {\n  const [visible, setVisible] = useState(true);\n  if (!visible) return null;\n\n  const message = (\n    <span className=\"text-body-callout text-foreground\">\n      {children}\n      {badge && (\n        <span className=\"ml-(--spacing-xs) rounded-(--radius-pill) bg-kinpaku px-(--spacing-sm) py-(--spacing-3xs) text-body-caption font-medium text-kinpaku-fg\">\n          {badge}\n        </span>\n      )}\n    </span>\n  );\n\n  return (\n    <div\n      role=\"alert\"\n      style={style}\n      className={cn(\n        \"flex items-center justify-between gap-(--spacing-xl) rounded-(--radius-xl) border border-rule/60 bg-raised/85 px-(--spacing-xl) py-(--spacing-md) backdrop-blur-md\",\n        className\n      )}\n    >\n      {href ? (\n        <a href={href} className=\"min-w-0 transition-opacity hover:opacity-80\">\n          {message}\n        </a>\n      ) : (\n        <div className=\"min-w-0\">{message}</div>\n      )}\n      {dismissible && (\n        <button\n          type=\"button\"\n          onClick={() => {\n            setVisible(false);\n            onDismiss?.();\n          }}\n          aria-label=\"Dismiss\"\n          className=\"shrink-0 cursor-pointer rounded-(--radius-xs) border-none bg-transparent p-(--spacing-3xs) text-faint opacity-70 transition-opacity hover:text-foreground hover:opacity-100 [&>svg]:h-4 [&>svg]:w-4\"\n        >\n          <XIcon />\n        </button>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

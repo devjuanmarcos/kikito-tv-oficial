@@ -1,0 +1,39 @@
+{
+  "name": "code-card",
+  "version": "1.1.0",
+  "title": "Code Card",
+  "type": "registry:component",
+  "description": "Code snippet card with a rotated language label — absorbed by Code Block.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/code-card",
+  "files": [
+    {
+      "path": "components/ui/cn/code-card/code-card.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/code-card/code-card.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface CodeCardProps {\n  code: string;\n  language: string;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/code-card/CodeCard.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/code-card/CodeCard.tsx",
+      "content": "/**\n * CodeCard — cartão de código com o nome da linguagem rotacionado na\n * lateral esquerda; leve deslocamento horizontal no hover. Adaptado de\n * cuicui.day (application-ui/code/code-card), MIT.\n *\n * Adaptações:\n * - `bg-white dark:bg-neutral-800` -> `bg-raised`; `border-neutral-500/15`\n *   -> `border-rule`; `text-neutral-400/500` -> `text-faint`;\n *   `text-neutral-600/300` -> `text-foreground`.\n * - `text-sm` (linguagem + código) -> `text-body-callout` (0.875rem, mesmo\n *   valor em px do `text-sm` original).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { CodeCardProps } from \"./code-card.types\";\n\nexport function CodeCard({ code, language, className, style }: CodeCardProps) {\n  return (\n    <div\n      style={style}\n      className={cn(\n        \"group max-w-md overflow-hidden rounded-(--radius-xl) border border-rule bg-raised shadow-sm transition-transform duration-300 hover:-translate-x-1\",\n        className\n      )}\n    >\n      <div className=\"flex items-end\">\n        <span\n          className=\"shrink-0 pr-(--spacing-3xs) pb-(--spacing-lg) pl-(--spacing-sm) text-end font-medium tracking-widest text-faint text-body-callout\"\n          style={{ writingMode: \"sideways-lr\", textOrientation: \"mixed\" }}\n        >\n          {language}\n        </span>\n        <div className=\"w-full rounded-(--radius-xl) border-l border-rule bg-raised px-(--spacing-lg) py-(--spacing-sm) shadow-lg transition-transform duration-300 group-hover:translate-x-1\">\n          <pre className=\"overflow-x-auto pr-(--spacing-lg)\">\n            <code className=\"font-mono text-body-callout text-foreground\">{code}</code>\n          </pre>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/code-card/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/code-card/index.ts",
+      "content": "export { CodeCard } from \"./CodeCard\";\nexport type { CodeCardProps } from \"./code-card.types\";\n"
+    }
+  ]
+}

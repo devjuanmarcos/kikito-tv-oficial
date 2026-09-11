@@ -1,0 +1,39 @@
+{
+  "name": "simple-alert",
+  "version": "1.1.0",
+  "title": "Simple Alert",
+  "type": "registry:component",
+  "description": "Compact alert card with icon box, title and description — absorbed by Alert.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/simple-alert",
+  "files": [
+    {
+      "path": "components/ui/cn/simple-alert/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-alert/index.ts",
+      "content": "export { SimpleAlert } from \"./SimpleAlert\";\nexport type { SimpleAlertProps, SimpleAlertIntent } from \"./simple-alert.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/simple-alert/simple-alert.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/simple-alert/simple-alert.types.ts",
+      "content": "import type React from \"react\";\n\nexport type SimpleAlertIntent = \"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\";\n\nexport interface SimpleAlertProps {\n  title: string;\n  description?: string;\n  intent?: SimpleAlertIntent;\n  icon?: React.ReactNode;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/simple-alert/SimpleAlert.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/simple-alert/SimpleAlert.tsx",
+      "content": "\"use client\";\n/**\n * SimpleAlert — cartão de alerta compacto: ícone em caixa + título +\n * descrição + botão de fechar. Adaptado de cuicui.day\n * (application-ui/alert/simple-alert), MIT.\n *\n * Adaptações:\n * - `bg-white dark:bg-neutral-800` -> `bg-raised`; `border-neutral-500/10`\n *   -> `border-rule`; textos `neutral-*` -> `text-foreground`/`text-faint`.\n * - Ícone `text-rose-500` fixo (origem só cobria o caso de erro) -> mapa por\n *   `intent`, mesmas 5 intenções semânticas do `Alert` principal.\n * - `AlertCircleIcon`/`XIcon` (lucide-react) -> SVG inline `currentColor`.\n */\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { SimpleAlertIntent, SimpleAlertProps } from \"./simple-alert.types\";\n\nconst InfoIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"12\" r=\"10\" />\n    <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\" />\n    <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\" />\n  </svg>\n);\nconst SuccessIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\" />\n    <polyline points=\"22 4 12 14.01 9 11.01\" />\n  </svg>\n);\nconst WarningIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z\" />\n    <line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\" />\n    <line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\" />\n  </svg>\n);\nconst DangerIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"12\" r=\"10\" />\n    <line x1=\"15\" y1=\"9\" x2=\"9\" y2=\"15\" />\n    <line x1=\"9\" y1=\"9\" x2=\"15\" y2=\"15\" />\n  </svg>\n);\nconst NeutralIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"12\" r=\"10\" />\n    <line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\" />\n  </svg>\n);\nconst XIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2.5\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\" />\n    <line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\" />\n  </svg>\n);\n\nconst DEFAULT_ICON: Record<SimpleAlertIntent, React.ReactNode> = {\n  info: <InfoIcon />,\n  success: <SuccessIcon />,\n  warning: <WarningIcon />,\n  danger: <DangerIcon />,\n  neutral: <NeutralIcon />,\n};\n\nconst INTENT_TEXT: Record<SimpleAlertIntent, string> = {\n  info: \"text-info\",\n  success: \"text-success\",\n  warning: \"text-warning\",\n  danger: \"text-danger\",\n  neutral: \"text-faint\",\n};\n\nexport function SimpleAlert({\n  title,\n  description,\n  intent = \"danger\",\n  icon,\n  dismissible = true,\n  onDismiss,\n  className,\n  style,\n}: SimpleAlertProps) {\n  const [visible, setVisible] = useState(true);\n  if (!visible) return null;\n\n  const resolvedIcon = icon ?? DEFAULT_ICON[intent];\n\n  return (\n    <div\n      role=\"alert\"\n      style={style}\n      className={cn(\n        \"flex items-center justify-between gap-(--spacing-sm) rounded-(--radius-md) border border-rule bg-raised px-(--spacing-md) py-(--spacing-xs)\",\n        className\n      )}\n    >\n      <div className=\"flex min-w-0 items-center gap-(--spacing-sm)\">\n        <span\n          className={cn(\n            \"flex h-7 w-7 shrink-0 items-center justify-center rounded-(--radius-sm) border border-rule bg-base [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem]\",\n            INTENT_TEXT[intent]\n          )}\n        >\n          {resolvedIcon}\n        </span>\n        <div className=\"min-w-0\">\n          <p className=\"truncate text-body-callout font-medium text-foreground\">{title}</p>\n          {description && <p className=\"truncate text-body-caption text-faint\">{description}</p>}\n        </div>\n      </div>\n      {dismissible && (\n        <button\n          type=\"button\"\n          onClick={() => {\n            setVisible(false);\n            onDismiss?.();\n          }}\n          aria-label=\"Dismiss\"\n          className=\"shrink-0 cursor-pointer rounded-(--radius-xs) border-none bg-transparent p-(--spacing-3xs) text-faint transition-colors hover:bg-sunken hover:text-foreground [&>svg]:h-4 [&>svg]:w-4\"\n        >\n          <XIcon />\n        </button>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

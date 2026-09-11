@@ -1,0 +1,42 @@
+{
+  "name": "advanced-code-block",
+  "version": "1.1.0",
+  "title": "Advanced Code Block",
+  "type": "registry:component",
+  "description": "Real Shiki syntax highlighting, filename and copy button — absorbed by Code Block.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "shiki"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/advanced-code-block",
+  "files": [
+    {
+      "path": "components/ui/cn/advanced-code-block/advanced-code-block.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/advanced-code-block/advanced-code-block.types.ts",
+      "content": "import type React from \"react\";\nimport type { BundledLanguage, BundledTheme } from \"shiki\";\n\nexport interface AdvancedCodeBlockProps {\n  code: string;\n  filename?: string;\n  language?: BundledLanguage;\n  /** Tema do Shiki. @default \"github-dark\" */\n  theme?: BundledTheme;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/advanced-code-block/AdvancedCodeBlock.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/advanced-code-block/AdvancedCodeBlock.tsx",
+      "content": "\"use client\";\n/**\n * AdvancedCodeBlock — bloco de código com syntax highlighting real via\n * Shiki, nome de arquivo e botão de copiar. Adaptado de cuicui.day\n * (application-ui/code/advanced-code-block), MIT.\n *\n * Adaptações:\n * - Origem era um Server Component async (`ShikiCode`) — vira client\n *   component com highlight sob demanda (`useEffect`) pra poder ser\n *   importado de qualquer lugar (inclusive árvore client-only, como o\n *   showcase do CN), mesmo trade-off já aceito no `KkCodeBlock.tsx` do\n *   dashboard (que É Server Component, mas ali o consumo é diferente).\n * - `bg-neutral-200/70 dark:bg-[rgb(33,33,38)]` -> paleta fixa\n *   `#0d1117`/`#161b22`/`#8b949e`, o mesmo par já usado no `KkCodeBlock.tsx`\n *   do dashboard pro tema \"github-dark\" — cor exigida pra casar com o fundo\n *   do tema Shiki escolhido, sem token equivalente (o texto sintático vem\n *   colorido pelo próprio tema, não dá pra recolorir via token sem\n *   reescrever o tema inteiro).\n * - `CopyToClipboard` próprio -> reaproveita o `Button` do CN (mesmo padrão\n *   já usado no `CodeBlock` irmão).\n */\nimport { useEffect, useState } from \"react\";\nimport { codeToHtml } from \"shiki\";\n\nimport { Button } from \"@/components/ui/cn/button/Button\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { AdvancedCodeBlockProps } from \"./advanced-code-block.types\";\n\nconst CopyIcon = () => (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" aria-hidden=\"true\" className=\"h-3.5 w-3.5\">\n    <rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" />\n    <path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\" />\n  </svg>\n);\nconst CheckIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2.5\"\n    aria-hidden=\"true\"\n    className=\"h-3.5 w-3.5 text-success\"\n  >\n    <polyline points=\"20 6 9 17 4 12\" />\n  </svg>\n);\n\nexport function AdvancedCodeBlock({\n  code,\n  filename,\n  language = \"typescript\",\n  theme = \"github-dark\",\n  className,\n  style,\n}: AdvancedCodeBlockProps) {\n  const [html, setHtml] = useState<string | null>(null);\n  const [copied, setCopied] = useState(false);\n\n  useEffect(() => {\n    let cancelled = false;\n    codeToHtml(code, { lang: language, theme }).then((result) => {\n      if (!cancelled) setHtml(result);\n    });\n    return () => {\n      cancelled = true;\n    };\n  }, [code, language, theme]);\n\n  function copy() {\n    navigator.clipboard.writeText(code).then(() => {\n      setCopied(true);\n      setTimeout(() => setCopied(false), 2000);\n    });\n  }\n\n  return (\n    <figure\n      style={style}\n      className={cn(\n        \"relative flex w-full flex-col overflow-hidden rounded-(--radius-lg) border border-rule bg-[#0d1117] font-mono text-body-callout\",\n        className\n      )}\n    >\n      <div className=\"flex items-center justify-between border-b border-rule bg-[#161b22] px-(--spacing-lg) py-(--spacing-sm)\">\n        <figcaption className=\"truncate text-body-caption font-medium text-[#8b949e]\">\n          {filename ?? language}\n        </figcaption>\n        <Button\n          type=\"button\"\n          variant=\"ghost\"\n          intent=\"neutral\"\n          size=\"xs\"\n          aria-label={copied ? \"Copied!\" : \"Copy code\"}\n          aria-live=\"polite\"\n          onClick={copy}\n        >\n          {copied ? <CheckIcon /> : <CopyIcon />}\n          <span>{copied ? \"Copied!\" : \"Copy\"}</span>\n        </Button>\n      </div>\n      <div className=\"overflow-auto p-(--spacing-lg) [&_code]:!bg-transparent [&_pre]:m-0 [&_pre]:!bg-transparent [&_pre]:leading-6\">\n        {html ? (\n          <div dangerouslySetInnerHTML={{ __html: html }} />\n        ) : (\n          <pre className=\"m-0 whitespace-pre-wrap text-[#8b949e]\">{code}</pre>\n        )}\n      </div>\n    </figure>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/advanced-code-block/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/advanced-code-block/index.ts",
+      "content": "export { AdvancedCodeBlock } from \"./AdvancedCodeBlock\";\nexport type { AdvancedCodeBlockProps } from \"./advanced-code-block.types\";\n"
+    }
+  ]
+}

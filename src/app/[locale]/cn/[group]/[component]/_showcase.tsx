@@ -21,6 +21,7 @@ import { CanvasRevealEffect } from "@/components/r3f/canvas-reveal-effect";
 import { Accordion } from "@/components/ui/cn/accordion/Accordion";
 import { AccordionGroup } from "@/components/ui/cn/accordion-group/AccordionGroup";
 import { ActivityFeed } from "@/components/ui/cn/activity-feed/ActivityFeed";
+import { AdvancedCodeBlock } from "@/components/ui/cn/advanced-code-block/AdvancedCodeBlock";
 import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
@@ -78,7 +79,9 @@ import { Checkbox } from "@/components/ui/cn/checkbox/Checkbox";
 import { Checklist } from "@/components/ui/cn/checklist/Checklist";
 import { ChipGroup } from "@/components/ui/cn/chip-group/ChipGroup";
 import { CodeBlock } from "@/components/ui/cn/code-block";
+import { CodeCard } from "@/components/ui/cn/code-card/CodeCard";
 import { CodeDiff } from "@/components/ui/cn/code-diff/CodeDiff";
+import { CodeSnippet } from "@/components/ui/cn/code-snippet/CodeSnippet";
 import { Collapsible } from "@/components/ui/cn/collapsible/Collapsible";
 import { ColorPicker } from "@/components/ui/cn/color-picker/ColorPicker";
 import { ColourfulText } from "@/components/ui/cn/colourful-text";
@@ -124,6 +127,7 @@ import { FilterBar } from "@/components/ui/cn/filter-bar/FilterBar";
 import { FlipCard } from "@/components/ui/cn/flip-card/FlipCard";
 import { FlipWords } from "@/components/ui/cn/flip-words";
 import { FloatingBar } from "@/components/ui/cn/floating-bar/FloatingBar";
+import { FloatingGrowingBanner } from "@/components/ui/cn/floating-growing-banner/FloatingGrowingBanner";
 import { FloatingLabelInput } from "@/components/ui/cn/floating-label-input/FloatingLabelInput";
 import { FloatingMenu } from "@/components/ui/cn/floating-menu/FloatingMenu";
 import { FloatingNav } from "@/components/ui/cn/floating-navbar";
@@ -163,6 +167,7 @@ import { ImagesBadge } from "@/components/ui/cn/images-badge";
 import { ImagesSlider } from "@/components/ui/cn/images-slider";
 import { InfiniteMovingCards } from "@/components/ui/cn/infinite-moving-cards";
 import { InfiniteScroll } from "@/components/ui/cn/infinite-scroll/InfiniteScroll";
+import { InlineCode } from "@/components/ui/cn/inline-code/InlineCode";
 import { InlineEdit } from "@/components/ui/cn/inline-edit/InlineEdit";
 import { Input } from "@/components/ui/cn/input/Input";
 import { InputGroup } from "@/components/ui/cn/input-group/InputGroup";
@@ -218,6 +223,7 @@ import {
 import { MetricCard } from "@/components/ui/cn/metric-card/MetricCard";
 import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
+import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
 import { MovingBorderButton } from "@/components/ui/cn/moving-border";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
@@ -313,6 +319,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/cn/sidebar";
 import { SignaturePad } from "@/components/ui/cn/signature-pad/SignaturePad";
+import { SimpleAlert } from "@/components/ui/cn/simple-alert/SimpleAlert";
 import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { Slider } from "@/components/ui/cn/slider/Slider";
@@ -5428,6 +5435,14 @@ function BannerDemo() {
   );
 }
 
+function FloatingGrowingBannerDemo() {
+  return (
+    <Frame label="Floating Growing Banner — hover ou foque pra expandir o campo de e-mail" align="start">
+      <FloatingGrowingBanner onSubmit={(email) => console.log("subscribed:", email)} />
+    </Frame>
+  );
+}
+
 function CalloutDemo() {
   const [closed, setClosed] = useState(false);
   return (
@@ -8562,6 +8577,30 @@ function AlertDemo() {
   );
 }
 
+function ModernGlassyAlertDemo() {
+  return (
+    <Frame label="Modern Glassy Alert — glassmorphism, badge opcional e dismiss" noPad>
+      <div className="w-full bg-gradient-to-br from-patina/30 via-violet/20 to-kinpaku/30 p-8">
+        <ModernGlassyAlert badge="Cuicui" href="#">
+          The new alert component is now available! Check it out!
+        </ModernGlassyAlert>
+      </div>
+    </Frame>
+  );
+}
+
+function SimpleAlertDemo() {
+  return (
+    <Frame label="Simple Alert — ícone em caixa + título + descrição" align="start">
+      <div className="flex w-full max-w-sm flex-col gap-3">
+        <SimpleAlert intent="danger" title="Please try again" description="This is the description part" />
+        <SimpleAlert intent="success" title="Changes saved" description="Everything is up to date" />
+        <SimpleAlert intent="info" title="Heads up" description="A new version is available" />
+      </div>
+    </Frame>
+  );
+}
+
 function CardDemo() {
   return (
     <div className="flex flex-col">
@@ -8703,6 +8742,56 @@ console.log(greet("Mundo"));`;
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function AdvancedCodeBlockDemo() {
+  const code = `export const explanations = {
+  main: "Real Shiki syntax highlighting",
+  detailed: "Theme fixed to github-dark, highlights on mount",
+};`;
+  return (
+    <Frame label="Advanced Code Block — syntax highlighting real via Shiki">
+      <div className="w-full max-w-2xl">
+        <AdvancedCodeBlock code={code} filename="explanations.ts" language="typescript" />
+      </div>
+    </Frame>
+  );
+}
+
+function CodeCardDemo() {
+  const code = `.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}`;
+  return (
+    <Frame label="Code Card — linguagem rotacionada na lateral, desloca no hover">
+      <CodeCard code={code} language="CSS" />
+    </Frame>
+  );
+}
+
+function CodeSnippetDemo() {
+  return (
+    <Frame label="Code Snippet — pílula clicável que copia o próprio conteúdo">
+      <div className="flex flex-col gap-3">
+        <CodeSnippet>npm install kikitocn</CodeSnippet>
+        <CodeSnippet>npx kikitocn add code-block</CodeSnippet>
+      </div>
+    </Frame>
+  );
+}
+
+function InlineCodeDemo() {
+  return (
+    <Frame label="Inline Code — trecho de código em meio a texto corrido" align="start">
+      <p className="max-w-md text-body-paragraph text-muted">
+        This is an example of a code found on <InlineCode>cuicui.day</InlineCode> which you can simply copy and paste
+        into your own project using <InlineCode>npx kikitocn add</InlineCode>.
+      </p>
+    </Frame>
   );
 }
 
@@ -10989,10 +11078,17 @@ const DEMOS: Record<string, React.ComponentType> = {
   "layout/scroll-area": ScrollAreaDemo,
   "data/virtual-list": VirtualListDemo,
   "feedback/banner": BannerDemo,
+  "feedback/floating-growing-banner": FloatingGrowingBannerDemo,
   "feedback/alert": AlertDemo,
+  "feedback/modern-glassy-alert": ModernGlassyAlertDemo,
+  "feedback/simple-alert": SimpleAlertDemo,
   "display/callout": CalloutDemo,
   "display/card": CardDemo,
   "display/code-block": CodeBlockDemo,
+  "display/advanced-code-block": AdvancedCodeBlockDemo,
+  "display/code-card": CodeCardDemo,
+  "display/code-snippet": CodeSnippetDemo,
+  "display/inline-code": InlineCodeDemo,
   "display/avatar": AvatarDemo,
   "overlays/tooltip": TooltipDemo,
   "overlays/popover": PopoverDemo,

@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T13:45:55.546Z",
+  "generatedAt": "2026-09-11T14:14:40.012Z",
   "items": [
     {
       "name": "utils",
@@ -130,6 +130,22 @@
       "dependencies": [],
       "registryDependencies": [
         "timeline"
+      ]
+    },
+    {
+      "name": "advanced-code-block",
+      "version": "1.1.0",
+      "title": "Advanced Code Block",
+      "type": "registry:component",
+      "description": "Real Shiki syntax highlighting, filename and copy button — absorbed by Code Block.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
       ]
     },
     {
@@ -754,12 +770,38 @@
       ]
     },
     {
+      "name": "code-card",
+      "version": "1.1.0",
+      "title": "Code Card",
+      "type": "registry:component",
+      "description": "Code snippet card with a rotated language label — absorbed by Code Block.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "code-diff",
       "version": "1.1.0",
       "title": "Code Diff",
       "type": "registry:component",
       "description": "Side-by-side or inline code diff.",
       "group": "data",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "code-snippet",
+      "version": "1.1.0",
+      "title": "Code Snippet",
+      "type": "registry:component",
+      "description": "Pill-shaped clickable command chip that copies itself — absorbed by Code Block.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -1396,6 +1438,19 @@
       ]
     },
     {
+      "name": "floating-growing-banner",
+      "version": "1.1.0",
+      "title": "Floating Growing Banner",
+      "type": "registry:component",
+      "description": "Compact pill that grows into an email capture field on hover/focus — absorbed by Banner.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "floating-label-input",
       "version": "1.1.0",
       "title": "Floating Label Input",
@@ -1826,6 +1881,19 @@
       "type": "registry:component",
       "description": "Load-on-scroll data fetching.",
       "group": "layout",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "inline-code",
+      "version": "1.1.0",
+      "title": "Inline Code",
+      "type": "registry:component",
+      "description": "Styled inline <code> tag for quoting code within running text — absorbed by Code Block.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -2283,6 +2351,19 @@
       "registryDependencies": [
         "button",
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-glassy-alert",
+      "version": "1.1.0",
+      "title": "Modern Glassy Alert",
+      "type": "registry:component",
+      "description": "Glassmorphism alert bar with backdrop blur, badge pill and dismiss — absorbed by Alert.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -3184,6 +3265,19 @@
       "dependencies": [],
       "registryDependencies": [
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "simple-alert",
+      "version": "1.1.0",
+      "title": "Simple Alert",
+      "type": "registry:component",
+      "description": "Compact alert card with icon box, title and description — absorbed by Alert.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },

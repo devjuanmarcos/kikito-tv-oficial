@@ -1,0 +1,39 @@
+{
+  "name": "inline-code",
+  "version": "1.1.0",
+  "title": "Inline Code",
+  "type": "registry:component",
+  "description": "Styled inline <code> tag for quoting code within running text — absorbed by Code Block.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/inline-code",
+  "files": [
+    {
+      "path": "components/ui/cn/inline-code/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/inline-code/index.ts",
+      "content": "export { InlineCode } from \"./InlineCode\";\nexport type { InlineCodeProps } from \"./inline-code.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/inline-code/inline-code.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/inline-code/inline-code.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface InlineCodeProps {\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/inline-code/InlineCode.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/inline-code/InlineCode.tsx",
+      "content": "/**\n * InlineCode — `<code>` inline estilizado pra citar trechos de código em\n * meio a texto corrido. Adaptado de cuicui.day\n * (application-ui/code/inline-code), MIT.\n *\n * Adaptações:\n * - `rounded-lg` (~8px na origem) -> `rounded-(--radius-base)` (8px, token\n *   sem classe direta — ver CLAUDE.md).\n * - `border-black/5` + gradiente sutil -> `border-rule` + `bg-graphite`\n *   (mesmo par de superfície já usado no `CodeBlock` irmão pra código).\n * - `text-neutral-900 dark:text-neutral-100` -> `text-foreground`.\n * - `text-sm` -> `text-body-callout` (0.875rem, mesmo valor em px).\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { InlineCodeProps } from \"./inline-code.types\";\n\nexport function InlineCode({ children, className, style }: InlineCodeProps) {\n  return (\n    <code\n      style={style}\n      className={cn(\n        \"rounded-(--radius-base) border border-rule bg-graphite px-(--spacing-xs) py-(--spacing-2xs) font-mono text-body-callout text-foreground tracking-tight\",\n        className\n      )}\n    >\n      {children}\n    </code>\n  );\n}\n"
+    }
+  ]
+}
