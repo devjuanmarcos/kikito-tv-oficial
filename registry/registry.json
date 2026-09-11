@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T14:14:40.012Z",
+  "generatedAt": "2026-09-11T14:39:26.558Z",
   "items": [
     {
       "name": "utils",
@@ -239,6 +239,19 @@
       ],
       "registryDependencies": [
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "arc-color-picker",
+      "version": "1.1.0",
+      "title": "Arc Color Picker",
+      "type": "registry:component",
+      "description": "Two-axis hue/opacity slider with grain preview — absorbed by Color Picker.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -1705,6 +1718,21 @@
       ]
     },
     {
+      "name": "growing-search",
+      "version": "1.1.0",
+      "title": "Growing Search",
+      "type": "registry:component",
+      "description": "Icon-only search pill that expands on focus — absorbed by Search Input.",
+      "group": "inputs",
+      "status": "live",
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "headless-table",
       "version": "1.1.0",
       "title": "Headless Table",
@@ -2156,6 +2184,36 @@
       ]
     },
     {
+      "name": "mac-os-context-menu",
+      "version": "1.1.0",
+      "title": "macOS Context Menu",
+      "type": "registry:component",
+      "description": "Right-click menu with a macOS vibrancy skin — absorbed by Context Menu.",
+      "group": "overlays",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-context-menu"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "mac-os-dropdown",
+      "version": "1.1.0",
+      "title": "macOS Dropdown",
+      "type": "registry:component",
+      "description": "Click-triggered dropdown with a macOS vibrancy skin — absorbed by Dropdown Menu.",
+      "group": "overlays",
+      "status": "live",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "macbook-scroll",
       "version": "1.1.0",
       "title": "Macbook Scroll",
@@ -2355,6 +2413,32 @@
       ]
     },
     {
+      "name": "modern-3d-kbd",
+      "version": "1.1.0",
+      "title": "Modern 3D Kbd",
+      "type": "registry:component",
+      "description": "Physical keycap badge with two-layer shadow relief — absorbed by Kbd.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-detailed-kbd",
+      "version": "1.1.0",
+      "title": "Modern Detailed Kbd",
+      "type": "registry:component",
+      "description": "Keycap badge with layered hover/active shadow states — absorbed by Kbd.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "modern-glassy-alert",
       "version": "1.1.0",
       "title": "Modern Glassy Alert",
@@ -2364,6 +2448,23 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modul-inspired-toc",
+      "version": "1.1.0",
+      "title": "Modul-Inspired TOC",
+      "type": "registry:component",
+      "description": "TOC that scans a container's headings via DOM — absorbed by Table of Contents.",
+      "group": "layout",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "skeleton",
+        "motion",
         "utils"
       ]
     },
@@ -3007,6 +3108,21 @@
       "registryDependencies": [
         "badge",
         "utils"
+      ]
+    },
+    {
+      "name": "recursive-tree",
+      "version": "1.1.0",
+      "title": "Recursive Tree",
+      "type": "registry:component",
+      "description": "JSX-composition tree with free-form row content — absorbed by Tree View.",
+      "group": "data",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion"
       ]
     },
     {

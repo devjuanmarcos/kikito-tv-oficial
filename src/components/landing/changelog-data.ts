@@ -51,6 +51,71 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — 8 variantes de application-ui (color-picker/menus/kbd/search/toc/tree) ──
+  {
+    id: "arc-color-picker",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Arc Color Picker — seletor de cor 2 eixos",
+    body: "Um slider de matiz × opacidade com preview de grão e paleta de swatches — nova variante do Color Picker.",
+    href: "/pt/cn/inputs/arc-color-picker",
+  },
+  {
+    id: "mac-os-context-menu",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "macOS Context Menu — menu de clique-direito translúcido",
+    body: "Um menu de contexto com vibrancy blur e destaque estilo macOS, construído sobre Radix — nova variante do Context Menu.",
+    href: "/pt/cn/overlays/mac-os-context-menu",
+  },
+  {
+    id: "mac-os-dropdown",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "macOS Dropdown — menu suspenso translúcido",
+    body: "O mesmo skin translúcido do macOS Context Menu, agora disparado por clique — nova variante do Dropdown Menu.",
+    href: "/pt/cn/overlays/mac-os-dropdown",
+  },
+  {
+    id: "modern-3d-kbd",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern 3D Kbd — tecla com relevo físico",
+    body: "Uma tecla estilo keycap com sombra em duas camadas simulando profundidade real — nova variante do Kbd.",
+    href: "/pt/cn/display/modern-3d-kbd",
+  },
+  {
+    id: "modern-detailed-kbd",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modern Detailed Kbd — tecla com sombras detalhadas",
+    body: "Uma tecla com camadas de sombra sutis e estados de hover/active — nova variante do Kbd.",
+    href: "/pt/cn/display/modern-detailed-kbd",
+  },
+  {
+    id: "growing-search",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Growing Search — busca que cresce no foco",
+    body: "Um campo de busca compacto que se expande ao focar e pulsa um glow ao confirmar — nova variante do Search Input.",
+    href: "/pt/cn/inputs/growing-search",
+  },
+  {
+    id: "modul-inspired-toc",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Modul-Inspired TOC — índice que escaneia headings",
+    body: "Um índice que detecta os headings de um container automaticamente via DOM e anima uma barra de destaque — nova variante do Table of Contents.",
+    href: "/pt/cn/layout/modul-inspired-toc",
+  },
+  {
+    id: "recursive-tree",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Recursive Tree — árvore por composição JSX",
+    body: "Uma árvore onde cada nível é um componente aninhado com conteúdo livre por linha — nova variante do Tree View.",
+    href: "/pt/cn/data/recursive-tree",
+  },
   // ── 2026-09-11 — 7 variantes de application-ui (alert/banner/code) ──────
   {
     id: "modern-glassy-alert",

@@ -1090,6 +1090,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description: "Hierarchical TOC navigator with scroll-aware active highlighting and depth control.",
     filePath: "src/components/ui/cn/table-of-contents/TableOfContents.tsx",
     peerDeps: ["@/lib/utils"],
+    absorbs: ["modul-inspired-toc"],
     props: [
       {
         name: "items",
@@ -1127,6 +1128,27 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         default: "false",
         description: "Fixa o TOC ao rolar a página",
       },
+    ],
+  },
+  {
+    name: "modul-inspired-toc",
+    title: "Modul-Inspired TOC",
+    group: "layout",
+    description: "TOC that scans a container's headings via DOM and animates an active-range highlight bar.",
+    filePath: "src/components/ui/cn/modul-inspired-toc/ModulInspiredToc.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    registryDeps: ["skeleton"],
+    keywords: ["scan", "dom", "auto", "headings", "cuicui"],
+    props: [
+      {
+        name: "idOfParentContainer",
+        type: "string",
+        required: true,
+        description: "id do container cujos headings (h1-h6) serão escaneados",
+      },
+      { name: "maxDepth", type: "number", default: "3", description: "Profundidade máxima de heading considerada" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -2405,6 +2427,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "inputs",
     description: "Swatch grid with hex input and native color picker integration.",
     filePath: "src/components/ui/cn/color-picker/ColorPicker.tsx",
+    absorbs: ["arc-color-picker"],
     props: [
       { name: "value", type: "string", description: "Cor selecionada (controlado)" },
       { name: "defaultValue", type: "string", description: "Cor inicial (não-controlado)" },
@@ -2413,6 +2436,26 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "showInput", type: "boolean", default: "true", description: "Exibir campo de texto hex" },
       { name: "disabled", type: "boolean", default: "false", description: "Desabilitar interações" },
       { name: "className", type: "string", description: "Classes CSS extras" },
+    ],
+  },
+  {
+    name: "arc-color-picker",
+    title: "Arc Color Picker",
+    group: "inputs",
+    description: "Two-axis hue/opacity slider with grain preview and swatch palette.",
+    filePath: "src/components/ui/cn/arc-color-picker/ArcColorPicker.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["hue", "matiz", "grain", "grão", "noise", "2-axis", "cuicui"],
+    props: [
+      { name: "value", type: "string", description: "Cor selecionada (controlado, formato hsla)" },
+      { name: "defaultValue", type: "string", description: "Cor inicial (não-controlado)" },
+      { name: "onChange", type: "(color: string) => void", description: "Callback ao selecionar cor" },
+      { name: "swatches", type: "ArcColorPickerSwatch[]", description: "Paleta exibida acima do slider" },
+      { name: "grain", type: "number", description: "Intensidade do grão do preview (controlado), 0-100" },
+      { name: "defaultGrain", type: "number", default: "30", description: "Intensidade inicial do grão" },
+      { name: "onGrainChange", type: "(grain: number) => void", description: "Callback ao arrastar o slider de grão" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -7436,6 +7479,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description: "Right-click context menu with grouped items, icons, shortcuts and danger state.",
     filePath: "src/components/ui/cn/context-menu/ContextMenu.tsx",
     peerDeps: ["@/lib/utils"],
+    absorbs: ["mac-os-context-menu"],
     props: [
       {
         name: "groups",
@@ -7459,6 +7503,26 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         type: "React.CSSProperties",
         description: "Estilos inline extras (aplicados no wrapper do trigger)",
       },
+    ],
+  },
+  {
+    name: "mac-os-context-menu",
+    title: "macOS Context Menu",
+    group: "overlays",
+    description: "Right-click menu with a macOS-style translucent vibrancy skin, built on Radix Context Menu.",
+    filePath: "src/components/ui/cn/mac-os-context-menu/MacOsContextMenu.tsx",
+    peerDeps: ["@/lib/utils", "@radix-ui/react-context-menu"],
+    keywords: ["macos", "vibrancy", "blur", "radix", "cuicui"],
+    props: [
+      {
+        name: "groups",
+        type: "MacOsContextMenuGroup[]",
+        required: true,
+        description: "Grupos do menu: { label?, items: MacOsContextMenuItem[] }",
+      },
+      { name: "children", type: "ReactNode", required: true, description: "Elemento alvo do clique direito" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -10086,7 +10150,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     description: "Triggered menu (click/right-click/hover) with grouped items, icons, shortcuts and separators.",
     filePath: "src/components/ui/cn/dropdown-menu/DropdownMenu.tsx",
     peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
-    absorbs: ["context-menu", "floating-menu"],
+    absorbs: ["context-menu", "floating-menu", "mac-os-dropdown"],
     keywords: ["context menu", "context-menu", "right click", "floating menu", "floating-menu", "menu"],
     variants: [
       {
@@ -10141,6 +10205,34 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         description: "Posição do menu",
       },
       { name: "children", type: "React.ReactElement", required: true, description: "Elemento que dispara o menu" },
+    ],
+  },
+  {
+    name: "mac-os-dropdown",
+    title: "macOS Dropdown",
+    group: "overlays",
+    description:
+      "Click-triggered dropdown menu with a macOS-style translucent vibrancy skin, built on Radix Dropdown Menu.",
+    filePath: "src/components/ui/cn/mac-os-dropdown/MacOsDropdown.tsx",
+    peerDeps: ["@/lib/utils", "@radix-ui/react-dropdown-menu"],
+    keywords: ["macos", "vibrancy", "blur", "radix", "cuicui"],
+    props: [
+      {
+        name: "groups",
+        type: "MacOsDropdownGroup[]",
+        required: true,
+        description: "Grupos do menu: { label?, items: MacOsDropdownItem[] }",
+      },
+      { name: "children", type: "ReactElement", required: true, description: "Elemento que dispara o menu ao clicar" },
+      { name: "align", type: "'start' | 'center' | 'end'", default: "'start'", description: "Alinhamento do menu" },
+      {
+        name: "side",
+        type: "'top' | 'bottom' | 'left' | 'right'",
+        default: "'bottom'",
+        description: "Lado de abertura do menu",
+      },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   // ── fab
@@ -10649,7 +10741,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "display",
     description: "Stylized keyboard key badge with size/variant options and key-sequence + symbol mapping.",
     filePath: "src/components/ui/cn/kbd/Kbd.tsx",
-    absorbs: ["shortcut-key"],
+    absorbs: ["shortcut-key", "modern-3d-kbd", "modern-detailed-kbd"],
     keywords: ["shortcut", "shortcut-key", "shortcut key", "atalho", "sequence", "combo", "cmd", "ctrl"],
     props: [
       { name: "keys", type: "string[]", required: true, description: "Array de teclas a exibir (sequência)" },
@@ -10662,6 +10754,35 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       },
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Tamanho do badge" },
       { name: "variant", type: "'default' | 'ghost' | 'solid'", default: "'default'", description: "Estilo visual" },
+    ],
+  },
+  {
+    name: "modern-3d-kbd",
+    title: "Modern 3D Kbd",
+    group: "display",
+    description: "Physical keycap badge with two-layer box-shadow relief and press animation.",
+    filePath: "src/components/ui/cn/modern-3d-kbd/Modern3dKbd.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["keycap", "3d", "relief", "relevo", "cuicui"],
+    props: [
+      { name: "symbol", type: "string", default: "'⌘'", description: "Símbolo grande exibido no topo" },
+      { name: "label", type: "string", default: "'command'", description: "Rótulo abaixo do símbolo" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "modern-detailed-kbd",
+    title: "Modern Detailed Kbd",
+    group: "display",
+    description: "Keycap badge with subtle layered shadows and hover/active depth states.",
+    filePath: "src/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd.tsx",
+    peerDeps: ["@/lib/utils"],
+    keywords: ["keycap", "shadow", "relevo", "cuicui"],
+    props: [
+      { name: "children", type: "ReactNode", required: true, description: "Conteúdo da tecla (texto/sequência)" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   // ── keyboard-shortcuts
@@ -11143,6 +11264,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "inputs",
     description: "Search field with magnifier icon, clear button, shortcut hint and loading state.",
     filePath: "src/components/ui/cn/search-input/SearchInput.tsx",
+    absorbs: ["growing-search"],
     props: [
       { name: "value", type: "string", description: "Valor controlado" },
       { name: "defaultValue", type: "string", description: "Valor inicial" },
@@ -11155,6 +11277,25 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "disabled", type: "boolean", default: "false", description: "Desabilitar campo" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "CSSProperties", description: "Estilos inline pro container" },
+    ],
+  },
+  {
+    name: "growing-search",
+    title: "Growing Search",
+    group: "inputs",
+    description: "Icon-only search pill that expands on focus and pulses a glow on Enter.",
+    filePath: "src/components/ui/cn/growing-search/GrowingSearch.tsx",
+    peerDeps: ["@/lib/utils", "sonner"],
+    keywords: ["pill", "expand", "grow", "glow", "cuicui"],
+    props: [
+      { name: "value", type: "string", description: "Valor controlado" },
+      { name: "defaultValue", type: "string", description: "Valor inicial" },
+      { name: "onChange", type: "(value: string) => void", description: "Callback ao digitar" },
+      { name: "onSearch", type: "(value: string) => void", description: "Callback ao submeter (Enter)" },
+      { name: "placeholder", type: "string", default: "'Search'", description: "Placeholder" },
+      { name: "showToast", type: "boolean", default: "true", description: "Exibe um toast (sonner) ao buscar" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],
   },
   {
@@ -11431,6 +11572,7 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     group: "data",
     description: "Hierarchical tree navigator with expand/collapse, selection and keyboard navigation.",
     filePath: "src/components/ui/cn/tree-view/TreeView.tsx",
+    absorbs: ["recursive-tree"],
     props: [
       {
         name: "nodes",
@@ -11443,6 +11585,22 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "defaultExpanded", type: "string[]", description: "IDs expandidos por padrão" },
       { name: "onSelect", type: "(id: string, node: TreeNode) => void", description: "Callback ao selecionar nó" },
       { name: "onExpand", type: "(expanded: string[]) => void", description: "Callback ao expandir/colapsar" },
+      { name: "className", type: "string", description: "Classes CSS extras" },
+      { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  {
+    name: "recursive-tree",
+    title: "Recursive Tree",
+    group: "data",
+    description: "JSX-composition tree — each level is a nested component with free-form row content.",
+    filePath: "src/components/ui/cn/recursive-tree/RecursiveTree.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "motion"],
+    keywords: ["composition", "composição", "jsx", "folder", "pasta", "cuicui"],
+    props: [
+      { name: "contentTree", type: "ReactNode", required: true, description: "Conteúdo do rótulo da linha" },
+      { name: "children", type: "ReactNode", description: "Nós filhos — outros <RecursiveTree> aninhados" },
+      { name: "defaultCollapsed", type: "boolean", default: "false", description: "Colapsado por padrão" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
     ],

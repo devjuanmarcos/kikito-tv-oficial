@@ -49,6 +49,12 @@ export const COMPONENT_META = {
     description: "Visual color selection with hex/rgb/hsl support.",
     status: "live",
   },
+  "arc-color-picker": {
+    title: "Arc Color Picker",
+    group: "inputs",
+    description: "Two-axis hue/opacity slider with grain preview — absorbed by Color Picker.",
+    status: "live",
+  },
   combobox: {
     title: "Combobox",
     group: "inputs",
@@ -164,6 +170,12 @@ export const COMPONENT_META = {
     title: "Search Input",
     group: "inputs",
     description: "Search field with icon and clear button.",
+    status: "live",
+  },
+  "growing-search": {
+    title: "Growing Search",
+    group: "inputs",
+    description: "Icon-only search pill that expands on focus — absorbed by Search Input.",
     status: "live",
   },
   "segmented-control": {
@@ -715,11 +727,23 @@ export const COMPONENT_META = {
     description: "Right-click context menu.",
     status: "live",
   },
+  "mac-os-context-menu": {
+    title: "macOS Context Menu",
+    group: "overlays",
+    description: "Right-click menu with a macOS vibrancy skin — absorbed by Context Menu.",
+    status: "live",
+  },
   drawer: { title: "Drawer", group: "overlays", description: "Slide-in side panel drawer.", status: "live" },
   "dropdown-menu": {
     title: "Dropdown Menu",
     group: "overlays",
     description: "Trigger-based dropdown with sections and icons.",
+    status: "live",
+  },
+  "mac-os-dropdown": {
+    title: "macOS Dropdown",
+    group: "overlays",
+    description: "Click-triggered dropdown with a macOS vibrancy skin — absorbed by Dropdown Menu.",
     status: "live",
   },
   modal: { title: "Modal", group: "overlays", description: "Accessible modal dialog with portal.", status: "live" },
@@ -865,6 +889,12 @@ export const COMPONENT_META = {
     description: "Auto-generated TOC from headings.",
     status: "live",
   },
+  "modul-inspired-toc": {
+    title: "Modul-Inspired TOC",
+    group: "layout",
+    description: "TOC that scans a container's headings via DOM — absorbed by Table of Contents.",
+    status: "live",
+  },
   "vertical-nav": {
     title: "Vertical Nav",
     group: "layout",
@@ -890,6 +920,12 @@ export const COMPONENT_META = {
   table: { title: "Table", group: "data", description: "Sortable data table.", status: "live" },
   "tree-table": { title: "Tree Table", group: "data", description: "Expandable hierarchical table.", status: "live" },
   "tree-view": { title: "Tree View", group: "data", description: "File-explorer-style tree.", status: "live" },
+  "recursive-tree": {
+    title: "Recursive Tree",
+    group: "data",
+    description: "JSX-composition tree with free-form row content — absorbed by Tree View.",
+    status: "live",
+  },
   "virtual-list": {
     title: "Virtual List",
     group: "data",
@@ -1440,6 +1476,18 @@ export const COMPONENT_META = {
   },
   "code-diff": { title: "Code Diff", group: "data", description: "Side-by-side or inline code diff.", status: "live" },
   kbd: { title: "Kbd", group: "display", description: "Keyboard key display element.", status: "live" },
+  "modern-3d-kbd": {
+    title: "Modern 3D Kbd",
+    group: "display",
+    description: "Physical keycap badge with two-layer shadow relief — absorbed by Kbd.",
+    status: "live",
+  },
+  "modern-detailed-kbd": {
+    title: "Modern Detailed Kbd",
+    group: "display",
+    description: "Keycap badge with layered hover/active shadow states — absorbed by Kbd.",
+    status: "live",
+  },
   "markdown-renderer": {
     title: "Markdown Renderer",
     group: "display",
@@ -1766,6 +1814,8 @@ export const NPM_DEP_MAP = {
   "@radix-ui/react-slot": "@radix-ui/react-slot",
   "@tanstack/react-table": "@tanstack/react-table",
   "@radix-ui/react-direction": "@radix-ui/react-direction",
+  "@radix-ui/react-context-menu": "@radix-ui/react-context-menu",
+  "@radix-ui/react-dropdown-menu": "@radix-ui/react-dropdown-menu",
   "@tiptap/react": "@tiptap/react",
   "@tiptap/starter-kit": "@tiptap/starter-kit",
   "@tiptap/core": "@tiptap/core",

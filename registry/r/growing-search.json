@@ -1,0 +1,41 @@
+{
+  "name": "growing-search",
+  "version": "1.1.0",
+  "title": "Growing Search",
+  "type": "registry:component",
+  "description": "Icon-only search pill that expands on focus — absorbed by Search Input.",
+  "group": "inputs",
+  "status": "live",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/growing-search",
+  "files": [
+    {
+      "path": "components/ui/cn/growing-search/growing-search.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/growing-search/growing-search.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface GrowingSearchProps {\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  /** Chamado ao pressionar Enter (dispara também o feedback visual de \"buscado\"). */\n  onSearch?: (value: string) => void;\n  placeholder?: string;\n  /** Exibe um toast (via `sonner`) ao buscar. @default true */\n  showToast?: boolean;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/growing-search/GrowingSearch.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/growing-search/GrowingSearch.tsx",
+      "content": "\"use client\";\n/**\n * GrowingSearch — campo de busca compacto (ícone-only) que se expande ao\n * focar e pulsa um glow ao confirmar com Enter. Adaptado de cuicui.day\n * (application-ui/search-bars/growing-search), MIT.\n *\n * Adaptações:\n * - `bg-white/70 dark:bg-neutral-800/70` -> `bg-raised/70` (superfície\n *   semântica única, já correta nos dois temas).\n * - `outline-neutral-200/0 hover:outline-neutral-200/100 dark:outline-neutral-800/*`\n *   -> `outline-rule/0 hover:outline-rule` (borda semântica).\n * - `outline-blue-500` (feedback de submit) -> `outline-patina`; glow\n *   `shadow-[...5px_blue]` -> `shadow-[0_0_0_5px_var(--ks-patina)]`.\n * - `text-neutral-300 dark:text-neutral-700` (ícone) -> `text-faint`.\n * - `toast(...)` da origem já usa `sonner`, dependência existente no projeto\n *   (montada em `src/app/[locale]/layout.tsx`) — mantido, atrás de `showToast`.\n * - `rounded-full` mantido puro — é a forma pill, não um raio numérico da\n *   escala (equivalente a `--radius-pill`).\n */\nimport { useEffect, useId, useState } from \"react\";\nimport { toast } from \"sonner\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { GrowingSearchProps } from \"./growing-search.types\";\n\nconst SearchIcon = () => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    aria-hidden=\"true\"\n    className=\"pointer-events-none absolute top-1/2 left-(--spacing-md) size-5 -translate-y-1/2 text-faint transition-colors peer-focus:text-foreground\"\n  >\n    <circle cx=\"11\" cy=\"11\" r=\"8\" />\n    <line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\" />\n  </svg>\n);\n\nexport function GrowingSearch({\n  value,\n  defaultValue = \"\",\n  onChange,\n  onSearch,\n  placeholder = \"Search\",\n  showToast = true,\n  className,\n  style,\n}: GrowingSearchProps) {\n  const controlled = value !== undefined;\n  const [internal, setInternal] = useState(defaultValue);\n  const query = controlled ? value ?? \"\" : internal;\n  const [submittedOutline, setSubmittedOutline] = useState(false);\n  const [submittedGlow, setSubmittedGlow] = useState(false);\n  const inputId = useId();\n\n  function handleSearch() {\n    setSubmittedOutline(true);\n    setSubmittedGlow(true);\n    onSearch?.(query);\n    if (showToast) toast(`Searching for ${query}`);\n  }\n\n  useEffect(() => {\n    if (!submittedOutline) return;\n    const t = setTimeout(() => setSubmittedOutline(false), 150);\n    return () => clearTimeout(t);\n  }, [submittedOutline]);\n\n  useEffect(() => {\n    if (!submittedGlow) return;\n    const t = setTimeout(() => setSubmittedGlow(false), 1000);\n    return () => clearTimeout(t);\n  }, [submittedGlow]);\n\n  return (\n    <label\n      htmlFor={inputId}\n      style={style}\n      className={cn(\n        \"group relative inline-flex origin-center transform-gpu rounded-(--radius-pill) text-muted transition-all duration-300 ease-in-out\",\n        \"before:absolute before:inset-0 before:rounded-(--radius-pill) before:transition-all before:duration-700 before:ease-in-out before:content-['']\",\n        submittedGlow\n          ? \"before:blur-2xl before:shadow-[0_0_0_5px_var(--ks-patina)]\"\n          : \"before:blur-0 before:shadow-[0px_0px_1px_0px_transparent]\",\n        submittedOutline ? \"scale-90 duration-75\" : \"duration-300 hover:scale-105\",\n        className\n      )}\n    >\n      <input\n        id={inputId}\n        type=\"search\"\n        className={cn(\n          \"peer max-w-10 transform-gpu rounded-(--radius-pill) bg-raised/70 p-(--spacing-sm) pl-(--spacing-2xl) outline outline-(length:--border-width-hairline) -outline-offset-1 transition-all ease-in-out\",\n          \"hover:bg-raised/80 focus:max-w-40\",\n          \"placeholder:text-faint/0 focus:placeholder:text-faint\",\n          submittedOutline ? \"outline-patina duration-150\" : \"outline-rule/0 duration-300 hover:outline-rule\"\n        )}\n        value={query}\n        onChange={(e) => {\n          if (!controlled) setInternal(e.target.value);\n          onChange?.(e.target.value);\n        }}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\") handleSearch();\n        }}\n        onBlur={() => {\n          setSubmittedOutline(false);\n          setSubmittedGlow(false);\n        }}\n        placeholder={placeholder}\n        aria-label={placeholder}\n      />\n      <SearchIcon />\n    </label>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/growing-search/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/growing-search/index.ts",
+      "content": "export { GrowingSearch } from \"./GrowingSearch\";\nexport type { GrowingSearchProps } from \"./growing-search.types\";\n"
+    }
+  ]
+}

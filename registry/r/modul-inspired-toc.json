@@ -1,0 +1,43 @@
+{
+  "name": "modul-inspired-toc",
+  "version": "1.1.0",
+  "title": "Modul-Inspired TOC",
+  "type": "registry:component",
+  "description": "TOC that scans a container's headings via DOM — absorbed by Table of Contents.",
+  "group": "layout",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "skeleton",
+    "motion",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/modul-inspired-toc",
+  "files": [
+    {
+      "path": "components/ui/cn/modul-inspired-toc/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modul-inspired-toc/index.ts",
+      "content": "export { ModulInspiredToc } from \"./ModulInspiredToc\";\nexport type { ModulInspiredTocProps } from \"./modul-inspired-toc.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/modul-inspired-toc/modul-inspired-toc.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/modul-inspired-toc/modul-inspired-toc.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface ModulInspiredTocProps {\n  /** `id` do container cujos headings (h1-h6) serão escaneados via DOM. */\n  idOfParentContainer: string;\n  /** Profundidade máxima de heading considerada. @default 3 */\n  maxDepth?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/modul-inspired-toc/ModulInspiredToc.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/modul-inspired-toc/ModulInspiredToc.tsx",
+      "content": "\"use client\";\n/**\n * ModulInspiredToc — TOC que escaneia os headings (h1-h6) de um container via\n * DOM (em vez de receber uma lista `items` estática, como o `TableOfContents`\n * base) e destaca a seção ativa com uma barra animada que acompanha o range\n * contíguo de headings visíveis. Adaptado de cuicui.day\n * (application-ui/table-of-contents/modul-inspired), MIT.\n *\n * Adaptações:\n * - `ShinyGradientSkeletonHorizontal` (componente da origem, não portado\n *   ainda) -> `Skeleton` já existente no cn/ (`shape=\"rounded\"`).\n * - `next/link` -> `<a href=\"#id\">` (componente de biblioteca publicável,\n *   sem depender do router do Next).\n * - `bg-white dark:bg-neutral-800` -> `bg-canvas` (superfície semântica).\n * - `text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-100`\n *   -> `text-muted hover:text-foreground`.\n * - `bg-blue-500` (barra ativa) -> `bg-patina`.\n * - `before:bg-neutral-400/10` (hover highlight) -> `before:bg-graphite`.\n * - `text-sm` cru -> `.body-callout`; `{ duration: 0.3, ease: \"easeOut\" }`\n *   solto -> preset `transitionSlow` de `@/lib/motion`.\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useEffect, useId, useRef, useState } from \"react\";\n\nimport { Skeleton } from \"@/components/ui/cn/skeleton/Skeleton\";\nimport { transitionSlow } from \"@/lib/motion\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { ModulInspiredTocProps } from \"./modul-inspired-toc.types\";\n\ninterface Heading {\n  id: string;\n  text: string;\n  level: number;\n}\n\nfunction slugify(text: string) {\n  return text\n    .toLowerCase()\n    .replace(/\\s+/g, \"-\")\n    .replace(/[!@#$%^&*(),.?\":{}|<>]/g, \"\");\n}\n\nexport function ModulInspiredToc({ idOfParentContainer, maxDepth = 3, className, style }: ModulInspiredTocProps) {\n  const [headings, setHeadings] = useState<Heading[]>([]);\n  const [activeIds, setActiveIds] = useState<string[]>([]);\n  const [barTop, setBarTop] = useState(0);\n  const [barBottom, setBarBottom] = useState(0);\n  const listRef = useRef<HTMLOListElement>(null);\n  const barId = useId();\n\n  useEffect(() => {\n    if (typeof document === \"undefined\") return;\n    const content = document.getElementById(idOfParentContainer);\n    if (!content) return;\n\n    const elements = Array.from(content.querySelectorAll(\"h1, h2, h3, h4, h5, h6\"));\n    const found: Heading[] = elements.map((el) => {\n      if (!el.id) el.id = slugify(el.textContent ?? \"\");\n      return { id: el.id, text: el.textContent ?? \"\", level: Number.parseInt(el.tagName.slice(1), 10) };\n    });\n    setHeadings(found);\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        setActiveIds((prev) => {\n          const next = [...prev];\n          for (const entry of entries) {\n            const idx = next.indexOf(entry.target.id);\n            if (entry.isIntersecting) {\n              if (idx === -1) {\n                next.push(entry.target.id);\n                next.sort((a, b) => found.findIndex((h) => h.id === a) - found.findIndex((h) => h.id === b));\n              }\n            } else if (idx !== -1) {\n              next.splice(idx, 1);\n            }\n          }\n          return next;\n        });\n      },\n      { root: null, rootMargin: \"-10px\", threshold: [1] }\n    );\n    for (const el of elements) observer.observe(el);\n    return () => observer.disconnect();\n  }, [idOfParentContainer]);\n\n  useEffect(() => {\n    const first = activeIds[0];\n    const last = activeIds[activeIds.length - 1];\n    if (!(first && last) || !listRef.current) return;\n    const firstEl = document.getElementById(`${first}-toc-item`);\n    const lastEl = document.getElementById(`${last}-toc-item`);\n    if (!(firstEl && lastEl)) return;\n    const listRect = listRef.current.getBoundingClientRect();\n    setBarTop(firstEl.getBoundingClientRect().top - listRect.top);\n    setBarBottom(lastEl.getBoundingClientRect().bottom - listRect.top);\n  }, [activeIds]);\n\n  const filtered = headings.filter((h) => h.level <= maxDepth);\n  const hasActive = activeIds.length > 0;\n\n  if (headings.length === 0) return <Skeleton shape=\"rounded\" height=\"8rem\" className=\"w-full\" />;\n\n  return (\n    <nav style={style} className={cn(\"bg-canvas\", className)} aria-label=\"Table of contents\">\n      <ol ref={listRef} className=\"relative overflow-hidden\">\n        {filtered.map((heading) => {\n          const isActive = activeIds.includes(heading.id);\n          return (\n            <li\n              key={heading.id}\n              id={`${heading.id}-toc-item`}\n              className=\"group relative px-(--spacing-3xs) text-muted hover:text-foreground\"\n            >\n              <a\n                href={`#${heading.id}`}\n                style={{ marginLeft: `${(heading.level - 1) * 0.5}rem` }}\n                className={cn(\n                  \"relative z-10 block transform-gpu py-(--spacing-xs) pr-(--spacing-lg) pl-(--spacing-2xs) body-callout leading-4 tracking-tight transition-all\",\n                  \"before:absolute before:inset-0 before:scale-x-75 before:scale-y-50 before:transform-gpu before:rounded-(--radius-md) before:bg-graphite before:opacity-0 before:transition-all before:duration-300\",\n                  \"group-hover:translate-x-0.5 group-hover:before:scale-100 group-hover:before:opacity-100\",\n                  (heading.level === 1 || heading.level === 2) && \"font-semibold\",\n                  isActive && \"text-foreground\"\n                )}\n              >\n                {heading.text}\n              </a>\n            </li>\n          );\n        })}\n        <AnimatePresence>\n          {hasActive && (\n            <motion.div\n              key={barId}\n              layout\n              layoutId=\"modul-inspired-toc-active-bar\"\n              initial={{ opacity: 0, y: -100 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: -100 }}\n              transition={transitionSlow}\n              className=\"pointer-events-none absolute w-1 select-none rounded-(--radius-pill) bg-patina\"\n              style={{ top: barTop, bottom: `calc(100% - ${barBottom}px)` }}\n            />\n          )}\n        </AnimatePresence>\n      </ol>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

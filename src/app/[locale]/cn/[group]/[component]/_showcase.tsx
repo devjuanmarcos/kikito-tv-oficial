@@ -29,6 +29,7 @@ import { AnimatedNumber } from "@/components/ui/cn/animated-number/AnimatedNumbe
 import { AnimatedTestimonials } from "@/components/ui/cn/animated-testimonials";
 import { AnimatedTooltip } from "@/components/ui/cn/animated-tooltip";
 import { Card as AppleCard, Carousel as AppleCarousel } from "@/components/ui/cn/apple-cards-carousel";
+import { ArcColorPicker } from "@/components/ui/cn/arc-color-picker/ArcColorPicker";
 import { AreaChart } from "@/components/ui/cn/area-chart/AreaChart";
 import { AspectRatio } from "@/components/ui/cn/aspect-ratio/AspectRatio";
 import {
@@ -154,6 +155,7 @@ import { GooeyInput } from "@/components/ui/cn/gooey-input";
 import { GoogleGeminiEffect } from "@/components/ui/cn/google-gemini-effect";
 import { GradientBorder } from "@/components/ui/cn/gradient-border/GradientBorder";
 import { GridPattern } from "@/components/ui/cn/grid-pattern/GridPattern";
+import { GrowingSearch } from "@/components/ui/cn/growing-search/GrowingSearch";
 import { HeadlessTable } from "@/components/ui/cn/headless-table";
 import { HeroHighlight, Highlight } from "@/components/ui/cn/hero-highlight";
 import { HeroParallax } from "@/components/ui/cn/hero-parallax";
@@ -195,6 +197,8 @@ import { LightBeam } from "@/components/ui/cn/light-beam";
 import { LineChart } from "@/components/ui/cn/line-chart/LineChart";
 import { LinkPreview } from "@/components/ui/cn/link-preview";
 import { LogViewer } from "@/components/ui/cn/log-viewer/LogViewer";
+import { MacOsContextMenu } from "@/components/ui/cn/mac-os-context-menu/MacOsContextMenu";
+import { MacOsDropdown } from "@/components/ui/cn/mac-os-dropdown/MacOsDropdown";
 import { MacbookScroll } from "@/components/ui/cn/macbook-scroll";
 import { MagneticButton } from "@/components/ui/cn/magnetic-button/MagneticButton";
 import { MarkdownRenderer } from "@/components/ui/cn/markdown-renderer/MarkdownRenderer";
@@ -223,7 +227,10 @@ import {
 import { MetricCard } from "@/components/ui/cn/metric-card/MetricCard";
 import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
+import { Modern3dKbd } from "@/components/ui/cn/modern-3d-kbd/Modern3dKbd";
+import { ModernDetailedKbd } from "@/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd";
 import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
+import { ModulInspiredToc } from "@/components/ui/cn/modul-inspired-toc/ModulInspiredToc";
 import { MorphingText } from "@/components/ui/cn/morphing-text/MorphingText";
 import { MovingBorderButton } from "@/components/ui/cn/moving-border";
 import { MultiAccordion } from "@/components/ui/cn/multi-accordion/MultiAccordion";
@@ -271,6 +278,7 @@ import { Rating } from "@/components/ui/cn/rating/Rating";
 import { RatingInput } from "@/components/ui/cn/rating-input/RatingInput";
 import { ReadMore } from "@/components/ui/cn/read-more/ReadMore";
 import { ReceiptCard } from "@/components/ui/cn/receipt-card/ReceiptCard";
+import { RecursiveTree } from "@/components/ui/cn/recursive-tree/RecursiveTree";
 import { Resizable } from "@/components/ui/cn/resizable/Resizable";
 import {
   Navbar as ResizableNavbar,
@@ -506,6 +514,15 @@ function ColorPickerDemo() {
         </div>
       </Frame>
     </div>
+  );
+}
+
+function ArcColorPickerDemo() {
+  const [color, setColor] = useState("hsla(220, 100%, 50%, 1)");
+  return (
+    <Frame label="Slider 2-eixos (matiz × opacidade) + grão + swatches">
+      <ArcColorPicker value={color} onChange={setColor} />
+    </Frame>
   );
 }
 
@@ -1008,6 +1025,35 @@ function ContextMenuDemo() {
   );
 }
 
+function MacOsContextMenuDemo() {
+  const groups = [
+    {
+      items: [
+        { label: "New Folder", icon: "📁", onClick: () => {} },
+        { label: "Get Info", icon: "ℹ️", onClick: () => {} },
+      ],
+    },
+    {
+      label: "Actions",
+      items: [
+        { label: "Rename", icon: "✏️", shortcut: "⏎", onClick: () => {} },
+        { label: "Move to Trash", icon: "🗑️", danger: true, onClick: () => {} },
+      ],
+    },
+  ];
+  return (
+    <Frame label="Right-click — skin translúcido estilo macOS" noPad>
+      <div className="w-full bg-gradient-to-br from-patina/20 via-violet/10 to-kinpaku/20 p-12">
+        <MacOsContextMenu groups={groups}>
+          <div className="mx-auto w-64 h-24 rounded-(--radius-md) border-2 border-dashed border-rule/60 flex items-center justify-center body-callout text-muted select-none cursor-context-menu">
+            Right-click here
+          </div>
+        </MacOsContextMenu>
+      </div>
+    </Frame>
+  );
+}
+
 function DropdownMenuDemo() {
   const items = [
     {
@@ -1078,6 +1124,29 @@ function DropdownMenuDemo() {
         </Frame>
       </ShowcaseSection>
     </div>
+  );
+}
+
+function MacOsDropdownDemo() {
+  const groups = [
+    {
+      items: [
+        { label: "About This Mac", icon: "🖥️", onClick: () => {} },
+        { label: "System Settings…", icon: "⚙️", shortcut: "⌘,", onClick: () => {} },
+      ],
+    },
+    {
+      items: [{ label: "Log Out…", icon: "🚪", danger: true, onClick: () => {} }],
+    },
+  ];
+  return (
+    <Frame label="Clique — skin translúcido estilo macOS" noPad>
+      <div className="w-full bg-gradient-to-br from-patina/20 via-violet/10 to-kinpaku/20 p-12 flex justify-center">
+        <MacOsDropdown groups={groups}>
+          <Button variant="outline">Menu</Button>
+        </MacOsDropdown>
+      </div>
+    </Frame>
   );
 }
 
@@ -1416,6 +1485,26 @@ function TreeViewDemo() {
     <Frame label="Tree View — expand/collapse, selection, keyboard navigation" align="start">
       <div className="w-64">
         <TreeView nodes={nodes} selected={selected} defaultExpanded={["src", "components"]} onSelect={setSelected} />
+      </div>
+    </Frame>
+  );
+}
+
+function RecursiveTreeDemo() {
+  return (
+    <Frame label="Árvore por composição JSX — contentTree livre por nó" align="start">
+      <div className="w-64">
+        <RecursiveTree contentTree="src">
+          <RecursiveTree contentTree="components">
+            <RecursiveTree contentTree="Button.tsx" />
+            <RecursiveTree contentTree="Input.tsx" />
+          </RecursiveTree>
+          <RecursiveTree contentTree="utils.ts" />
+        </RecursiveTree>
+        <RecursiveTree contentTree="public" defaultCollapsed>
+          <RecursiveTree contentTree="favicon.ico" />
+        </RecursiveTree>
+        <RecursiveTree contentTree="package.json" />
       </div>
     </Frame>
   );
@@ -2973,6 +3062,29 @@ function KbdDemo() {
   );
 }
 
+function Modern3dKbdDemo() {
+  return (
+    <Frame label="Keycap física — relevo 3D via box-shadow">
+      <div className="flex flex-wrap items-center gap-6">
+        <Modern3dKbd symbol="⌘" label="command" />
+        <Modern3dKbd symbol="⌥" label="option" />
+        <Modern3dKbd symbol="⇧" label="shift" />
+      </div>
+    </Frame>
+  );
+}
+
+function ModernDetailedKbdDemo() {
+  return (
+    <Frame label="Keycap detalhada — sombras em camadas, hover/active">
+      <div className="flex flex-wrap items-center gap-4">
+        <ModernDetailedKbd>⌘ K</ModernDetailedKbd>
+        <ModernDetailedKbd>⌘ + Option + Shift + K</ModernDetailedKbd>
+      </div>
+    </Frame>
+  );
+}
+
 function ConfettiButtonDemo() {
   return (
     <Frame label="Confetti Button — canvas confetti burst on click">
@@ -3301,6 +3413,14 @@ function SearchInputDemo() {
         <SearchInput placeholder="Search…" shortcut="⌘K" />
         <SearchInput placeholder="Searching…" loading defaultValue="kikito" />
       </div>
+    </Frame>
+  );
+}
+
+function GrowingSearchDemo() {
+  return (
+    <Frame label="Pill que expande no foco + glow ao pressionar Enter" align="center">
+      <GrowingSearch showToast={false} />
     </Frame>
   );
 }
@@ -5635,6 +5755,31 @@ function TableOfContentsDemo() {
         <div className="flex-1 text-body-callout text-muted leading-relaxed">
           Click an item in the TOC to set it as active. In real use, IntersectionObserver drives the active ID as you
           scroll.
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function ModulInspiredTocDemo() {
+  return (
+    <Frame label="Escaneia headings via DOM (id do container) + barra ativa animada">
+      <div className="flex gap-6 w-full max-w-lg">
+        <div className="w-48 shrink-0">
+          <ModulInspiredToc idOfParentContainer="modul-inspired-toc-demo-content" />
+        </div>
+        <div
+          id="modul-inspired-toc-demo-content"
+          className="flex-1 max-h-56 overflow-y-auto pr-2 text-body-callout text-muted leading-relaxed space-y-3"
+        >
+          <h2 className="heading-05 text-foreground">Introduction</h2>
+          <p>Role a área ao lado — o TOC escaneia os headings deste container automaticamente.</p>
+          <h2 className="heading-05 text-foreground">Installation</h2>
+          <p>npx kikitocn add modul-inspired-toc</p>
+          <h3 className="body-title text-foreground">Peer deps</h3>
+          <p>@/lib/motion, motion, skeleton</p>
+          <h2 className="heading-05 text-foreground">Usage</h2>
+          <p>Envolva o conteúdo com um id e passe idOfParentContainer.</p>
         </div>
       </div>
     </Frame>
@@ -10910,6 +11055,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/switch": SwitchDemo,
   "inputs/autocomplete": AutocompleteDemo,
   "inputs/color-picker": ColorPickerDemo,
+  "inputs/arc-color-picker": ArcColorPickerDemo,
   "inputs/combobox": ComboboxDemo,
   "inputs/date-picker": DatePickerDemo,
   "inputs/date-range-picker": DateRangePickerDemo,
@@ -10959,6 +11105,8 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/pointer-highlight": PointerHighlightDemo,
   "display/shortcut-key": ShortcutKeyDemo,
   "display/kbd": KbdDemo,
+  "display/modern-3d-kbd": Modern3dKbdDemo,
+  "display/modern-detailed-kbd": ModernDetailedKbdDemo,
   "charts/sparkline": SparklineDemo,
   "charts/bar-chart": BarChartDemo,
   "charts/line-chart": LineChartDemo,
@@ -10970,6 +11118,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "data/table": TableDemo,
   "data/tree-table": TreeTableDemo,
   "data/tree-view": TreeViewDemo,
+  "data/recursive-tree": RecursiveTreeDemo,
   "data/comparison-table": ComparisonTableDemo,
   "data/kanban": KanbanDemo,
   "data/json-viewer": JsonViewerDemo,
@@ -10990,7 +11139,9 @@ const DEMOS: Record<string, React.ComponentType> = {
   "feedback/confetti-button": ConfettiButtonDemo,
   "overlays/command": CommandDemo,
   "overlays/context-menu": ContextMenuDemo,
+  "overlays/mac-os-context-menu": MacOsContextMenuDemo,
   "overlays/dropdown-menu": DropdownMenuDemo,
+  "overlays/mac-os-dropdown": MacOsDropdownDemo,
   "overlays/floating-menu": FloatingMenuDemo,
   "overlays/spotlight-search": SpotlightSearchDemo,
   "charts/radar-chart": RadarChartDemo,
@@ -11001,6 +11152,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "inputs/floating-label-input": FloatingLabelInputDemo,
   "inputs/password-input": PasswordInputDemo,
   "inputs/search-input": SearchInputDemo,
+  "inputs/growing-search": GrowingSearchDemo,
   "inputs/number-input": NumberInputDemo,
   "inputs/pricing-toggle": PricingToggleDemo,
   "feedback/feedback-widget": FeedbackWidgetDemo,
@@ -11117,6 +11269,7 @@ const DEMOS: Record<string, React.ComponentType> = {
   "charts/gauge": GaugeDemo,
   "charts/skill-bar": SkillBarDemo,
   "layout/table-of-contents": TableOfContentsDemo,
+  "layout/modul-inspired-toc": ModulInspiredTocDemo,
   "display/word-counter": WordCounterDemo,
   "display/animated-list": AnimatedListDemo,
   // achado 2026-08-27: as 31 abaixo tinham a funcao Demo escrita mas nunca foram wireadas

@@ -1,0 +1,41 @@
+{
+  "name": "recursive-tree",
+  "version": "1.1.0",
+  "title": "Recursive Tree",
+  "type": "registry:component",
+  "description": "JSX-composition tree with free-form row content — absorbed by Tree View.",
+  "group": "data",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/recursive-tree",
+  "files": [
+    {
+      "path": "components/ui/cn/recursive-tree/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/recursive-tree/index.ts",
+      "content": "export { RecursiveTree } from \"./RecursiveTree\";\nexport type { RecursiveTreeProps } from \"./recursive-tree.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/recursive-tree/recursive-tree.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/recursive-tree/recursive-tree.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface RecursiveTreeProps {\n  /** Conteúdo do rótulo da linha (texto, ícone, badge — composição livre). */\n  contentTree: React.ReactNode;\n  /** Nós filhos — outros `<RecursiveTree>` aninhados. */\n  children?: React.ReactNode;\n  defaultCollapsed?: boolean;\n  /** Uso interno: profundidade recalculada automaticamente ao clonar os filhos. */\n  depth?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/recursive-tree/RecursiveTree.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/recursive-tree/RecursiveTree.tsx",
+      "content": "\"use client\";\n/**\n * RecursiveTree — árvore por composição JSX (cada nível é um `<RecursiveTree>`\n * aninhado, `contentTree` livre no lugar de um `label` string), diferente do\n * `TreeView` base (data-driven via prop `nodes`). Útil pra árvores de arquivo\n * onde cada linha quer conteúdo rico (badge, menu, link) sem um schema de\n * `TreeNode` genérico. Adaptado de cuicui.day\n * (application-ui/tree/recursive-tree), MIT.\n *\n * Adaptações:\n * - `FolderIcon`/`FolderOpenIcon` (lucide-react — nenhum outro componente do\n *   cn/ usa a lib, todos usam SVG inline `currentColor`) -> SVG inline.\n * - `text-blue-500` -> `text-patina`.\n * - `before:bg-neutral-400/10` (highlight de hover) -> `before:bg-graphite`.\n * - `dark:text-neutral-300 text-neutral-600` -> `text-muted`.\n * - `{ duration: 0.2 }` solto -> preset `transitionStandard` de `@/lib/motion`\n *   (200ms já é exatamente o token `standard`).\n * - `text-sm` cru -> `.body-callout`.\n */\nimport { AnimatePresence, motion } from \"motion/react\";\nimport React, { useState } from \"react\";\n\nimport { transitionStandard } from \"@/lib/motion\";\n\nimport type { RecursiveTreeProps } from \"./recursive-tree.types\";\n\nconst FolderIcon = ({ open }: { open: boolean }) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    aria-hidden=\"true\"\n    className=\"size-4 transform-gpu text-patina transition-transform duration-300\"\n  >\n    {open ? (\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3V7Zm0 3h20l-1.6 8.02A2 2 0 0 1 19.44 20H4.56a2 2 0 0 1-1.96-1.98L3 10Z\" />\n    ) : (\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z\" />\n    )}\n  </svg>\n);\n\nexport function RecursiveTree({\n  contentTree,\n  children,\n  defaultCollapsed = false,\n  depth = 0,\n  className,\n  style,\n}: RecursiveTreeProps) {\n  const [collapsed, setCollapsed] = useState(defaultCollapsed);\n  const hasChildren = React.Children.count(children) > 0;\n\n  return (\n    <div style={style} className={className}>\n      <div\n        className=\"group relative flex min-h-8 w-full items-center before:absolute before:inset-0 before:scale-75 before:rounded-(--radius-md) before:border-(length:--border-width-hairline) before:border-rule before:bg-graphite before:opacity-0 before:transition hover:before:scale-100 hover:before:opacity-100\"\n        style={{ paddingLeft: `${depth}rem` }}\n      >\n        {hasChildren && (\n          <button\n            type=\"button\"\n            aria-expanded={!collapsed}\n            onClick={() => setCollapsed((c) => !c)}\n            className=\"relative m-(--spacing-3xs) inline-flex size-6 items-center justify-center outline-hidden before:absolute before:inset-0 before:scale-75 before:rounded-(--radius-md) before:bg-graphite before:opacity-0 before:transition hover:before:scale-100 hover:before:opacity-100\"\n          >\n            <FolderIcon open={!collapsed} />\n          </button>\n        )}\n        <span className=\"body-callout font-medium tracking-tight text-muted transition-transform group-hover:translate-x-0.5\">\n          {contentTree}\n        </span>\n      </div>\n      {hasChildren && (\n        <AnimatePresence initial={false}>\n          {!collapsed && (\n            <motion.div\n              initial={{ height: 0, opacity: 0, x: -10 }}\n              animate={{ height: \"auto\", opacity: 1, x: 0 }}\n              exit={{ height: 0, opacity: 0, x: -10 }}\n              transition={transitionStandard}\n              className=\"overflow-hidden\"\n            >\n              {React.Children.map(children, (child) =>\n                React.isValidElement<RecursiveTreeProps>(child)\n                  ? React.cloneElement(child, { depth: depth + 1 })\n                  : child\n              )}\n            </motion.div>\n          )}\n        </AnimatePresence>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "mac-os-context-menu",
+  "version": "1.1.0",
+  "title": "macOS Context Menu",
+  "type": "registry:component",
+  "description": "Right-click menu with a macOS vibrancy skin — absorbed by Context Menu.",
+  "group": "overlays",
+  "status": "live",
+  "dependencies": [
+    "@radix-ui/react-context-menu"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/mac-os-context-menu",
+  "files": [
+    {
+      "path": "components/ui/cn/mac-os-context-menu/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mac-os-context-menu/index.ts",
+      "content": "export { MacOsContextMenu } from \"./MacOsContextMenu\";\nexport type { MacOsContextMenuProps, MacOsContextMenuItem, MacOsContextMenuGroup } from \"./mac-os-context-menu.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/mac-os-context-menu/mac-os-context-menu.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/mac-os-context-menu/mac-os-context-menu.types.ts",
+      "content": "import type React from \"react\";\n\nexport interface MacOsContextMenuItem {\n  label: string;\n  icon?: React.ReactNode;\n  shortcut?: string;\n  disabled?: boolean;\n  danger?: boolean;\n  onClick?: () => void;\n}\n\nexport interface MacOsContextMenuGroup {\n  label?: string;\n  items: MacOsContextMenuItem[];\n}\n\nexport interface MacOsContextMenuProps {\n  groups: MacOsContextMenuGroup[];\n  /** Elemento alvo do clique direito. */\n  children: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/mac-os-context-menu/MacOsContextMenu.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/mac-os-context-menu/MacOsContextMenu.tsx",
+      "content": "\"use client\";\n/**\n * MacOsContextMenu — menu de clique-direito com skin translúcido estilo\n * macOS (vibrancy blur + destaque azul no hover). Adaptado de cuicui.day\n * (application-ui/context-menu/mac-os-context-menu), MIT. Construído sobre\n * `@radix-ui/react-context-menu` (já é peer dep do projeto — usado pela\n * origem também) para foco/teclado corretos.\n *\n * Adaptações:\n * - `bg-[rgba(30,30,31,0.5)]` (vibrancy hardcoded) -> `bg-raised/90` +\n *   `backdrop-blur-xl` (superfície semântica com o mesmo efeito visual).\n * - `hover:bg-blue-600 text-white/90` -> `data-highlighted:bg-patina\n *   data-highlighted:text-patina-fg` (accent do design system via\n *   data-attribute do próprio Radix, sem JS extra).\n * - API trocada de compound-components para `groups`/`children` prop-driven,\n *   igual ao `ContextMenu`/`DropdownMenu` já existentes no cn/ (consistência\n *   de superfície entre as variantes absorvidas).\n * - `text-sm` cru -> `.body-callout`; `rounded-[6px]` -> `rounded-(--radius-sm)`.\n */\nimport * as ContextMenuPrimitive from \"@radix-ui/react-context-menu\";\n\nimport { cn } from \"@/lib/utils\";\n\nimport type { MacOsContextMenuProps } from \"./mac-os-context-menu.types\";\n\nexport function MacOsContextMenu({ groups, children, className, style }: MacOsContextMenuProps) {\n  return (\n    <ContextMenuPrimitive.Root>\n      <ContextMenuPrimitive.Trigger asChild>\n        <div className={cn(\"contents\", className)} style={style}>\n          {children}\n        </div>\n      </ContextMenuPrimitive.Trigger>\n      <ContextMenuPrimitive.Portal>\n        <ContextMenuPrimitive.Content\n          className={cn(\n            \"z-50 min-w-40 w-fit rounded-(--radius-sm) border-(length:--border-width-hairline) border-rule bg-raised/90 p-(--spacing-3xs) text-body-callout text-foreground shadow-[0px_20px_30px_0px_rgba(0,0,0,0.25),0px_0px_15px_0px_rgba(0,0,0,0.1)] backdrop-blur-xl\"\n          )}\n        >\n          {groups.map((group, gi) => (\n            <ContextMenuPrimitive.Group key={group.label ?? gi}>\n              {gi > 0 && <ContextMenuPrimitive.Separator className=\"my-(--spacing-3xs) h-px bg-rule/60\" />}\n              {group.label && (\n                <ContextMenuPrimitive.Label className=\"px-(--spacing-xs) py-(--spacing-3xs) text-body-caption font-semibold text-muted\">\n                  {group.label}\n                </ContextMenuPrimitive.Label>\n              )}\n              {group.items.map((item, ii) => (\n                <ContextMenuPrimitive.Item\n                  key={`${gi}-${ii}`}\n                  disabled={item.disabled}\n                  onSelect={item.onClick}\n                  className={cn(\n                    \"flex cursor-pointer select-none items-center gap-(--spacing-sm) truncate whitespace-nowrap rounded-(--radius-xs) px-(--spacing-xs) py-(--spacing-2xs) outline-none\",\n                    \"data-[highlighted]:bg-patina data-[highlighted]:text-patina-fg\",\n                    item.danger && \"text-danger data-[highlighted]:bg-danger data-[highlighted]:text-danger-fg\",\n                    item.disabled && \"opacity-40 cursor-not-allowed\"\n                  )}\n                >\n                  {item.icon && (\n                    <span aria-hidden=\"true\" className=\"shrink-0 [&>svg]:size-4\">\n                      {item.icon}\n                    </span>\n                  )}\n                  <span className=\"flex-1 truncate\">{item.label}</span>\n                  {item.shortcut && (\n                    <span className=\"ml-auto text-body-caption tracking-widest text-muted\">{item.shortcut}</span>\n                  )}\n                </ContextMenuPrimitive.Item>\n              ))}\n            </ContextMenuPrimitive.Group>\n          ))}\n        </ContextMenuPrimitive.Content>\n      </ContextMenuPrimitive.Portal>\n    </ContextMenuPrimitive.Root>\n  );\n}\n"
+    }
+  ]
+}
