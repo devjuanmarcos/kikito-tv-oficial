@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T14:56:10.113Z",
+  "generatedAt": "2026-09-11T15:17:06.202Z",
   "items": [
     {
       "name": "utils",
@@ -116,6 +116,23 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "action-menu",
+      "version": "1.1.0",
+      "title": "Action Menu",
+      "type": "registry:component",
+      "description": "Bottom-sheet-style action menu that expands from a collapsed pill into grouped action lists.",
+      "group": "overlays",
+      "status": "live",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -512,6 +529,22 @@
       ],
       "registryDependencies": [
         "echarts",
+        "utils"
+      ]
+    },
+    {
+      "name": "battery-indicator",
+      "version": "1.1.0",
+      "title": "Battery Indicator",
+      "type": "registry:component",
+      "description": "Live device battery level and charging status, backed by the Battery Status API.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "use-battery",
         "utils"
       ]
     },
@@ -1013,6 +1046,22 @@
       ]
     },
     {
+      "name": "cookie-banner",
+      "version": "1.1.0",
+      "title": "Cookie Banner",
+      "type": "registry:component",
+      "description": "Consent banner persisted via a cookie, with accept/accept-essentials/decline actions.",
+      "group": "feedback",
+      "status": "live",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "use-cookies",
+        "utils"
+      ]
+    },
+    {
       "name": "copy-button",
       "version": "1.1.0",
       "title": "Copy Button",
@@ -1284,8 +1333,8 @@
       "group": "feedback",
       "status": "live",
       "dependencies": [
-        "motion",
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [
         "use-measure",
@@ -1301,9 +1350,9 @@
       "group": "inputs",
       "status": "live",
       "dependencies": [
-        "motion",
+        "@radix-ui/react-slider",
         "lucide-react",
-        "@radix-ui/react-slider"
+        "motion"
       ],
       "registryDependencies": [
         "utils"
@@ -3372,6 +3421,23 @@
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "settings-panel",
+      "version": "1.1.0",
+      "title": "Settings Panel",
+      "type": "registry:component",
+      "description": "Compact expanding settings tray with tabbed categories and an apply-changes action.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
         "utils"
       ]
     },

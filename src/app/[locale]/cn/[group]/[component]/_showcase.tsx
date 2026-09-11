@@ -20,6 +20,7 @@ import { Globe3D } from "@/components/r3f/3d-globe";
 import { CanvasRevealEffect } from "@/components/r3f/canvas-reveal-effect";
 import { Accordion } from "@/components/ui/cn/accordion/Accordion";
 import { AccordionGroup } from "@/components/ui/cn/accordion-group/AccordionGroup";
+import { ActionMenu } from "@/components/ui/cn/action-menu/ActionMenu";
 import { ActivityFeed } from "@/components/ui/cn/activity-feed/ActivityFeed";
 import { AdvancedCodeBlock } from "@/components/ui/cn/advanced-code-block/AdvancedCodeBlock";
 import { Alert } from "@/components/ui/cn/alert/Alert";
@@ -57,6 +58,7 @@ import { Badge } from "@/components/ui/cn/badge/Badge";
 import { BalloonBackground } from "@/components/ui/cn/balloon-background/BalloonBackground";
 import { Banner } from "@/components/ui/cn/banner/Banner";
 import { BarChart } from "@/components/ui/cn/bar-chart/BarChart";
+import { BatteryIndicator } from "@/components/ui/cn/battery-indicator/BatteryIndicator";
 import { BentoGrid } from "@/components/ui/cn/bento-grid/BentoGrid";
 import { Breadcrumb } from "@/components/ui/cn/breadcrumb/Breadcrumb";
 import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/cn/bubble";
@@ -97,6 +99,7 @@ import { ConfirmButton } from "@/components/ui/cn/confirm-button/ConfirmButton";
 import { ContainerScroll } from "@/components/ui/cn/container-scroll";
 import { ContextCard } from "@/components/ui/cn/context-card/ContextCard";
 import { ContextMenu } from "@/components/ui/cn/context-menu/ContextMenu";
+import { CookieBanner } from "@/components/ui/cn/cookie-banner/CookieBanner";
 import { CopyButton } from "@/components/ui/cn/copy-button/CopyButton";
 import { CountdownTimer } from "@/components/ui/cn/countdown-timer/CountdownTimer";
 import { CreditCard } from "@/components/ui/cn/credit-card/CreditCard";
@@ -307,6 +310,7 @@ import { SearchInput } from "@/components/ui/cn/search-input/SearchInput";
 import { SegmentedControl } from "@/components/ui/cn/segmented-control/SegmentedControl";
 import { Select } from "@/components/ui/cn/select/Select";
 import { Separator } from "@/components/ui/cn/separator/Separator";
+import { SettingsPanel } from "@/components/ui/cn/settings-panel/SettingsPanel";
 import { ShootingStars } from "@/components/ui/cn/shooting-stars";
 import { ShortcutKey } from "@/components/ui/cn/shortcut-key/ShortcutKey";
 import { SidePanel } from "@/components/ui/cn/side-panel/SidePanel";
@@ -11053,6 +11057,86 @@ function UseRerenderDemo() {
   );
 }
 
+/* ── Batch cuicui-app-04 demos (action-menu, battery-indicator, cookie-banner, settings-panel) ── */
+
+function ActionMenuDemo() {
+  return (
+    <Frame align="stretch" label="Action Menu — pílula que expande num painel de ações" noPad>
+      <div className="flex min-h-[420px] w-full items-end justify-center p-8">
+        <ActionMenu
+          groups={[
+            {
+              label: "Conta",
+              items: [
+                { label: "Perfil", onSelect: () => {} },
+                { label: "Preferências", onSelect: () => {} },
+                { label: "Cobrança", onSelect: () => {} },
+              ],
+            },
+            {
+              label: "Suporte",
+              items: [
+                { label: "Central de ajuda", onSelect: () => {} },
+                { label: "Falar com o time", onSelect: () => {} },
+              ],
+            },
+          ]}
+          triggerLabel="Ações"
+        />
+      </div>
+    </Frame>
+  );
+}
+
+function BatteryIndicatorDemo() {
+  return (
+    <Frame label="Battery Indicator — lê o nível de bateria do dispositivo via useBattery()">
+      <BatteryIndicator />
+    </Frame>
+  );
+}
+
+function CookieBannerDemo() {
+  return (
+    <Frame align="stretch" label="Cookie Banner — consentimento persistido em cookie próprio" noPad>
+      <div className="flex min-h-[220px] w-full items-end justify-end p-8">
+        <CookieBanner cookieName="kikito_cn_showcase_consent">
+          Usamos cookies para entender como você usa o produto e melhorar sua experiência.
+        </CookieBanner>
+      </div>
+    </Frame>
+  );
+}
+
+function SettingsPanelDemo() {
+  return (
+    <Frame align="stretch" label="Settings Panel — bandeja de ajustes com abas por categoria" noPad>
+      <div className="flex min-h-[300px] w-full items-start justify-center p-8">
+        <SettingsPanel
+          categories={[
+            {
+              id: "profile",
+              label: "Perfil",
+              content: <p className="body-callout text-muted">Nome, e-mail e avatar da conta.</p>,
+            },
+            {
+              id: "notifications",
+              label: "Notificações",
+              content: <p className="body-callout text-muted">Escolha quais avisos você quer receber.</p>,
+            },
+            {
+              id: "privacy",
+              label: "Privacidade",
+              content: <p className="body-callout text-muted">Controle o que é compartilhado publicamente.</p>,
+            },
+          ]}
+          triggerLabel="Ajustes"
+        />
+      </div>
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
   "hooks/use-click-outside": UseClickOutsideDemo,
@@ -11406,6 +11490,10 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/timeline-progress": TimelineProgressDemo,
   "layout/vertical-nav": VerticalNavDemo,
   "display/window-frame": WindowFrameDemo,
+  "overlays/action-menu": ActionMenuDemo,
+  "display/battery-indicator": BatteryIndicatorDemo,
+  "feedback/cookie-banner": CookieBannerDemo,
+  "display/settings-panel": SettingsPanelDemo,
 };
 
 /* ── Showcase wrapper ── */

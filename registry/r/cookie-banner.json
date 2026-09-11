@@ -1,0 +1,42 @@
+{
+  "name": "cookie-banner",
+  "version": "1.1.0",
+  "title": "Cookie Banner",
+  "type": "registry:component",
+  "description": "Consent banner persisted via a cookie, with accept/accept-essentials/decline actions.",
+  "group": "feedback",
+  "status": "live",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "use-cookies",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/cookie-banner",
+  "files": [
+    {
+      "path": "components/ui/cn/cookie-banner/cookie-banner.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/cookie-banner/cookie-banner.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport interface CookieBannerProps {\n  /** Nome do cookie usado para persistir o consentimento. */\n  cookieName?: string;\n  /** Texto/descrição do banner. Mensagem padrão em pt-BR se omitido. */\n  children?: ReactNode;\n  /** Chamado ao aceitar; `marketingAccepted` indica se cookies de marketing foram incluídos. */\n  onAccept?: (marketingAccepted: boolean) => void;\n  /** Chamado ao recusar (mantém apenas cookies essenciais). */\n  onDecline?: () => void;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/cookie-banner/CookieBanner.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/cookie-banner/CookieBanner.tsx",
+      "content": "\"use client\";\n/**\n * CookieBanner — banner de consentimento de cookies persistido em cookie\n * próprio (não localStorage). Adaptado de cuicui.day (application-ui/\n * cookie-banner/simple-cookie-banner), MIT.\n *\n * Adaptações:\n * - `useCookie` da origem -> `useCookies` já portado em\n *   `@/hooks/cn/use-cookies` (mesmo shape `[valor, set, remove]`, batch\n *   cuicui-hooks-03).\n * - O botão \"Decline\" da origem não tinha `onClick` (no-op — o banner nunca\n *   fechava ao recusar). Corrigido aqui: recusar grava consentimento\n *   somente-essencial e fecha o banner, chamando `onDecline`.\n * - Paleta bruta (`bg-white dark:bg-neutral-950`, `border-neutral-100\n *   dark:border-neutral-800`, `text-neutral-500`) -> `bg-raised`/\n *   `border-rule`/`text-muted`; `text-blue-500` (ações) -> `text-patina`.\n * - `rounded-2xl` -> `rounded-(--radius-2xl)`; `text-sm` -> `.body-callout`.\n * - Spring `{ damping: 20, stiffness: 300 }` não bate com nenhum preset\n *   local (`springGentle`=150/25, `springSnappy`=350/25) — mantido como\n *   constante nomeada por ser mais rígido que gentle e mais suave que\n *   snappy, fiel à sensação original (mesmo critério do `ISLAND_SPRING`\n *   em DynamicIslandNotification.tsx).\n */\nimport { AnimatePresence, motion } from \"motion/react\";\n\nimport { useCookies } from \"@/hooks/cn/use-cookies\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { CookieBannerProps } from \"./cookie-banner.types\";\n\ninterface ConsentValue {\n  consent: boolean;\n  marketing: boolean;\n}\n\nconst DEFAULT_CONSENT: ConsentValue = { consent: false, marketing: false };\n\n// não bate com nenhum preset de @/lib/motion (springs daqui são\n// stiffness/damping, mas nenhum combina 20/300) — ver nota de adaptação acima\nconst COOKIE_BANNER_SPRING = { type: \"spring\" as const, damping: 20, stiffness: 300 };\n\nexport function CookieBanner({\n  cookieName = \"kikito_cookie_consent\",\n  children,\n  className,\n  onAccept,\n  onDecline,\n}: CookieBannerProps) {\n  const [consentValue, setConsentValue, removeConsent] = useCookies<ConsentValue>(cookieName, DEFAULT_CONSENT, {\n    days: 365,\n    sameSite: \"lax\",\n    secure: true,\n  });\n\n  return (\n    <>\n      <AnimatePresence>\n        {!consentValue.consent && (\n          <motion.dialog\n            animate={{ opacity: 1, y: 0, scale: 1, filter: \"blur(0px)\" }}\n            aria-describedby=\"cookie-banner-description\"\n            aria-labelledby=\"cookie-banner-title\"\n            className={cn(\n              \"z-50 flex flex-col gap-(--spacing-lg) rounded-(--radius-2xl) border-(length:--border-width-hairline) border-rule bg-raised p-(--spacing-lg) text-foreground shadow-lg md:max-w-96\",\n              className\n            )}\n            exit={{ opacity: 0, y: 20 }}\n            initial={{ opacity: 0, y: 20, scale: 0.9, filter: \"blur(4px)\" }}\n            open\n            transition={COOKIE_BANNER_SPRING}\n          >\n            <p className=\"sr-only\" id=\"cookie-banner-title\">\n              Consentimento de cookies\n            </p>\n            <p className=\"body-callout text-muted\" id=\"cookie-banner-description\">\n              {children ?? \"Usamos cookies para entender como você usa o produto e melhorar sua experiência.\"}\n            </p>\n            <div className=\"flex flex-row flex-wrap items-center gap-(--spacing-lg)\">\n              <button\n                className=\"body-callout font-medium text-patina hover:underline\"\n                onClick={() => {\n                  setConsentValue({ consent: true, marketing: true });\n                  onAccept?.(true);\n                }}\n                type=\"button\"\n              >\n                Aceitar\n              </button>\n              <button\n                className=\"body-callout font-medium text-patina hover:underline\"\n                onClick={() => {\n                  setConsentValue({ consent: true, marketing: false });\n                  onAccept?.(false);\n                }}\n                type=\"button\"\n              >\n                Aceitar somente essenciais\n              </button>\n              <button\n                className=\"body-callout font-medium text-muted hover:text-foreground\"\n                onClick={() => {\n                  setConsentValue({ consent: true, marketing: false });\n                  onDecline?.();\n                }}\n                type=\"button\"\n              >\n                Recusar\n              </button>\n            </div>\n          </motion.dialog>\n        )}\n      </AnimatePresence>\n\n      {consentValue.consent && (\n        <button\n          className={cn(\n            \"mt-(--spacing-sm) rounded-(--radius-md) bg-graphite px-(--spacing-lg) py-(--spacing-sm) body-callout text-foreground hover:bg-graphite-2\",\n            className\n          )}\n          onClick={() => removeConsent()}\n          type=\"button\"\n        >\n          Redefinir consentimento de cookies\n        </button>\n      )}\n    </>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/cookie-banner/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/cookie-banner/index.ts",
+      "content": "export { CookieBanner } from \"./CookieBanner\";\nexport type { CookieBannerProps } from \"./cookie-banner.types\";\n"
+    }
+  ]
+}

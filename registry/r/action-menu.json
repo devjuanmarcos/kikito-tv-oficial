@@ -1,0 +1,43 @@
+{
+  "name": "action-menu",
+  "version": "1.1.0",
+  "title": "Action Menu",
+  "type": "registry:component",
+  "description": "Bottom-sheet-style action menu that expands from a collapsed pill into grouped action lists.",
+  "group": "overlays",
+  "status": "live",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/action-menu",
+  "files": [
+    {
+      "path": "components/ui/cn/action-menu/action-menu.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/action-menu/action-menu.types.ts",
+      "content": "import type { LucideIcon } from \"lucide-react\";\n\nexport interface ActionMenuItem {\n  /** Rótulo exibido no item. */\n  label: string;\n  /** Ícone opcional (lucide-react). */\n  icon?: LucideIcon;\n  /** Chamado ao selecionar o item. */\n  onSelect?: () => void;\n}\n\nexport interface ActionMenuGroup {\n  /** Título do grupo, exibido acima dos itens. */\n  label: string;\n  items: ActionMenuItem[];\n}\n\nexport interface ActionMenuProps {\n  /** Grupos de ações exibidos no painel expandido. */\n  groups: ActionMenuGroup[];\n  /** Texto exibido na pílula fechada. */\n  triggerLabel?: string;\n  /** Estado aberto/fechado controlado. Omitir para uso não-controlado. */\n  open?: boolean;\n  /** Estado inicial (não-controlado). */\n  defaultOpen?: boolean;\n  /** Chamado sempre que o estado aberto/fechado muda. */\n  onOpenChange?: (open: boolean) => void;\n  /** Fecha o menu automaticamente ao selecionar um item. */\n  closeOnSelect?: boolean;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/action-menu/ActionMenu.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/action-menu/ActionMenu.tsx",
+      "content": "\"use client\";\n/**\n * ActionMenu — action menu estilo bottom-sheet: uma pílula fechada que\n * expande verticalmente num painel com grupos de ações. Adaptado de\n * cuicui.day (application-ui/action-menu/advanced-bottom-action-menu), MIT.\n *\n * Adaptações:\n * - A pasta de origem tinha duas implementações conflitantes: o arquivo\n *   \"real\" do menu (`advanced-bottom-action-menu.tsx`, exportando\n *   `MenuRoot`/`MenuTrigger`/`MenuContent` com a animação collapsed↔expanded\n *   por altura/largura) e o preview (`default.variant.tsx`), que na verdade\n *   renderiza um `Tabs` do Radix sem relação com o menu — provável iteração\n *   abandonada no repo original, com a lógica real do menu comentada.\n *   Reconstruído a partir do padrão real (`MenuRoot`), consolidado num único\n *   componente `ActionMenu` (grupos via prop, sem context/subcomponentes).\n * - `rounded-[30px] border bg-black dark:bg-white` (superfície sempre\n *   invertida) -> `bg-raised`/`border-rule` (mesmo tratamento de superfície\n *   usado em Toast/DynamicIslandNotification, consistente com o resto do\n *   design system).\n * - `text-white` (conteúdo expandido) -> `text-foreground`; hover do trigger\n *   -> `hover:bg-graphite`.\n * - `transition={{ duration: 0.5, ease: \"circInOut\" }}` do container: a\n *   duração já bate com o teto da escala (`MOTION_DURATION.slower` = 500ms);\n *   `circInOut` não tem preset equivalente em `MOTION_EASE` (easings daqui\n *   são cubic-bezier, não named easings) — mantido como easing nomeado do\n *   próprio `motion`, documentado aqui (mesmo critério do `ISLAND_SPRING`\n *   em DynamicIslandNotification.tsx).\n * - Entrada dos itens usa `staggerContainer`/`slideInUp` de `@/lib/motion`\n *   em vez da fonte original (que não tinha stagger nos itens, só fade no\n *   container de conteúdo).\n */\nimport { ChevronUpIcon } from \"lucide-react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nimport { MOTION_DURATION, slideInUp, staggerContainer } from \"@/lib/motion\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { ActionMenuItem, ActionMenuProps } from \"./action-menu.types\";\n\n// dimensões de design próprias do componente (pílula fechada / painel\n// aberto), não spacing estrutural genérico — mesmo critério de\n// EXPANDED_WIDTH em DynamicIslandNotification.tsx\nconst COLLAPSED_SIZE = { height: 56, width: 220 };\nconst EXPANDED_SIZE = { height: 420, width: 380 };\n\n// duração já bate com um token (`slower`); o easing nomeado não tem preset\n// equivalente em `@/lib/motion` — ver nota de adaptação acima\nconst ACTION_MENU_TRANSITION = { duration: MOTION_DURATION.slower, ease: \"circInOut\" as const };\n\nexport function ActionMenu({\n  groups,\n  triggerLabel = \"Menu\",\n  open: openProp,\n  defaultOpen = false,\n  onOpenChange,\n  closeOnSelect = true,\n  className,\n}: ActionMenuProps) {\n  const [internalOpen, setInternalOpen] = useState(defaultOpen);\n  const isControlled = openProp !== undefined;\n  const isOpen = isControlled ? openProp : internalOpen;\n\n  function setOpen(next: boolean) {\n    if (!isControlled) setInternalOpen(next);\n    onOpenChange?.(next);\n  }\n\n  function handleSelect(item: ActionMenuItem) {\n    item.onSelect?.();\n    if (closeOnSelect) setOpen(false);\n  }\n\n  return (\n    <motion.div\n      animate={isOpen ? \"expanded\" : \"collapsed\"}\n      initial=\"collapsed\"\n      variants={{\n        collapsed: { height: COLLAPSED_SIZE.height, width: COLLAPSED_SIZE.width },\n        expanded: { height: EXPANDED_SIZE.height, width: EXPANDED_SIZE.width },\n      }}\n      transition={ACTION_MENU_TRANSITION}\n      className={cn(\n        \"relative overflow-hidden rounded-(--radius-2xl) border-(length:--border-width-hairline) border-rule bg-raised text-foreground shadow-lg\",\n        className\n      )}\n    >\n      <AnimatePresence>\n        {isOpen && (\n          <motion.div\n            key=\"content\"\n            animate=\"animate\"\n            className=\"flex h-full flex-col gap-(--spacing-xl) overflow-y-auto px-(--spacing-xl) pt-(--spacing-xl) pb-[76px]\"\n            exit=\"exit\"\n            initial=\"initial\"\n            variants={staggerContainer(0.04)}\n          >\n            {groups.map((group) => (\n              <div className=\"flex flex-col gap-(--spacing-sm)\" key={group.label}>\n                <p className=\"body-caption font-semibold uppercase tracking-[0.08em] text-faint\">{group.label}</p>\n                <ul className=\"flex flex-col gap-(--spacing-2xs)\">\n                  {group.items.map((item) => (\n                    <motion.li key={item.label} variants={slideInUp}>\n                      <button\n                        className=\"flex w-full items-center gap-(--spacing-sm) rounded-(--radius-md) px-(--spacing-sm) py-(--spacing-xs) body-callout text-foreground transition-colors hover:bg-graphite\"\n                        onClick={() => handleSelect(item)}\n                        type=\"button\"\n                      >\n                        {item.icon && <item.icon aria-hidden=\"true\" className=\"size-4 text-muted\" />}\n                        {item.label}\n                      </button>\n                    </motion.li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </motion.div>\n        )}\n      </AnimatePresence>\n\n      <button\n        aria-expanded={isOpen}\n        className=\"absolute inset-x-0 bottom-0 mx-auto flex h-[56px] w-fit cursor-pointer items-center gap-(--spacing-sm) px-(--spacing-2xl) body-callout font-medium text-foreground transition-colors hover:bg-graphite\"\n        onClick={() => setOpen(!isOpen)}\n        type=\"button\"\n      >\n        {triggerLabel}\n        <ChevronUpIcon\n          aria-hidden=\"true\"\n          className={cn(\"size-4 text-muted transition-transform\", isOpen && \"rotate-180\")}\n        />\n      </button>\n    </motion.div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ui/cn/action-menu/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/action-menu/index.ts",
+      "content": "export { ActionMenu } from \"./ActionMenu\";\nexport type { ActionMenuGroup, ActionMenuItem, ActionMenuProps } from \"./action-menu.types\";\n"
+    }
+  ]
+}

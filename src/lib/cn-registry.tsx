@@ -6051,6 +6051,46 @@ export const CN_REGISTRY: CnComponentMeta[] = [
     ],
   },
   {
+    name: "cookie-banner",
+    title: "Cookie Banner",
+    group: "feedback",
+    description: "Cookie consent banner persisted via a cookie, with accept / accept-essentials / decline actions.",
+    filePath: "src/components/ui/cn/cookie-banner/CookieBanner.tsx",
+    peerDeps: ["@/lib/utils", "@/hooks/cn/use-cookies", "motion"],
+    keywords: ["consent", "gdpr", "lgpd", "privacy", "cuicui"],
+    props: [
+      {
+        name: "cookieName",
+        type: "string",
+        default: "'kikito_cookie_consent'",
+        description: "Nome do cookie usado para persistir o consentimento",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        default: "undefined",
+        description: "Texto/descrição do banner — mensagem padrão em pt-BR se omitido",
+      },
+      {
+        name: "onAccept",
+        type: "(marketingAccepted: boolean) => void",
+        default: "undefined",
+        description: "Chamado ao aceitar; indica se cookies de marketing foram incluídos",
+      },
+      {
+        name: "onDecline",
+        type: "() => void",
+        default: "undefined",
+        description: "Chamado ao recusar (mantém apenas cookies essenciais)",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
+      },
+    ],
+  },
+  {
     name: "confirm-button",
     title: "Confirm Button",
     group: "feedback",
@@ -8147,6 +8187,58 @@ export const CN_REGISTRY: CnComponentMeta[] = [
         type: "ReactNode",
         default: "undefined",
         description: "Conteúdo principal do drawer",
+      },
+    ],
+  },
+  {
+    name: "action-menu",
+    title: "Action Menu",
+    group: "overlays",
+    description: "Bottom-sheet-style action menu: a collapsed pill that expands into grouped, selectable actions.",
+    filePath: "src/components/ui/cn/action-menu/ActionMenu.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "motion", "lucide-react"],
+    keywords: ["bottom sheet", "action sheet", "menu", "toolbar", "cuicui"],
+    props: [
+      {
+        name: "groups",
+        type: "ActionMenuGroup[]",
+        required: true,
+        description: "Grupos de ações exibidos no painel expandido: { label, items: { label, icon?, onSelect? }[] }[]",
+      },
+      {
+        name: "triggerLabel",
+        type: "string",
+        default: "'Menu'",
+        description: "Texto exibido na pílula fechada",
+      },
+      {
+        name: "open",
+        type: "boolean",
+        default: "undefined",
+        description: "Estado aberto/fechado controlado — omitir para uso não-controlado",
+      },
+      {
+        name: "defaultOpen",
+        type: "boolean",
+        default: "false",
+        description: "Estado inicial (não-controlado)",
+      },
+      {
+        name: "onOpenChange",
+        type: "(open: boolean) => void",
+        default: "undefined",
+        description: "Chamado sempre que o estado aberto/fechado muda",
+      },
+      {
+        name: "closeOnSelect",
+        type: "boolean",
+        default: "true",
+        description: "Fecha o menu automaticamente ao selecionar um item",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
       },
     ],
   },
@@ -11725,6 +11817,71 @@ export const CN_REGISTRY: CnComponentMeta[] = [
       { name: "onSelect", type: "(id: string) => void", description: "Callback ao selecionar item" },
       { name: "className", type: "string", description: "Classes CSS extras" },
       { name: "style", type: "React.CSSProperties", description: "Estilos inline extras" },
+    ],
+  },
+  // ── battery-indicator
+  {
+    name: "battery-indicator",
+    title: "Battery Indicator",
+    group: "display",
+    description: "Live device battery level, charging status and remaining time via the Battery Status API.",
+    filePath: "src/components/ui/cn/battery-indicator/BatteryIndicator.tsx",
+    peerDeps: ["@/lib/utils", "@/hooks/cn/use-battery", "lucide-react"],
+    keywords: ["battery", "bateria", "charging", "carregando", "cuicui"],
+    props: [
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
+      },
+    ],
+  },
+  // ── settings-panel
+  {
+    name: "settings-panel",
+    title: "Settings Panel",
+    group: "display",
+    description:
+      "Compact expanding settings tray with tabbed categories, morphing active-tab indicator and an apply action.",
+    filePath: "src/components/ui/cn/settings-panel/SettingsPanel.tsx",
+    peerDeps: ["@/lib/utils", "@/lib/motion", "motion", "lucide-react"],
+    keywords: ["settings", "configurações", "ajustes", "tabs", "cuicui"],
+    props: [
+      {
+        name: "categories",
+        type: "SettingsCategory[]",
+        required: true,
+        description: "Categorias exibidas como abas: { id, label, content: ReactNode }[]",
+      },
+      {
+        name: "triggerLabel",
+        type: "string",
+        default: "'Ajustes'",
+        description: "Texto exibido na pílula fechada",
+      },
+      {
+        name: "defaultOpen",
+        type: "boolean",
+        default: "false",
+        description: "Estado inicial (aberto/fechado)",
+      },
+      {
+        name: "applyLabel",
+        type: "string",
+        default: "'Aplicar mudanças'",
+        description: "Texto do botão de aplicar mudanças",
+      },
+      {
+        name: "onApply",
+        type: "(categoryId: string) => void",
+        default: "undefined",
+        description: "Chamado ao clicar em 'Aplicar mudanças', com o id da categoria ativa",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Classes CSS extras",
+      },
     ],
   },
   // ── window-frame

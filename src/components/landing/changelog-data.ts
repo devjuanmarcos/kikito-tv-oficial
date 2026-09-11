@@ -51,6 +51,39 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-11 — 4 componentes novos de application-ui (action-menu/battery/cookie-banner/settings) ──
+  {
+    id: "action-menu",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Action Menu — menu de ações estilo bottom-sheet",
+    body: "Uma pílula fechada que expande verticalmente num painel com grupos de ações selecionáveis — ideal para menus de contexto compactos.",
+    href: "/pt/cn/overlays/action-menu",
+  },
+  {
+    id: "battery-indicator",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Battery Indicator — nível de bateria do dispositivo",
+    body: "Mostra o nível de bateria, status de carregamento e tempo restante em tempo real, lendo direto da Battery Status API do navegador.",
+    href: "/pt/cn/display/battery-indicator",
+  },
+  {
+    id: "cookie-banner",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Cookie Banner — consentimento de cookies",
+    body: "Banner de consentimento com opções de aceitar, aceitar somente essenciais ou recusar, persistido em cookie próprio.",
+    href: "/pt/cn/feedback/cookie-banner",
+  },
+  {
+    id: "settings-panel",
+    date: D_2026_09_11,
+    category: "novo",
+    title: "Settings Panel — bandeja de configurações compacta",
+    body: "Painel de ajustes que expande a partir de uma pílula fechada, com abas por categoria e ação de aplicar mudanças.",
+    href: "/pt/cn/display/settings-panel",
+  },
   // ── 2026-09-11 — 6 variantes de application-ui (sliders/theme/stepper/notification) ──
   {
     id: "elastic-slider",
