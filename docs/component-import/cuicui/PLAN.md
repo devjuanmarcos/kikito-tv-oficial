@@ -368,5 +368,27 @@ layout** (MIT), adaptado aos tokens — não port 1:1, mas acelera.
       unificando as duas variantes hover/click da origem numa prop `trigger`).
       `checkboxes/simple-checkbox` e `inputs/modern-simple-input` confirmados como
       duplicados do `Checkbox.tsx`/`Input.tsx` existentes — pulados, não portados.
-- [ ] `cuicui-other-01..04`
-- [ ] `marketing-ui` → page-blocks
+- [x] `cuicui-other-01..04` — other **fechado** (2026-09-15): `cuicui-other-04` foi o
+      último batch, entregando os 7 componentes novos autônomos que faltavam
+      (`modern-book-cover`, `equalizer`, `airpods-mockup`, `laptop-mockup`,
+      `smartphone-mockup`, `qr-code-generator`, `bar-code-generator`). Os 6 primeiros
+      já tinham sido escritos numa sessão anterior interrompida por rate-limit
+      (retomada nesta sessão, revisados e mantidos); `bar-code-generator` foi escrito
+      do zero (dependência nova `jsbarcode`, par do `qr-code-generator` que usa
+      `qrcode.react`). Revisão encontrou e corrigiu 1 bug real herdado (`var(--ks-canvas)`
+      nunca definida em `kikitocn-tokens.css`, trocada pela CSS var real —
+      `var(--ks-lacquer-deep)` — que `bg-canvas` resolve) nos 2 componentes que a usavam
+      neste batch; o mesmo bug segue presente em 3 componentes publicados em batches
+      anteriores (`mask-container`, `gooey-input`, `sticky-scroll`), fora do escopo
+      deste batch — sinalizado à parte.
+
+**Com isso, o escopo de porte de componentes do catálogo cuicui.day está FECHADO**:
+`application-ui` (27), `common-ui` (28), `hooks` (37), `other` (31) e `utils` (5) —
+todos os batches acima entregues e verificados. A única frente que resta do recon
+original é `marketing-ui` (17 itens) que, por decisão já registrada acima ("sem
+batch próprio"), não vira port 1:1 — alimenta a frente separada
+`docs/component-import/page-blocks/PLAN.md` (design original sobre os tokens do
+Kikito CN, usando o código da cuicui só como referência de layout). Essa é a única
+linha em aberto herdada deste plano; não faz parte do escopo de porte de componentes.
+
+- [ ] `marketing-ui` → page-blocks (única frente aberta — ver nota acima)
