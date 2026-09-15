@@ -3,7 +3,7 @@
   "name": "kikitocn",
   "homepage": "https://cn.kikito.tv",
   "rawBase": "https://raw.githubusercontent.com/devjuanmarcos/kikito-tv-oficial/main/registry",
-  "generatedAt": "2026-09-11T21:09:58.838Z",
+  "generatedAt": "2026-09-15T16:48:53.160Z",
   "items": [
     {
       "name": "utils",
@@ -177,6 +177,19 @@
       ],
       "registryDependencies": [
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "airpods-mockup",
+      "version": "1.1.0",
+      "title": "Airpods Mockup",
+      "type": "registry:component",
+      "description": "A CSS/SVG mockup of an AirPods charging case, standard or Pro.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -557,6 +570,23 @@
       ],
       "registryDependencies": [
         "echarts",
+        "utils"
+      ]
+    },
+    {
+      "name": "bar-code-generator",
+      "version": "1.1.0",
+      "title": "Bar Code Generator",
+      "type": "registry:component",
+      "description": "A client-side barcode generator with SVG/PNG download and clipboard copy.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "jsbarcode"
+      ],
+      "registryDependencies": [
+        "input",
+        "use-copy-to-clipboard",
         "utils"
       ]
     },
@@ -1574,6 +1604,19 @@
       ]
     },
     {
+      "name": "equalizer",
+      "version": "1.1.0",
+      "title": "Equalizer",
+      "type": "registry:component",
+      "description": "An interactive audio EQ curve with draggable points per frequency band.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "event-calendar",
       "version": "1.1.0",
       "title": "Event Calendar",
@@ -2430,6 +2473,19 @@
       ]
     },
     {
+      "name": "laptop-mockup",
+      "version": "1.1.0",
+      "title": "Laptop Mockup",
+      "type": "registry:component",
+      "description": "A CSS mockup of a laptop chassis with a screen slot for custom content.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "layout-grid",
       "version": "1.1.0",
       "title": "Layout Grid",
@@ -2797,6 +2853,19 @@
       "type": "registry:component",
       "description": "Pill button with a looping conic-gradient light chasing its border — absorbed by Button.",
       "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "modern-book-cover",
+      "version": "1.1.0",
+      "title": "Modern Book Cover",
+      "type": "registry:component",
+      "description": "A 3D CSS book cover with front, spine and back that rotates open on hover.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [
@@ -3432,6 +3501,23 @@
       ]
     },
     {
+      "name": "qr-code-generator",
+      "version": "1.1.0",
+      "title": "QR Code Generator",
+      "type": "registry:component",
+      "description": "A client-side QR code generator with SVG/PNG download and clipboard copy.",
+      "group": "display",
+      "status": "live",
+      "dependencies": [
+        "qrcode.react"
+      ],
+      "registryDependencies": [
+        "input",
+        "use-copy-to-clipboard",
+        "utils"
+      ]
+    },
+    {
       "name": "quick-actions",
       "version": "1.1.0",
       "title": "Quick Actions",
@@ -4001,6 +4087,19 @@
       "type": "registry:component",
       "description": "Single-thumb slider with tooltip.",
       "group": "inputs",
+      "status": "live",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "smartphone-mockup",
+      "version": "1.1.0",
+      "title": "Smartphone Mockup",
+      "type": "registry:component",
+      "description": "A CSS mockup of a smartphone frame, iPhone notch or Pixel camera style.",
+      "group": "display",
       "status": "live",
       "dependencies": [],
       "registryDependencies": [

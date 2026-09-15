@@ -1,0 +1,39 @@
+{
+  "name": "smartphone-mockup",
+  "version": "1.1.0",
+  "title": "Smartphone Mockup",
+  "type": "registry:component",
+  "description": "A CSS mockup of a smartphone frame, iPhone notch or Pixel camera style.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/smartphone-mockup",
+  "files": [
+    {
+      "path": "components/ui/cn/smartphone-mockup/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/smartphone-mockup/index.ts",
+      "content": "export { SmartphoneMockup } from \"./SmartphoneMockup\";\nexport type { SmartphoneMockupProps, SmartphoneMockupVariant } from \"./smartphone-mockup.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/smartphone-mockup/smartphone-mockup.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/smartphone-mockup/smartphone-mockup.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type SmartphoneMockupVariant = \"iphone\" | \"pixel\";\n\nexport interface SmartphoneMockupProps {\n  /** \"iphone\" = notch dinâmico estilo iPhone 14 Pro; \"pixel\" = câmera central estilo Google Pixel. */\n  variant?: SmartphoneMockupVariant;\n  /** URL de imagem pra tela. Ignorado se `children` for passado. */\n  src?: string;\n  /** Texto alternativo da imagem padrão. */\n  alt?: string;\n  /** Conteúdo customizado da tela — sobrepõe `src`. */\n  children?: ReactNode;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/smartphone-mockup/SmartphoneMockup.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/smartphone-mockup/SmartphoneMockup.tsx",
+      "content": "/**\n * SmartphoneMockup — mockup CSS de smartphone, duas variantes: `iphone`\n * (notch dinâmico estilo iPhone 14 Pro) e `pixel` (câmera central estilo\n * Google Pixel 6 Pro). Adaptado de cuicui.day (other/mock-ups/smartphone,\n * `iphone14.variant.tsx` + `google-pixel.variant.tsx`), MIT. Componente\n * novo, grupo \"display\" — unificado numa única prop `variant` em vez de\n * dois componentes separados.\n *\n * Adaptações:\n * - Removida a dependência de `https://devicescss.xyz/...` como default —\n *   sem `src`/`children`, a tela renderiza um gradiente próprio nos tokens\n *   de acento em vez de um placeholder externo (mesma decisão do\n *   `laptop-mockup`).\n * - Exceção de token — cor de hardware físico (mesma categoria de\n *   `Keyboard.tsx`): moldura (`#1B1721`, `rgb(192,183,205)`,\n *   `rgb(52,44,63)`), sensores/botões (`bg-stone-400`) e o \"vidro\" da\n *   câmera (gradiente radial azul/roxo) são literais — não reagem ao\n *   tema porque são a cor real do metal/vidro do aparelho.\n * - `rounded-[68px]`/`[28px]` (moldura) ficam fora ou no teto da escala de\n *   radius do projeto — curvatura física do chassi, não raio de UI.\n */\nimport { cn } from \"@/lib/utils\";\n\nimport type { SmartphoneMockupProps } from \"./smartphone-mockup.types\";\n\nfunction ScreenContent({ src, alt, children }: Pick<SmartphoneMockupProps, \"src\" | \"alt\" | \"children\">) {\n  if (children) return <>{children}</>;\n  if (src) {\n    return (\n      // eslint-disable-next-line @next/next/no-img-element -- componente portável (npx kikitocn add), src arbitrário do consumidor\n      <img alt={alt} className=\"h-full w-full object-cover\" src={src} />\n    );\n  }\n  return (\n    <div className=\"flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,var(--ks-patina)_0%,var(--ks-kinpaku)_100%)]\">\n      <span className=\"body-title-bold text-patina-fg\">Kikito</span>\n    </div>\n  );\n}\n\nfunction IphoneVariant({ src, alt, children, className }: SmartphoneMockupProps) {\n  return (\n    <div className={cn(\"relative z-10 my-(--spacing-lg) h-[868px] w-[428px]\", className)}>\n      <div\n        className=\"relative z-30 h-[868px] w-[428px] rounded-[68px] border border-[#1B1721] bg-black p-[19px] shadow-[inset_0_0_4px_2px_rgb(192,183,205),inset_0_0_0_6px_rgb(52,44,63)]\" /* hardware: moldura do aparelho, ver comentário no topo */\n      >\n        <div className=\"absolute top-[85px] left-0 z-20 h-[7px] w-5 bg-black/25\" />\n        <div className=\"absolute top-[85px] right-0 z-20 h-[7px] w-5 bg-black/25\" />\n        <div className=\"absolute bottom-[85px] left-0 z-20 h-[7px] w-5 bg-black/25\" />\n        <div className=\"absolute right-0 bottom-[85px] z-20 h-[7px] w-5 bg-black/25\" />\n        <div className=\"absolute top-0 right-[85px] z-20 h-5 w-[7px] bg-black/25\" />\n        <div className=\"absolute bottom-0 left-[85px] z-20 h-5 w-[7px] bg-black/25\" />\n        <div className=\"relative z-20 block h-full w-full overflow-hidden rounded-[49px] bg-black\">\n          <ScreenContent alt={alt ?? \"Tela do smartphone\"} src={src}>\n            {children}\n          </ScreenContent>\n        </div>\n      </div>\n\n      <div className=\"absolute top-[29px] left-1/2 z-40 ml-[-60px] flex h-[35px] w-[120px] items-center justify-end rounded-[20px] bg-black pr-(--spacing-lg)\">\n        <div\n          className=\"size-2.5 rounded-full\"\n          style={{\n            background:\n              \"radial-gradient(farthest-corner at 20% 20%,#6074bf 0,transparent 40%),radial-gradient(farthest-corner at 80% 80%,#513785 0,#24555e 20%,transparent 50%)\",\n          }}\n        />\n      </div>\n      <div className=\"absolute top-[115px] left-[-2px] h-[32px] w-[3px] rounded-[2px] bg-[#1B1721]\" />\n      <div className=\"absolute top-[200px] right-[-2px] h-[100px] w-[3px] rounded-[2px] bg-[#1B1721]\" />\n      <div className=\"absolute top-[180px] left-[-2px] h-[70px] w-[3px] rounded-[2px] bg-[#1B1721]\" />\n      <div className=\"absolute top-[270px] left-[-2px] h-[70px] w-[3px] rounded-[2px] bg-[#1B1721]\" />\n    </div>\n  );\n}\n\nfunction PixelVariant({ src, alt, children, className }: SmartphoneMockupProps) {\n  return (\n    <div className={cn(\"relative z-10 block h-[862px] w-[404px]\", className)}>\n      <div className=\"z-10 mx-0.5 block h-[862px] w-[400px] rounded-[28px] bg-neutral-950 px-(--spacing-md) pt-(--spacing-lg) pb-(--spacing-xl) shadow-[inset_0px_0px_12px_rgb(141,141,134),inset_0px_7px_0px_3px_rgb(253,253,252),inset_0px_-6px_0px_3px_rgb(253,253,252)]\">\n        <div className=\"h-[816px] w-[376px] overflow-hidden rounded-2xl\">\n          <ScreenContent alt={alt ?? \"Tela do smartphone\"} src={src}>\n            {children}\n          </ScreenContent>\n        </div>\n      </div>\n\n      <div className=\"absolute top-0 left-1/2 ml-[-147px] block h-[10px] w-[294px] bg-linear-to-b from-stone-400 via-30% via-stone-300 to-stone-300\" />\n      <div\n        className=\"absolute top-[39px] left-1/2 block size-6 rounded-full bg-neutral-950\"\n        style={{ marginLeft: \"-11px\", marginTop: \"-11px\" }}\n      />\n      <div className=\"absolute top-[306px] right-0 block h-[102px] w-[3px] bg-stone-400\" />\n      <div className=\"absolute top-[194px] right-0 block h-[58px] w-[3px] bg-stone-400\" />\n    </div>\n  );\n}\n\nexport function SmartphoneMockup({ variant = \"iphone\", src, alt, children, className }: SmartphoneMockupProps) {\n  const Variant = variant === \"pixel\" ? PixelVariant : IphoneVariant;\n  return (\n    <Variant alt={alt} className={className} src={src}>\n      {children}\n    </Variant>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "qr-code-generator",
+  "version": "1.1.0",
+  "title": "QR Code Generator",
+  "type": "registry:component",
+  "description": "A client-side QR code generator with SVG/PNG download and clipboard copy.",
+  "group": "display",
+  "status": "live",
+  "dependencies": [
+    "qrcode.react"
+  ],
+  "registryDependencies": [
+    "input",
+    "use-copy-to-clipboard",
+    "utils"
+  ],
+  "tailwind": {
+    "requires": [
+      "kikitocn-tokens"
+    ]
+  },
+  "docs": "https://cn.kikito.tv/components/qr-code-generator",
+  "files": [
+    {
+      "path": "components/ui/cn/qr-code-generator/index.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/qr-code-generator/index.ts",
+      "content": "export { QrCodeGenerator } from \"./QrCodeGenerator\";\nexport type { QrCodeErrorLevel, QrCodeGeneratorProps } from \"./qr-code-generator.types\";\n"
+    },
+    {
+      "path": "components/ui/cn/qr-code-generator/qr-code-generator.types.ts",
+      "type": "registry:file",
+      "target": "components/ui/cn/qr-code-generator/qr-code-generator.types.ts",
+      "content": "export type QrCodeErrorLevel = \"L\" | \"M\" | \"Q\" | \"H\";\n\nexport interface QrCodeGeneratorProps {\n  /** Valor inicial codificado no QR code (não-controlado). */\n  defaultValue?: string;\n  /** Tamanho do QR code em px. */\n  size?: number;\n  /** Cor do módulo (o \"desenho\" do código). */\n  fgColor?: string;\n  /** Cor de fundo. */\n  bgColor?: string;\n  /** Nível de correção de erro — maior tolera mais dano/logo central. */\n  level?: QrCodeErrorLevel;\n  /** Mostra o campo de texto pra editar o valor ao vivo. */\n  showInput?: boolean;\n  /** Mostra os botões de baixar SVG/PNG e copiar o SVG. */\n  showActions?: boolean;\n  className?: string;\n}\n"
+    },
+    {
+      "path": "components/ui/cn/qr-code-generator/QrCodeGenerator.tsx",
+      "type": "registry:component",
+      "target": "components/ui/cn/qr-code-generator/QrCodeGenerator.tsx",
+      "content": "\"use client\";\n/**\n * QrCodeGenerator — gera um QR code client-side a partir de um texto/URL,\n * com download em SVG/PNG e cópia do SVG pra área de transferência.\n * Adaptado de cuicui.day (other/qr-code/qr-code-generator), MIT.\n * Componente novo, grupo \"display\".\n *\n * Dependência nova: `qrcode.react` (`QRCodeSVG`) — faz a codificação real\n * do QR code; não existia equivalente no projeto. Registrada em\n * `NPM_DEP_MAP` (`scripts/registry-meta.mjs`) pra `kikitocn add\n * qr-code-generator` puxar a dependência junto.\n *\n * Adaptações:\n * - `ModernSimpleInput` (componente da origem, cuicui `common-ui`, nunca\n *   portado — era duplicado do nosso `Input.tsx` e foi pulado no batch\n *   `cuicui-common-04`) -> `Input` de `cn/input`, já tokenizado.\n * - `useCopyToClipboard` da cuicui (retorno em tupla) -> hook homônimo já\n *   existente em `@/hooks/cn/use-copy-to-clipboard` (assinatura de objeto\n *   `{ copyToClipboard, isCopied }`).\n * - `fgColor=\"#2E5FFF\"` / `bgColor=\"#ffffff00\"` fixos -> props\n *   configuráveis com default alinhado a tokens (`var(--ks-text)` sobre\n *   `var(--ks-lacquer-deep)`, a mesma CSS var que `bg-canvas` resolve — ver\n *   token de Cores no CLAUDE.md) — cor do próprio QR code precisa de\n *   contraste real pra ler, então fica configurável em vez de forçar nas\n *   cores de marca (ver instrução do batch).\n * - Imagem central fixa (favicon de outro site) removida — sem\n *   `imageSettings` por padrão; é o tipo de coisa que só faz sentido por\n *   instância, não como default do componente publicado.\n * - Botões de ação (`border-neutral-400/10 bg-neutral-400/20\n *   text-neutral-600`) -> `border-rule bg-raised text-muted hover:bg-float`,\n *   `rounded-lg` -> `rounded-(--radius-sm)`, `text-*` sem tamanho -> `.body-callout`.\n * - `alert(...)` de erro na conversão PNG -> mensagem inline discreta\n *   (`role=\"alert\"`) em vez de bloquear a UI com um `alert()` nativo.\n */\nimport { QRCodeSVG } from \"qrcode.react\";\nimport { useRef, useState } from \"react\";\n\nimport { Input } from \"@/components/ui/cn/input\";\nimport { useCopyToClipboard } from \"@/hooks/cn/use-copy-to-clipboard\";\nimport { cn } from \"@/lib/utils\";\n\nimport type { QrCodeGeneratorProps } from \"./qr-code-generator.types\";\n\nfunction downloadDataUrl(dataUrl: string, filename: string) {\n  const a = document.createElement(\"a\");\n  a.download = filename;\n  a.href = dataUrl;\n  a.click();\n}\n\nfunction svgToDataUrl(svgNode: SVGSVGElement): string {\n  const svgString = new XMLSerializer().serializeToString(svgNode);\n  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;\n}\n\nconst ACTION_BUTTON_CLASS =\n  \"body-callout rounded-(--radius-sm) border-(length:--border-width-hairline) border-rule bg-raised px-(--spacing-md) py-(--spacing-xs) text-muted transition-colors hover:bg-float hover:text-foreground\";\n\nexport function QrCodeGenerator({\n  defaultValue = \"https://kikito.tv\",\n  size = 200,\n  fgColor = \"var(--ks-text)\",\n  bgColor = \"var(--ks-lacquer-deep)\",\n  level = \"H\",\n  showInput = true,\n  showActions = true,\n  className,\n}: QrCodeGeneratorProps) {\n  const [value, setValue] = useState(defaultValue);\n  const [pngError, setPngError] = useState<string | null>(null);\n  const svgRef = useRef<SVGSVGElement>(null);\n  const { copyToClipboard, isCopied } = useCopyToClipboard();\n\n  const handleDownloadSvg = () => {\n    if (!svgRef.current) return;\n    downloadDataUrl(svgToDataUrl(svgRef.current), \"qrcode.svg\");\n  };\n\n  const handleDownloadPng = () => {\n    const svgNode = svgRef.current;\n    if (!svgNode) return;\n    setPngError(null);\n\n    const img = new Image();\n    img.onload = () => {\n      const canvas = document.createElement(\"canvas\");\n      canvas.width = img.width;\n      canvas.height = img.height;\n      const ctx = canvas.getContext(\"2d\");\n      if (!ctx) {\n        setPngError(\"Não foi possível converter pra PNG.\");\n        return;\n      }\n      ctx.drawImage(img, 0, 0);\n      downloadDataUrl(canvas.toDataURL(\"image/png\"), \"qrcode.png\");\n    };\n    img.onerror = () => setPngError(\"Não foi possível converter pra PNG.\");\n    img.src = svgToDataUrl(svgNode);\n  };\n\n  const handleCopySvg = () => {\n    if (!svgRef.current) return;\n    copyToClipboard(new XMLSerializer().serializeToString(svgRef.current));\n  };\n\n  return (\n    <div className={cn(\"flex flex-col items-center gap-(--spacing-lg)\", className)}>\n      {showInput && (\n        <Input className=\"w-80\" onChange={(e) => setValue(e.target.value)} placeholder=\"Texto ou URL\" value={value} />\n      )}\n\n      <QRCodeSVG\n        bgColor={bgColor}\n        className=\"rounded-(--radius-sm)\"\n        fgColor={fgColor}\n        level={level}\n        marginSize={2}\n        minVersion={4}\n        ref={svgRef}\n        size={size}\n        title={value}\n        value={value || \" \"}\n      />\n\n      {showActions && (\n        <div className=\"flex flex-col gap-(--spacing-sm)\">\n          <button className={ACTION_BUTTON_CLASS} onClick={handleDownloadSvg} type=\"button\">\n            Baixar SVG\n          </button>\n          <button className={ACTION_BUTTON_CLASS} onClick={handleDownloadPng} type=\"button\">\n            Baixar PNG\n          </button>\n          <button className={ACTION_BUTTON_CLASS} onClick={handleCopySvg} type=\"button\">\n            {isCopied ? \"Copiado!\" : \"Copiar SVG\"}\n          </button>\n          {pngError && (\n            <p className=\"body-caption text-danger\" role=\"alert\">\n              {pngError}\n            </p>\n          )}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

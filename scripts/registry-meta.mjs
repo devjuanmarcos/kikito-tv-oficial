@@ -1877,6 +1877,50 @@ export const COMPONENT_META = {
     description: "Floating balloons that pop into particles near the cursor.",
     status: "live",
   },
+
+  // ── cuicui-other-04: mock-ups, qr-code, equalizer, book cover ────────
+  "modern-book-cover": {
+    title: "Modern Book Cover",
+    group: "display",
+    description: "A 3D CSS book cover with front, spine and back that rotates open on hover.",
+    status: "live",
+  },
+  equalizer: {
+    title: "Equalizer",
+    group: "display",
+    description: "An interactive audio EQ curve with draggable points per frequency band.",
+    status: "live",
+  },
+  "airpods-mockup": {
+    title: "Airpods Mockup",
+    group: "display",
+    description: "A CSS/SVG mockup of an AirPods charging case, standard or Pro.",
+    status: "live",
+  },
+  "laptop-mockup": {
+    title: "Laptop Mockup",
+    group: "display",
+    description: "A CSS mockup of a laptop chassis with a screen slot for custom content.",
+    status: "live",
+  },
+  "smartphone-mockup": {
+    title: "Smartphone Mockup",
+    group: "display",
+    description: "A CSS mockup of a smartphone frame, iPhone notch or Pixel camera style.",
+    status: "live",
+  },
+  "qr-code-generator": {
+    title: "QR Code Generator",
+    group: "display",
+    description: "A client-side QR code generator with SVG/PNG download and clipboard copy.",
+    status: "live",
+  },
+  "bar-code-generator": {
+    title: "Bar Code Generator",
+    group: "display",
+    description: "A client-side barcode generator with SVG/PNG download and clipboard copy.",
+    status: "live",
+  },
 };
 
 /**
@@ -2118,4 +2162,6 @@ export const NPM_DEP_MAP = {
   "@tiptap/core": "@tiptap/core",
   shiki: "shiki",
   "@radix-ui/react-slider": "@radix-ui/react-slider",
+  "qrcode.react": "qrcode.react",
+  jsbarcode: "jsbarcode",
 };

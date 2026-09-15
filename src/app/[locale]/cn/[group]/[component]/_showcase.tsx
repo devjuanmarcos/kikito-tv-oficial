@@ -24,6 +24,7 @@ import { ActionMenu } from "@/components/ui/cn/action-menu/ActionMenu";
 import { ActivityFeed } from "@/components/ui/cn/activity-feed/ActivityFeed";
 import { AdvancedBadges } from "@/components/ui/cn/advanced-badges/AdvancedBadges";
 import { AdvancedCodeBlock } from "@/components/ui/cn/advanced-code-block/AdvancedCodeBlock";
+import { AirpodsMockup } from "@/components/ui/cn/airpods-mockup";
 import { Alert } from "@/components/ui/cn/alert/Alert";
 import { AlertDialog } from "@/components/ui/cn/alert-dialog/AlertDialog";
 import { AnimatedList } from "@/components/ui/cn/animated-list/AnimatedList";
@@ -60,6 +61,7 @@ import { Badge } from "@/components/ui/cn/badge/Badge";
 import { BalloonBackground } from "@/components/ui/cn/balloon-background/BalloonBackground";
 import { Banner } from "@/components/ui/cn/banner/Banner";
 import { BarChart } from "@/components/ui/cn/bar-chart/BarChart";
+import { BarCodeGenerator } from "@/components/ui/cn/bar-code-generator";
 import { BatteryIndicator } from "@/components/ui/cn/battery-indicator/BatteryIndicator";
 import { BeforeEffectButton } from "@/components/ui/cn/before-effect-button/BeforeEffectButton";
 import { BentoGrid } from "@/components/ui/cn/bento-grid/BentoGrid";
@@ -136,6 +138,7 @@ import { DynamicSquareBackground } from "@/components/ui/cn/dynamic-square-backg
 import { ElasticSlider } from "@/components/ui/cn/elastic-slider/ElasticSlider";
 import { EmptyState } from "@/components/ui/cn/empty-state/EmptyState";
 import { EncryptedText } from "@/components/ui/cn/encrypted-text";
+import { Equalizer } from "@/components/ui/cn/equalizer";
 import { EventCalendar } from "@/components/ui/cn/event-calendar/EventCalendar";
 import { EvervaultCard } from "@/components/ui/cn/evervault-card";
 import { ExpandableCardList } from "@/components/ui/cn/expandable-card";
@@ -214,6 +217,7 @@ import { Keyboard } from "@/components/ui/cn/keyboard";
 import { KeyboardShortcuts } from "@/components/ui/cn/keyboard-shortcuts/KeyboardShortcuts";
 import { Label } from "@/components/ui/cn/label/Label";
 import { LampContainer } from "@/components/ui/cn/lamp-container";
+import { LaptopMockup } from "@/components/ui/cn/laptop-mockup";
 import { LayoutGrid } from "@/components/ui/cn/layout-grid";
 import { LayoutTextFlip } from "@/components/ui/cn/layout-text-flip";
 import { Lens } from "@/components/ui/cn/lens";
@@ -254,6 +258,12 @@ import { MiniMap } from "@/components/ui/cn/mini-map/MiniMap";
 import { Modal, ModalBody, ModalFooter } from "@/components/ui/cn/modal/Modal";
 import { Modern3dKbd } from "@/components/ui/cn/modern-3d-kbd/Modern3dKbd";
 import { ModernAnimatedButton } from "@/components/ui/cn/modern-animated-button/ModernAnimatedButton";
+import {
+  BookCoverDescription,
+  BookCoverHeader,
+  BookCoverTitle,
+  ModernBookCover,
+} from "@/components/ui/cn/modern-book-cover";
 import { ModernDetailedKbd } from "@/components/ui/cn/modern-detailed-kbd/ModernDetailedKbd";
 import { ModernGlassyAlert } from "@/components/ui/cn/modern-glassy-alert/ModernGlassyAlert";
 import { ModernInnerShadowCard } from "@/components/ui/cn/modern-inner-shadow/ModernInnerShadowCard";
@@ -300,6 +310,7 @@ import { PricingToggle } from "@/components/ui/cn/pricing-toggle/PricingToggle";
 import { Progress } from "@/components/ui/cn/progress/Progress";
 import { ProgressRing } from "@/components/ui/cn/progress-ring/ProgressRing";
 import { ProgressSteps } from "@/components/ui/cn/progress-steps/ProgressSteps";
+import { QrCodeGenerator } from "@/components/ui/cn/qr-code-generator";
 import { QuickActions } from "@/components/ui/cn/quick-actions/QuickActions";
 import { QuoteBlock } from "@/components/ui/cn/quote-block/QuoteBlock";
 import { RadarChart } from "@/components/ui/cn/radar-chart/RadarChart";
@@ -371,6 +382,7 @@ import { Skeleton } from "@/components/ui/cn/skeleton/Skeleton";
 import { SkillBar } from "@/components/ui/cn/skill-bar/SkillBar";
 import { SlideInOnScroll } from "@/components/ui/cn/slide-in-on-scroll";
 import { Slider } from "@/components/ui/cn/slider/Slider";
+import { SmartphoneMockup } from "@/components/ui/cn/smartphone-mockup";
 import { SortableList } from "@/components/ui/cn/sortable-list/SortableList";
 // Componentes 3D (R3F): importados pelo shim de fronteira, nunca de @/components/ui/cn/* direto.
 // A augmentação global de JSX do @react-three/fiber quebra tsc no app inteiro — ver src/components/r3f/README.md.
@@ -11680,6 +11692,92 @@ function SettingsPanelDemo() {
   );
 }
 
+function ModernBookCoverDemo() {
+  return (
+    <Frame label="Passe o mouse pra abrir a capa em 3D">
+      <ModernBookCover color="patina">
+        <BookCoverHeader>
+          <span className="body-caption rounded-(--radius-pill) bg-black/10 px-(--spacing-sm) py-(--spacing-3xs)">
+            Kikito CN
+          </span>
+        </BookCoverHeader>
+        <BookCoverTitle>Design System em Produção</BookCoverTitle>
+        <BookCoverDescription>Tokens, componentes e motion prontos pro catálogo.</BookCoverDescription>
+      </ModernBookCover>
+    </Frame>
+  );
+}
+
+function EqualizerDemo() {
+  return (
+    <Frame label="Arraste os pontos pra ajustar o ganho de cada banda" noPad>
+      <div className="w-full max-w-xl p-(--spacing-xl)">
+        <Equalizer />
+      </div>
+    </Frame>
+  );
+}
+
+function AirpodsMockupDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Variantes">
+        <Frame label="standard">
+          <AirpodsMockup variant="standard" />
+        </Frame>
+        <Frame label="pro">
+          <AirpodsMockup variant="pro" />
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function LaptopMockupDemo() {
+  return (
+    <Frame label="Notebook com tela em gradiente por padrão (sem src externo)" noPad>
+      <div className="overflow-x-auto p-(--spacing-xl)">
+        <LaptopMockup />
+      </div>
+    </Frame>
+  );
+}
+
+function SmartphoneMockupDemo() {
+  return (
+    <div className="flex flex-col">
+      <ShowcaseSection title="Variantes">
+        <Frame label="iphone" noPad>
+          <div className="overflow-x-auto p-(--spacing-xl)">
+            <SmartphoneMockup variant="iphone" />
+          </div>
+        </Frame>
+        <Frame label="pixel" noPad>
+          <div className="overflow-x-auto p-(--spacing-xl)">
+            <SmartphoneMockup variant="pixel" />
+          </div>
+        </Frame>
+      </ShowcaseSection>
+    </div>
+  );
+}
+
+function QrCodeGeneratorDemo() {
+  return (
+    <Frame label="Edite o texto pra gerar um novo QR code">
+      <QrCodeGenerator />
+    </Frame>
+  );
+}
+
+function BarCodeGeneratorDemo() {
+  return (
+    <Frame label="Edite o valor pra gerar um novo código de barras">
+      <BarCodeGenerator />
+    </Frame>
+  );
+}
+
 /* ── Registry of demos keyed by group/component ── */
 const DEMOS: Record<string, React.ComponentType> = {
   "hooks/use-click-outside": UseClickOutsideDemo,
@@ -12076,6 +12174,13 @@ const DEMOS: Record<string, React.ComponentType> = {
   "display/battery-indicator": BatteryIndicatorDemo,
   "feedback/cookie-banner": CookieBannerDemo,
   "display/settings-panel": SettingsPanelDemo,
+  "display/modern-book-cover": ModernBookCoverDemo,
+  "display/equalizer": EqualizerDemo,
+  "display/airpods-mockup": AirpodsMockupDemo,
+  "display/laptop-mockup": LaptopMockupDemo,
+  "display/smartphone-mockup": SmartphoneMockupDemo,
+  "display/qr-code-generator": QrCodeGeneratorDemo,
+  "display/bar-code-generator": BarCodeGeneratorDemo,
 };
 
 /* ── Showcase wrapper ── */

@@ -43,6 +43,7 @@ export const CHANGELOG_CATEGORY_LABEL: Record<ChangelogCategory, string> = {
 };
 
 // Datas das levas — hoisted pra evitar repetir o literal 50+ vezes (sonarjs/no-duplicate-string).
+const D_2026_09_15 = "2026-09-15";
 const D_2026_09_11 = "2026-09-11";
 const D_2026_09_10 = "2026-09-10";
 const D_2026_09_09 = "2026-09-09";
@@ -51,6 +52,63 @@ const D_2026_09_03 = "2026-09-03";
 const D_2026_08_30 = "2026-08-30";
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // ── 2026-09-15 — cuicui-other-04: 7 componentes novos (mock-ups, qr-code, equalizer, book cover) ──
+  {
+    id: "bar-code-generator",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Bar Code Generator — gerador de código de barras",
+    body: "Gera um código de barras (CODE128, EAN13, UPC e mais) direto no navegador, com download em SVG/PNG e cópia do SVG pra área de transferência.",
+    href: "/pt/cn/display/bar-code-generator",
+  },
+  {
+    id: "qr-code-generator",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "QR Code Generator — gerador de QR code",
+    body: "Gera um QR code a partir de qualquer texto ou link direto no navegador, com download em SVG/PNG e cópia do SVG pra área de transferência.",
+    href: "/pt/cn/display/qr-code-generator",
+  },
+  {
+    id: "smartphone-mockup",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Smartphone Mockup — moldura de smartphone",
+    body: "Mockup em CSS puro de um smartphone (notch estilo iPhone ou câmera central estilo Pixel) pra encaixar print ou demo de tela sem precisar de imagem externa.",
+    href: "/pt/cn/display/smartphone-mockup",
+  },
+  {
+    id: "laptop-mockup",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Laptop Mockup — moldura de notebook",
+    body: "Mockup em CSS puro de um notebook pra encaixar print ou demo de tela sem precisar de imagem externa.",
+    href: "/pt/cn/display/laptop-mockup",
+  },
+  {
+    id: "airpods-mockup",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Airpods Mockup — case de AirPods",
+    body: "Mockup em CSS/SVG do case de carregamento do AirPods, nas versões padrão e Pro.",
+    href: "/pt/cn/display/airpods-mockup",
+  },
+  {
+    id: "equalizer",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Equalizer — curva de EQ interativa",
+    body: "Curva de resposta de um equalizador de áudio com pontos arrastáveis por banda de frequência — arraste pra ajustar o ganho em dB de cada faixa.",
+    href: "/pt/cn/display/equalizer",
+  },
+  {
+    id: "modern-book-cover",
+    date: D_2026_09_15,
+    category: "novo",
+    title: "Modern Book Cover — capa de livro em 3D",
+    body: "Capa de livro com frente, lombada e contracapa reais que giram em 3D ao passar o mouse — pra destacar um produto, artigo ou release como se fosse um livro.",
+    href: "/pt/cn/display/modern-book-cover",
+  },
   // ── 2026-09-11 — cuicui-other-03: 9 itens de creative-effects/cursores/transitions ──
   {
     id: "animated-noise",
